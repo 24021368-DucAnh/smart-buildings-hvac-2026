@@ -1,5 +1,26 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+## A Stage1 — đủ benchmark DEV-SMALL
+
+[Kết quả và quyết định](STAGE1_RESULTS_20261126.md),
+[bằng chứng số](STAGE1_RESULTS_20261126.json): đủ 5/5 ca ×8640. Mean Stage1
+`0.04495711`, A cũ `0.05414362`, PID-water `0.08769696`. Stage1 thắng A cũ 3/5;
+Atlanta regression rõ, Singapore tăng nhẹ. Bỏ Fairbanks để chẩn đoán thì Stage1
+kém A cũ 2.39% trên bốn ca còn lại. Giữ candidate, chưa tự chốt G1/Kaggle.
+Hai receipt/notebook checkpoint trước giữ nguyên; báo cáo mới bổ sung riêng.
+
+## Tiếp nhận nghiên cứu B05 và trạng thái Kaggle — 26/11/2026
+
+[Audit bàn giao](HANDOFF_AUDIT_20261126.json) đã tái hiện thí nghiệm weather,
+truy vết phase và readiness từ clone nghiên cứu khác. Chỉ tiếp nhận công cụ
+offline; [B05_PLAN](B05_PLAN.md) theo thứ tự kiểm tổ hợp lệnh → lịch 30 phút →
+luật nhu cầu → forecast nếu có thêm lợi ích. B05/B06 OFF, holdout đóng, B01 còn
+physical plausibility. Không thay Ridge/corpus hay code numerical của A/C.
+
+[Ảnh trạng thái mới](submission/STATUS_20261126.json): Safe PID-water V2 và
+A Stage1 V2 đều Notebook Running tại ảnh user cung cấp; chưa có score/ID/URL
+để xác minh artifact. Điểm 0.41179 thuộc TransferPolicy trước đó.
+
 ## Chọn checkpoint để nộp thử
 
 [Checkpoint nguồn và bằng chứng](submission/CHECKPOINTS.md) phân biệt main với

@@ -1,0 +1,4 @@
+# Preserve Member B's imported source/receipt hashes across Windows and Linux.
+team_tools/prestart_readiness.py text eol=lf
+tests/test_prestart_readiness.py text eol=lf
+team/B05_READINESS.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

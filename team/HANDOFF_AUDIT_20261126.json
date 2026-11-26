@@ -1,0 +1,103 @@
+{
+  "status": "VERIFIED_SELECTIVE_HANDOFF_AUDIT",
+  "review_date": "2026-11-26",
+  "source_repo": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "imported_local_commit": "a530376bc453dcbd17f8cd4be2720f8b9e448b14",
+  "imported_files": [
+    "team_tools/prestart_readiness.py",
+    "tests/test_prestart_readiness.py",
+    "team/B05_PLAN.md",
+    "team/B05_READINESS.json"
+  ],
+  "base": {
+    "sha": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+    "policy": "pid_water",
+    "scope": "Technical benchmark/fallback; human A/C G1 unverified"
+  },
+  "weather": {
+    "status": "REPRODUCED_NUMERICALLY",
+    "original_model_unchanged_sha256": "0ab9c94df325a11755c90e90b95c9e9a3248e862eca0188e7b53e68e9687ad4d",
+    "gate_passed": false,
+    "metrics": [
+      {
+        "scenario": "building_train_5/atlanta_6",
+        "model": "persistence",
+        "n": 682560,
+        "mae_K": 0.4631497920405066,
+        "rmse_K": 1.043585339937164,
+        "bias_K": -0.0002690435638342612
+      },
+      {
+        "scenario": "building_train_5/atlanta_6",
+        "model": "ridge",
+        "n": 682560,
+        "mae_K": 0.4349585498168279,
+        "rmse_K": 0.9169924449308816,
+        "bias_K": -0.0693598924510715
+      },
+      {
+        "scenario": "building_train_5/atlanta_6",
+        "model": "ridge_outdoor_delta",
+        "n": 682560,
+        "mae_K": 0.4835988032051305,
+        "rmse_K": 0.8962547440155664,
+        "bias_K": 0.0521796609079456
+      },
+      {
+        "scenario": "building_train_7/singapore_6",
+        "model": "persistence",
+        "n": 311040,
+        "mae_K": 0.5853756979297825,
+        "rmse_K": 1.089303911881262,
+        "bias_K": -0.00045865646786629675
+      },
+      {
+        "scenario": "building_train_7/singapore_6",
+        "model": "ridge",
+        "n": 311040,
+        "mae_K": 0.5531650801080091,
+        "rmse_K": 0.9552415521842175,
+        "bias_K": -0.0764453726538924
+      },
+      {
+        "scenario": "building_train_7/singapore_6",
+        "model": "ridge_outdoor_delta",
+        "n": 311040,
+        "mae_K": 0.5977457870523447,
+        "rmse_K": 0.9457986519906512,
+        "bias_K": 0.072152221896555
+      }
+    ],
+    "decision": "Keep original offline Ridge; reject outdoor feature under MAE gate.",
+    "wall_s": 3.530453800005489,
+    "cpu_s": 3.203125,
+    "receipt_sha256": "d25b8cd934895d9095df95b33a92556418ad800d487abf971c535d3ecb617cac"
+  },
+  "lag": {
+    "status": "REPRODUCED_OBSERVATIONAL_TRACE",
+    "events": 12,
+    "window_rows": 84,
+    "unique_zone_transitions": 72,
+    "tail_zone_transition_count": 8113,
+    "receipt_sha256": "bb1a9b364d95c30af334f931cb6d3ca6519ee47a3a33bc1ae7694577fb7c103a",
+    "limitation": "Selected events and source phase support alignment; do not isolate causal contributions or explain large physical amplitude. B01 plausibility remains open."
+  },
+  "readiness": {
+    "status": "REPRODUCED_EXACT_COUNTS_AND_INPUT_HASHES",
+    "script_sha256": "cc474016390b860618d71e82d2d3de89aac86b0b3595a097165ce550e110f610",
+    "historical_receipt_sha256": "307215dd4fdb0f8d4ae3d0edf04a2f0a24a1ed7d47a42255c9efe22b08834dcf",
+    "recheck_receipt_sha256": "8284118602ca750525484c1a858592d084c2bb529bc9971550fdc1868a6f14a4",
+    "windows": 110,
+    "steps": 660,
+    "ahu_off_steps": 3400,
+    "ahu_off_at_both_min": 3400,
+    "wall_s": 1.9137209999898914,
+    "cpu_s": 1.890625,
+    "controller_effect": "NOT RUN"
+  },
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_accessed": false,
+  "ai_assistance": "Original analyses/readiness by other Codex session; current Codex reviewed source/hashes and independently reran computations. Human hours unknown.",
+  "human_person_hours": null
+}

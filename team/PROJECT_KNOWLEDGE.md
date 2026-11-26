@@ -3,6 +3,23 @@
 Ngày cập nhật: **26/11/2026**. Đây là tài liệu kỹ thuật và bàn giao; sinh viên tự
 viết báo cáo học phần từ các bằng chứng đã đọc hiểu. Không dùng số liệu chưa chạy.
 
+Thông tin mới của lần tiếp nhận nằm ở `HANDOFF_AUDIT_20261126.json`,
+`STAGE1_RESULTS_20261126.md/json`, `B05_PLAN.md` và
+`submission/STATUS_20261126.json`. Các kết quả cũ bên dưới
+giữ scope/SHA lịch sử, không tự chuyển sang policy mới hoặc ghi lại receipt.
+
+Benchmark Stage1 đã đủ 5 DEV-SMALL: mean `0.044957105767529905`, giảm 16.97%
+so A cũ, 48.74% so PID-water. A cũ thắng lại ở Atlanta và Singapore; Stage1
+thắng 3/5 ca. Mean bốn ca ngoài Fairbanks kém A cũ 2.39% (sensitivity hậu nghiệm).
+Comfort contribution trung bình giảm, energy cost/carbon contribution tăng so
+A cũ. Không kết luận mọi chỉ tiêu đều tốt hơn hoặc transfer đã giải quyết.
+
+Ba full mới mất 1895.702s evaluator wall, 0.501285 CPU core-hours; driver
+1897.272s dưới budget2400s. Hai full reuse giữ source/hash/SHA cũ, không tính là
+compute mới. Một attempt Denver bị turn interruption, không summary/CPU cuối,
+giữ sidecar và registry INTERRUPTED. Full suite234 tests+34subtests đạt;
+fresh clone không generated53 tests đạt. Technical AI review chỉ là kỹ thuật.
+
 ## 1. Nguồn ưu tiên và phiên bản
 
 1. Quy định cuộc thi/giảng viên đã xác nhận; các điểm chưa xác nhận giữ UNVERIFIED.
@@ -257,3 +274,32 @@ Latest A inherited reset() chưa clear zone integrals, vẫn mutate input action
 chưa có shared enable/disable identity. Các vấn đề này còn trước G1/composition;
 standalone snapshot không thay chữ ký A/C. Nộp thử checkpoint vẫn chưa có điểm
 Kaggle cho đến khi platform chấm xong; tác nhân không upload/submit trong bước này.
+
+## Tiếp nhận có chọn lọc nghiên cứu từ phiên AI khác — 26/11/2026
+
+Nguồn local commit `a530376bc453dcbd17f8cd4be2720f8b9e448b14` của cùng repo:
+copy `prestart_readiness.py`, 5 tests và receipt; sửa riêng kế hoạch để khớp
+đề án user cung cấp. Không cherry-pick toàn clone hoặc thay tri thức hiện tại.
+Code được phiên Codex khác hỗ trợ, hiện được đọc source/hash và chạy lại độc lập.
+Không suy AI usage của A/C hoặc person-hours.
+
+Readiness tái hiện đúng 110 cửa sổ/660 bước, 3400 AHU-step OFF đi cùng hai lệnh
+continuous tại min. Dữ liệu thuộc PID-water B03; chưa chứng minh capability/gain
+của B05, càng không đại diện cho hành vi A Stage1. Audit cohort dùng onset tương
+lai làm nhãn; replay lịch dùng current/past flags. Không đưa cohort mask tương
+lai vào inference. Lịch 60-phút-ahead là observation hợp lệ từ lịch, khác future
+temperature. Xem receipt cho scope cố định đúng năm episode.
+
+Weather ablation +1 feature tái hiện đúng số liệu: MAE tăng cả Atlanta/Singapore
+dù RMSE giảm, nên dừng biến thể. Model/corpus cũ giữ hash. B04 baseline 5 phút
+không tự thành model 30 phút. Truy vết 8113 zone transitions >5 K trên hai tòa
+validation và 12 sự kiện chọn trước chỉ hỗ trợ phase alignment/correlation;
+chưa tách causal contributions hoặc nguyên nhân biên độ. B01 vẫn chưa đóng.
+
+PID-water tại `6fb101e` là Base đối chứng/fallback kỹ thuật; A Stage1 `e2c9ae5`
+là candidate. Đây chưa là human G1 của A/C. Phương án B05: kiểm tổ hợp lệnh,
+FIXED 30 phút, RULE, rồi forecast nếu đủ căn cứ; B05/B06 vẫn OFF.
+
+Ảnh mới user cung cấp ghi cả Safe PID-water V2 và A Stage1 V2 Notebook Running.
+Không truy cập live account và chưa có notebook URL/submission ID để đối chiếu
+bytes với local artifact. Không gán score TransferPolicy 0.41179 cho hai bản này.
