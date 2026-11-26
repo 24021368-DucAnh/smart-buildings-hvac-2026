@@ -12,7 +12,7 @@ Hoàn tất readiness không đồng nghĩa hoàn tất B05 controller.
 
 FINAL v2.1 đặt B05 sau B04 và yêu cầu Base chung đã khóa. B04 baseline và chẩn đoán đã merge tại `6fb101e`. Hai nghiên cứu nội bộ sau merge đã loại biến thể thời tiết và xác minh pha quan sát. Kế hoạch này bắt đầu ở B05 readiness. `enable_b` giữ OFF.
 
-Tại snapshot 26/11/2026, main là `6fb101e` và A Stage1 `e2c9ae5` đã có đủ năm ca DEV-SMALL ở nhánh bàn giao. Ảnh người dùng ghi Safe PID-water V2 đạt 0,07414 và A Stage1 V2 đạt 0,04832. Hồ sơ G0 còn thiếu đối chiếu artifact; Base chung chưa được A/C khóa ở G1. PID-water là mốc nghiên cứu.
+Tại snapshot 26/11/2026, main là `6fb101e` và A Stage1 `e2c9ae5` đã có đủ năm ca DEV-SMALL ở nhánh bàn giao. Ảnh người dùng ghi Safe PID-water V2 đạt 0,07414 và A Stage1 V2 đạt 0,04832. Hai notebook local đã được đối chiếu nguồn nhúng và giữ B05/B06 OFF. G0 còn thiếu đối chiếu artifact trên tài khoản, Base chung chưa được A/C khóa ở G1. PID-water là mốc nghiên cứu. [Bằng chứng điểm hiển thị và nguồn local](submission/STATUS_SUCCEEDED_20261126.json).
 
 ## 1. Preflight offline · B thực hiện ngay
 

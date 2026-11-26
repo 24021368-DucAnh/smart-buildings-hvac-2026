@@ -1,0 +1,61 @@
+{
+  "status": "VERIFIED_SCREENSHOT_AND_LOCAL_PACKAGE_SOURCE",
+  "observed_date": "2026-11-26",
+  "supersedes_screenshot_status_file": "STATUS_20261126.json",
+  "previous_status_sha256": "cabec710c9bbd96147013f3d7293d7c214afe674ece49e5854c8ee9226c1aad2",
+  "screenshot_sha256": "230cadad4df9de8541662b7b9f7f10d9f7c100309e4823b3bd7819a1932b6c80",
+  "screenshot_scope": "User-provided screenshot in chat. Counts/status/score are observations of the image, not an authenticated Kaggle query.",
+  "entries": [
+    {
+      "display_name": "Team3 Safe PID-water 20261126",
+      "version": 2,
+      "display_status": "Succeeded",
+      "public_score": 0.07414,
+      "submission_id": null,
+      "notebook_url": null,
+      "local_provenance": {
+        "notebook_sha256": "cd32bc11ecc33a71d7c491f6fb5df6f0315bb20afadebdb301de578c93e129cf",
+        "selected_engine": "PIDWaterResetPolicy",
+        "pinned_source_by_path": {
+          "smart_buildings/baselines/pid.py": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+          "smart_buildings/baselines/pid_plus.py": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef"
+        },
+        "B05": "OFF",
+        "B06": "OFF",
+        "account_version_local_match": "UNVERIFIED"
+      }
+    },
+    {
+      "display_name": "Team3 Checkpoint A Stage1 e2c9ae5",
+      "version": 2,
+      "display_status": "Succeeded",
+      "public_score": 0.04832,
+      "submission_id": null,
+      "notebook_url": null,
+      "local_provenance": {
+        "notebook_sha256": "e32f19fe81489325ccef34e321c2ff8e05e494a6658a627f08d96762114cfca6",
+        "selected_engine": "MemberAPolicy",
+        "pinned_source_by_path": {
+          "smart_buildings/baselines/pid.py": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+          "smart_buildings/baselines/pid_plus.py": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+          "team/policy/zone_controller.py": "e2c9ae5ae73917d55e37964726393e22ceb8e040",
+          "team/policy/member_a_policy.py": "e2c9ae5ae73917d55e37964726393e22ceb8e040"
+        },
+        "B05": "OFF",
+        "B06": "OFF",
+        "account_version_local_match": "UNVERIFIED"
+      }
+    },
+    {
+      "display_name": "TransferPolicy Notebook - G0 - TransferPolicy",
+      "display_status": "Succeeded",
+      "public_score": 0.41179,
+      "scope": "Earlier and separate TransferPolicy entry."
+    }
+  ],
+  "G0_exact_artifact_match": "PENDING_C_ACCOUNT_EVIDENCE",
+  "G1_A_C_approval": "NOT_VERIFIED",
+  "G2_team_module_decision": "NOT_VERIFIED",
+  "kaggle_actions_performed": false,
+  "holdout_accessed": false
+}
