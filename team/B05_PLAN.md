@@ -331,6 +331,63 @@ Bằng chứng `artifacts/b05-heat-pulse-pilot-20261127-01/` gồm kế hoạch,
 source, hai receipt, kết quả ghép cặp, phân rã theo ngày/pha và SHA.
 [Kê khai đóng góp và thời gian](B05_WORKLOG.md).
 
+### Lý do giữ action BASE và thời gian suy luận
+
+Replay đúng 43.200 quan sát của năm ca. Kiểm action continuous khớp từng
+giá trị và xác nhận số bit AHU khớp replay trước. Trong 660 bước mở cửa sổ
+30 phút, mỗi AHU-step được gán lý do đầu tiên theo thứ tự điều kiện của RULE.
+Các nhóm dưới đây không chồng lặp. Các trường hợp dữ liệu/mapping không hợp lệ
+được kiểm ở unit test, không xuất hiện trong replay này.
+
+| Kết quả trong cửa sổ prestart | AHU-step |
+| --- | ---: |
+| BASE đã bật | 692 |
+| Lệnh nhiệt độ/áp suất gió chưa ở min | 0 |
+| Có lệnh mở reheat | 1.117 |
+| Có vùng dưới ngưỡng sưởi | 877 |
+| Trung bình nhóm chưa quá ngưỡng làm mát | 278 |
+| Bật thêm AHU | 1.128 |
+
+Ngoài cửa sổ có 42.540 bước. Trong cửa sổ có 406 bước không đổi bit AHU nào.
+Đây là số trên quỹ đạo ghi sẵn của PID-water. Tác động của hành động lên
+quỹ đạo trong mô phỏng có thể làm số lần bật thay đổi.
+
+Đo toàn bộ `get_action` của PID-water + RULE ở một tiến trình, một thread.
+Median 0,173 ms, p95 0,316 ms,
+p99 0,428 ms, cao nhất quan sát 3,497 ms.
+Phép đo không gồm bước simulator, I/O và kiểm assertion; số lớn nhất là giá
+trị đo được trên máy này. Chưa đo trên server Kaggle.
+
+Mỗi ca và SHA nguồn ở `artifacts/b05-latency-fallback-20261127-01/result.json`.
+SHA256 `1052b145514fb2eddf0811f3d826a58152e97bfe0f3ea9834aaaf380438e7662`.
+
+### Regret theo vùng từ log của cả năm ca
+
+Đối chiếu lại BASE, FIXED và RULE bằng log 8.640 bước, metadata VAV,
+lịch nhiệt độ và occupancy cùng seed. Quy đổi nhiệt độ về đúng thời điểm
+reward. Cộng regret từng vùng có trọng số occupancy thành regret của tòa.
+Phép tái dựng khớp từng bước ở 8.639 mẫu có bản ghi nhiệt độ kế tiếp trên
+mọi lượt. Mẫu cuối vẫn dùng tổng regret từ log và có cột phần chưa quy về
+vùng. Bảng dùng chênh lệch chuẩn hóa toàn ca, số dương là xấu hơn BASE.
+
+| Ca | Δ regret FIXED | Δ regret RULE | Vùng tăng nhiều nhất trong RULE |
+| --- | ---: | ---: | --- |
+| fairbanks_1 | 0,000 | 0,000 | Không tăng |
+| denver_8 | −0,256 | −0,644 | `room_31` (ahu_4), +0,050 |
+| phoenix_8 | 0,194 | −0,010 | `room_49` (ahu_6), +0,027 |
+| atlanta_6 | 14,954 | −4,521 | `room_43` (ahu_5), +1,859 |
+| singapore_6 | 14,040 | 13,712 | `room_21` (ahu_3), +6,059 |
+
+Ở Singapore, room_21 và room_18 thuộc AHU 3 tăng lần lượt 6,059 và
+5,124 đơn vị regret. Cả hai đều tăng phần dưới và trên dải nhiệt.
+Ở Atlanta, tổng regret RULE giảm nhưng room_43 và room_76 vẫn tăng.
+Kết quả xác định vùng và loại vi phạm để đọc lại log. Chưa tách được tác
+động của từng lệnh hoặc chứng minh quan hệ nhân quả cho từng vùng.
+
+Bảng chi tiết từng vùng, phần chênh mẫu cuối, script và hash ở
+`artifacts/b05-room-regret-devsmall-20261127-01/`.
+SHA256 kết quả `10f9d236cb46c55c90d4163864bf0125bd59f55ea3a8d0673599b8bdab2db085`. Không chạy thêm bước mô phỏng.
+
 ## Quyết định kỹ thuật hiện tại và điều kiện mở vòng tiếp
 
 Giữ PID-water làm đối chứng kỹ thuật và B05/B06 OFF trong bản chính.

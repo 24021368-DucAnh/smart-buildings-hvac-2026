@@ -60,6 +60,16 @@ thực dùng evaluator trực tiếp với pin theo cùng phương pháp như đ
 
 [Notebook nghiên cứu](../notebooks/B_research.ipynb) bổ sung phần tự tính B05. Đã chạy lần lượt 11 ô Python trên bản xuất nguồn sạch, không có corpus hoặc artifact nội bộ. Wall 0,20 giây và CPU 0,11 giây, dùng môi trường Python đã cài. Receipt ở `artifacts/b05-notebook-verification-20261127-01/verification.json`.
 
+### Đo bổ sung từ log
+
+| Công việc | Wall (giây) | CPU (giây) | Receipt | SHA256 |
+| --- | ---: | ---: | --- | --- |
+| b05-latency-fallback-20261127-01 | 27,33 | 26,86 | `artifacts/b05-latency-fallback-20261127-01/result.json` | `1052b145514fb2eddf0811f3d826a58152e97bfe0f3ea9834aaaf380438e7662` |
+| b05-room-regret-devsmall-20261127-01 | 82,65 | 80,09 | `artifacts/b05-room-regret-devsmall-20261127-01/result.json` | `10f9d236cb46c55c90d4163864bf0125bd59f55ea3a8d0673599b8bdab2db085` |
+
+Codex hỗ trợ phép đo và đối chiếu. Hai phép đo dùng lại nguồn lịch sử và
+không có điểm mới, giờ công cá nhân hoặc truy cập holdout.
+
 ## Nhật ký giờ công Member B
 
 Giờ công đã xác nhận **chưa có dữ liệu**. Quy tắc của giảng viên về cách
