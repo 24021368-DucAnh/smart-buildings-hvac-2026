@@ -422,7 +422,10 @@
     "assembly_exit_code": 0,
     "partial_suite_negative_exit_code": 2,
     "actual_weather_tamper_negative_exit_code": 2,
-    "published_baseline_tamper_negative_exit_code": 2
+    "published_baseline_tamper_negative_exit_code": 2,
+    "committed_code_revision": "28ae9f6eb2ae36169cfdf6549ef9488b3aa45444",
+    "final_fresh_clone": "53 passed, 1 warning, 1.64s; clean clone of committed code; no overlays/generated/corpus; installed Python reused; imported source and receipt byte hashes exact",
+    "post_commit_assembly_exit_code": 0
   },
   "decision": "Stage1 has lowest mean among measured DEV-SMALL policies, but retain candidate status: Atlanta regression and Fairbanks dependence require A review/ablation. No automatic G1 or Kaggle promotion.",
   "not_run": [

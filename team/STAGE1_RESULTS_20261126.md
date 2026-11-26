@@ -89,3 +89,9 @@ Kiểm tra âm end-to-end trên **bản sao** local: thiếu ba ca → exit2; s�
 weather input hash → exit2; sửa effective bootstrap của baseline trong receipt
 → exit2 vì published receipt hash khác. Không tạo output score ở các ca này.
 Original raw receipts và notebook/JSON checkpoint không bị sửa.
+
+Kiểm chứng sau lưu source commit local `28ae9f6`: clone sạch **không overlay**,
+không generated/corpus, **53 tests passed** trong 1.64s; hash source B05 và
+receipt lịch sử khớp từng byte nhờ attributes chỉ áp cho files B.
+Strict suite assembly chạy lại sau commit exit0, toàn bộ comparison giữ nguyên.
+Python đã cài được dùng lại; clean dependency install vẫn NOT RUN.

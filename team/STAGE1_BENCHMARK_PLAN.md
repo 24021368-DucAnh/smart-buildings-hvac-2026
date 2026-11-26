@@ -111,3 +111,7 @@ audit đợt 26/11, không là API nới lỏng để ghép bất kỳ producer 
   writer dừng. Mean0.04495711; Atlanta/Singapore regression so A cũ được giữ rõ.
 - Task 5 UNVERIFIED: ảnh mới có Safe V2 và Stage1 V2 Notebook Running; không có
   URL/ID/score/artifact match mới. Đã ghi riêng, không hỏi lại hoặc giả điểm.
+- Delivery VERIFIED: code commit local `28ae9f6`; clone sạch không overlay53
+  tests pass1.64s, source/receipt imported hashes exact. Post-commit strict
+  assembly exit0, số không đổi. Staged privacy/EOL/diff review đạt; public files
+  không có raw datasets/logs/model/machine paths. Chưa push/PR/merge.
