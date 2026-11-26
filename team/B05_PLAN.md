@@ -353,6 +353,7 @@ và ký kết luận chọn module hoặc giữ OFF. [Nhật ký và bằng ch�
 ## Cấu trúc và bàn giao
 
 - `team/B05_PLAN.md`: thứ tự, trách nhiệm, điều kiện dừng; `team/B05_READINESS.json`: receipt nhỏ.
+- [Notebook nghiên cứu](../notebooks/B_research.ipynb): mục B05 tính lại kết luận trên năm ca từ số tổng hợp đã ghim. Chạy được khi thiếu corpus.
 - `team_tools/prestart_readiness.py` và `tests/test_prestart_readiness.py`: audit offline, dùng validator B03.
 - `configs/benchmark_manifest.yaml` và `experiments/registry.csv`: dùng lại manifest, ghi kết quả mới với scope đếm cơ hội quan sát.
 - `team/policy/`: chỉ bổ sung B1 ở bước 2 khi đủ điều kiện. Artifact thô giữ nội bộ.

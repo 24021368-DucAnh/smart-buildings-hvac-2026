@@ -58,6 +58,8 @@ thực dùng evaluator trực tiếp với pin theo cùng phương pháp như đ
 | Pilot hai ca train | `b05-heat-pulse-pilot-20261127-01/paired-pilot-result.json` | `668a86ff8f04d84feb76b5d470da8da863ede4e2dfaa1d7e92c3e803f3be54ad` |
 | Phân rã pilot theo ngày và pha | `b05-heat-pulse-pilot-20261127-01/paired-pilot-diagnosis.json` | `03eff97e016833b4ffa8f22086dbdc5823a69fa215577d2a0dff6044daf3e706` |
 
+[Notebook nghiên cứu](../notebooks/B_research.ipynb) bổ sung phần tự tính B05. Đã chạy lần lượt 11 ô Python trên bản xuất nguồn sạch, không có corpus hoặc artifact nội bộ. Wall 0,20 giây và CPU 0,11 giây, dùng môi trường Python đã cài. Receipt ở `artifacts/b05-notebook-verification-20261127-01/verification.json`.
+
 ## Nhật ký giờ công Member B
 
 Giờ công đã xác nhận **chưa có dữ liệu**. Quy tắc của giảng viên về cách
