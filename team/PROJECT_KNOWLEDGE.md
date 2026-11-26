@@ -143,9 +143,10 @@ giữ nguyên mức bằng chứng lịch sử, không âm thầm sửa JSON/NPZ
 
 ## 6. Quyết định và các phần chưa hoàn tất
 
-- G0/Kaggle Accepted: chưa có bằng chứng C xác nhận trong repo.
-- G1: PREPARED_FOR_HUMAN_REVIEW, chưa APPROVED. Official pid_water là nền kỹ thuật
-  provisional/fallback; member_a là candidate. Chưa có base_lock/signoff A/C đủ.
+- G0/Kaggle Safe — cập nhật ảnh người dùng ngày 26/11/2026: `Team3 Safe PID-water 20261126 - Version 2` hiện `Succeeded`, điểm hiển thị `0.07414`; mô tả lượt nộp ghi official pid_water và B05 OFF.
+  Còn thiếu URL, submission ID, đối chiếu hash artifact và xác nhận G0 của C. Điểm `0.41179` thuộc TransferPolicy. Ảnh người dùng mới ghi `Team3 Checkpoint A Stage1 e2c9ae5 - Version 2` ở trạng thái `Succeeded`, Public Score `0.04832`. SHA-256 ảnh `230cadad4df9de8541662b7b9f7f10d9f7c100309e4823b3bd7819a1932b6c80`. Điểm theo ảnh ngày 26/11/2026. URL, submission ID, hash đối chiếu notebook trên tài khoản và xác nhận nhóm còn thiếu.
+- Base kỹ thuật dùng chung để so sánh đã chốt là official `pid_water` tại `6fb101e`, constructor mặc định, evaluator stock và DEV-SMALL 5 ca × 8.640 bước. Cấu hình và SHA-256 đã ghim trong `configs/base_technical.yaml`. G1 vẫn PREPARED_FOR_HUMAN_REVIEW và chờ xác nhận A/C.
+- A Stage1 `e2c9ae5` V2 là ứng viên nộp có Public Score tốt nhất trong ảnh đã lưu. Dev-SMALL mean 0,04495711 so với 0,08769696 của PID-water, thắng 4/5 ca. Kết quả Stage1 dùng để đối chiếu, đồng thời giữ PID-water làm mốc chung cho các module và fallback.
 - A cần no-input-mutation và enabled/disabled identity trước composition. B chỉ
   ghi nhận phát hiện, không tự sửa policy A hoặc nhận phần đó là B đã hoàn thành.
 - C sở hữu submission/composer/plant optimization. Không nhắn/submit thay khi
@@ -156,6 +157,8 @@ giữ nguyên mức bằng chứng lịch sử, không âm thầm sửa JSON/NPZ
 - Suite ngày 26/11 đã VERIFIED_FULL_SUITE_ASSEMBLY trong `DEV_SMALL_RESULTS.json`.
   A có mean thấp nhất nhưng còn regression Denver/Phoenix; không chọn theo mean
   đơn lẻ hoặc hardcode policy theo building/weather ID.
+
+Quyết định 27/11: thử parent A `56d2329` trên prefix 1.152 bước Atlanta cho loss cao hơn Stage1 V2 0,54%, dừng ở pilot. Đã kiểm notebook V2 offline với 1.152 quan sát và giữ lượt Kaggle 0,04832. Xem `team/submission/CHECKPOINTS.md` để biết bằng chứng và điều kiện nộp tiếp.
 
 ## 7. Cách tiếp tục và cập nhật tri thức
 
@@ -179,7 +182,7 @@ Nguồn lịch: `04_MEMBER_B.pdf`, mục task-by-task; không đổi deadline v�
 | B02 / 20–22/11 | Runner/scorer/manifest/registry usable; smoke, full và DEV-SMALL 15 cases thật; generated-dev full20 chưa chạy; holdout prepared_not_frozen, chưa đánh giá. |
 | B03 / 22–26/11 | Corpus thật 6 episodes đã validate lại: 51,840 transitions. Policy thu là official pid_water provisional, không relabel thành Base cuối. |
 | B04 / 27–29/11 | Đã làm sớm fixed Ridge/persistence offline; MAE/RMSE per-building/zone, plots/model hash trong B04_checks và artifacts. Validation tốt hơn, generated MAE xấu hơn; cần residual/sensor-phase/action-diversity audit trước control. |
-| B05 / 29/11–02/12 | NOT IMPLEMENTED. Cần locked common base, enable_b, flag-off identity, copy action, discrete AHU/HWS-only, fallback và paired BASE/BASE+B1 full runs. Predictor một bước dưới policy cũ chưa chứng minh causal response cho pre-start. |
+| B05 / 29/11–02/12 | FIXED và RULE đều trượt bộ tiêu chí DEV-SMALL. Giữ B05 OFF. Đã kiểm chứng BASE/FIXED/RULE đủ 5 ca, mỗi ca 8.640 bước. Ridge 30 phút trượt offline ở Atlanta/Singapore. Hai mốc sưởi khả thi khi có áp nước; pilot xung sưởi trượt ở Fairbanks. [Nhật ký B05](B05_WORKLOG.md). B06 OFF, holdout đóng, chờ G1/G2. |
 | B06 / 01–04/12 | OPTIONAL, NOT IMPLEMENTED. Chỉ thử bounded online calibration từ transition đã quan sát, reset state theo episode và ablation; tắt nếu yếu/chậm. |
 | B07 / 03–05/12 | Chưa nghiệm thu control gain/G2. So cùng Base/suite/source, paired delta, mean/worst/win-loss, comfort/energy/carbon và runtime; không suy gain từ MAE. |
 | B08 / 06–08/12 | Chưa thực hiện G3/holdout. Reproduce ledger và candidate composer trước; holdout chỉ mở một lần khi nhóm quyết định, không dùng tune. |
