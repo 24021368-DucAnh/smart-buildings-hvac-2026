@@ -170,7 +170,7 @@ def stage_runtime_config(source, snapshots):
                      original_sha256=digest(source),effective_sha256=digest(path))
 
 
-def collect_episode(plan_path, index, steps, output, pin_path=None):
+def collect_episode(plan_path, index, steps, output, pin_path=None, *, research=None):
     import numpy as np
     pin=json.loads(pin_path.read_text()) if pin_path else None
     if pin is not None:verify_source_pin(pin)
@@ -201,8 +201,11 @@ def collect_episode(plan_path, index, steps, output, pin_path=None):
         tracker=SimulationTracker(env,capture_snapshots=False)
         env.metrics_path=None;env._occupancy_normalization_constant=125.
         official=create_building_meta_data(env,source)
-        policy=initialize_policy(POLICY_MAP[plan["policy"]],official,env.action_spec())
+        policy_class = POLICY_MAP[plan["policy"]] if research is None else research.policy_class
+        policy=initialize_policy(policy_class,official,env.action_spec())
         meta,indices=build_metadata(env,official,pair,plan,steps)
+        if research is not None:
+            meta.update(policy=research.name, research_configuration=research.configuration)
         if env.time_step_sec!=plan["dt_seconds"]:raise DatasetError("source timestep differs from locked plan")
         atomic_write_json(output/"metadata.json",meta)
         audit=ObservationAudit(env.building.request_observations,indices,len(meta["observation_fields"]))
@@ -223,6 +226,8 @@ def collect_episode(plan_path, index, steps, output, pin_path=None):
         for step in range(steps):
             before=env.current_simulation_timestamp.isoformat()
             action=validate_action(get_policy_action(policy,obs.copy()),env.action_spec())
+            if research is not None:
+                research.record_action(policy)
             next_obs,reward,terminated,truncated,_=tracker.step(action)
             timestamp=env.current_simulation_timestamp.isoformat()
             verify_chronology(before,timestamp,plan["dt_seconds"])
@@ -237,6 +242,8 @@ def collect_episode(plan_path, index, steps, output, pin_path=None):
         arrays=buffer.arrays();save_arrays(output/"arrays.npz",arrays)
         if audit.calls!=len(buffer.obs):raise DatasetError("extra/missing observation query; chronology cannot be trusted")
         quality=validate_arrays(arrays,meta,require_full=steps==8640)
+        if research is not None:
+            research.save_response(output, env, tracker, policy, arrays, meta)
         if pin is not None:
             verify_source_pin(pin)
             receipt["producer_guard"]="PASS_BEFORE_AND_AFTER"
