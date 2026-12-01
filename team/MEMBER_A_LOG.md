@@ -321,3 +321,33 @@ Trong đó:
   - Bộ điều khiển Chặng 1 giữ ổn định khi mở rộng sang 5 tòa nhà chưa dùng để chỉnh tham số (`building_train_2`, `4`, `5`, `7`, `8`): điểm LB quy đổi trung bình trên 26 kịch bản đạt `0.03826`, tốt hơn mức `0.05044` trên riêng `building_train_1` (vì `building_train_1` là một trong những tòa khó nhất).
   - Phạt tiện nghi vẫn chiếm tỷ trọng lớn nhất (`67.8%` tổng phạt trên 26 kịch bản), tập trung chủ yếu ở hai vùng khắc nghiệt `fairbanks` (TB `-504.20`) và `phoenix` (TB `-413.37`).
   - Trong cùng một khí hậu lạnh (`fairbanks`), cơ cấu phạt khác nhau rõ giữa các tòa nhà: `building_train_2/fairbanks_2` mất 83.0% ở tiện nghi (có phòng góc tụt sâu), trong khi `building_train_1/fairbanks_1` mất 57.3% ở năng lượng và carbon. Điều này cho thấy mức trần gió sưởi cố định 35% và độ nhạy làm mát cố định chưa tối ưu đồng đều cho mọi kiểu tòa nhà và trạng thái nguồn cấp.
+
+---
+
+### Ngày 02/12/2026
+- **Phiên 12**
+- **Thời gian:** 00:23 – 01:52 (02/12/2026) (Tổng phiên 12: 1h29p)
+- **Công việc đã làm:**
+  - Rà soát mã nguồn `team/policy/zone_controller.py` và `team/policy/member_a_policy.py`, đối chiếu với mã mô phỏng (`vav.py`, `air_handler.py`, `simulator_flexible_floor_plan.py`), công cụ đóng gói Kaggle (`team_tools/build_kaggle_trial.py`), bảng điểm `team/DEV_SMALL_RESULTS.json` và dữ liệu chạy 26/30 kịch bản từ Phiên 11 (`timeseries.csv`, `reward_components.csv`, `ahu_log.csv`).
+  - Hoàn thiện sửa các lỗi kỹ thuật và chốt trạng thái máy tổng (Bước 1) trong `team/policy/zone_controller.py` và `team/policy/member_a_policy.py`:
+    - Thêm `reset()` ở `ZoneController` (đặt lại `zone_integrals`, `zone_prev_temps`, `last_ahu_states`, `last_water_temp`) và nối vào `MemberAPolicy.reset()`.
+    - Ánh xạ từng phòng sang máy tổng AHU (`ahu_info`, `zone_to_ahu`, sắp xếp bằng `_numeric_suffix` khớp thứ tự với `PIDPolicy`) và thêm `_compute_ahu_states(obs, action)` để đọc lệnh máy tổng bước hiện tại từ `action`, tính áp suất tĩnh thực (`p_static`) và nhiệt độ khí cấp thực (`t_supply_actual = min(t_mixed, t_sup_sp)`).
+    - Khi máy tổng của phòng đang tắt (`ahu_on == False`): đóng cả van sưởi và van gió về `-1.0`, chỉ xả dần tích phân theo `integral_decay` thay vì tiếp tục cộng dồn.
+    - Sửa cơ chế đón đầu 60 phút (`is_preconditioning`): chỉ nâng ngưỡng sưởi (`low`) lên ngưỡng tiện nghi, giữ nguyên ngưỡng làm mát ban đêm (`high`) để không làm lạnh sớm khi chưa có người.
+    - Kẹp biên `[-1.0, 1.0]` cho mọi lệnh ghi ra `continuous`, chặn mẫu số tối thiểu `1e-6` cho `zone_reheat_full_k` và `zone_damper_full_k`, cập nhật `zone_prev_temps` mỗi bước, đồng bộ kiểm tra `enabled` trong `MemberAPolicy._command_zones` và giữ nguyên dòng import ở dòng 10 tương thích với `team_tools/build_kaggle_trial.py`.
+  - Chạy kiểm chứng chỉ đọc: kiểm tra đóng gói Kaggle, kiểm tra hợp đồng trên fixture tối giản, kiểm tra tắt module và `reset()` trên `building_train_1/fairbanks_1`, kiểm tra 320 bước pha bật/tắt AHU, kiểm tra đón đầu nóng/lạnh, và chạy ngắn 460 bước trên `building_train_8/phoenix_4` để kiểm tra nguyên nhân dao động.
+- **Minh chứng & Kết quả thực tế:**
+  - Phân tích dữ liệu 26 kịch bản Phiên 11 và đối chiếu `DEV_SMALL_RESULTS.json`:
+    - `building_train_5/atlanta_6` tụt từ `-188.73` (Phiên 6) xuống `-269.80` (Phiên 11), `79/79` phòng dao động nóng–lạnh với bước nhảy tối đa `12.94 K / 5 phút`, tốn `116 USD` tiền gas sưởi.
+    - `building_train_8/phoenix_4` có `30/30` phòng dao động, nhảy tối đa `14.03 K / 5 phút`, tỷ trọng phạt do quá lạnh chiếm `37.2%`; `building_train_1/phoenix_5` có `39/39` phòng dao động, nhảy tối đa `9.62 K / 5 phút`, phạt quá lạnh `33.4%`; `building_train_8/singapore_7` có `30/30` phòng dao động, nhảy tối đa `12.89 K / 5 phút`.
+    - Chạy đối chứng ngắn 460 bước trên `building_train_8/phoenix_4`: bản Chặng 1 đạt `-28.000` (nhảy tối đa `13.07 K`), bản tương đương Phiên 6 đạt `-16.839` (`8.35 K`), bản giữ PI + đón đầu nhưng tắt Nấc 2 sưởi (`max_heating_damper=0.0`, `zone_reheat_full_k=2.0`) đạt `-15.085` (giảm `46%` điểm phạt).
+    - Trên `building_train_2/fairbanks_2` (tổng `-623.74`, phạt tiện nghi `517.5`), cụm `ahu_3` có nhiệt độ trung bình `295.19 K` nên bị base `pid_water` tắt `81%` thời gian có người, trong khi `zone_18` thuộc cụm này trung bình chỉ `285.53 K` còn `zone_23` lên `300.30 K`.
+  - Kết quả kiểm chứng code sau khi sửa Bước 1:
+    - `team_tools.build_kaggle_trial.policy_sources("candidate_a")` và `compile()` đạt.
+    - Kiểm tra trên fixture tối giản đạt: không sửa `action` đầu vào, chỉ ghi đúng 2 vị trí van phòng, giữ nguyên `discrete_action`, tắt bằng `enabled=False` hoặc `ctx={"enable_a": False}` trả về bản sao y nguyên.
+    - `MemberAPolicy(enable_a=False)` khớp từng bit với `PIDWaterResetPolicy` qua 20 bước `building_train_1/fairbanks_1`; gọi `MemberAPolicy.reset()` sau 20 bước rồi chạy lại khớp từng bit với đối tượng khởi tạo mới.
+    - Kiểm tra 320 bước trên `building_train_1/fairbanks_1` (`99` lượt AHU bật, `1181` lượt AHU tắt): toàn bộ `continuous_action` nằm trong `[-1.0, 1.0]` và hữu hạn; ở bước 272 (`ahu_2` bật, ngoài trời `262.05 K`, nhiệt độ hồi `288.98 K`), cảm biến cũ báo `285.0 K` và lệnh đặt `295.13 K` trong khi hàm mới tính đúng khí cấp thực `280.90 K`; ở bước 274 (`ahu_2` tắt, `VAV_12` ở `287.91 K`), hai van đóng `-1.0` và tích phân xả từ `0.2376` xuống `0.2020`.
+    - Kiểm tra đón đầu lúc 5h sáng (ngưỡng đêm `[289, 298] K`): phòng nóng `297.5 K` giữ hai van ở `-1.0`, phòng lạnh `292.0 K` mở sưởi `1.0`.
+- **Bản chất rút ra:**
+  - Dao động `10–14 K` ở vùng nóng và ôn hòa xuất phát từ việc cảm biến nhiệt độ phòng trong `obs` bị trễ 1 bước kết hợp với cỡ hộp VAV cố định `2.0 m^3/s` cho mọi phòng; phòng nhỏ dễ bị làm mát quá tay rồi kích hoạt nhầm Nấc 2 sưởi gây đánh nhau liên tục giữa sưởi và làm lạnh.
+  - Cảm biến nhiệt độ khí cấp và áp suất tĩnh AHU trong `obs` phản ánh lệnh đặt hoặc giá trị của bước trước nên phải tính trực tiếp từ `action` hiện tại; đóng van và xả tích phân khi AHU tắt giúp tránh chia bớt lưu lượng nước nóng cho phòng không có gió và tránh tràn tích phân.
