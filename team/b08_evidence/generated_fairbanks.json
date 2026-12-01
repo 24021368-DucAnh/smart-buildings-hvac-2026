@@ -1,0 +1,30 @@
+{
+  "scenario": "building_0501/fairbanks_3",
+  "steps": 8640,
+  "v2": {
+    "loss": 0.12479654512882592,
+    "regret": 1578.0661026015878,
+    "cost": 243.67802471851428,
+    "carbon": 413.3344185281567,
+    "summary_sha256": "889fff0f148496704a9f17242a93c88f94e3b4e1c04b4c6fdbbfedbf1d77cd1f",
+    "csv_sha256": "c5f1f1faff9a05ff065a777cab129ba58043480f044002800c5066a456e1b87f",
+    "wall_s": 1479.2703751000008,
+    "cpu_s": 1436.890625
+  },
+  "composer": {
+    "loss": 0.12116729781787357,
+    "regret": 1532.7636190354824,
+    "cost": 229.20482183578497,
+    "carbon": 406.93158163469343,
+    "summary_sha256": "21fd1573aa8593b094f453c4a87613c3c45cc06a194dc0183f924f72a4d50da8",
+    "csv_sha256": "ab24b77ed0b08536cf903faf7cb1cec140a17eb550fb61de8579e93bc0cb15fd",
+    "wall_s": 1485.1414141999994,
+    "cpu_s": 1442.953125
+  },
+  "comparison_complete": true,
+  "room_heating_analysis": "separate_receipt",
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true,
+  "wall_s": 1485.1888041999991
+}

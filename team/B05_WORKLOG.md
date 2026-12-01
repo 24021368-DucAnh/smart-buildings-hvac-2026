@@ -1,5 +1,19 @@
 # B05 — Nhật ký đóng góp, thời gian và bằng chứng
 
+## Kết luận kỹ thuật B05/B06 — 29/11/2026
+
+Theo quyết định Member B cho đợt bàn giao này, giữ **B05 OFF**. Trên đủ năm
+ca DEV-SMALL × 8.640 bước, loss trung bình PID-water / FIXED / RULE là
+0,08769696 / 0,08839287 / 0,08789856. FIXED và RULE đều trượt ngưỡng chọn.
+Ridge 30 phút trượt vòng offline và thử xung sưởi trượt ở Fairbanks. Giữ
+bằng chứng nhận diện điều kiện sưởi, làm mát và fallback trong [B05_PLAN.md](B05_PLAN.md).
+
+Giữ **B06 OFF**. Pilot Gemini về hiệu chỉnh online là bằng chứng sàng lọc
+456 bước trong sandbox. Chưa có bộ hiệu chỉnh online trong bản chính hoặc
+đối chứng full trên máy gốc. Worst Zone dùng ngưỡng cố định và được ghi
+riêng ở B07. V2 vẫn là bản chính, holdout đóng, chưa submit ComposerV3.
+Đây là kết luận kỹ thuật của Member B. Xác nhận G2 của nhóm còn chờ.
+
 Phiên 27/11/2026 tiếp tục trên nhánh `codex/b-stage1-audit-20261126`.
 Nền Git lúc chạy `32095b9f9b00fe632e2e0c653a7609fac512e9b1`,
 đối chứng PID-water `6fb101e6932ba4c106c8d0d289ac8fe55a29abef`.

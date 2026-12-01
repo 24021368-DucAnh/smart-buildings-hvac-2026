@@ -104,3 +104,24 @@ evaluator/dependencies. Kaggle handshake từ Ayush Rai TransferPolicy Notebook 
 Apache-2.0: https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook.
 Codex/ChatGPT hỗ trợ B packaging/tests/verification/notes; không nhận PID/PI là
 thuật toán mới, không đoán AI usage của teammate, không bịa person-hours/G0/G1.
+
+## Quyết định nộp tiếp · 27/11/2026
+
+**Giữ checkpoint A Stage1 V2 `e2c9ae5` đã chấm 0,04832 theo ảnh nhóm lưu. Chưa có ứng viên mới để gửi Kaggle.** B05/B06 OFF, holdout đóng.
+
+Atlanta là ca chẩn đoán. Trên 8.640 bước lưu sẵn, A Stage1 loss 0,03122664, A cũ 0,02184355. Regret của Stage1 thấp hơn trong giờ đầu sau vào ca (−0,84530), nhưng cao hơn 84,01470 ở các bước có occupancy còn lại. Các phiên bản khác nhau ở nhiều phần của controller nên phép đối chiếu log chưa quy nguyên nhân.
+
+Phép thử duy nhất dùng commit `56d23297520d3e5b358c2f69880e3b49ea7ce1bf`, parent trực tiếp của Stage1. Source trong `team/policy` chỉ khác tệp zone controller ở phần bật sớm. Giữ PI và dùng nguồn PID-water/evaluator đã ghim. Chạy chính thức 1.152 bước từ khởi tạo Atlanta, ghép cùng 1.152 bước trong log Stage1 và kiểm timestamp, occupancy cùng đoạn đầu trước can thiệp. Điều kiện đặt trước để mở rộng là giảm loss ít nhất 2% và regret không tăng.
+
+| Atlanta 1.152 bước | Loss chẩn đoán | Regret |
+| --- | ---: | ---: |
+| A Stage1 V2 | 0.02081207 | 26.33433 |
+| Parent, bỏ bật sớm | 0.02092450 | 26.60296 |
+
+Parent tăng loss 0.5402% và regret; quyết định `STOP_AFTER_PILOT`. Lượt chạy wall 82.528 s, CPU 78.938 s, exit 0. Đây là chẩn đoán prefix, chưa chạy Atlanta full của parent, bốn ca còn lại, generated-dev hay Kaggle. Không tạo notebook ứng viên mới.
+
+Notebook V2 hiện có giữ nguyên SHA-256 và phần code nhúng. Kiểm 10 test checkpoint/packaging, rồi replay 576 quan sát đã lưu mỗi ca Atlanta và Phoenix. 1.152 action khớp từng giá trị và dtype với policy ghim `e2c9ae5`; adapter server được stub local. Kết quả này kiểm việc đóng gói, chưa chạy server Kaggle live. Hash notebook trên tài khoản chưa được đối chiếu.
+
+Phần Member B gồm phân tích log, thiết kế kiểm soát một thay đổi, tái chạy prefix và đối chiếu notebook. Policy của Member A giữ nguyên attribution. Codex hỗ trợ chạy, viết script và ghi bằng chứng. Artifact riêng trong `artifacts/a-atlanta-next-submission-20261127-01/`. Person-hours chưa có worklog.
+
+Dành một lượt submit khi một notebook mới trùng policy đã benchmark, thắng Stage1 V2 trên bộ so ghép đã chốt, có bằng chứng trên tòa mới generated-dev và chạy thử đóng gói thành công. Hiện giữ kết quả đã chấm. G0/G1 của nhóm cần xác nhận theo quy trình hiện có.

@@ -1,0 +1,47 @@
+{
+  "scenario": "building_0501/fairbanks_3",
+  "benchmark_steps": 8640,
+  "measured_room_steps": 8639,
+  "rooms": 104,
+  "measurement": "Room hours sum over rooms. Occupied means per-room occupancy > 0. Terminal step lacks next temperature.",
+  "heating_setpoints_K": [
+    289.0,
+    294.0
+  ],
+  "timeseries_sha256": {
+    "v2": "d039d100a9ceff6fec47ed2b161ea58c8ec81265551a9e50f0df2adf0eceea7c",
+    "composer": "8f2885beb867147de89c98bf9aec40840176c00d87bac127edc72552ef8f5c43"
+  },
+  "summaries": {
+    "v2": {
+      "under_hours": 27607.916666666668,
+      "occupied_under_hours": 6086.916666666667,
+      "occupied_under_0p05k_hours": 5930.083333333333,
+      "occupied_degree_hours": 21675.808423360188,
+      "max_contiguous_occupied_cold_minutes": 780,
+      "regret_reconstruction": {
+        "observed_regret": 1578.0661026015878,
+        "terminal_unattributed": 0.2296854704618454,
+        "verified_row_count": 8639,
+        "max_rebuild_error": 0.0
+      }
+    },
+    "composer": {
+      "under_hours": 27755.416666666668,
+      "occupied_under_hours": 6127.333333333333,
+      "occupied_under_0p05k_hours": 5964.583333333333,
+      "occupied_degree_hours": 21216.20659128825,
+      "max_contiguous_occupied_cold_minutes": 780,
+      "regret_reconstruction": {
+        "observed_regret": 1532.7636190354824,
+        "terminal_unattributed": 0.22886963188648224,
+        "verified_row_count": 8639,
+        "max_rebuild_error": 0.0
+      }
+    }
+  },
+  "decision_sha256": "8749301ffe3f332b73e28557a0a75cdf614e87ca5289ef9c65e9ac22e2453f68",
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true
+}

@@ -48,6 +48,300 @@ là HEAD nền tại thời điểm chạy, không có nghĩa toàn bộ code B 
 Khi đưa code B lên Git, giữ nguyên SHA lịch sử và dẫn thêm commit/PR bàn giao;
 không thay mọi receipt cũ bằng SHA merge mới hoặc tự nhận code đã commit từ trước.
 
+### Đối chiếu baseline của cuộc thi — 27/11/2026
+
+Đọc [Evaluation trên Kaggle](https://www.kaggle.com/competitions/neurips-2026-smart-buildings/overview/evaluation) và đối chiếu [starter kit Apache-2.0 đã ghim](https://github.com/smart-buildings-2026/starter-kit/tree/1fb75606d12e016463fbc63de704967c5b2bf9d5). Tính lại `abs(return / 8640)` cho từng policy trên cùng 30 ca train trong [baseline_returns.json](https://github.com/smart-buildings-2026/starter-kit/blob/1fb75606d12e016463fbc63de704967c5b2bf9d5/baseline_returns.json). Loss thấp hơn tốt hơn.
+
+| Baseline trong scorer | Mean loss | Worst loss | Số ca đứng đầu |
+| --- | ---: | ---: | ---: |
+| `bang_bang` | 0,22520 | 0,30776 | 0/30 |
+| `fixed_setpoint` | 0,06592 | 0,19971 | 12/30 |
+| `pid` | 0,06736 | 0,18580 | 0/30 |
+| `pid_water` | 0,05414 | 0,21168 | 18/30 |
+
+`all_off` là đối chứng tắt HVAC trong evaluator. `transfer` là mã khung.
+`pid_worst`, `pid_econ` và `pid_prop` có trong mã nguồn ngoài bộ bốn policy
+được scorer công bố điểm. `pid_water` đã kế thừa economizer và van reheat tỷ
+lệ nhưng mặc định `USE_WORST_ZONE = False`.
+
+Kiểm offline bằng 10 mẫu VAV từ [trace Phoenix](B05_PHOENIX_ROOM43_TRACE.md)
+lúc 07:20. Với log lượt thử, `pid_water._ahu_error` trả 0 K vì trung bình
+296,98376 K còn trong dải 294–297 K. Trên cùng mẫu, `pid_worst._ahu_error`
+trả −2,61423 K từ VAV_43. Kết quả so tín hiệu đầu vào. Điểm vòng kín của
+`pid_worst` chưa được đo trong phép kiểm này.
+
+Giữ `pid_water` làm đối chứng gốc và A Stage1 `e2c9ae5` làm ứng viên.
+Hướng thử tiếp là giới hạn mức can thiệp của tín hiệu phòng lệch kéo dài,
+giữ điều khiển theo phòng của Stage1. B05/B06 OFF, holdout đóng. Đóng góp
+của B trong đợt này là đối chiếu mã và tính lại điểm từ dữ liệu công bố,
+với Codex hỗ trợ. Không có lượt mô phỏng hoặc giờ công mới được xác nhận.
+
+### Thử tín hiệu phòng lệch trên A Stage1 — 27/11/2026
+
+Biến thể giữ A Stage1 `e2c9ae5` và bổ sung tín hiệu vào vòng PID của AHU.
+Trong giờ tiện nghi theo lịch, cùng một phòng phải lệch trên 1,5 K theo
+cùng hướng qua hai bước liên tiếp. Tín hiệu tăng 0,25 K mỗi 1 K vượt ngưỡng,
+tối đa 0,40 K. Giữ tín hiệu gốc nếu trung bình đã yêu cầu mạnh hơn, có
+nhu cầu đối nghịch hoặc thiếu kênh điều khiển tương ứng. Mức 0,40 K giới hạn
+đầu vào PID. Lệnh quạt, bơm và nước nóng vẫn do PID-water tính.
+
+| DEV-SMALL, mỗi ca 8.640 bước | Stage1 V2 | Tín hiệu phòng lệch | Lượt can thiệp theo AHU và bước |
+| --- | ---: | ---: | ---: |
+| Fairbanks | 0,09816342 | 0,09807750 | 841 |
+| Denver | 0,03992696 | 0,03193605 | 4.601 |
+| Phoenix | 0,02850137 | 0,02366401 | 2.043 |
+| Atlanta | 0,03122664 | 0,03122903 | 13 |
+| Singapore | 0,02696714 | 0,02588079 | 2 |
+| **Trung bình** | **0,04495711** | **0,04215748** | |
+
+Thắng 4/5, mean loss giảm 6,23% và worst loss giảm. Regret chuẩn hóa
+gộp giảm 10,25%, chi phí năng lượng tăng 0,04%, carbon tăng 1,12%.
+Tái dựng 8.639 bước có log nhiệt độ kế tiếp ở Phoenix. Phòng 43 giảm
+9,297 đơn vị regret do nóng, nhiều nhất trong các phòng ở ca đó.
+
+Lượt full ban đầu mất 744,132 s wall và 2.625,297 s CPU evaluator cộng
+gộp. Bản sửa sau rà soát giữ tín hiệu gốc và xóa yêu cầu đang chờ nếu một
+cảm biến vùng của AHU báo NaN/Inf. Regression check và smoke 288 bước đã
+qua. Full rerun của bản sửa và các cặp generated-dev đã bị ngắt nên chưa
+có điểm. Receipt, source và log nằm ở
+`artifacts/stage1-worst-zone-20261127-01/` và `-02/`.
+
+Notebook nộp thử `Team3_A_Stage1_e2c9ae5_WorstZone_Trial.ipynb` có SHA-256
+`147c5f029f8ea1d9d1dda98c234ec93ce106c6e3f75094d1460156a23a599142`.
+Adapter notebook khớp từng giá trị và kiểu dữ liệu với cả hai phiên bản
+tín hiệu trên 17.280 quan sát lưu ở Phoenix và generated-dev `building_0500/atlanta_4`.
+Phoenix có 3.007 can thiệp trong replay. Log generated-dev replay không kích hoạt
+tín hiệu; phép thử giả lập hai quan sát trên bố cục đó tạo một can thiệp và vẫn
+khớp lệnh. Kết quả này xác minh khả năng đóng gói và gọi policy với bố cục
+khác. Điểm vòng kín generated-dev và điểm Kaggle còn thiếu. Bản thử nằm trong
+`-02/trial-submission/`, kèm receipt đo wall và CPU riêng.
+
+Đóng góp của B là thiết kế tín hiệu, đối chiếu V2, kiểm truy vết theo phòng
+và đóng gói thử với Codex hỗ trợ. Mã PID-water kế thừa starter kit
+Apache-2.0, điều khiển VAV kế thừa A. Giờ công người chưa có xác nhận.
+B05/B06 OFF, holdout đóng.
+
+### Bàn giao Gemini và đối chứng generated-dev — 29/11/2026
+
+Đã kiểm cả tám hash tệp trong ZIP Gemini. Báo cáo ghi ComposerV3 giảm loss
+26,4% và thắng 6/6 ca screening 456 bước. Lượt đó dùng lớp tương thích Python
+và RNG khác. ComposerV3 ghép cả sửa VAV, Worst Zone và plant continuous, nên
+con số không đo riêng hiệu ứng của notebook Worst Zone. Báo cáo B01 đưa ra
+cơ chế hợp lý trong simulator cho đuôi nhiệt độ lớn. Cấu hình Atlanta trên
+máy gốc khớp 1,2 kg/m³ và 1.005 J/(kg·K). Riêng việc đóng B01 cần kiểm
+thêm căn pha log và mức độ đại diện trước khi cập nhật trạng thái.
+
+Driver trong ZIP dùng các biến thể ComposerV3 cho cả đối chứng và ứng viên.
+Nó cũng có thể thoát vòng lặp sớm nhưng vẫn chia loss cho số bước yêu cầu.
+Lượt đối chứng generated-dev dùng trực tiếp các cell policy từ hai notebook
+đã băm, adapter server giả lập local và evaluator chính thức. Thư mục bằng
+chứng là `artifacts/generated-stage1-notebook-20261129-01/`. Tiêu chí đặt
+trước là loss giảm và regret tăng tối đa 5%. B05/B06 OFF, holdout đóng.
+
+**Kết quả đủ 8.640 bước mỗi policy.** Ở `building_0500/atlanta_4`,
+V2 và Worst Zone cùng loss `0.03451446919284833`, regret chuẩn hóa
+`248.24220262723964`, cost `605.273789999376` và carbon `141.02467154428905`.
+Ghép timestamp và occupancy thành công. Hash CSV reward, AHU và nhiệt độ
+khớp từng byte giữa hai lượt. Kết luận `KEEP_V2`. Giữ Worst Zone làm ứng
+viên nghiên cứu; ca này chưa chứng minh lý do dùng lượt submit tiếp theo.
+Wall của cặp là 1.955,145 giây và CPU evaluator cộng gộp là 3.819,141 giây.
+SHA-256 `decision.json` là
+`384e2a64b77f24453c380d5a5015cd1afbdab94558e40191d527b1394fcac3e9`.
+
+### Đối chứng local ComposerV3 với Stage1 V2 — 29/11/2026
+
+Giữ nguyên ZIP và mã ComposerV3, kiểm hash nguồn
+`bf2ba2d14ac70dd6295f53c2fa6f6cd018fafbcde038508e6fea98ca8cf1057d`.
+Driver sửa ở `artifacts/b07-composer-v3-20261129-01/run_standard_b07.py`.
+Mỗi policy chạy evaluator chính thức trong tiến trình và môi trường riêng.
+Đối chứng nạp các cell controller của notebook Stage1 V2 ghim `e2c9ae5`.
+Composer thử đủ các tầng A/B/C đã khai báo trong gói, với B05/B06 OFF.
+Driver kiểm số bước, input hashes, giá trị action, thành phần reward,
+timestamp và occupancy ghép cặp. Codex hỗ trợ driver và kiểm chứng cho B.
+Thay đổi plant continuous thuộc đề xuất phối hợp với C.
+
+8/8 test từ ZIP đạt trên máy gốc. Pilot 1.152 bước × hai ca giảm mean loss
+2,91%. Fairbanks V2 → Composer loss 0,07113859 → 0,06873348 và regret
+61,19454 → 61,52360. Phoenix loss 0,01559879 → 0,01547555 và regret
+25,19546 → 24,92469. Tiêu chí đặt trước yêu cầu mean loss giảm và mỗi
+ca không tăng quá 10% về loss hoặc regret. Pilot đạt và chuyển sang
+suite DEV-SMALL 5 ca × 8.640 bước. Holdout đóng, V2 là bản chính.
+
+**Full DEV-SMALL đã xác minh**, 10 episode × 8.640 bước. Score V2 tái hiện
+đúng từng ca so với bảng Stage1 đã lưu.
+
+| Ca | Loss V2 | Loss ComposerV3 | Regret V2 | Regret ComposerV3 |
+| --- | ---: | ---: | ---: | ---: |
+| Fairbanks | 0,09816342 | 0,09389757 | 603,94 | 592,16 |
+| Denver | 0,03992696 | 0,03826536 | 515,46 | 492,78 |
+| Phoenix | 0,02850137 | 0,02726832 | 388,69 | 371,05 |
+| Atlanta | 0,03122664 | 0,02223802 | 297,27 | 207,86 |
+| Singapore | 0,02696714 | 0,02523311 | 231,87 | 214,56 |
+| **Mean loss / tổng regret** | **0,04495711** | **0,04138048** | **2.037,23** | **1.878,41** |
+
+Composer thắng 5/5, mean loss giảm 7,96%, regret gộp giảm 7,80%. Cost và
+carbon chuẩn hóa gộp giảm lần lượt 10,86% và 5,86%; riêng carbon Phoenix
+tăng nhẹ. Full wall 1.273,207 giây, CPU evaluator 5.721,688 giây cộng gộp.
+Receipt và CSV tại `artifacts/b07-composer-v3-20261129-01/full/`.
+SHA-256 `decision.json`
+`d43fefde6eeea7f513b2f8fb410dce4bd93407e59665dc66d8ff0e840986dbd4`.
+Giữ V2 làm bản chính. ComposerV3 đủ cơ sở để kiểm tiếp trên generated-dev
+và phối hợp với C về phần plant. Chưa có điểm generated-dev hay Kaggle
+của ComposerV3, không suy kết quả pilot Gemini thành điểm full trên máy gốc.
+
+### ComposerV3 trên generated-dev Atlanta — 29/11/2026
+
+Đã chạy mới cả hai policy trên `building_0500/atlanta_4`, cùng weather,
+layout, timeline và occupancy, đủ 8.640 bước mỗi policy. V2 nạp đúng notebook
+`e2c9ae5` và CSV reward tái hiện đúng hash của lần đối chứng trước.
+ComposerV3 giữ hash mã pilot/full DEV-SMALL. Loss V2 → Composer là
+`0.03451446919284833 → 0.03450974737585273` (−0,01368%), regret chuẩn hóa
+`248.24220262723975 → 248.20287573314272` (−0,01584%). Ca mới gần hòa.
+Wall cặp 1.994,281 giây, CPU evaluator cộng gộp 3.901,297 giây.
+
+Cặp đạt tiêu chí chạy thử đã đặt trước. Đề xuất một lượt Kaggle thử cho
+ComposerV3 dựa vào 5/5 ca DEV-SMALL và kết quả gần hòa trên ca generated-dev
+này, sau khi nhóm xác nhận phần plant và kiểm notebook đóng gói. Giữ V2 là
+bản chính. B05/B06 OFF, holdout đóng. Chưa submit Kaggle. Receipt
+`artifacts/generated-composer-v3-20261129-01/decision.json`, SHA-256
+`207a5b841cf19107209ff64e445cd0febfb5d3c6eee04c1554d23383335cd28e`.
+
+Hồ sơ kỹ thuật [B05/B06 OFF](B05_WORKLOG.md) đã chốt ở phạm vi Member B.
+Gói `Team3_ComposerV3_C_Review.zip` chứa notebook, mã ComposerV3 gốc,
+receipt và các điểm cần C rà. Notebook khớp từng byte của lệnh discrete
+và continuous trên 17.280 quan sát B03 (Fairbanks và Phoenix). Replay
+từng ca mất 14,312 / 16,927 giây wall và 13,906 / 16,359 giây CPU.
+Notebook SHA-256
+`b5affabda09f84726920ebeead68f49dad66a5cdf5570730f8daff698ad8d644`.
+Nguồn và receipt local ở `artifacts/composer-v3-c-review-20261129-01/`.
+Đóng gói và replay do Codex hỗ trợ cho B. C review và G2 đang chờ.
+V2 vẫn là bản chính, holdout đóng, server Kaggle chưa chạy và chưa submit.
+
+Ngày 30/11 bổ sung rà plant local vào `Team3_ComposerV3_C_Review_v2.zip`.
+Replay 17.280 quan sát B03 xác minh phạm vi kênh lệnh, công thức trần áp
+suất và điều kiện tắt/bật lại bơm. Phoenix có 1.239 bước lệnh bơm bị chặn
+và 122 bước mở lại ngay sau khi chặn. SAT guard không kích hoạt trong hai
+log; kiểm riêng bốn tình huống tổng hợp đạt. Log benchmark ghép theo thời
+điểm sau khi chuẩn hóa định dạng timestamp. Bằng chứng và checklist cho C
+nằm trong `artifacts/composer-v3-c-review-20261129-01/`. Đây là rà local
+do Codex hỗ trợ cho B. C review và G2 vẫn chờ, chưa submit Kaggle.
+
+Rà vật lý local bổ sung ngày 30/11 nằm trong `Team3_ComposerV3_C_Review_v3.zip`
+và `artifacts/composer-v3-c-physical-20261130-01/`. Probe cùng trạng thái
+cho thấy giới hạn áp suất Fairbanks giảm lưu lượng ba VAV 30,72% và giảm
+nhiệt phòng 1,17–1,24 K sau 5 phút; chênh còn 0,17–0,22 K sau 15 phút.
+Phoenix bật lại bơm có áp đặt dương nhưng nước chưa chảy tại mốc tự nhiên
+đã chọn. Probe có reheat cưỡng bức cho lưu lượng ngay trong bước bật.
+SAT guard cưỡng bức làm nhóm phòng ấm hơn 0,016–0,621 K sau 5 phút.
+Các probe bổ sung bằng chứng cơ chế cục bộ, giữ V2 làm bản chính và
+ComposerV3 ở trạng thái thử nghiệm. B05/B06 OFF, holdout đóng, chưa submit.
+
+### Git, Kaggle và đối chứng generated-dev lạnh — 01/12/2026
+
+Đối chiếu các head và PR ref trên origin. Main vẫn `e5363a0`. Head mới
+`f043f06` trên `feature/a-zone` của Benn326 chưa vào main. Thêm cờ A,
+copy action, ánh xạ tín hiệu AHU/nước nóng và vùng nhớ nhiệt trước để chuẩn
+bị ML. Log A ghi điểm local 0,03826 trên 26/30 ca Stage1, chưa phải một
+điểm full hoặc điểm Kaggle. Kiểm replay hai ca B03, 17.280 mẫu: bật A cho
+lệnh khớp Stage1 V2, tắt A cho lệnh khớp PID-water. Public leaderboard ghi
+`INT3405E2_Sotsoatchamcom` 0,04832 với bốn lượt. Tab Submissions yêu cầu
+quyền đăng nhập để đối chiếu từng version.
+
+Chạy cặp notebook V2/ComposerV3 đã băm trên `building_0501/fairbanks_3`,
+8.640 bước mỗi bản. Phân tích thời gian dưới dải sưởi theo phòng từ cùng
+log, dùng phase quan sát đã kiểm ở B05. Toàn bộ bằng chứng thư mục
+`artifacts/generated-composer-fairbanks-20261201-01/`.
+
+**Kết quả full**. Hai notebook đủ 8.640 bước, timestamp và occupancy khớp.
+V2 → Composer loss 0,12479655 → 0,12116730 (−2,91%), regret chuẩn hóa
+1.578,06610 → 1.532,76362 (−2,87%). Cặp mất 1.485,189 giây wall, cộng
+2.879,844 giây CPU evaluator. Đối chiếu nhiệt độ và occupancy từng phòng
+tái dựng chính xác regret ở 8.639 bước có mẫu kế tiếp cho 104 phòng.
+Tổng giờ-phòng dưới dải 27.607,92 → 27.755,42; trong giờ có người
+6.086,92 → 6.127,33 (+40,42 giờ-phòng), độ-giờ thiếu nhiệt khi có người
+21.675,81 → 21.216,21 K·giờ-phòng (−2,12%). Room 104 AHU 11 tăng đoạn
+lạnh liên tục có người từ 200 lên 480 phút dù độ-giờ phòng này giảm.
+Giữ V2 làm bản chính, hoãn nộp thử ComposerV3 để cô lập trần áp suất
+nhánh sưởi; benchmark cả gói chưa quy nguyên nhân bất lợi riêng cho trần
+áp suất. B05/B06 OFF, holdout đóng. Codex hỗ trợ đối chứng và audit cho B.
+
+#### B07 — Truy vết room 104 / AHU 11 trong đoạn 8 giờ
+
+Ca `building_0501/fairbanks_3`, 29/03/2023 **06:10–14:10 theo giờ mô phỏng**,
+96 bước có người, ngưỡng sưởi 294 K. Hai lượt dùng cùng timeline và occupancy.
+Ánh xạ `room_104 → VAV_104 → ahu_11`, cột `zone_6_temp` và hậu tố AHU
+`_10`. Căn lệnh và lưu lượng theo mốc kết thúc bước, dùng mẫu nhiệt độ của
+dòng kế tiếp để lấy trạng thái cuối bước. Tái dựng chính xác regret ở 8.639
+bước dùng được, giữ riêng mẫu cuối thiếu nhiệt độ kế tiếp.
+
+| Trong cùng khung 06:10–14:10 | V2 | ComposerV3 |
+| --- | ---: | ---: |
+| Nhiệt độ trung bình room 104 (K) | 293,110 | 293,424 |
+| Nhiệt độ thấp nhất (K) | 290,213 | 290,776 |
+| Nhiệt độ tại mẫu cuối (K) | 292,722 | 293,995 |
+| Tổng thời gian dưới 294 K (phút) | 340 | 480 |
+| Độ-giờ thiếu nhiệt của phòng (K·giờ) | 8,007 | 4,611 |
+| AHU 11 ON (phút) | 480 | 480 |
+| Cạnh bật/tắt trong đoạn | 0 / 0 | 0 / 0 |
+| Lưu lượng AHU trung bình (m³/s) | 3,483 | 2,860 |
+| Tổng gió AHU (m³) | 100.301 | 82.372 |
+
+Trong 30 phút trước đoạn, AHU 11 chạy 25 phút ở V2 và 20 phút ở Composer.
+V2 có đoạn ON 05:40–05:55, Composer ON 05:45–05:55. Cả hai ON liên tục từ
+06:00 đến hết cửa sổ. Tại 06:10 room 104 ở 290,427 K (V2) và 289,622 K
+(Composer), nên hai lượt đã khác trạng thái lúc vào cửa sổ.
+
+**Kết luận B07.** Đợt 8 giờ dưới dải không đi cùng thời gian AHU 11 tắt.
+Composer cấp ít gió hơn khoảng 17,9% và duy trì room 104 sát dưới ngưỡng,
+trong khi V2 nhiều lần vượt ngưỡng rồi tụt sâu hơn. Vì vậy thời lượng lạnh
+tăng nhưng thiếu nhiệt tích lũy giảm. Log gió cấp tổng gần nhau về nhiệt độ
+trung bình (284,585 / 284,525 K), song log không có đủ áp suất, lưu lượng
+riêng VAV và nhiệt reheat để quy nguyên nhân cho cap áp suất. Giữ V2 và
+khuyến nghị đối chứng cô lập cap nhánh sưởi ở bước kế tiếp. Không chạy lại
+mô phỏng. B05/B06 OFF, holdout đóng.
+
+B dùng Codex hỗ trợ căn mốc, ghép log và kiểm bằng chứng. CSV cửa sổ và
+receipt hash có tên `room104_ahu11_window.csv` và `room104_ahu11_trace.json`
+trong thư mục đối chứng generated-dev lạnh.
+
+#### B07 — Bỏ trần áp suất nhánh sưởi của ComposerV3
+
+Ca `building_0501/fairbanks_3`, 8.640 bước. Đối chứng dùng lượt ComposerV3
+gốc đã ghim. Bản ablation bỏ đúng phép gán trần áp suất khi SAT command
+chuẩn hóa dương; các nhánh còn lại giữ nguyên. Kiểm 17.280 quan sát trên
+hai ca B03 cho thấy chỉ các slot áp suất AHU trong nhánh sưởi đổi trên
+cùng đầu vào. Ghép timestamp và occupancy toàn ca, tái dựng chính xác
+regret cho 8.639 bước có mẫu nhiệt độ kế tiếp. Báo cáo từng phòng dùng
+ngưỡng theo lịch của simulator.
+
+| Chỉ số | ComposerV3 gốc | Bỏ trần nhánh sưởi |
+| --- | ---: | ---: |
+| Loss toàn ca | 0,12116730 | 0,12106586 |
+| Regret chuẩn hóa toàn ca | 1.532,764 | 1.520,600 |
+| Chi phí / carbon chuẩn hóa | 229,205 / 406,932 | 247,322 / 420,922 |
+| Room 104 dưới dải khi có người, toàn ca | 6.505 phút | 6.025 phút |
+| Đợt liên tục dài nhất room 104 | 480 phút | 195 phút |
+| Room 104 độ-giờ thiếu nhiệt khi có người | 57,328 | 80,025 |
+| Room 104 dưới ngưỡng trong cửa sổ cũ 8 giờ | 480 phút | 345 phút |
+| Room 104 độ-giờ thiếu nhiệt trong cửa sổ cũ | 4,611 | 7,474 |
+| AHU 11 ON trong cửa sổ cũ | 480 phút | 480 phút |
+| AHU 11 lưu lượng trung bình cửa sổ cũ | 2,860 m³/s | 3,471 m³/s |
+
+Bỏ cap làm các đoạn dưới ngưỡng ngắn hơn nhưng thiếu nhiệt của room 104
+tích lũy sâu hơn. Loss toàn ca gần hòa (−0,084%) và regret giảm 0,794%,
+đổi lại cost và carbon tăng. **Không đưa biến thể bỏ trần vào notebook
+nộp.** V2 vẫn là bản chính, B05/B06 OFF, holdout đóng. Không lấy kết quả
+một ca để suy hiệu ứng trên tòa khác. Lượt mới 1.771,233 giây wall và
+1.633,547 giây CPU evaluator. B dùng Codex hỗ trợ ablation và audit.
+Receipt trong `artifacts/generated-composer-heat-cap-ablation-20261201-01/`.
+
+B07 đã chốt ở phạm vi kỹ thuật của Member B. Giữ ComposerV3 gốc làm ứng
+viên thử nghiệm, giữ V2 chính và loại biến thể bỏ trần nhánh sưởi. Hồ sơ
+[B08](B08_HANDOFF.md) ghim Git, notebook, hai input generated-dev và
+biên bản tái lập. Clone sạch đã nhập Git bundle, đạt 45 test + 20 subtest
+và smoke ComposerV3 288 bước với input trong gói. G1/G2/G3 vẫn chờ xác
+nhận nhóm. B05/B06 OFF, holdout đóng, chưa submit.
+
 ## 2. AI đã làm gì, ai chịu trách nhiệm
 
 **Code B trong lần bàn giao này được tạo/sửa với hỗ trợ đáng kể của Codex/ChatGPT.**

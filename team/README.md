@@ -1,5 +1,11 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+## B07 và B08 — hồ sơ Member B
+
+[Hồ sơ review và tái lập](B08_HANDOFF.md) gồm kết quả theo ca, notebook ComposerV3
+đã benchmark, ablation Room 104 và các việc chờ A/C xác nhận. Stage1 V2 là bản
+chính. ComposerV3 giữ làm ứng viên, B05/B06 OFF, holdout đóng.
+
 ## A Stage1 — đủ benchmark DEV-SMALL
 
 [Kết quả và quyết định](STAGE1_RESULTS_20261126.md),
@@ -224,6 +230,37 @@ Batch holdout dùng start seed 800, count 5, accepted 0801/0802/0803/0804 và we
 - Bảng `baseline_returns.json` được tạo ở upstream ban đầu `3bb6c32`, không đổi sau cập nhật simulator. Run chẩn đoán cùng policy/scenario/8640 bước tại bản ban đầu khớp reference tuyệt đối; không dùng reference cũ làm mốc paired cho source hiện tại. Cần cùng SHA simulator và cùng suite khi so sánh cải tiến.
 
 ## B03 — thu thập transition và kiểm tra dataset
+
+### Pilot tự thu phản ứng HVAC với Stage1
+
+Chạy từ root bằng `.\.venv\Scripts\python.exe -m team_tools.collect_responses --workers 4`.
+Hàng đợi chạy Fairbanks, Denver và Phoenix với Stage1 V2 và ba cấu hình Worst
+Zone có ngưỡng 1,2, 1,5 và 1,8 K. Mỗi lượt bắt đầu từ đầu ca và thu 1.152 bước.
+Mỗi tiến trình mô phỏng dùng một luồng tính toán. B05/B06 OFF và holdout đóng.
+
+Mở `data/generated/trajectories/stage1-response-pilot-01/reaction_table.csv`
+để so loss đoạn thử, regret, chi phí, carbon và số lần can thiệp. Cột `episode`
+trỏ tới thư mục chứa `arrays.npz` của B03, `metadata.json`, `responses.csv`
+theo bước và `zones.csv` theo phòng. Nhiệt độ sau 5/30 phút trong `zones.csv`
+lấy tại các bước có can thiệp ở bất kỳ AHU nào của tòa, nên dùng để mô tả phản
+ứng. Cần so các cửa sổ ghép cặp để quy hiệu ứng cho một AHU hoặc một lệnh.
+Cột độ lệch nhiệt nhân thời gian dùng lịch tiện nghi/eco, gồm cả ngoài giờ.
+
+Nếu bị ngắt, chạy lại cùng lệnh. Runner xác minh hash rồi bỏ qua episode đã
+xong. Episode dở giữ nguyên log và chạy lại với mã lượt mới. Dữ liệu pilot
+1152 bước dùng kiểm độ phủ và phản ứng, với benchmark chính thức vẫn dùng
+8640 bước. Hàng đợi này chạy 12 việc đã định. Điều phối theo độ phủ và huấn
+luyện mô hình là các bước mở rộng sau pilot.
+
+Policy nền từ commit A `e2c9ae5` và starter kit Apache-2.0. Member B dùng
+Codex hỗ trợ mở rộng collector, điều phối và ghi kết quả. CPU và thời gian chờ
+từng episode nằm trong `episode.json`. Giờ công người cần nhật ký riêng.
+
+Pilot 28/11/2026 đã xác minh 12/12 episode, 13.824 transition và timestamp
+khớp giữa bốn cấu hình trong từng ca. Chạy lại lệnh xác minh và bỏ qua cả
+12 episode. CPU evaluator cộng gộp 1.284,297 giây. Ngưỡng 1,5 K có loss đoạn
+thử thấp nhất ở Fairbanks và Denver, còn 1,2 K thấp nhất ở Phoenix.
+Chưa dùng pilot để chọn policy nộp hoặc huấn luyện mô hình.
 
 Plan/split được khóa trước khi thu trong [`configs/dataset_manifest.yaml`](../configs/dataset_manifest.yaml):
 train = building_train_1/2/4, validation = building_train_5/7; generated-dev

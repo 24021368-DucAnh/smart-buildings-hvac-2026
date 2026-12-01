@@ -1,0 +1,131 @@
+{
+  "decision": "VERIFIED_FULL_DEV_SMALL",
+  "steps": 8640,
+  "rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "v2": {
+        "loss": 0.09816341746554827,
+        "regret": 603.9396326271817,
+        "cost": 846.1108992686495,
+        "carbon": 1582.7298376696417,
+        "wall_s": 474.36455619999833,
+        "cpu_s": 464.796875,
+        "summary_sha256": "d2221c70d4f32731e2095ea40a8adc08ddfea1d6f0ae4b32a31e32d58be0cdc7",
+        "csv_sha256": "74cc8344f0e24d58a9843e5fc09a72ca7911ac3e19ada9c8a62287e0915dd831"
+      },
+      "composer": {
+        "loss": 0.09389756539447397,
+        "regret": 592.1579157439992,
+        "cost": 758.4038424016908,
+        "carbon": 1521.4972344322596,
+        "wall_s": 475.21646770000007,
+        "cpu_s": 465.484375,
+        "summary_sha256": "0f473bca689d6bdad3f94d75d822f3af3711f6722a26055f06fc999bdd3931b6",
+        "csv_sha256": "690594f903b80a10c7da6c2dec419aa6a112e8400287b17c29ccc35836e45563"
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "v2": {
+        "loss": 0.03992696149696318,
+        "regret": 515.4648320293054,
+        "cost": 83.70361241546857,
+        "carbon": 94.74662838083123,
+        "wall_s": 856.3832997999998,
+        "cpu_s": 843.1875,
+        "summary_sha256": "e21967cbcc34e1c2ba41e5186cb105fbbec91cffcb21b4ecdfb0cab77f68adba",
+        "csv_sha256": "2180c711f944935f1afc8fae61518049d7512fff9f00a679834bf1112d42a9b5"
+      },
+      "composer": {
+        "loss": 0.03826536194602252,
+        "regret": 492.78374039847404,
+        "cost": 80.36998705281803,
+        "carbon": 94.34242753332,
+        "wall_s": 853.3691457999994,
+        "cpu_s": 839.140625,
+        "summary_sha256": "3d19897363ff64da72a22d23a6666fd64f5a5465da3b366c13784620eb6d1657",
+        "csv_sha256": "920c52d61322f186be9e3e36308c3823d45c22d9fadc97c6b45cc27df060dd12"
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "v2": {
+        "loss": 0.028501371281052772,
+        "regret": 388.68761116169844,
+        "cost": 50.21015795027051,
+        "carbon": 14.986246491887869,
+        "wall_s": 643.210667899999,
+        "cpu_s": 631.40625,
+        "summary_sha256": "1d4f3eef2072187cf4a88c33b37584371f0529b5e65a800337f255704641928f",
+        "csv_sha256": "9fa1d937f83762d1f6af6aa98bb4cdeeddcf412f23b739ed4f879af00e4a55a0"
+      },
+      "composer": {
+        "loss": 0.02726831990995543,
+        "regret": 371.0527564476688,
+        "cost": 49.721419814066394,
+        "carbon": 15.111730166190682,
+        "wall_s": 650.1659882999993,
+        "cpu_s": 637.6875,
+        "summary_sha256": "bd3a22715c005a41ae6f6857e92efd3f379081f5d27a103e61a4718a7c8b737a",
+        "csv_sha256": "0df52cf1ff9406798a6b5f0e2c1dcdbbb50484dad7f0eee4ef35f0bfdf33b46e"
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "v2": {
+        "loss": 0.031226640275725602,
+        "regret": 297.26717714370636,
+        "cost": 347.9331196927278,
+        "carbon": 109.25621113433772,
+        "wall_s": 662.7279482999984,
+        "cpu_s": 649.453125,
+        "summary_sha256": "9c64e2f522bda7d62bd1ec052aa92a3c84ab42291caebd973306dd0c420613a8",
+        "csv_sha256": "6cde6b61b702ef1f491f5ead74a58ae813297d6378da235cc2a3fd9d77c0220f"
+      },
+      "composer": {
+        "loss": 0.022238016954231856,
+        "regret": 207.8601959398562,
+        "cost": 269.2833854139303,
+        "carbon": 67.81835951885114,
+        "wall_s": 629.9430159000003,
+        "cpu_s": 614.1875,
+        "summary_sha256": "73c54f520747fb7912742c0325cdb52d54fbb8cbbc595bb7edfc8d9be7e54bbe",
+        "csv_sha256": "6bdf94acbedf2cd9661c31a594fd4a698bcb9bb8e49682b6f208d5fff7e47480"
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "v2": {
+        "loss": 0.02696713831835969,
+        "regret": 231.8680948921001,
+        "cost": 376.3301604688095,
+        "carbon": 93.04592945125842,
+        "wall_s": 295.7555330000032,
+        "cpu_s": 287.765625,
+        "summary_sha256": "d369ddd403dbf2dd2c52e8d7026f92f9623aa373929fde23ed33e4df3560de1a",
+        "csv_sha256": "ae120e8a599fbc33652c13cc1fad428fd1f9ed67e75468091744896bcc3a218d"
+      },
+      "composer": {
+        "loss": 0.025233113678016738,
+        "regret": 214.5585314203272,
+        "cost": 361.4471082629998,
+        "carbon": 84.94780708313374,
+        "wall_s": 296.66640890000053,
+        "cpu_s": 288.578125,
+        "summary_sha256": "db00d8b5285357e7eaec3c6bbe62d780a1c17ebae6a650ae3ff718f3e6d43e74",
+        "csv_sha256": "18d2c389cba4322aecab86ffb60a213fd9447137de310f533814f6c060e5aaca"
+      }
+    }
+  ],
+  "v2_mean": 0.044957105767529905,
+  "composer_mean": 0.0413804755765401,
+  "mean_gain": 0.07955650458204122,
+  "composer_wins": 5,
+  "v2_worst": 0.09816341746554827,
+  "composer_worst": 0.09389756539447397,
+  "wall_s": 1273.2071914000007,
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true
+}

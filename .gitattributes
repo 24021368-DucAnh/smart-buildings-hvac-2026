@@ -2,3 +2,22 @@
 team_tools/prestart_readiness.py text eol=lf
 tests/test_prestart_readiness.py text eol=lf
 team/B05_READINESS.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve the exact bytes of the benchmarked B08 sources and notebook.
+/artifacts/b07-composer-v3-20261129-01/composer_v3_policy.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/b07-composer-v3-20261129-01/eval_engine.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/b07-composer-v3-20261129-01/run_standard_b07.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/b07-composer-v3-20261129-01/test_composer_v3.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/composer-v3-c-review-20261129-01/Team3_ComposerV3_C_Review.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-fairbanks-20261201-01/check_cold_rooms.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-fairbanks-20261201-01/eval_notebook.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-fairbanks-20261201-01/run_pair.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-fairbanks-20261201-01/trace_room104.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-heat-cap-ablation-20261201-01/ablation_local.ipynb -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-heat-cap-ablation-20261201-01/compare_room104.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-heat-cap-ablation-20261201-01/eval_notebook.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-heat-cap-ablation-20261201-01/isolation_replay.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-heat-cap-ablation-20261201-01/run_ablation.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-v3-20261129-01/composer_v3_policy.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-v3-20261129-01/eval_engine.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/artifacts/generated-composer-v3-20261129-01/run_pair.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
