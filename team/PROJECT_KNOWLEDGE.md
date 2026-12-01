@@ -227,3 +227,17 @@ PublicScore0.41179; bản SafePID-water Version2 vẫn Notebook Running ở th�
 ảnh. Đây là USER_PROVIDED_UI_EVIDENCE, chưa có URL/version-code/runtime độc lập
 để lưu ledger đầy đủ. Không gán0.41179 cho SafePID-water/A hoặc tự ký G0/G1;
 nhận định cũ “chưa thấy bằng chứng submission nào” đã được bổ sung bằng ảnh này.
+
+## Member C — foundation ngày 30/11/2026
+
+Nhóm đã xác nhận dùng PID-water làm Base theo thông tin Member C cung cấp. `configs/base_lock.yaml` lưu nguồn, hash và bằng chứng liên quan. C bổ sung Composer/Validator cùng `tests/test_contract.py` và `tests/test_composition.py`, có hỗ trợ Codex. Base tham chiếu là `e5363a0`, code C mới đang là thay đổi local và được nhận diện bằng hash trong log kiểm chứng.
+
+42 test mới đạt, 240 test đã chạy đạt cùng 34 subtest. Test fixture có Git add/commit được dành cho người dùng. Smoke thật 288 bước với flags tắt khớp action PID-water từng byte và reset khớp Base mới. Chưa có đánh giá cải thiện control score cho Composer. A cần bàn giao interface/reset, B/C cần chốt mức đặt khi khởi động và đăng ký group policy vào runner. C04 cung cấp mapping áp suất đã kiểm chứng trước khi C ghi các slot đó.
+
+## Member C — hardening Task 4 ngày 01/12/2026
+
+C bổ sung kiểm thử trước khi sửa Composer/Validator: metadata bắt buộc và nhất quán, alias bộ nhớ đầu vào/đầu ra, context do Composer tạo, Base gọi đúng một lần mỗi bước và reset qua nhiều episode. Comment/docstring mới dùng tiếng Việt không dấu. Phần này được phát triển với hỗ trợ Codex, kế thừa PID-water chính thức tại Base `e5363a0`; không thay thuật toán A/B hoặc simulator/reward/evaluator.
+
+VERIFIED: 81 test foundation; regression đã chạy đạt 279 test và 34 subtest, 14 cảnh báo dependency, pytest 91,60 giây và tiến trình wall 93,294 giây. Test Git staging được giữ cho user, không chạy lại tự động. Replay PID-water thật trên observation tổng hợp gồm hai episode × 32 bước, hai kích thước K/V và hai cách sắp mapping khớp từng byte khi flags tắt; không phải control score. Smoke 288 bước ngày 30/11 là evidence của phiên bản trước; smoke/full với code hardening hiện tại NOT RUN. CPU và person-hours của lượt này chưa đo.
+
+Nền ghép đã qua kiểm thử local, còn chờ owner review và bàn giao module thật: A cần copy action, reset, action_slots và factory/config tương thích; B review đăng ký composed trong evaluator process con, giữ tương thích phần thay chuỗi bootstrap của compare_bases; A/B/C chốt mức đặt khi B bật máy sau C. Phương án wrapper mới chỉ là đề xuất, chưa sửa runner. Mapping áp suất còn thuộc C04; C mặc định không được ghi nhóm áp suất thô. Chi tiết API và đề xuất nằm trong README. Raw logs và fingerprint nguồn giữ local; chưa chuyển sang Task 5/C05, chưa commit/push hoặc nộp Kaggle.

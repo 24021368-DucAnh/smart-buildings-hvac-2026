@@ -1,0 +1,96 @@
+version: 1
+recorded_date: '2026-11-30'
+selection:
+  policy: pid_water
+  class: smart_buildings.baselines.pid_plus.PIDWaterResetPolicy
+  parameters: official_defaults
+  team_confirmation: Member C confirmed in the working session that the team has selected this common
+    Base and started development.
+  confirmation_scope: Common Base selection. No individual A/B signatures or Git base/locked ref inferred.
+  decision_date: null
+  purpose: Shared comparison policy for A/B/C development.
+source:
+  repository_url: https://github.com/24021368-DucAnh/smart-buildings-hvac-2026
+  implementation_reference_sha: e5363a08fa76b47f1304bf28cb1f0701864051b6
+  reference_scope: Current C checkout chosen for source identification. Policy content matches the official,
+    B benchmark and Safe V2 refs listed below.
+  upstream_url: https://github.com/smart-buildings-2026/starter-kit
+  upstream_sha: 1fb75606d12e016463fbc63de704967c5b2bf9d5
+  license: Apache-2.0
+  reuse: Official baseline inherited without numerical changes. Composer and member modules are extensions
+    outside this Base.
+  policy_files:
+  - path: smart_buildings/baselines/pid.py
+    sha256: c276046e85a147b8a1c3b02d5f609992eb2b2256b87fc27d3750ff802c14412e
+  - path: smart_buildings/baselines/pid_plus.py
+    sha256: 74b551b3089ce8c149054805036bf28b41fa4e979eb42b87fb202c4f215e8881
+  license_sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  notice_sha256: efcdbd89974905634a934683252ee9778e192ff18e2a9efc5b3c840ae7814bbf
+  verified_content_equivalent_refs:
+    official: 1fb75606d12e016463fbc63de704967c5b2bf9d5
+    B_benchmark: 3dd6b3a850354ea1eddfe58b9c8d2926f48bff31
+    Safe_V2: a6bd1a0de4e0a10a226f22f9bf5447bf94d8caa7
+  comparison_method: Compare full policy text after CRLF-to-LF normalization.
+environment:
+  python: 3.12.16
+  architecture: arm64
+  dependency_lock: uv.lock
+  dependency_lock_sha256: 63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c
+evaluation:
+  manifest: configs/benchmark_manifest.yaml
+  manifest_sha256: 4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3
+  suite: dev_small
+  steps_per_scenario: 8640
+  scenarios:
+  - building: building_train_1
+    weather: fairbanks_1
+  - building: building_train_2
+    weather: denver_8
+  - building: building_train_4
+    weather: phoenix_8
+  - building: building_train_5
+    weather: atlanta_6
+  - building: building_train_7
+    weather: singapore_6
+  team_reference:
+    path: team/DEV_SMALL_RESULTS.json
+    sha256: e317d024925321c1f247072ca0983858091693a68dd0d30b0ebc5b42d4beecad
+    reported_source_sha: 3dd6b3a850354ea1eddfe58b9c8d2926f48bff31
+    reported_manifest_sha256: dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101
+    scenario_count: 5
+    mean_loss: 0.08769695525584398
+    verification: Recomputed all five losses from recorded total rewards and checked exact suite membership.
+      Historical receipt hashes remain in the referenced file.
+    raw_receipts_reviewed_here: false
+    limitation: B historical manifest/source snapshots and raw receipts are needed to independently verify
+      every run configuration.
+  local_C_full_reference:
+    path: results/c01_full/building_train_1/fairbanks_1/pid_water/summary.json
+    steps: 8640
+    loss: 0.301783887840355
+    recorded_source_sha: null
+    scope: One historical scenario. Source SHA and execution date were not recorded.
+kaggle:
+  notebook_version_url: https://www.kaggle.com/code/ngobuiducanh/team3-safe-pid-water-20261126?scriptVersionId=374275778
+  notebook_version: 2
+  script_version_id: 374275778
+  source_sha: a6bd1a0de4e0a10a226f22f9bf5447bf94d8caa7
+  status: Succeeded
+  public_score: 0.07414
+  downloaded_notebook_sha256: 23e1ba0a68639f1c541f9790c38864feae9b90a6985a7a3c71c1bf80ea183980
+  hash_scope: V2 notebook exported by Kaggle, including export metadata/output.
+  internet_enabled: false
+  accelerator: none
+  notebook_runtime_ui: 12m 41s
+  submission_id: null
+  hidden_judging_runtime_seconds: null
+  rollback: Open the exact V2 URL. The checked exported file is kept in the local Safe evidence bundle.
+handoff:
+  B: Supply historical receipts and manifest/config snapshots for the existing full runs if independent
+    reproduction evidence is needed.
+  C: Use the pinned policy as the reference when testing plant changes. Preserve old source IDs and compare
+    matched full-length scenarios.
+  integration: Module A/B/C ownership, flag-off identity and scheduling handoff are verified separately
+    in the Composer task.
+documentation_assistance: Codex assembled this record from source, existing evidence and the Base confirmation
+  supplied by Member C.

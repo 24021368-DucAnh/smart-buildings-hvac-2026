@@ -1,5 +1,42 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+## Base chung — cập nhật 30/11/2026
+
+Theo xác nhận của thành viên C về quyết định của nhóm, dùng `pid_water` (`PIDWaterResetPolicy`, tham số mặc định official) làm Base chung để phát triển và so sánh A/B/C. [Hồ sơ nguồn và kết quả](../configs/base_lock.yaml) định danh implementation tại `e5363a0`, nguồn official, hash và Safe V2 đã được chấm.
+
+Kết quả DEV-SMALL được tái sử dụng từ hồ sơ B, đã kiểm tra lại phép tính và đủ năm kịch bản. Receipt gốc và snapshot cấu hình của các lượt lịch sử do B bàn giao. Các ghi nhận G1/provisional ở những phần đề ngày trước đó mô tả trạng thái tại thời điểm viết.
+
+## Nền ghép policy — cập nhật 01/12/2026
+
+[PolicyComposer](policy/composer.py) gọi Base → A → C → B, sau mỗi module kiểm tra bằng [ActionValidator](policy/action_validator.py). Khởi tạo mặc định dùng PID-water với cả ba module tắt.
+
+```python
+from team.policy.composer import PolicyComposer
+
+policy = PolicyComposer(building_meta_data, action_spec)
+action = policy.get_action(obs)
+```
+
+Module bật qua `enable_a`, `enable_b`, `enable_c` và được cung cấp bằng `module_factories` cùng `module_configs` theo khóa A/B/C. Factory nhận `(metadata, config)`. Module cần `action_slots` cho cả hai nhóm action, `adjust(obs, action, ctx)` và `reset()`. Composer tự tạo `ctx` từ feature flags; `get_action` chỉ nhận `obs`, không nhận context từ caller.
+
+Metadata, observation, action và context cấp cho module được sao chép và đặt chỉ đọc. Module phải trả hai mảng action mới, độc lập với đầu vào và với nhau, kể cả nhóm không thay đổi. Validator kiểm tra vùng nhớ dùng chung, quyền khai báo và các vị trí thực sự thay đổi; không ép kiểu hoặc cắt giá trị để che lỗi. Base được giữ qua các bước và chỉ gọi một lần mỗi bước. Khi có lỗi, policy yêu cầu reset; reset tạo lại Base và module cho episode mới. Đây là quy ước giữa các module Python của nhóm, không phải cơ chế cô lập mã không tin cậy.
+
+Metadata phải có `n_continuous_action`, `n_discrete_action`, `temp_indices`, `pressure_indices`, `recirculation_indices`, `water_indices`, `zone_action_indices` và `ahu_zone_assignments`. Validator kiểm tra kiểu, số lượng theo AHU, chỉ số hợp lệ, không trùng và độ phủ các slot continuous. Số thiết bị lấy từ metadata, không cố định theo một tòa nhà.
+
+Quyền ghi A lấy từ hai trường van VAV trong `zone_action_indices`. C lấy nhiệt độ gió, tỷ lệ gió hồi và nhiệt độ nước từ metadata. Với áp suất, `verified_pressure_indices` chỉ nhận các vị trí đã đối chiếu tên actuator trong C04; mặc định C chưa có quyền ghi áp suất. Danh sách `pressure_indices` thô có thể chứa field chưa nhận diện. B có quyền đổi lệnh bật/tắt AHU và bơm, các lệnh continuous do A/C tạo phải được bảo toàn.
+
+Kiểm chứng ngày 01/12 — VERIFIED: 81 test foundation đạt; bộ regression đã chạy đạt 279 test và 34 subtest, có 14 cảnh báo dependency, trong 91,60 giây theo pytest (93,294 giây wall cho tiến trình chạy). Test `tests/test_staged_provenance.py` được dành cho C tự chạy vì fixture thực hiện Git add/commit trong repo tạm; không có kết quả mới cho test này. Các test mới bao gồm metadata lỗi/thiếu, vùng nhớ dùng chung, tám tổ hợp flags, thứ tự module, reset, số lần gọi Base và mapping xáo trộn.
+
+Replay dùng hai instance `PIDWaterResetPolicy` độc lập, mỗi fixture gồm hai episode với 32 observation tổng hợp liên tiếp mỗi episode; kiểm tra hai kích thước `(K,V)=(1,1),(2,3)` và mapping thường/xáo trộn. Composer tắt cả ba module khớp Base từng byte ở mọi bước. Đây là replay kiểm tra state, chưa phải rollout simulator hay điểm điều khiển. Smoke simulator 288 bước `building_train_1/fairbanks_1` ngày 30/11 thuộc phiên bản foundation trước hardening; chưa chạy lại smoke hoặc full 8.640 bước với code ngày 01/12. Raw logs, hash nguồn và lệnh kiểm chứng được giữ trong bộ bằng chứng local, không đưa vào Git công khai.
+
+Các bàn giao cần owner review trước khi ghép thuật toán thật:
+
+- A: `ZoneController` trong checkout `e5363a0` sửa trực tiếp action đầu vào và chưa có `reset`/`action_slots` cùng constructor `(metadata, config)`. A chọn sửa hoặc cung cấp adapter phù hợp; C chưa sửa thuật toán A. Những bản A mới hơn cần đối chiếu đúng revision khi bàn giao.
+- B: đề xuất wrapper đăng ký `composed` vào `POLICY_MAP` rồi gọi evaluator chính thức, tương tự `team/evaluate_a.py`. Chỉ đổi registry trong process cha sẽ không tới được evaluator chạy ở process con của `team_tools/run_batch.py`. B cần review cả `team_tools/compare_bases.py`, nơi đang thay chuỗi chính xác trong `EVALUATOR_BOOTSTRAP`. Chưa sửa runner hoặc tạo wrapper trong Task 4.
+- A/B/C: B bật máy sau C; test đã xác nhận B giữ nguyên continuous của C, còn mức đặt lúc máy khởi động cần thống nhất. Nếu cần thêm thông tin phối hợp vào context từ obs/metadata hợp lệ, phải có Change Request được nhóm duyệt trước. Giữ thứ tự Base → A → C → B.
+
+Export `ZoneController` ở package được nạp khi sử dụng để Composer vẫn chạy khi module A vắng mặt. Code/test mới của C có hỗ trợ Codex; PID-water và simulator/scorer/evaluator chính thức giữ nguyên. Foundation đã kiểm chứng local, tích hợp module thật và independent owner review còn chờ. Task 5/C05 chưa triển khai.
+
 ## B04: chẩn đoán model đã khóa
 
 [Kết quả và giải thích residual/action/sensor phase](B04_DIAGNOSTICS.md),
