@@ -600,3 +600,12 @@ FIXED 30 phút, RULE, rồi forecast nếu đủ căn cứ; B05/B06 vẫn OFF.
 Ảnh mới user cung cấp ghi cả Safe PID-water V2 và A Stage1 V2 Notebook Running.
 Không truy cập live account và chưa có notebook URL/submission ID để đối chiếu
 bytes với local artifact. Không gán score TransferPolicy 0.41179 cho hai bản này.
+
+## Kết thúc vòng xung nhiệt và bàn giao HeatTrim — 02/12/2026
+
+[Hồ sơ pilot và notebook](submission/HEAT_TRIM_20261202.md) chốt hai ca ngắn.
+Xung nhiệt trượt cả Fairbanks 288 bước và generated-dev lạnh 144 bước.
+Dừng sau 63 giây trong ngân sách 600 giây. Dùng HeatTrim đóng băng để bàn
+giao bản thử Kaggle theo yêu cầu nhóm. Đã đối chiếu action local, điểm Public
+0,015 chưa được xác nhận. Stage1 V2 giữ mốc đã có 0,04832 theo ảnh của nhóm.
+B05/B06 OFF và holdout vẫn đóng.
