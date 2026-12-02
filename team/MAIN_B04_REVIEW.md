@@ -259,7 +259,7 @@ Diễn giải để chọn hướng tối ưu: A có mean 2-case thấp nhất (
 
 Fresh source: 179 passed, 15 warnings, 34 subtests passed in 87.10s (0:01:27). No generated data or model in fresh tree; installed environment reused. Nine notebook code cells verified in fresh Python; Jupyter kernel NOT RUN.
 
-Source/AI/time disclosure: PROJECT_KNOWLEDGE.md. Person-hours NOT RECORDED; no inference from commits/wall/CPU. Raw paths/receipts retained locally; public path exports are portable copies.
+Source references and timing: PROJECT_KNOWLEDGE.md. Person-hours NOT RECORDED; no inference from commits/wall/CPU. Raw paths/receipts retained locally; public path exports are portable copies.
 
 | Policy | DEV-SMALL mean loss (5 full cases) | Worst loss |
 |---|---:|---:|

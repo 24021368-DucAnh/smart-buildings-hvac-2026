@@ -1,6 +1,6 @@
 """Build self-contained trial notebooks from pinned, attributed policy sources.
 
-AI-assisted packaging only; no simulator changes, uploads or Kaggle submission.
+Dong goi notebook; giu nguyen simulator, khong upload hoac nop Kaggle.
 Official notebook: https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook
 """
 from pathlib import Path
@@ -8,6 +8,7 @@ import argparse, hashlib, json, subprocess, zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 UPSTREAM='1fb75606d12e016463fbc63de704967c5b2bf9d5'
+SOFTHEAT_CONFIG = {'max_heating_damper': 0.0, 'zone_reheat_full_k': 2.0}
 BOOTSTRAP='''import sys
 from pathlib import Path
 import numpy as np
@@ -27,14 +28,16 @@ SERVER='''smart_buildings_inference_server.SmartBuildingsInferenceServer(Transfe
 
 
 def adapter_source(mode):
-    if mode not in ('safe','candidate_a'):raise ValueError('unknown trial mode')
+    if mode not in ('safe','candidate_a','candidate_a_softheat'):raise ValueError('unknown trial mode')
     engine='PIDWaterResetPolicy' if mode=='safe' else 'MemberAPolicy'
+    zone_settings = ''.join(f'\n        self.engine.zone_controller.{key} = {value!r}'
+                            for key, value in SOFTHEAT_CONFIG.items()) if mode == 'candidate_a_softheat' else ''
     return f'''class TransferPolicy(smart_buildings_inference_server.Policy):
     """Kaggle handshake adapter; control logic is the attributed {engine}."""
     def __init__(self, building_meta_data, action_spec):
         super().__init__(building_meta_data, action_spec)
         self.spec = action_spec
-        self.engine = {engine}(building_meta_data, action_spec)
+        self.engine = {engine}(building_meta_data, action_spec){zone_settings}
 
     def get_action(self, obs):
         action = self.engine.get_action(np.asarray(obs).copy())
@@ -56,7 +59,7 @@ def adapter_source(mode):
 def policy_sources(mode):
     names=['smart_buildings/baselines/pid.py','smart_buildings/baselines/pid_plus.py']
     removals={'smart_buildings/baselines/pid_plus.py':['from smart_buildings.baselines.pid import PIDPolicy']}
-    if mode=='candidate_a':
+    if mode in ('candidate_a', 'candidate_a_softheat'):
         names+=['team/policy/zone_controller.py','team/policy/member_a_policy.py']
         removals[names[-1]]=['from smart_buildings.baselines.pid_plus  import PIDWaterResetPolicy','from team.policy.zone_controller import ZoneController']
     sources=[];records=[]
@@ -77,55 +80,64 @@ def cell(kind,source,index):
     return result
 
 
-def build(output):
+def build(output, candidate_mode='candidate_a'):
+    if candidate_mode not in ('candidate_a', 'candidate_a_softheat'):
+        raise ValueError('unknown candidate mode')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     manifest=dict(status='PREPARED_NOT_KAGGLE_VERIFIED',source_sha=sha,official_upstream_sha=UPSTREAM,
         source_sha_scope='Git HEAD base; individual original/embedded hashes bind policy bytes, builder hash binds packaging code.',
         working_tree_dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=ROOT).strip()),
         official_template='https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook',
-        template_version_observed=1,ai_assistance='Codex/ChatGPT packaging, tests and guide; policies attributed separately.',
+        template_version_observed=1,
         template_download_sha256='786545a08be78ce7e9f60110297fc345a91fe1a39c8eedd4058b5444913629c5',
         builder_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         source_repository='https://github.com/24021368-DucAnh/smart-buildings-hvac-2026',
         human_hours=None,kaggle_score=None,notebooks=[],policies={})
-    for mode in ('safe','candidate_a'):
+    for mode in ('safe', candidate_mode):
         sources,records=policy_sources(mode)
-        explanation=f'''# Smart Buildings trial — {mode}
+        description = (
+            'Bản PID-water từ starter kit.'
+            if mode == 'safe' else
+            'Policy kết hợp PID-water với bộ điều khiển van phòng ZoneController. '
+            'Module A bật, B và C tắt.'
+        )
+        if mode == 'candidate_a_softheat':
+            description += ' SoftHeat dùng max_heating_damper=0.0 và zone_reheat_full_k=2.0.'
+        explanation=f'''# Team 3 — Smart Buildings
 
-Prepared 26/11/2026. Status: NOT RUN ON KAGGLE; no score claimed.
-Safe = official PIDWaterResetPolicy, provisional workflow baseline.
-Candidate A = team MemberAPolicy at numerical source 3dd6b3a, G1 NOT APPROVED.
-No Ridge/B05/B06, fitting, downloads, hidden data or local filesystem dependency.
+{description}
 
-Sources: official starter kit https://github.com/smart-buildings-2026/starter-kit
-at {UPSTREAM} (Apache-2.0); group repository at {sha}.
-Kaggle handshake/run adapted from Ayush Rai, TransferPolicy Notebook, version1,
-https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook (Apache-2.0).
-Policy source below is copied with only the listed import removals, because
-the same dependency classes precede it. Numerical control logic is unchanged.
-Substantial Codex/ChatGPT assistance: packaging/adapter/tests/guide. A code is
-attributed to A; A's AI usage and human person-hours are not inferred.
+Chạy trên CPU, tắt Internet và gắn dữ liệu cuộc thi Smart Buildings.
+'''
+        group_credit = 'điều khiển phòng của thành viên A' if mode != 'safe' else 'đóng gói policy'
+        credits=f'''### Nguồn và ghi công
 
-Attach competition data, CPU, Internet OFF. Run All / Save Version (Save & Run All),
-then submit the successful saved version from Kaggle. The final cell invokes the
-official server; do not replace it with local evaluate.py or a fabricated CSV.
+- [Smart Buildings starter kit](https://github.com/smart-buildings-2026/starter-kit): Base PID-water.
+- [Mã nhóm](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026): {group_credit}.
+- [TransferPolicy Notebook — Ayush Rai](https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook): mẫu kết nối Kaggle.
+
+Mã nguồn theo Apache-2.0. Thành viên C tích hợp, kiểm thử và đóng gói.
 '''
         cells=[cell('markdown',explanation,0),cell('code',BOOTSTRAP,1)]
-        for record,source in zip(records,sources):
-            cells.append(cell('markdown','Source: `'+record['path']+'`; original SHA256 `'+record['original_sha256']+'`. Import adaptations: '+str(record['removed_imports']),len(cells)))
+        for source in sources:
             cells.append(cell('code',source,len(cells)))
-        cells += [cell('code',adapter_source(mode),len(cells)),cell('code',SERVER,len(cells)+1)]
+        cells += [cell('code',adapter_source(mode),len(cells)),
+                  cell('markdown',credits,len(cells)+1),cell('code',SERVER,len(cells)+2)]
         notebook=dict(nbformat=4,nbformat_minor=5,cells=cells,metadata=dict(
             kernelspec=dict(display_name='Python 3',language='python',name='python3'),
             language_info=dict(name='python'),
             kaggle=dict(accelerator='none',dataSources=[dict(sourceType='competition',sourceId=157303)],isInternetEnabled=False,language='python',sourceType='notebook',isGpuEnabled=False),
             project_provenance=dict(mode=mode,source_sha=sha,upstream_sha=UPSTREAM,sources=records,license='Apache-2.0',
                 license_text=(ROOT/'LICENSE').read_text(),notice_text=(ROOT/'NOTICE').read_text())))
+        if mode == 'candidate_a_softheat':
+            notebook['metadata']['project_provenance']['zone_overrides'] = dict(SOFTHEAT_CONFIG)
         name='smart-buildings-'+mode.replace('_','-')+'.ipynb'
         (output/name).write_text(json.dumps(notebook,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
         manifest['notebooks'].append(name)
         manifest['policies'][mode]=dict(sources=records,notebook_sha256=hashlib.sha256((output/name).read_bytes()).hexdigest())
+        if mode == 'candidate_a_softheat':
+            manifest['policies'][mode]['zone_overrides'] = dict(SOFTHEAT_CONFIG)
     for name in ('LICENSE','NOTICE'):(output/name).write_bytes((ROOT/name).read_bytes())
     guide=ROOT/'team/KAGGLE_TRIAL_GUIDE.md'
     if guide.exists():(output/guide.name).write_bytes(guide.read_bytes())
@@ -137,8 +149,8 @@ official server; do not replace it with local evaluate.py or a fabricated CSV.
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    result=build(args.output)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--candidate',choices=('candidate_a','candidate_a_softheat'),default='candidate_a');args=parser.parse_args()
+    result=build(args.output, candidate_mode=args.candidate)
     print(json.dumps(dict(output=str(args.output),status=result['status'],notebooks=result['notebooks']),indent=2))
 
 

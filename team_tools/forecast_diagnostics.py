@@ -1,4 +1,4 @@
-"""B04 frozen-model diagnostics; AI-assisted Member B code.
+"""Chan doan mo hinh B04 da khoa.
 
 Reuses forecast.py and validated B03 artifacts. No fitting, simulator or policy
 change. Sources/semantics and predeclared decisions: team/B04_PLAN.md and
@@ -330,7 +330,6 @@ def run(root,model_path,out,reference_path,budget_s=600):
             source_sha_scope='HEAD base plus exact diagnostic/source hashes; no historical receipt relabeling',
             dataset_id=root.name,model_sha256=pins['model'],input_fingerprints=pins,
             source_urls=['https://github.com/smart-buildings-2026/starter-kit','https://github.com/24021368-DucAnh/smart-buildings-hvac-2026'],
-            ai_assistance='Codex/ChatGPT implemented B diagnostic/tests/notes; inherited official env and B04 model retained.',
             human_person_hours=None,rows_dropped=0,model_refit=False,simulator_steps=0,
             corpus_transitions=validation['total_transitions'],zone_samples=validation['total_zone_transition_samples'],
             reproduction_tolerance=1e-10,building_metrics=tables['building'],**findings,

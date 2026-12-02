@@ -2,7 +2,7 @@
 
 > **Nhóm A/B/C:** [Hướng dẫn dự án và quy trình Git](team/README.md). Phần bên dưới là tài liệu starter kit chính thức.
 
-> **Nguồn code, AI và bằng chứng:** [Tri thức dự án](team/PROJECT_KNOWLEDGE.md) ghi phiên bản kế thừa, phần AI hỗ trợ, ownership, cách ghi thời gian và các gate chưa được xác nhận.
+> **Nguồn code và kết quả:** [Tri thức dự án](team/PROJECT_KNOWLEDGE.md) ghi phiên bản kế thừa, trách nhiệm từng thành viên, thời gian chạy và các mốc kiểm chứng.
 
 
 Develop a single control policy that operates the HVAC systems of commercial

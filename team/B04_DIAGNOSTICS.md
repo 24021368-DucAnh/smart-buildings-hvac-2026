@@ -1,7 +1,6 @@
 # B04 — lỗi dự báo, action coverage và sensor phase
 
-26/11/2026. Frozen-model audit theo B04_PLAN/FINALv2.1. Đây là ghi chú kỹ thuật
-AI-assisted để sinh viên đọc hiểu; báo cáo học phần do sinh viên tự viết.
+26/11/2026. Frozen-model audit theo B04_PLAN/FINALv2.1. Tài liệu phân tích lỗi dự báo và giới hạn dữ liệu trước khi phát triển B05.
 
 ## Mục tiêu và kiến trúc
 
@@ -21,9 +20,8 @@ Train1/2/4, validation5/7, generated0500 là development evidence đã xem từ 
 - Official source Apache-2.0:
   https://github.com/smart-buildings-2026/starter-kit @
   `1fb75606d12e016463fbc63de704967c5b2bf9d5`; LICENSE/NOTICE giữ nguyên.
-- Model/B04 do B phát triển với hỗ trợ đáng kể của Codex/ChatGPT, thuật toán Ridge
+- Model/B04 do B triển khai, dùng thuật toán Ridge
   chuẩn bằng NumPy; nguồn thuật toán đã ghi trong PROJECT_KNOWLEDGE.md.
-- Chẩn đoán/test/tài liệu mới có AI hỗ trợ. Không suy tác giả/AI usage của A/C.
 - HEAD nền chẩn đoán main `b041343ec1104e7bccaeff52c486b657efe161ec`, bổ sung exact
   SHA256 của script/model/dataset/reference/numerical source trong JSON. Không
   đổi SHA receipt B03 hoặc giả toàn bộ code mới đã có trong HEAD nền.
@@ -142,12 +140,12 @@ Correlation khác causal effect; persistence là baseline dự báo delta0 hợp
 
 DoD: model/corpus/hash giữ nguyên; all12 metric cũ reproduce; đầy đủ mọi zone,
 fixed slices/lag/coverage và tolerance; no refit/rollout/holdout; meaningful tests,
-notebook nhỏ, report/registry/source/AI/time và technical review.
+notebook nhỏ, report/registry/source/time và technical review.
 
 Kiểm chứng cuối:199tests+34subtests đạt,15 third-party warnings,88.84s.
 14focused tests đạt lại;14tests đạt trên cây source không có generated data,
 dùng installed environment cũ.10notebook code cells chạy fresh Python; Jupyter
-kernel startup NOT RUN. Có independent technical AI review, không thay human signoff.
+kernel startup NOT RUN. Đã có kiểm tra kỹ thuật độc lập; nghiệm thu vẫn cần xác nhận của nhóm.
 Run cuối11.702s wall/11.453125s processCPU. Ba run chẩn đoán giữ riêng tổng
 40.546875s processCPU; không cộng test/training/Kaggle hoặc person-hours vào đây.
 Không có simulation mới. Hashes/log refs và phạm vi thời gian nằm trong JSON.

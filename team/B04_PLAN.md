@@ -3,7 +3,7 @@
 ## Frozen-model residual/action/phase diagnostic — 26/11/2026
 
 Authorized next task while Kaggle scores independently. Source base main b041343;
-new branch codex/b04-diagnostics-20261126. Read the same five FINAL v2.1 PDFs.
+The diagnostic uses the same five FINAL v2.1 PDFs.
 
 - Hypothesis: Ridge's MAE/RMSE tradeoff can be localized to explicit sensor-delta,
   temperature-band and zone slices; observed action coverage may limit transfer.

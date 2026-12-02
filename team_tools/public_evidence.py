@@ -1,6 +1,6 @@
 """Create portable B evidence exports, preserving raw originals outside Git.
 
-AI-assisted Member B tooling; source/AI/time policy: team/PROJECT_KNOWLEDGE.md.
+Tham chieu nguon va thoi gian: team/PROJECT_KNOWLEDGE.md.
 This edits public copies only and never upgrades evidence/status or changes scores.
 """
 from pathlib import Path

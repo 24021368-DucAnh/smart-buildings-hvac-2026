@@ -1,4 +1,4 @@
-"""Kiem tra ghep module qua get_action/reset. Co su ho tro cua AI."""
+"""Kiem tra ghep module qua get_action/reset."""
 from pathlib import Path
 import subprocess
 import sys

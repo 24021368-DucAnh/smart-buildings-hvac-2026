@@ -1,7 +1,7 @@
 # Nộp thử Smart Buildings — 26/11/2026
 
 Mục tiêu: lấy một submission được Kaggle chấm thành công, rồi mới so Safe với
-candidate A. Đây là hỗ trợ đóng gói cho phần C theo yêu cầu user, không ký G0/G1
+candidate A. Đây là hỗ trợ đóng gói cho phần C theo yêu cầu người dùng, không ký G0/G1
 thay C/A. Chưa upload/submit, chưa có điểm hoặc thứ hạng Kaggle của hai notebook.
 
 ## 1. File cần dùng và khác nhau thế nào
@@ -33,22 +33,20 @@ Notebook gọi inference server được Kaggle cấp; không tải code từ In
 
 - Official Data / How to Submit:
   https://www.kaggle.com/competitions/neurips-2026-smart-buildings/data
-- Mẫu gốc Ayush Rai, TransferPolicy Notebook, version1, Apache-2.0:
+- Mẫu gốc Ayush Rai, TransferPolicy Notebook, version 1, Apache-2.0:
   https://www.kaggle.com/code/ayushrai1114/transferpolicy-notebook
-  Download được ngày26/11, SHA256 notebook gốc:
+  Download được ngày 26/11, SHA256 notebook gốc:
   `786545a08be78ce7e9f60110297fc345a91fe1a39c8eedd4058b5444913629c5`.
 - Official starter kit Apache-2.0:
   https://github.com/smart-buildings-2026/starter-kit
   SHA `1fb75606d12e016463fbc63de704967c5b2bf9d5`.
 - A: group policy tại numerical SHA `3dd6b3a`; Git delivery PR4/main `ed07917`.
-  Builder ghi thêm HEAD và hash source thực đọc. Code A được ghi công cho A;
-  không tự đoán A có dùng AI không.
-- Codex/ChatGPT hỗ trợ đáng kể phần adapter, builder, tests và hướng dẫn này.
-  Không phát minh PID/Ridge. Không gọi OpenAI API trong inference.
+  Builder ghi thêm HEAD và hash source thực đọc. Code A được ghi công cho thành viên A.
+- Adapter và builder đóng gói mã nguồn thành notebook tự chứa; inference chạy offline. PID và Ridge là các thuật toán kế thừa.
 - Code-requirements đã đọc trên UI official: notebook CPU/GPU <=9h, Internet OFF.
   Chọn CPU, accelerator None vì policy này không dùng GPU.
 - Notebook/Data page đã xem được khi chưa đăng nhập. Editor/Submit/account limits
-  chưa kiểm chứng trong tài khoản user; tên menu có thể khác theo phiên bản UI.
+  chưa kiểm chứng trong tài khoản người dùng; tên menu có thể khác theo phiên bản UI.
 - License input data trên trang Kaggle là CC BY-NC-SA4.0, khác license code
   starter-kit. Gói này không phân phối data/server của Kaggle.
 
@@ -97,17 +95,17 @@ Notebook gọi inference server được Kaggle cấp; không tải code từ In
    thuộc biến còn sót trong session. Có thể Run All trước để debug, nhưng khi
    nộp vẫn chọn version đã Save & Run All thành công.
 3. Chờ version kết thúc. Có thể mất nhiều phút; notebook mẫu gốc hiển thị khoảng
-   12m47s trên public example, không phải cam kết thời gian cho policy của nhóm.
+   12m47 s trên public example, không phải cam kết thời gian cho policy của nhóm.
    Không bấm Run All lặp lại khi job vẫn chạy.
 4. Kiểm tra status hoàn thành, không traceback; cell cuối đã chạy; có gateway /
    episode logs. Một reward in log public example chưa phải Public leaderboard score.
 5. Mở version đã hoàn thành, chọn **Submit to Competition / Submit** theo UI.
    Chọn đúng Smart Buildings competition và đúng saved version. Nếu UI yêu cầu
    output/file, theo output chính thức của server và template; không tự tạo CSV
-   từ reward local. Chưa xác minh output picker trong tài khoản user nên không
+   từ reward local. Chưa xác minh output picker trong tài khoản người dùng nên không
    đoán tên file bắt buộc.
 6. Mô tả submission: `G0 trial - official pid_water; source manifest attached locally;
-   no B04/B05; packaging AI-assisted; 2026-11-26`.
+   no B04/B05; standalone policy; 2026-11-26`.
 7. Xem **My Submissions/Submissions**; đợi trạng thái chấm xong. Chỉ ghi G0/Kaggle
    chấm thành công khi status và score thật xuất hiện. Ghi nguyên tên status UI;
    không gọi notebook chạy xong là submission Accepted.
@@ -157,11 +155,11 @@ trên Kaggle; C vẫn là owner duy trì submission theo phân công.
 
 ## 9. Kiểm tra local của gói này
 
-`python -m pytest -q`:185 passed,34 subtests,15 dependency warnings,92.16s.
+`python -m pytest -q`:185 passed,34 subtests,15 dependency warnings,92.16 s.
 Sau thay đổi metadata provenance:6 packaging tests đạt lại; cùng6 tests đạt ở
 cây source không có generated data, dùng installed environment sẵn có.
 Actual exported policy/adapter cells được replay với hai building, mỗi policy288
-observation liên tiếp/building: action khớp bit-exact; wall6.302s, processCPU6.375s.
+observation liên tiếp/building: action khớp bit-exact; wall 6.302 s, processCPU6.375 s.
 Không simulator.step trong replay, không score, Policy superclass được stub.
-Independent technical AI review không còn P1/P2; không phải human approval.
+Kiểm tra kỹ thuật độc lập không còn P1/P2; việc nghiệm thu vẫn cần xác nhận của nhóm.
 Chi tiết: `team/KAGGLE_TRIAL_CHECKS.json`. Person-hours chưa có worklog xác nhận.

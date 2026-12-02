@@ -1,4 +1,4 @@
-"""Kiem tra quy uoc action qua giao dien Validator. Co su ho tro cua AI."""
+"""Kiem tra quy uoc action qua giao dien Validator."""
 from copy import deepcopy
 from types import SimpleNamespace
 

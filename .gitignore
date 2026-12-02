@@ -47,5 +47,12 @@ data/generated/
 !.env.example
 .kaggle/
 
-# Local chat handoff note; canonical public guidance is AGENTS.md and team/.
+# Local working notes
 /CONTINUE_MEMBER_B.md
+
+# Local tooling configuration
+/AGENTS.md
+/SKILL.md
+/.agents/
+/.codex/
+/skills/

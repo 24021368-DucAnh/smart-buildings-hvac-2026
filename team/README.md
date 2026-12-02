@@ -1,4 +1,6 @@
-# Workspace nhóm — Smart Buildings HVAC 2026
+# Dự án nhóm — Smart Buildings HVAC 2026
+
+Tiến độ mới nhất của C nằm trong [báo cáo cá nhân](report_c.md); các việc cần kiểm tra sau sprint nằm trong [Debt Register](DEBT_REGISTER.md). Những mục có ngày bên dưới giữ kết quả tại thời điểm ghi nhận.
 
 ## Base chung — cập nhật 30/11/2026
 
@@ -29,20 +31,32 @@ Kiểm chứng ngày 01/12 — VERIFIED: 81 test foundation đạt; bộ regress
 
 Replay dùng hai instance `PIDWaterResetPolicy` độc lập, mỗi fixture gồm hai episode với 32 observation tổng hợp liên tiếp mỗi episode; kiểm tra hai kích thước `(K,V)=(1,1),(2,3)` và mapping thường/xáo trộn. Composer tắt cả ba module khớp Base từng byte ở mọi bước. Đây là replay kiểm tra state, chưa phải rollout simulator hay điểm điều khiển. Smoke simulator 288 bước `building_train_1/fairbanks_1` ngày 30/11 thuộc phiên bản foundation trước hardening; chưa chạy lại smoke hoặc full 8.640 bước với code ngày 01/12. Raw logs, hash nguồn và lệnh kiểm chứng được giữ trong bộ bằng chứng local, không đưa vào Git công khai.
 
-Các bàn giao cần owner review trước khi ghép thuật toán thật:
+Các bàn giao cần người phụ trách kiểm tra trước khi ghép thuật toán thật:
 
 - A: `ZoneController` trong checkout `e5363a0` sửa trực tiếp action đầu vào và chưa có `reset`/`action_slots` cùng constructor `(metadata, config)`. A chọn sửa hoặc cung cấp adapter phù hợp; C chưa sửa thuật toán A. Những bản A mới hơn cần đối chiếu đúng revision khi bàn giao.
 - B: đề xuất wrapper đăng ký `composed` vào `POLICY_MAP` rồi gọi evaluator chính thức, tương tự `team/evaluate_a.py`. Chỉ đổi registry trong process cha sẽ không tới được evaluator chạy ở process con của `team_tools/run_batch.py`. B cần review cả `team_tools/compare_bases.py`, nơi đang thay chuỗi chính xác trong `EVALUATOR_BOOTSTRAP`. Chưa sửa runner hoặc tạo wrapper trong Task 4.
 - A/B/C: B bật máy sau C; test đã xác nhận B giữ nguyên continuous của C, còn mức đặt lúc máy khởi động cần thống nhất. Nếu cần thêm thông tin phối hợp vào context từ obs/metadata hợp lệ, phải có Change Request được nhóm duyệt trước. Giữ thứ tự Base → A → C → B.
 
-Export `ZoneController` ở package được nạp khi sử dụng để Composer vẫn chạy khi module A vắng mặt. Code/test mới của C có hỗ trợ Codex; PID-water và simulator/scorer/evaluator chính thức giữ nguyên. Foundation đã kiểm chứng local, tích hợp module thật và independent owner review còn chờ. Task 5/C05 chưa triển khai.
+Export `ZoneController` ở package được nạp khi sử dụng để Composer vẫn chạy khi module A vắng mặt. C bổ sung code và kiểm thử tích hợp; PID-water và simulator/scorer/evaluator chính thức giữ nguyên. Foundation đã kiểm chứng local; người dùng đã chấp nhận phạm vi foundation ngày 01/12, tích hợp module thật và việc kiểm tra độc lập của người phụ trách A/B còn chờ. Task 5/C04 xem phần riêng bên dưới; C05 chưa triển khai.
+
+## C04 — Plant Audit ngày 01/12/2026
+
+[Audit kỹ thuật và phần giải thích để học](C04_PLANT_AUDIT.md) đối chiếu năm nhóm actuator, normalization/giới hạn, coupling, loss lịch sử và handoff B–C tại source `101033c`. Đã kiểm tĩnh 30 config, tính lại 15 export DEV-SMALL và ba CSV Fairbanks đủ 8640 bước; không chạy simulator hoặc thay thuật toán.
+
+Base DEV-SMALL có contribution Comfort/Energy/Carbon 45,33%/23,75%/30,92%; Fairbanks có Energy+Carbon 69,05% nhưng chưa biết riêng quạt/bơm/boiler do thiếu trace. Ưu tiên nghiên cứu đề xuất là H1 AHU pressure reset, sau đó H2 SAT–recirculation và H3 water-pressure reset. Điểm xếp hạng là heuristic, chưa có control gain. Mapping áp suất trên unseen và operating intent B–C còn cần bàn giao; không hard-code slot từ bảng train vào policy. Người dùng đã chấp nhận foundation Task 4 theo phạm vi kiểm chứng đã báo, không đồng nghĩa A/B thật đã tích hợp. C04 đã được người dùng chấp nhận; C05 H1b xem cập nhật ngày 02/12 bên dưới, smoke mới vẫn NOT RUN.
+
+## C05 — H1b implementation ngày 02/12/2026
+
+[Module và phần giải thích để review](C05_H1B_IMPLEMENTATION.md). Người dùng đã chấp nhận C04, chọn H1b và cho phép implementation. `AdaptiveStaticPressureController` trong `policy/module_c.py` chỉ ghi AHU static pressure; giữ bốn defaults e_on = 0.25/gamma0.025/rho0.15/M3. Named-action binding là local-only; thiếu binding mặc định no-op, không dùng bảng index train. Kaggle/unseen mapping và B runner/handoff còn là blocker.
+
+45 test C1 đạt; targeted 126; regression 324 +34 subtests,14 warnings. Không chạy simulator mới, không chứng minh gain hoặc đổi Base. B off cho phép Base+C; B enabled chưa handoff thì C trả upstream. Diagnostics tùy chọn, counters và snapshot nhỏ giúp kiểm activation, không coi no-op parity là đánh giá H1. Người dùng kiểm tra phần mã thay đổi trước smoke/full; chưa C06/tuning/Git/Kaggle writes.
 
 ## B04: chẩn đoán model đã khóa
 
 [Kết quả và giải thích residual/action/sensor phase](B04_DIAGNOSTICS.md),
 [bằng chứng số và hashes](B04_DIAGNOSTICS.json). Giữ nguyên Ridge/corpus;
-111/120zone generated0500 có MAE Ridge kém persistence. Damper readback khớp
-floor0.1 với tolerance1e-5, không chứng minh thermal response. B05 vẫn OFF.
+111/120 zone generated 0500 có MAE Ridge kém persistence. Damper readback khớp
+floor 0.1 với tolerance 1e-5, không chứng minh thermal response. B05 vẫn OFF.
 CLI `python -m team_tools.forecast_diagnostics` không train hay chạy simulator.
 
 ## Nộp thử Kaggle
@@ -52,11 +66,11 @@ CLI `python -m team_tools.forecast_diagnostics` không train hay chạy simulato
 tạo hai notebook tự chứa: Safe official PID-water và candidate A. Gói chuẩn bị
 chưa phải submission được Kaggle chấm; giữ G0/G1 pending cho tới bằng chứng thật.
 
-## Điểm bắt đầu và nguồn gốc
+## Tài liệu và nguồn gốc
 
 Đọc [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md) để biết source URL/SHA/license,
-phần AI hỗ trợ, Base kế thừa, ownership, thời gian đo được và các gate chưa duyệt.
-Ngày 26/11 user đã cho phép merge phần B đạt kiểm chứng; các ghi chú no-push của
+Base kế thừa, phân công, thời gian đo được và các mốc chưa được duyệt.
+Ngày 26/11 người dùng đã cho phép merge phần B đạt kiểm chứng; các ghi chú no-push của
 phiên trước là lịch sử, không phải G1 approval. Code nghiên cứu B04 không bật B05.
 Điểm DEV-SMALL cuối cùng nằm trong `DEV_SMALL_RESULTS.json`; chỉ được có mean
 khi đủ đúng năm case mỗi policy. Dữ liệu/model/raw receipts không đi kèm Git.
@@ -65,7 +79,7 @@ Cập nhật 26/11: đã kiểm chứng đủ **15/15 full cases DEV-SMALL** (5 
 3 policy × 8640 bước). Mean loss: `member_a=0.05414362`, `pid=0.06947283`,
 `pid_water=0.08769696`; thấp hơn tốt hơn. A thắng PID-water ở 3/5 case nhưng
 thua tại Denver/Phoenix. Xem `DEV_SMALL_RESULTS.json` và `B_DELIVERY_CHECKS.json`
-cho số từng case, nguồn, AI, tests và runtime. Đây chưa phải G1 approval/Kaggle.
+cho số từng case, nguồn, tests và runtime. Đây chưa phải G1 approval/Kaggle.
 
 ## Kiểm chứng main và B04 — 25/11/2026
 
@@ -127,7 +141,7 @@ Repo này kế thừa [starter kit chính thức](https://github.com/smart-build
 
 Một policy chung với các module có thể bật/tắt độc lập; **không mặc định tất cả module đều cải thiện điểm**. Chỉ tích hợp những thay đổi đã được kiểm chứng.
 
-## Cấu trúc tối giản
+## Cấu trúc repository
 
 ```text
 smart-buildings-hvac-2026/
@@ -138,7 +152,6 @@ smart-buildings-hvac-2026/
 ├── tests/            # Unit/contract tests B
 ├── experiments/      # Registry nhỏ, không chứa dữ liệu mô phỏng
 ├── notebooks/        # Một notebook giải thích và tái hiện nhẹ
-├── AGENTS.md         # Quy tắc làm việc và nguồn tri thức chung
 ├── README.md          # Hướng dẫn chính thức + đường dẫn đến team/
 ├── pyproject.toml     # Dependencies chính thức
 └── LICENSE, NOTICE, ... # Các file gốc của starter kit
@@ -158,7 +171,7 @@ py -3.12 -m venv .venv
 
 Nếu đã có repo và môi trường Python như Member B thì **không cần clone/cài lại**; chỉ cập nhật `main` sau khi PR được merge.
 
-## Git workflow
+## Quy trình Git
 
 1. `main`: bản tích hợp ổn định; không phát triển tính năng trực tiếp trên `main`.
 2. Mỗi nhiệm vụ làm trên một nhánh riêng, ví dụ `feature/a-zone`, `feature/b-data-ml`, `feature/c-plant`.
@@ -210,7 +223,7 @@ $experimentId = "paste-the-generated-dev-run-folder-name"
 .\.venv\Scripts\python.exe -m team_tools.score_generated "artifacts/benchmark_runs/$experimentId/results" --manifest "artifacts/benchmark_runs/$experimentId/manifest.yaml" --suite generated_dev --policy pid_water
 ```
 
-Generated scoring từ chối thừa/thiếu scenario (không phụ thuộc tiền tố tên building), policy lẫn, episode không đủ 8.640 bước, reward không hữu hạn, JSON field trùng hoặc manifest rỗng. Receipt phải có đúng SHA manifest và snapshot khớp config hash. Điểm là `mean(abs(total_reward / 8640))`, mỗi scenario có trọng số bằng nhau; chưa đủ suite thì không có điểm. `pid_water` hiện chỉ là policy provisional cho harness, chưa phải Base cuối của nhóm. Smoke và run một scenario không được ghi mean loss vào registry. Các receipt cũ thiếu snapshot không được nâng cấp bằng cách tự điền bằng chứng; giữ làm log lịch sử.
+Generated scoring từ chối thừa/thiếu scenario (không phụ thuộc tiền tố tên building), policy lẫn, episode không đủ 8.640 bước, reward không hữu hạn, JSON field trùng hoặc manifest rỗng. Receipt phải có đúng SHA manifest và snapshot khớp config hash. Điểm là `mean(abs(total_reward / 8640))`, mỗi scenario có trọng số bằng nhau; chưa đủ suite thì không có điểm. `pid_water` hiện chỉ là policy provisional cho harness, chưa phải Base cuối của nhóm. Smoke và run một scenario không được ghi loss trung bình vào registry. Các receipt cũ thiếu snapshot không được nâng cấp bằng cách tự điền bằng chứng; giữ làm log lịch sử.
 
 ### Tái tạo generated data (không chạy mô phỏng)
 
@@ -408,7 +421,7 @@ Lượt cuối mất 1786.31 giây wall, collection mới 0.48329 CPU-core-hours
 lại vào lượt mới. Đây không phải tổng chi phí mọi lần thử: worker bị ngắt hôm
 22/11 thiếu CPU cuối, và số đo không gồm startup/import/parent validation.
 151 pytest tests +29 subtests qua, 15 warnings từ dependencies; compileall và
-git diff --check qua. Notebook có output thật cho cả 8 code cells, chạy tuần tự
+git diff --check qua. Notebook có output thật cho cả 8 cell mã, chạy tuần tự
 trong **fresh project Python process**. Kernel Jupyter preflight bị chờ nên
 khởi động kernel vẫn **NOT VERIFIED**, không ghi nhận thành công giả.
 

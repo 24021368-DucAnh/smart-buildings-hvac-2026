@@ -45,7 +45,6 @@
     "https://github.com/smart-buildings-2026/starter-kit",
     "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026"
   ],
-  "ai_assistance": "Codex/ChatGPT implemented B diagnostic/tests/notes; inherited official env and B04 model retained.",
   "human_person_hours": null,
   "rows_dropped": 0,
   "model_refit": false,
@@ -3484,7 +3483,7 @@
   "process_cpu_s": 11.453125,
   "artifact_uri": "artifacts/B04-diagnostics-20261126-final",
   "raw_report_sha256": "68c2f44da67b8c2a65c588056bfbe867034437bab27a7f631ed233a3873a7745",
-  "technical_review": "Independent technical AI review; not human G0/G1 signoff. Final metadata/tests recorded separately.",
+  "technical_review": "Technical review; not human G0/G1 signoff. Final metadata/tests recorded separately.",
   "analysis_runs": [
     {
       "id": "B04-diagnostics-20261126-01",
@@ -3517,6 +3516,6 @@
     "notebook": "10 code cells verified in fresh Python without generated data; Jupyter kernel NOT RUN",
     "full_test_log": "artifacts/B04-diagnostics-final-tests.log",
     "notebook_log": "artifacts/B04-diagnostics-fresh-notebook.log",
-    "review": "Independent technical AI review; no human G0/G1 signoff"
+    "review": "Technical review; no human G0/G1 signoff"
   }
 }

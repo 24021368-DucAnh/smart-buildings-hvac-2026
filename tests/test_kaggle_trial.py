@@ -54,3 +54,41 @@ def test_adapter_rejects_shape_bounds_and_nonbinary(key,value):
     exec(adapter_source('safe'),scope)
     spec={k:SimpleNamespace(shape=(1,),low=0 if k=='discrete_action' else -1,high=1) for k in ('continuous_action','discrete_action')}
     with pytest.raises(ValueError):scope['TransferPolicy']({},spec).get_action(np.zeros(1))
+
+
+def test_notebook_provenance_does_not_reuse_historical_source_claims(tmp_path):
+    result = build(tmp_path / 'bundle')
+    for name in result['notebooks']:
+        notebook = json.loads((tmp_path / 'bundle' / name).read_text(encoding='utf-8'))
+        introduction = ''.join(notebook['cells'][0]['source'])
+        assert 'Prepared 26/11/2026' not in introduction
+        assert 'numerical source 3dd6b3a' not in introduction
+        assert 'G1 NOT APPROVED' not in introduction
+        assert notebook['metadata']['project_provenance']['source_sha'] == result['source_sha']
+
+
+def test_softheat_adapter_changes_only_the_two_approved_zone_parameters():
+    class Base:
+        def __init__(self, *args):
+            pass
+    class Engine:
+        def __init__(self, *args):
+            self.zone_controller = SimpleNamespace(max_heating_damper=.35, zone_reheat_full_k=1.,
+                                                   zone_damper_full_k=2., ki=.05, enabled=True)
+    namespace = dict(np=np, smart_buildings_inference_server=SimpleNamespace(Policy=Base), MemberAPolicy=Engine)
+    exec(adapter_source('candidate_a_softheat'), namespace)
+    policy = namespace['TransferPolicy']({}, {})
+    assert vars(policy.engine.zone_controller) == dict(max_heating_damper=0., zone_reheat_full_k=2.,
+                                                       zone_damper_full_k=2., ki=.05, enabled=True)
+
+
+def test_softheat_bundle_pins_same_sources_and_explicit_overrides(tmp_path):
+    from team_tools.build_kaggle_trial import policy_sources
+    result = build(tmp_path / 'softheat', candidate_mode='candidate_a_softheat')
+    assert policy_sources('candidate_a_softheat') == policy_sources('candidate_a')
+    name = 'smart-buildings-candidate-a-softheat.ipynb'
+    notebook = json.loads((tmp_path / 'softheat' / name).read_text())
+    assert len(result['notebooks']) == 2
+    assert notebook['metadata']['project_provenance']['zone_overrides'] == dict(max_heating_damper=0., zone_reheat_full_k=2.)
+    assert notebook['metadata']['kaggle']['isInternetEnabled'] is False
+    compile('\n'.join(''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code'), name, 'exec')
