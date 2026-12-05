@@ -41,3 +41,24 @@ def test_checkpoint_scores_are_explicit_diagnostics_not_kaggle():
     if release['recommendation']=='PROVISIONAL_NEXT_SUBMISSION_CANDIDATE':
         assert len(rows)==2 and all(r['loss']<=r['old_a_loss'] for r in rows)
         assert any(r['loss']<r['old_a_loss'] for r in rows)
+
+def test_composer_v3_notebook_embeds_the_recorded_policy():
+    submission = ROOT / "team" / "submission" / "Team3_ComposerV3.ipynb"
+    archive = ROOT / "artifacts" / "composer-v3-c-review-20261129-01" / "Team3_ComposerV3_C_Review.ipynb"
+    source = ROOT / "artifacts" / "b07-composer-v3-20261129-01" / "composer_v3_policy.py"
+    receipt = json.loads((ROOT / "team" / "b08_evidence" / "notebook_verification.json").read_bytes())
+    assert hashlib.sha256(archive.read_bytes()).hexdigest() == receipt["notebook_sha256"]
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == receipt["composer_sha256"]
+    notebook = json.loads(submission.read_bytes())
+    archived_notebook = json.loads(archive.read_bytes())
+    cells = [cell for cell in notebook["cells"] if cell["cell_type"] == "code"]
+    assert cells == [cell for cell in archived_notebook["cells"] if cell["cell_type"] == "code"]
+    info = notebook["metadata"]["project_provenance"]
+    assert info["B05"] == info["B06"] == "OFF"
+    assert info["kaggle_score"] is None
+    assert notebook["metadata"]["kaggle"]["isInternetEnabled"] is False
+    embedded = "".join(cells[3]["source"])
+    adaptation = info["composer_import_adaptation"]
+    assert embedded.replace(adaptation["embedded"], adaptation["original"], 1).encode() == source.read_bytes()
+    for cell in cells:
+        compile("".join(cell["source"]), submission.name, "exec")

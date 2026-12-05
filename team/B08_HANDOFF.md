@@ -56,7 +56,7 @@ Hồ sơ được đưa lên nhánh review. Merge vào `main` và xác nhận G1
 
 - [Bảng DEV-SMALL từng ca](b08_evidence/composer_dev_small.csv), [Atlanta](b08_evidence/generated_atlanta.json) và [Fairbanks](b08_evidence/generated_fairbanks.json).
 - [Thống kê phòng lạnh](b08_evidence/fairbanks_cold_rooms.json), [truy vết Room 104](b08_evidence/room104_trace.json), [ablation trần áp suất](b08_evidence/heat_cap_ablation.json) và [so sánh Room 104 sau ablation](b08_evidence/heat_cap_room104.json).
-- [Notebook ComposerV3](../artifacts/composer-v3-c-review-20261129-01/Team3_ComposerV3_C_Review.ipynb), [kiểm chứng replay](b08_evidence/notebook_verification.json), [rà thiết bị trung tâm](b08_evidence/plant_review.md) và [kiểm chứng bản clone sạch](b08_evidence/clean_reproduction.json).
+- [Notebook ComposerV3](submission/Team3_ComposerV3.ipynb), [kiểm chứng replay](b08_evidence/notebook_verification.json), [rà thiết bị trung tâm](b08_evidence/plant_review.md) và [kiểm chứng bản clone sạch](b08_evidence/clean_reproduction.json).
 
 Nhánh review có driver benchmark và mã policy đã ghim. Có thể chạy DEV-SMALL
 bằng driver bên dưới với input của repo. Hai ca generated-dev cần thêm input

@@ -1,3 +1,4 @@
 # Frozen notebook checksums must match on Windows, Linux and GitHub downloads.
 checkpoints/*.ipynb text eol=lf
 Team3_HeatTrim_Research_20261202.ipynb text eol=lf
+Team3_ComposerV3.ipynb text eol=lf

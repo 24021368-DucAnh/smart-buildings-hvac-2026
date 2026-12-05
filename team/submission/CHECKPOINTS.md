@@ -1,8 +1,8 @@
 # Checkpoint nộp thử của nhóm — 26/11/2026
 
-**Candidate đề nghị nộp tiếp: `20261126-a-stage1-e2c9ae5`.**
+**Checkpoint Stage1 V2 ngày 26/11: `20261126-a-stage1-e2c9ae5`.**
 Trạng thái PROVISIONAL_NEXT_SUBMISSION_CANDIDATE sau kiểm chứng local;
-chưa có score Kaggle, chưa phải Base/G1/composer cuối.
+phản ánh thời điểm đóng gói ban đầu. Xem phần cuối trang để biết trạng thái hiện tại.
 
 - [Notebook cố định để tải và import](checkpoints/20261126-a-stage1-e2c9ae5.ipynb).
 - [Nguồn, hash và kết quả chi tiết](checkpoints/20261126-a-stage1-e2c9ae5.json).
@@ -125,3 +125,20 @@ Notebook V2 hiện có giữ nguyên SHA-256 và phần code nhúng. Kiểm 10 t
 Phần Member B gồm phân tích log, thiết kế kiểm soát một thay đổi, tái chạy prefix và đối chiếu notebook. Policy của Member A giữ nguyên attribution. Codex hỗ trợ chạy, viết script và ghi bằng chứng. Artifact riêng trong `artifacts/a-atlanta-next-submission-20261127-01/`. Person-hours chưa có worklog.
 
 Dành một lượt submit khi một notebook mới trùng policy đã benchmark, thắng Stage1 V2 trên bộ so ghép đã chốt, có bằng chứng trên tòa mới generated-dev và chạy thử đóng gói thành công. Hiện giữ kết quả đã chấm. G0/G1 của nhóm cần xác nhận theo quy trình hiện có.
+
+## Bản chuẩn bị nộp thử · 06/12/2026
+
+[**Team 3 · ComposerV3**](Team3_ComposerV3.ipynb) là notebook để thử
+tiếp. Sáu ô Python khớp với bản đã kiểm trên 8.640 quan sát ở
+Fairbanks và 8.640 ở Phoenix. Bản này sửa tên và phần trình bày.
+[Mã ComposerV3 gốc](../../artifacts/b07-composer-v3-20261129-01/composer_v3_policy.py)
+và [biên nhận đối chiếu](../b08_evidence/notebook_verification.json)
+giữ lại để tra cứu. B05 và B06 tắt.
+
+Trên năm ca DEV-SMALL, loss trung bình của ComposerV3 là 0,04138,
+so với 0,04496 của Stage1 V2. Hai ca generated-dev cũng có loss thấp
+hơn V2. Xem [bảng đối chứng](../B08_HANDOFF.md) và [nhật ký Member B](../MEMBER_B_LOG.md).
+
+Điểm Public đã ghi nhận của Stage1 V2 là 0,04832. ComposerV3 chưa
+có điểm Kaggle. C còn rà phần thiết bị trung tâm. Lượt HeatTrim
+ngày 06/12 chưa qua cổng Fairbanks và đã dừng.
