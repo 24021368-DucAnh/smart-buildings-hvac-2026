@@ -27,7 +27,7 @@
     "comfort_contribution_regression_max_pct": 1.0,
     "status": "Historical predeclared screen rule, retained with original SCREEN_REJECT receipts."
   },
-  "current_decision": "User removed the 2% threshold as a hard gate after these runs. Current interpretation: short-screen tradeoffs recorded, no priority promotion from these results, broader validation not performed. Heat-penalty .24 is now eligible for considering broader validation under paired-loss tolerance 1e-9, with Fairbanks comfort regression explicitly retained. This is exploratory only; no policy has been promoted.",
+  "current_decision": "User removed the 2% threshold as a hard gate after these runs. Current interpretation: short-screen tradeoffs recorded, no priority promotion from these results, broader validation not performed. Heat-penalty .24 is now eligible for considering broader validation under paired-loss tolerance 1e-9, with Fairbanks comfort regression explicitly retained. This is exploratory only; no policy has been promoted. Constrained allocation on B predictions is IMPROVE (needs further development), with mixed five-window diagnostics and no promotion. The earlier heat-penalty arm remains a separate experiment.",
   "diagnostic_v1": {
     "experiment_id": "sb-c07-diagnostic-20261207-e1af84",
     "policy": "HeatTrim local B027567b, before Water Reset V2 normal-branch change",
@@ -698,6 +698,953 @@
         "Call-wise kW sums are descriptive, not a physical energy measurement.",
         "Comparative outcomes use tolerance 1e-9 and no 2% hard gate; no automatic promotion."
       ]
+    },
+    {
+      "experiment_id": "sb-constrained-b-screen-20261207-r1",
+      "baseline_script_version_id": 378972220,
+      "harness_head": "ecc6400b98305ea573ae340552acbc66dd02fe01",
+      "harness_head_scope": "Harness checkout only; policy exact V2 plus declared constrained allocation wiring",
+      "technical_status": "VALID",
+      "research_verdict": "IMPROVE",
+      "policy_promoted": false,
+      "verdict_definition": "Further algorithm development/research is needed; mixed short-window results, not a claim of overall improvement or promotion.",
+      "current_interpretation": "Phoenix and Atlanta loss decrease; Fairbanks, Denver and Singapore regress. Require coverage with meaningful occupancy and analysis before validation/promotion.",
+      "scope": "Ten local short diagnostic jobs, not ten Kaggle submissions or a full suite score.",
+      "method": {
+        "paper_url": "https://arxiv.org/html/2611.33946v1",
+        "adaptation": "Section4 comfort constraints/min violation then cost adaptation only; keep B explicit horizon model, not paper implicit model",
+        "model": "Existing B sources, priors, learner updates/reset/clipping retained; normal horizon 3/2, cold horizon3.",
+        "allocation": "Old25grid plus OFF; enumerate physical/comfort vertices in each (flow,H) plane; minimize aggregate L1 forecast band violation then inherited energy proxy.",
+        "heat": "Q=1.206*flow*(supply-zone)+H; predictedT=projected+gain*Q",
+        "constraints": "flow in [.1,1]*design*sqrt(p/2000); H>=0, H<=.56*max(water-supply,0), H<=1.206*flow*max(308.15-supply,0).",
+        "cost_proxy": {
+          "warm_water_fan": [
+            0.065,
+            0.16
+          ],
+          "heating_water_fan": [
+            0.025,
+            0.12
+          ],
+          "extreme_water_fan": [
+            0.12,
+            0.12
+          ]
+        },
+        "unchanged": "HeatTrim/regimes/water reset/HWS heuristic/learner; no economic tuning in this batch"
+      },
+      "source_delta": {
+        "changed_existing_modules": [
+          "hvac_adaptive_policy"
+        ],
+        "added_modules": [
+          "hvac_constrained_dispatch"
+        ],
+        "normal_wiring": "inject ReadbackDispatchPolicy.plan_air_handler after original initialization",
+        "cold_wiring": "read coefficients/counters to reproduce three-step demand forecast; omit pure demand call; preserve update/remember",
+        "cost": "inherited energy proxy, cold .12/.12; normal existing tuning",
+        "rank": "aggregate predicted band violation then energy; always OFF; old25 AHU grid"
+      },
+      "source_sha256": {
+        "repo_planner": "c4f5ae30ffd578163faa63ec0ba82b1c2e37af00a00aa053d9eae4849b449556",
+        "repo_focused_tests": "bcd15ecb234c94544999456849d2fb6dc5455656c8e543dc517cadc79eb6f24c",
+        "candidate_modules": {
+          "pid": "c276046e85a147b8a1c3b02d5f609992eb2b2256b87fc27d3750ff802c14412e",
+          "pid_plus": "1f5e939e3699c1180343a761b6e493f8e39e2c3fb76c3313c6c35ec2d7148346",
+          "hvac_zone_response": "6c5d345a34d0dc830e29df0b6cfb1551ad15a8d5977588b2a8970281b7e99bd0",
+          "hvac_thermal_dispatch": "66820e011e07f3c81917742cda5abf358c959e849fb31f728d08277bcecc0c7a",
+          "hvac_constrained_dispatch": "878333d2388008a9f0f3bb144face12f9b27e09485c517e73c81b132d767f4df",
+          "hvac_adaptive_policy": "e927a6c20e8340bd61fa54480bb8ea05aa89c40b14f7d5b23a89c59e956f034e",
+          "hvac_lag_dispatch": "09968c69dc000e8191dd2db11142906b3cd60047cc1c04c7733e74449bbe9398",
+          "hvac_lag_response": "0dbd22d81e93f2e1e2159998a67bb20b050bbc1bb7bc889b5c11fd12f56ebd2a",
+          "hvac_adaptive_readback": "1ac582d37d55aa7f8eaa723cb8a3fbfe0eaa2fd45518ef86123963de99cbeea7",
+          "hvac_dispatch_kernel": "0bf6981773259358c9019f713da152878b77071062c588255f54d85613a9ffb6",
+          "hvac_response_kernel": "5254c15e116d23d28e7bd3184552ecc81f5101c9b1552db780383074ad6e25be",
+          "hvac_readback_fast": "6728425b89763bf69bf62f72566611342c19fb133bfe38c25b618d3c1bb3d35c",
+          "hvac_water_reset": "79d7737a4620441f24e59defab02f7e3575268c6c97e74fb211e3d1e2d8a6672",
+          "hvac_unified_policy": "705dd74d167e6a787b094a11c5f0e29904f5e0c7b9f767ee457ef43b1331187d",
+          "hvac_heat_trim": "ea1347e8e5abc6a55758202ae007dfe8547f22025acd91136b9bb1b3e0f35570"
+        }
+      },
+      "package_manifest_sha256": "13daaf2d5963b5c2faa00fdf078bf3f90b3e5a2be6ebcc9e66ece5b799c5e36e",
+      "package_checksum_sha256": "5ec7c9a56cd643dc9a209fb1fd54055a9beccaac32ecc4cfe6b23697e910ffd4",
+      "batch_wall_s": 235.32860949999304,
+      "jobs": [
+        {
+          "job_id": "fairbanks_baseline",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06819462890052819,
+          "components": {
+            "comfort": 0.01360983536093651,
+            "cost": 0.015482051498697226,
+            "carbon": 0.03910274204344104
+          },
+          "reward_component_rounding_residual": -2.5465879405217606e-12,
+          "wall_s": 15.24467850002111,
+          "cpu_s": 15.046338000000002,
+          "occupied_steps": 133,
+          "unweighted_normalized_totals": {
+            "regret": 6.532720973249525,
+            "cost": 22.294154158124,
+            "carbon": 56.307948542555096
+          },
+          "native_totals": {
+            "productivity_reward_USD": 142188.0276184082,
+            "electricity_energy_cost_USD": 13.364288365934044,
+            "natural_gas_energy_cost_USD": 142.07560375891626,
+            "carbon_emitted_kg": 843.8519961328711,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "extreme": 288
+          },
+          "planner_calls": {
+            "cold": 1152
+          },
+          "new_planner_calls": 0,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 4.468414306640625,
+            "total_room_transition_samples": 11232,
+            "outside_band_room_transition_samples": 3185,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 4.468414306640625,
+                "max_heating_shortfall_K": 4.468414306640625,
+                "outside_band_samples": 174,
+                "over_5K_samples": 0
+              },
+              "room_27": {
+                "ahu": "ahu_3",
+                "max_gap_K": 4.083221435546875,
+                "max_heating_shortfall_K": 4.083221435546875,
+                "outside_band_samples": 154,
+                "over_5K_samples": 0
+              },
+              "room_25": {
+                "ahu": "ahu_3",
+                "max_gap_K": 3.903533935546875,
+                "max_heating_shortfall_K": 3.903533935546875,
+                "outside_band_samples": 179,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "e84f5c19a50150f0c8742123ee8fc6ad93a85c6aac3abf82ef367048c611b8c5",
+            "results.json": "9698f7a103274c59e37f9ed72f9f00fe0083b947d5c7e3c621182035d5a56f38",
+            "heat_trim/summary.json": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592",
+            "heat_trim/reward_components.csv": "2b180fc8dcd824a0d472d508dca69697e89408b82e25dc9614480cda1df82a28"
+          }
+        },
+        {
+          "job_id": "fairbanks_candidate",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.07265480872701523,
+          "components": {
+            "comfort": 0.013649418540686988,
+            "cost": 0.016880043742518565,
+            "carbon": 0.04212534637271751
+          },
+          "reward_component_rounding_residual": 7.109215993672535e-11,
+          "wall_s": 15.934878041996853,
+          "cpu_s": 15.545085999999998,
+          "occupied_steps": 133,
+          "unweighted_normalized_totals": {
+            "regret": 6.551720899529755,
+            "cost": 24.30726298922673,
+            "carbon": 60.66049877671321
+          },
+          "native_totals": {
+            "productivity_reward_USD": 142120.89794921875,
+            "electricity_energy_cost_USD": 16.10012047039345,
+            "natural_gas_energy_cost_USD": 152.78776956675574,
+            "carbon_emitted_kg": 908.3947789401282,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "extreme": 288
+          },
+          "planner_calls": {
+            "cold": 1152
+          },
+          "new_planner_calls": 1152,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 4.5247802734375,
+            "total_room_transition_samples": 11232,
+            "outside_band_room_transition_samples": 3136,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_20": {
+                "ahu": "ahu_2",
+                "max_gap_K": 4.5247802734375,
+                "max_heating_shortfall_K": 4.5247802734375,
+                "outside_band_samples": 130,
+                "over_5K_samples": 0
+              },
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 3.509246826171875,
+                "max_heating_shortfall_K": 3.509246826171875,
+                "outside_band_samples": 135,
+                "over_5K_samples": 0
+              },
+              "room_25": {
+                "ahu": "ahu_3",
+                "max_gap_K": 3.502593994140625,
+                "max_heating_shortfall_K": 3.502593994140625,
+                "outside_band_samples": 137,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "e8f111e40fc4371e4a8e8dfc99701beb81eec6eca1c3da3636ff2f97eae35582",
+            "results.json": "3e57f987709a2558af08a318ea28bed7ce79ebc2e31ace5bd7959668676efbfa",
+            "heat_trim/summary.json": "c0499149acad4e9e1005602b20aa470029f13808fd3b8431d7f9abbe1c76a63c",
+            "heat_trim/reward_components.csv": "2cafcfcd88e565366c3ec04438486e9e4bb900690a0fe89e5565b5708ae4f3f4"
+          }
+        },
+        {
+          "job_id": "denver_baseline",
+          "scenario": "building_train_2/denver_8",
+          "start": "2023-11-05 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.0053916546524103775,
+          "components": {
+            "comfort": 0.00040738265961408614,
+            "cost": 0.0015151244731593278,
+            "carbon": 0.00346914753328949
+          },
+          "reward_component_rounding_residual": -1.3652526158203226e-11,
+          "wall_s": 28.067451666021952,
+          "cpu_s": 27.817320000000002,
+          "occupied_steps": 1,
+          "unweighted_normalized_totals": {
+            "regret": 0.19554367661476135,
+            "cost": 2.1817792413494317,
+            "carbon": 4.9955724479368655
+          },
+          "native_totals": {
+            "productivity_reward_USD": 160.89126586914062,
+            "electricity_energy_cost_USD": 5.755360483075492,
+            "natural_gas_energy_cost_USD": 24.36742360657081,
+            "carbon_emitted_kg": 165.8764790268615,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "heating": 288
+          },
+          "planner_calls": {
+            "normal": 2592
+          },
+          "new_planner_calls": 0,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 1.29827880859375,
+            "total_room_transition_samples": 24480,
+            "outside_band_room_transition_samples": 3587,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 1.29827880859375,
+                "max_heating_shortfall_K": 1.29827880859375,
+                "outside_band_samples": 202,
+                "over_5K_samples": 0
+              },
+              "room_19": {
+                "ahu": "ahu_3",
+                "max_gap_K": 1.282806396484375,
+                "max_heating_shortfall_K": 1.282806396484375,
+                "outside_band_samples": 120,
+                "over_5K_samples": 0
+              },
+              "room_9": {
+                "ahu": "ahu_2",
+                "max_gap_K": 1.2315673828125,
+                "max_heating_shortfall_K": 1.2315673828125,
+                "outside_band_samples": 205,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "9d36e1e12455ce4d7d029440f9023cd42fb7e161f012f9a04b7090093cd7de3c",
+            "results.json": "424229f3e8460ba03d991ab9ee6874d0ca674b14c39f0d1e424a18434bc07efe",
+            "heat_trim/summary.json": "42eee33a0002dcc3fa23ea14d406ee871b02fc19e8a3525a45d118cbb01fbb08",
+            "heat_trim/reward_components.csv": "23a3c0fba972b7f2fbddeb9bcc00f2ad93282c74d32ed9e0630af72e767a138e"
+          }
+        },
+        {
+          "job_id": "denver_candidate",
+          "scenario": "building_train_2/denver_8",
+          "start": "2023-11-05 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005682518994161809,
+          "components": {
+            "comfort": 0.0004739681879679362,
+            "cost": 0.0015965850694758248,
+            "carbon": 0.0036119656997571936
+          },
+          "reward_component_rounding_residual": 3.696085451587727e-11,
+          "wall_s": 27.867991667008027,
+          "cpu_s": 27.677854,
+          "occupied_steps": 1,
+          "unweighted_normalized_totals": {
+            "regret": 0.22750473022460938,
+            "cost": 2.2990825000451878,
+            "carbon": 5.201230607650359
+          },
+          "native_totals": {
+            "productivity_reward_USD": 154.49905395507812,
+            "electricity_energy_cost_USD": 6.392321295104921,
+            "natural_gas_energy_cost_USD": 25.33611647761427,
+            "carbon_emitted_kg": 172.7124181149993,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "heating": 288
+          },
+          "planner_calls": {
+            "normal": 2592
+          },
+          "new_planner_calls": 2592,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 1.11639404296875,
+            "total_room_transition_samples": 24480,
+            "outside_band_room_transition_samples": 3692,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_9": {
+                "ahu": "ahu_2",
+                "max_gap_K": 1.11639404296875,
+                "max_heating_shortfall_K": 1.11639404296875,
+                "outside_band_samples": 205,
+                "over_5K_samples": 0
+              },
+              "room_85": {
+                "ahu": "ahu_9",
+                "max_gap_K": 1.05816650390625,
+                "max_heating_shortfall_K": 1.05816650390625,
+                "outside_band_samples": 199,
+                "over_5K_samples": 0
+              },
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 1.041412353515625,
+                "max_heating_shortfall_K": 1.041412353515625,
+                "outside_band_samples": 206,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "4f70820d28229c47f4152917d11b1e4e6cc03eb505bb3f6f353ef9cacbba316a",
+            "results.json": "aa9c14fe6aeb9cb772fc244c0da527a827fbf7a4191499171b27e2ef1508fa68",
+            "heat_trim/summary.json": "c6ad816b9d254a3d76bf6684495aad8915731961f502bd11a420bc19a9764a83",
+            "heat_trim/reward_components.csv": "a3c866595cfe5759cbc17a59fba67ef777bb2d01a2c51c75bdd707a549113dbe"
+          }
+        },
+        {
+          "job_id": "phoenix_baseline",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 21.133556540997233,
+          "cpu_s": 21.083856,
+          "occupied_steps": 156,
+          "unweighted_normalized_totals": {
+            "regret": 2.049547971200809,
+            "cost": 1.9450746359070763,
+            "carbon": 0.46562115775668644
+          },
+          "native_totals": {
+            "productivity_reward_USD": 102236.72769165039,
+            "electricity_energy_cost_USD": 20.84595904778689,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 10.516189699410461,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "heating": 45,
+            "warm": 243
+          },
+          "planner_calls": {
+            "normal": 1728
+          },
+          "new_planner_calls": 0,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.66534423828125,
+            "total_room_transition_samples": 15552,
+            "outside_band_room_transition_samples": 3039,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_10": {
+                "ahu": "ahu_2",
+                "max_gap_K": 0.66534423828125,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 65,
+                "over_5K_samples": 0
+              },
+              "room_38": {
+                "ahu": "ahu_5",
+                "max_gap_K": 0.580780029296875,
+                "max_heating_shortfall_K": 0.008575439453125,
+                "outside_band_samples": 60,
+                "over_5K_samples": 0
+              },
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.55767822265625,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 62,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "00ee3e39323e3aeea8adeed8be35ab1bdcb3ea13081220a929619ef81acd3ad1",
+            "results.json": "72cb3a3eb845a9e337f8e83965af0e7b679b25e0b83cd6e80d768d2b96c2b9fd",
+            "heat_trim/summary.json": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02",
+            "heat_trim/reward_components.csv": "1e766ee4249e29563eccdc1f6fa8d51e2f67f401f07fc359e50d35d4e707b308"
+          }
+        },
+        {
+          "job_id": "phoenix_candidate",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005777540713678617,
+          "components": {
+            "comfort": 0.004064703223548349,
+            "cost": 0.0013818627599903267,
+            "carbon": 0.00033097473909088473
+          },
+          "reward_component_rounding_residual": -8.950943285179758e-12,
+          "wall_s": 21.212319834012305,
+          "cpu_s": 21.166528000000003,
+          "occupied_steps": 156,
+          "unweighted_normalized_totals": {
+            "regret": 1.9510575473032077,
+            "cost": 1.9898823743860703,
+            "carbon": 0.476603624290874
+          },
+          "native_totals": {
+            "productivity_reward_USD": 102301.67239379883,
+            "electricity_energy_cost_USD": 21.30808261060156,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 10.764654587721452,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "heating": 45,
+            "warm": 243
+          },
+          "planner_calls": {
+            "normal": 1728
+          },
+          "new_planner_calls": 1728,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.58001708984375,
+            "total_room_transition_samples": 15552,
+            "outside_band_room_transition_samples": 2875,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_18": {
+                "ahu": "ahu_3",
+                "max_gap_K": 0.58001708984375,
+                "max_heating_shortfall_K": 0.02337646484375,
+                "outside_band_samples": 53,
+                "over_5K_samples": 0
+              },
+              "room_10": {
+                "ahu": "ahu_2",
+                "max_gap_K": 0.558319091796875,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 64,
+                "over_5K_samples": 0
+              },
+              "room_38": {
+                "ahu": "ahu_5",
+                "max_gap_K": 0.539642333984375,
+                "max_heating_shortfall_K": 0.008575439453125,
+                "outside_band_samples": 61,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "b8d4b323d68a6f0e5e01c0db66739be55ccc35fd56c0e576203b26d8301a8099",
+            "results.json": "68e50afad1f87988fdca34f13bda8e52dadf4514a1673f1a3cd64221e88cd332",
+            "heat_trim/summary.json": "e630a97594ec6e6cfdd7eff2c706333ed6eb114f390341ce685fadba7a4d6dc4",
+            "heat_trim/reward_components.csv": "36ec14a11618cace855677a1fe1aed5b71874d7d8e937e5d80f2f71568a17f5b"
+          }
+        },
+        {
+          "job_id": "atlanta_baseline",
+          "scenario": "building_train_5/atlanta_6",
+          "start": "2023-08-20 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 5.2939610163270525e-05,
+          "components": {
+            "comfort": -0.0,
+            "cost": 4.3450613924910114e-05,
+            "carbon": 9.488996334362633e-06
+          },
+          "reward_component_rounding_residual": -9.600222635082478e-14,
+          "wall_s": 23.00527562497882,
+          "cpu_s": 22.730541000000002,
+          "occupied_steps": 1,
+          "unweighted_normalized_totals": {
+            "regret": -0.0,
+            "cost": 0.06256888405187055,
+            "carbon": 0.013664154721482191
+          },
+          "native_totals": {
+            "productivity_reward_USD": 175.0,
+            "electricity_energy_cost_USD": 0.7356697027571499,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 0.4028542800806463,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "warm": 288
+          },
+          "planner_calls": {
+            "normal": 2304
+          },
+          "new_planner_calls": 0,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.0,
+            "total_room_transition_samples": 22752,
+            "outside_band_room_transition_samples": 0,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              },
+              "room_2": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              },
+              "room_3": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "00117621568bc0b6d767e8d83f36064fcd03942ad37f25d5ee92819133783800",
+            "results.json": "41013d2d85d12974a930a85ab675f9de98007135eca45f0b482fae41add10c15",
+            "heat_trim/summary.json": "9853c76593f2207f90266de41ee86ac30dc060821f8f1cb9b0e57559c6fedb9d",
+            "heat_trim/reward_components.csv": "60f7e886abaedeeee8150a3f0e2bc52a7312a0a8718386731a397060dc03be92"
+          }
+        },
+        {
+          "job_id": "atlanta_candidate",
+          "scenario": "building_train_5/atlanta_6",
+          "start": "2023-08-20 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 5.030688238447409e-05,
+          "components": {
+            "comfort": -0.0,
+            "cost": 4.128941086997253e-05,
+            "carbon": 9.017471832824715e-06
+          },
+          "reward_component_rounding_residual": -3.183231537520412e-13,
+          "wall_s": 22.933655792003265,
+          "cpu_s": 22.745587999999998,
+          "occupied_steps": 1,
+          "unweighted_normalized_totals": {
+            "regret": -0.0,
+            "cost": 0.05945675165276043,
+            "carbon": 0.01298515943926759
+          },
+          "native_totals": {
+            "productivity_reward_USD": 175.0,
+            "electricity_energy_cost_USD": 0.6989585449919105,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 0.382835267810151,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "warm": 288
+          },
+          "planner_calls": {
+            "normal": 2304
+          },
+          "new_planner_calls": 2304,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.0,
+            "total_room_transition_samples": 22752,
+            "outside_band_room_transition_samples": 0,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              },
+              "room_2": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              },
+              "room_3": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.0,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 0,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "28984ab70959e15220aee1d37bab914da84b9392e1298454f7eb2e049c9afb34",
+            "results.json": "8dc4744adbf0a57902ea32b18f9052a1cd5443360067a4042652c83a920a5cb6",
+            "heat_trim/summary.json": "bcdabbfad96636eacf3bbf297c7f99b7a969b5678c55855a5da3c546123a324b",
+            "heat_trim/reward_components.csv": "28e54277e886cef5bff63594bb40a00c3239ce001336353f93d8cd96d8ca8eb1"
+          }
+        },
+        {
+          "job_id": "singapore_baseline",
+          "scenario": "building_train_7/singapore_6",
+          "start": "2023-09-03 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.0018622499713577174,
+          "components": {
+            "comfort": -0.0,
+            "cost": 0.0015113980258724445,
+            "carbon": 0.00035085194742552834
+          },
+          "reward_component_rounding_residual": -1.9402554649744497e-12,
+          "wall_s": 10.958811458025593,
+          "cpu_s": 10.885188,
+          "occupied_steps": 0,
+          "unweighted_normalized_totals": {
+            "regret": -0.0,
+            "cost": 2.17641315725632,
+            "carbon": 0.5052268042927608
+          },
+          "native_totals": {
+            "productivity_reward_USD": 0.0,
+            "electricity_energy_cost_USD": 12.833168171346188,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 7.526796207763255,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "warm": 288
+          },
+          "planner_calls": {
+            "normal": 1152
+          },
+          "new_planner_calls": 0,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.806976318359375,
+            "total_room_transition_samples": 10368,
+            "outside_band_room_transition_samples": 1915,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_35": {
+                "ahu": "ahu_4",
+                "max_gap_K": 0.806976318359375,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 219,
+                "over_5K_samples": 0
+              },
+              "room_1": {
+                "ahu": "ahu_1",
+                "max_gap_K": 0.616180419921875,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 193,
+                "over_5K_samples": 0
+              },
+              "room_27": {
+                "ahu": "ahu_3",
+                "max_gap_K": 0.57421875,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 204,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "73b6afd745c08c7f269423d28c9b6ffefc23108fd8a8a42d64855938ec01ef1d",
+            "results.json": "6c661ecaded0bccba9ea229cafac634d106d6360beda697ebd78478d60f4d1ee",
+            "heat_trim/summary.json": "56dbed106febf85afd2e2f7f8b8c46a3f11ace49ec82a9c7291a281d67921735",
+            "heat_trim/reward_components.csv": "3ad333705ccc704be58911311463da2b3855865af18102e740a362cc3f702737"
+          }
+        },
+        {
+          "job_id": "singapore_candidate",
+          "scenario": "building_train_7/singapore_6",
+          "start": "2023-09-03 06:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.0022008507290188894,
+          "components": {
+            "comfort": -0.0,
+            "cost": 0.00178552761919693,
+            "carbon": 0.00041532309999941694
+          },
+          "reward_component_rounding_residual": 9.822542518939104e-12,
+          "wall_s": 11.640519250009675,
+          "cpu_s": 11.415671,
+          "occupied_steps": 0,
+          "unweighted_normalized_totals": {
+            "regret": -0.0,
+            "cost": 2.571159771643579,
+            "carbon": 0.5980652639991604
+          },
+          "native_totals": {
+            "productivity_reward_USD": 0.0,
+            "electricity_energy_cost_USD": 15.16078223939985,
+            "natural_gas_energy_cost_USD": 0.0,
+            "carbon_emitted_kg": 8.913596330210567,
+            "productivity_regret_USD": {
+              "status": "unavailable",
+              "reason": "Not saved in C07 reward_components.csv; normalized regret total is available"
+            }
+          },
+          "modes": {
+            "warm": 288
+          },
+          "planner_calls": {
+            "normal": 1152
+          },
+          "new_planner_calls": 1152,
+          "policy_fallback_steps": 0,
+          "observed_original_band": {
+            "max_gap_K": 0.417083740234375,
+            "total_room_transition_samples": 10368,
+            "outside_band_room_transition_samples": 1236,
+            "over_5K_room_transition_samples": 0,
+            "top_rooms": {
+              "room_35": {
+                "ahu": "ahu_4",
+                "max_gap_K": 0.417083740234375,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 177,
+                "over_5K_samples": 0
+              },
+              "room_27": {
+                "ahu": "ahu_3",
+                "max_gap_K": 0.34942626953125,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 179,
+                "over_5K_samples": 0
+              },
+              "room_22": {
+                "ahu": "ahu_3",
+                "max_gap_K": 0.311981201171875,
+                "max_heating_shortfall_K": 0.0,
+                "outside_band_samples": 177,
+                "over_5K_samples": 0
+              }
+            },
+            "definition": "Post-step policy-visible observation and original bands; unweighted by occupancy. Samples are not continuous-time duration or official comfort."
+          },
+          "receipt_sha256": {
+            "inputs.json": "8820523ce9d284af7387475dcf0034bce3c67ab4f903fc3f0e3de6c7df67e3db",
+            "results.json": "d28203dc3d24da3f59aebf5e09707b5854d6e5220e9cb99fcf81daf76984395a",
+            "heat_trim/summary.json": "63b01055a4d147459bd0f483de762741806772ae75dbcafa4678ba0ccb36f07b",
+            "heat_trim/reward_components.csv": "bdd514578796bed8aa8dfc6fd8a4b1fc11c8b8f5a321d3c37c9615a8adc81eb7"
+          }
+        }
+      ],
+      "paired_deltas": {
+        "fairbanks": {
+          "loss": {
+            "delta": 0.00446017982648704,
+            "percent": 6.540368205526659
+          },
+          "comfort": {
+            "delta": 3.9583179750477676e-05,
+            "percent": 0.29084245841863865
+          },
+          "cost": {
+            "delta": 0.0013979922438213388,
+            "percent": 9.029760971528722
+          },
+          "carbon": {
+            "delta": 0.0030226043292764723,
+            "percent": 7.729903764596657
+          }
+        },
+        "denver": {
+          "loss": {
+            "delta": 0.0002908643417514319,
+            "percent": 5.394713877332613
+          },
+          "comfort": {
+            "delta": 6.658552835385006e-05,
+            "percent": 16.34471344875763
+          },
+          "cost": {
+            "delta": 8.146059631649705e-05,
+            "percent": 5.37649531504405
+          },
+          "carbon": {
+            "delta": 0.00014281816646770362,
+            "percent": 4.116808671215022
+          }
+        },
+        "phoenix": {
+          "loss": {
+            "delta": -0.00016644518691716955,
+            "percent": -2.800228494830148
+          },
+          "comfort": {
+            "delta": -0.00020518838312000298,
+            "percent": -4.805470536993428
+          },
+          "cost": {
+            "delta": 3.1116485054857044e-05,
+            "percent": 2.3036513690436466
+          },
+          "carbon": {
+            "delta": 7.626712870963538e-06,
+            "percent": 2.3586699940999045
+          }
+        },
+        "atlanta": {
+          "loss": {
+            "delta": -2.6327277787964337e-06,
+            "percent": -4.973077381334812
+          },
+          "comfort": {
+            "delta": 0.0,
+            "percent": null
+          },
+          "cost": {
+            "delta": -2.161203054937585e-06,
+            "percent": -4.973929847510328
+          },
+          "carbon": {
+            "delta": -4.715245015379179e-07,
+            "percent": -4.969171500576719
+          }
+        },
+        "singapore": {
+          "loss": {
+            "delta": 0.00033860075766117196,
+            "percent": 18.182347314754253
+          },
+          "comfort": {
+            "delta": 0.0,
+            "percent": null
+          },
+          "cost": {
+            "delta": 0.00027412959332448537,
+            "percent": 18.13748520455065
+          },
+          "carbon": {
+            "delta": 6.447115257388861e-05,
+            "percent": 18.37560060503105
+          }
+        }
+      },
+      "receipt_sha256": {
+        "batch.json": "a13cc366bfdd1f349eabe59703af6b846f0ac8f38a2e79dca86509e7fa7d81ac",
+        "screening.json": "3de0b7907f91cfc9d0361617efff42f87975f734364f7c611b5980ded10a7567",
+        "analysis_receipt.json": "08d05dd94de35c428f4b27228fbf8a3e58a35faf53d77fa4f51411737e01c2e7",
+        "tradeoff_receipt.json": "fe03288879fd1971b4f302a1fd7e2058429c2c03078b1166b8382227f6726400",
+        "SHA256SUMS": "a2ff8ea5e00eb80c35afed5ee80d6b51cff2b7b8a9e088c56d154c4e561fdfe6"
+      },
+      "trace_correction": "room_transition_samples renamed outside_band_room_transition_samples; actual total_room_transition_samples added. Raw traces/CSV unchanged.",
+      "limitations": [
+        "Model feasibility uses B horizon forecast and trimmed internal margins, not measured comfort.",
+        "L1 predicted gap is not the official nonlinear comfort penalty.",
+        "Inherited energy proxy is not exact official cost/carbon or fuel measurement.",
+        "No holdout/full validation or Kaggle; no automatic promotion or gate2%.",
+        "Denver and Atlanta have one occupied step each; their comfort evidence does not cover an occupied day.",
+        "Native cost/carbon are official simulator reward estimates in USD/kg; normalized regret total is not USD regret.",
+        "Predicted heat/fan sums do not establish actual gas/fan consumption or the cause of loss differences.",
+        "Forecasts use model horizon 2/3 and branch bands, not measured next-step comfort.",
+        "No original-band gap above 5K was observed in these windows; nonlinear tail behavior remains untested.",
+        "Baseline extreme forecast comparison is unavailable because the legacy trace did not save projected/gain inputs."
+      ]
     }
   ],
   "local_archive": {
@@ -724,6 +1671,12 @@
       "git_ignored": true,
       "checksum_sha256": "d3b6fcaa13b20195e79fe2985713182c40f9ba393a769cad8ff7b3f6fe0f6bd9",
       "experiment_id": "sb-heat-penalty-screen-20261207-r1"
+    },
+    {
+      "relative_root": "artifacts/c07-constrained-b-20261207-r1",
+      "git_ignored": true,
+      "checksum_sha256": "385e946a2460f6b6ce446097bd73c765e0d666411faf4a1c5bb2460edc178740",
+      "experiment_id": "sb-constrained-b-screen-20261207-r1"
     }
   ]
 }

@@ -674,3 +674,8 @@ Hướng đọc nguồn tiếp là cost/carbon của phần điện và nhiệt 
 ### C07 — Heat-penalty sensitivity, 07/12/2026
 
 Exact Water Reset V2/lưới 25, chỉ tách estimated heating-lift penalty ở extreme: lambda .06/.12/.24. Six short reset jobs technical VALID trong 153.67 s. Fairbanks low loss +0.677670%; high loss -0.284693%, comfort contribution +3.836296%, cost -1.699838%, carbon -1.158715%; Phoenix không đổi. High đủ tiêu chí cân nhắc validation rộng hơn (paired-loss tolerance 1e-9), chưa promote. Không dùng gate 2%, không full/holdout/Kaggle hoặc tuning thêm. Package/source/receipt hashes và công thức nằm trong [log C](log_c.md) và [evidence hiện có](c07_evidence/summary.json). Archive heat-penalty mới độc lập; lịch sử C07 giữ nguyên. AI hỗ trợ ablation và kiểm chứng theo scope C duyệt, Reviewer PASS trước batch.
+
+
+### C07 — Constrained allocation trên B, 07/12/2026
+
+Candidate adaptation Chen §4 giữ predictor B và baseline exact Water Reset V2. 10 local short diagnostic jobs VALID trong 235,33 s, không phải Kaggle/full suite; loss delta Fairbanks +6,540%, Denver +5,395%, Phoenix -2,800%, Atlanta -4,973%, Singapore +18,182%. Verdict IMPROVE=phát triển tiếp, chưa promote. Occupancy lần lượt 133/1/156/1/0 steps mỗi arm; không có original-band sample vượt 5 K. Forecast feasibility không đồng nghĩa actual comfort; energy proxy không phải official cost/carbon exact. Source/wiring/receipts và attribution trong [log C](log_c.md) và [summary](c07_evidence/summary.json); archive riêng giữ raw bất biến. Chưa tuning/economics/full/holdout/Kaggle thêm.

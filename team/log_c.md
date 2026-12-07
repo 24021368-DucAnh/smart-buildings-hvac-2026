@@ -286,3 +286,28 @@ Các contribution đã chuẩn hóa và nhân trọng số; dấu dương là lo
 Source thermal baseline SHA256 `66820e011e07f3c81917742cda5abf358c959e849fb31f728d08277bcecc0c7a`; candidate `8b1dc92ec03cfa570359019976192111310b815374bd9440cedf70d3d68ca7a2`. Manifest SHA256 `2d5d34949bb2743b71f0f2ea230361ceb2f357dc757ce519bd669053797b43f7`. Package checksum SHA256 `46e63c3ec43f4fd45e07fe5336010e13c2bf43c135a6b1a68ccd8f449acd3cf2`. Exact job metrics và receipt hashes bổ sung vào [summary hiện có](c07_evidence/summary.json); giữ nguyên entries và receipts lịch sử. Raw package/results được lưu archive ignored mới, tách archive C07 đã đóng băng.
 
 Đóng góp: policy/ML từ nguồn nhóm và official baseline giữ attribution; C quyết định phạm vi nghiên cứu và ngân sách, AI hỗ trợ triển khai ablation, instrumentation, tests, phân tích và lưu evidence; Reviewer kiểm độc lập. Không Git write, Kaggle hoặc holdout. Dừng sau bàn giao để Leader xem tradeoff và chốt bước tiếp.
+
+
+## Ngày 07/12/2026 — C07: constrained room allocation trên predictor B
+
+Candidate mới là adaptation ý tưởng constrained allocation của [Chen et al., arXiv:2611.33946v1 §4](https://arxiv.org/html/2611.33946v1), không tái lập implicit model một bước của tác giả. Pure planner xét vertices flow/heating trên old25grid + OFF, ưu tiên L1 predicted comfort violation rồi inherited energy proxy. Giữ nguồn ML/prior/update/reset/clipping B, HeatTrim/regimes/water reset và HWS heuristic. Normal giữ horizon 3/2 và tuning cũ; cold dùng forecast 3 bước và bỏ demand() thuần, không thêm update/remember.
+
+Source harness HEAD `ecc6400b98305ea573ae340552acbc66dd02fe01`; baseline exact V2 script378972220, notebook hash giữ như mục trước. Planner/tests C mới trong repo; wiring thử nghiệm riêng. Manifest SHA256 `13daaf2d5963b5c2faa00fdf078bf3f90b3e5a2be6ebcc9e66ece5b799c5e36e`. Package checksum SHA256 `5ec7c9a56cd643dc9a209fb1fd54055a9beccaac32ecc4cfe6b23697e910ffd4`. 27 tests đạt trong 18,05 s; một timing test được kiểm lại sau khi đổi nơi lưu proof sang thư mục tạm. Reviewer PASS pure solver/wiring trước simulator; diagnostic cũng được review VALID.
+
+Chạy 10 local diagnostic jobs, không phải 10 Kaggle submissions: baseline/candidate × 5 case, reset mới, warmup 0, 288 steps/job, fresh process tuần tự, 1 thread, shared 600 s. Tổng 235,3286 s; tất cả SUCCEEDED, fallback 0; candidate planner được gọi 8.928 lần. Các cặp khớp source/input/config/weather/metadata/timestamp/occupancy; official weighted components khớp CSV.
+
+| Case | Base loss | Candidate loss | Delta loss | Occupied steps/arm |
+| --- | ---: | ---: | ---: | ---: |
+| fairbanks | 0.068194629 | 0.072654809 | +6.540368% | 133 |
+| denver | 0.005391655 | 0.005682519 | +5.394714% | 1 |
+| phoenix | 0.005943986 | 0.005777541 | -2.800228% | 156 |
+| atlanta | 0.000052940 | 0.000050307 | -4.973077% | 1 |
+| singapore | 0.001862250 | 0.002200851 | +18.182347% | 0 |
+
+Fairbanks: comfort contribution +0.290842%, cost +9.029761%, carbon +7.729904%; validated AHU ON 726 → 969, OFF 426 → 183. Heating/fan estimates theo tổng planner-call tăng 7,56%/28,12%. Denver: comfort+16.344713%, cost +5.376495%, carbon +4.116809%; ON 1.585 → 1.738, OFF 1.007 → 854; heating/fan estimates tăng 4,16%/11,81%. Các estimates không phải fuel/fan energy đo được. Phoenix comfort contribution giảm 4,805471% nhưng cost/carbon tăng. Chưa xác định đủ nguyên nhân causal từ trace này.
+
+Không có original-band room sample vượt 5 K; max gap khoảng 4,525 K. Thống kê dùng transition sau bước, không trọng số occupancy và không thay official comfort. Denver/Atlanta chỉ 1 occupied step, Singapore 0; chưa đủ occupied comfort coverage. Forecast candidate thường feasible theo band dự đoán nhưng không đồng nghĩa comfort đo thực đạt. Legacy cold baseline không có projected/gain trong trace, nên so sánh forecast đó unavailable.
+
+Verdict nghiên cứu **IMPROVE** nghĩa là cần phát triển/kiểm chứng tiếp, chưa phải claim cải thiện tổng thể hoặc promote. Không gate 2%, không sửa thuật toán/flags/tham số sau batch, không chạy thêm/full/holdout/Kaggle. [Summary hiện có](c07_evidence/summary.json) thêm đúng 10 jobs cùng raw normalized totals, native USD/kg có sẵn, official components, mode/activation/runtime và hashes. Absolute productivity regret USD unavailable vì CSV không lưu field này; không dựng số. Sửa tên count ngoài band và thêm tổng room-transition samples; raw trace/CSV giữ nguyên. Raw/package/scripts được đóng băng trong archive ignored riêng; lịch sử cũ bảo toàn.
+
+Đóng góp: C duyệt hướng/ngân sách; B sở hữu predictor hiện hữu; official baseline/simulator/scorer giữ attribution. AI hỗ trợ planner C, wiring, tests và phân tích; Reviewer kiểm độc lập. Dừng sau checkpoint để Leader chọn phân tích/validation kế tiếp.
