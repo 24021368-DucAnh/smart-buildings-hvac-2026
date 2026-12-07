@@ -234,3 +234,55 @@ Tăng mẫu số reheat từ 1 K lên 2 K làm giảm lệnh sưởi ở cùng e
 Bàn giao: 90 kiểm thử trọng tâm đạt; synthetic replay 192 bước,96 bước khác MVP; smoke và5 full đạt. SoftHeat batch 1840.981 s; tổng active batch 5238.851 s (gồm batch Base/A67 trước, loại thời gian chờ thành viên C), dưới 4 giờ và kết thúc trong ngày 02/12 theo giờ Việt Nam. Notebook `team3-softheat-20261202.ipynb`, SHA256 `992767c0305cb9914914e52b0b58d82d5342d12714a16af7e54fd08890ddec82`; config/manifest/receipts/source references/license và snapshot giữ local. Full gateway SoftHeat và submission2 chưa chạy. Submission 1: thành viên C báo Version 3 Successful/competition Scoring; chưa Public Score, Version 2 Cancelled. Thành viên C phụ trách các thao tác Git và nộp Kaggle.
 
 Đóng góp: A sở hữu thuật toán zone và xác nhận cấu hình; official authors sở hữu PID-water; C tích hợp, kiểm chứng, phân tích kết quả và đóng gói. Các khoản cần học/review và kiểm chứng còn thiếu lưu trong Debt Register; không nhận kết quả chung là thuật toán riêng của C.
+
+
+## Ngày 07/12/2026 — C07 instrumentation và các short screens HeatTrim
+
+Đã hoàn thành observer/trace tại driver và kiểm thử focused. Replay tổng hợp kiểm action/state parity, số lần gọi ML, reset, branch switch và failure receipt. Bounds lấy từ Box.low/high. Package continuous bổ sung fallback về grid/idle incumbent khi solver lỗi, đồng thời để interruption và timeout truyền ra.
+
+Các lượt dưới đây đều reset mới, warmup 0, mỗi cửa sổ 288 bước, một worker/thread. C07 diagnostic ban đầu thuộc HeatTrim local V1. Các đối chứng grid, weighting và continuous dùng riêng Water Reset V2 script 378972220, notebook SHA256 ebf28ea958339be8d19932d07e35760a7e52fb94b048c8664ffd714dddad475e. Public 0.02403 là REPORTED từ Leader kiểm Kaggle. Source và số học local được đối chiếu trực tiếp.
+
+| Vòng | Fairbanks loss hoặc delta so V2 | Phoenix delta | Tổng wall |
+| --- | ---: | ---: | ---: |
+| C07 diagnostic V1 | 0.068194629 | Loss 0.005948938 | 52.45 s |
+| Grid thêm 300/600 Pa | -0.089656% | 0% | 99.29 s |
+| Uniform weighting | +0.104527% | 0% | 139.06 s cho baseline/U/P |
+| Room persistence bounded | +0.058981% | 0% | Cùng batch U/P |
+| Continuous pressure | -0.001969% | 0% | 113.80 s |
+
+P giảm comfort contribution 0.2602% nhưng tăng cost 0.3076% và carbon 0.0716% ở Fairbanks. Continuous giảm cost 0.4137%, tăng comfort contribution 0.2859% và carbon 0.0608%. Các contribution đã chuẩn hóa và nhân trọng số. Các kết quả thể hiện tradeoff trên hai cửa sổ đã dùng để nghiên cứu. C1 vẫn frozen, full validation và holdout chưa chạy trong các vòng này.
+
+SCREEN_REJECT theo ngưỡng giảm loss 2% được giữ nguyên trong receipts lịch sử. Sau các lượt này, người dùng bỏ 2% làm gate cứng. Quyết định hiện tại là chưa ưu tiên promote từ các short screens, giữ evidence để phân tích tiếp. Policy fallback là 0 trong các lượt đã ghi. Số solver failure của continuous là UNKNOWN do package freeze chưa có counter riêng.
+
+Evidence nhỏ có thể chia sẻ nằm tại [c07_evidence/summary.json](c07_evidence/summary.json). Package, raw trace, metadata, log và receipts đầy đủ được lưu trong archive local ignored theo experiment ID, kèm SHA256 và bản sao chỉ đọc. Các thao tác Git và Kaggle thuộc thành viên C. Việc ghi checkpoint này giữ nguyên Git index.
+
+Nghiên cứu B đã có lower_energy_penalty/combined trong team_tools/pilot_hvac_cold_sweep.py, dùng ReadbackDispatchPolicy với water_price 0.025, fan_price 0.12 và các cấu hình horizon riêng. Ablation tiếp theo của C sẽ tách heating penalty ở nhánh extreme trên exact Water Reset V2. Kết quả sweep cũ giữ phạm vi lịch sử.
+
+Scalar reward và các normalized components lưu bằng protobuf float. Summary giữ nguyên số gốc và ghi residual tái dựng contribution, kiểm trong tolerance 1e-9.
+
+Nguồn phương pháp được chuyển từ audit tài liệu HVAC ngày 07/12. G36 field study hỗ trợ khảo sát demand-based reset. Economic MPC field demonstration hỗ trợ xem xét joint plant objective. Kết quả tiết kiệm của các nguồn là REPORTED từ audit nguồn, có khác biệt về khí hậu, thiết bị và cách đo. Chưa suy ra gain cho competition. [G36 field study](https://eta-publications.lbl.gov/sites/default/files/2026-08/3_0959_1434_000727_deshpande_final.pdf) · [Zanetti et al., Energy and Buildings 2025](https://doi.org/10.1016/j.enbuild.2025.116097) · [LBNL SupplyFan implementation](https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Controls_OBC_ASHRAE_G36_AHUs_MultiZone_VAV_SetPoints.html#Buildings.Controls.OBC.ASHRAE.G36.AHUs.MultiZone.VAV.SetPoints.SupplyFan) · [LBNL terminal requests](https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_Controls_OBC_ASHRAE_G36_TerminalUnits_Reheat_Subsequences.html#Buildings.Controls.OBC.ASHRAE.G36.TerminalUnits.Reheat.Subsequences.SystemRequests)
+
+Đóng góp được giữ đúng nguồn. PID-water, simulator và scorer kế thừa official starter kit Apache-2.0. Policy HeatTrim/Water Reset V2 thuộc nguồn nhóm. C phê duyệt và sở hữu quá trình tích hợp, kiểm chứng, lưu evidence. AI hỗ trợ instrumentation, package thí nghiệm, tests, phân tích số học và checkpoint. Các package thử nghiệm độc lập giữ source ML/update/prior/reset theo baseline đã ghim.
+
+
+## Ngày 07/12/2026 — C07: độ nhạy heating penalty trên Water Reset V2
+
+Thử nghiệm exploratory-only `sb-heat-penalty-screen-20261207-r1` dùng exact V2 script 378972220, giữ notebook và 14 baseline payload đã ghim ở mục trước. Candidate chỉ đổi `hvac_thermal_dispatch.plan_air_handler`; 13 payload khác, ML/update/prior/reset, demand, trim, horizon, water reset, normal planner và lưới 25 cặp giữ nguyên. Nghiên cứu B đã thử energy penalty trên path khác; đây là ablation tách heating penalty tại nhánh extreme của V2.
+
+Objective: `error_kW + .12*(fan_kW + cooling_kW) + lambda_heat*sum(estimated_coil_lift_kW)`, với lambda `.06/.12/.24`. Mặc định `.12` giữ nguyên thứ tự phép toán cũ để bảo toàn parity. Idle comparator không đổi; `estimated_plant_kw` vẫn là tổng ước lượng fan/cooling/heating. Heating lift là dự đoán của planner, không phải gas consumption hay cost/carbon đo chính xác.
+
+Reviewer PASS bản freeze trước simulator. 15 focused tests trước bản sửa driver đạt trong 24.84 s: default action/state parity và số lời gọi ML trên chuỗi tổng hợp qua reset/mode switch. Sau sửa driver-only, 10 tests chọn lọc đạt trong 2.08 s; Reviewer chạy độc lập 10 tests đạt trong 3.93 s, tái hiện lỗi cũ bằng bỏ handler trong bộ nhớ. Không cộng hai lần chạy thành số tests độc lập. Lỗi tổng hợp NaN/Inf có failure receipt và truyền tiếp exception; interruption/timeout không bị nuốt.
+
+Chạy 6 jobs tuần tự, fresh process, reset tại thời điểm chọn, warmup 0, mỗi job 288 bước, một worker/thread. Fairbanks bắt đầu 2023-01-11 17:00; Phoenix bắt đầu 2023-11-20 05:00. Tổng batch 153.6714 s trong shared deadline 600 s. Tất cả SUCCEEDED; technical VALID. Đã đối chiếu config/input/source pins, timestamps/occupancy và phép cộng CSV; residual contribution nằm trong 1e-9.
+
+| Lambda | Fairbanks loss | Delta loss | Delta comfort | Delta cost | Delta carbon | Phoenix loss |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| .12 baseline | 0.068194629 | 0% | 0% | 0% | 0% | 0.005943986 |
+| .06 low | 0.068656763 | +0.677670% | +0.056801% | +1.041477% | +0.749722% | 0.005943986 |
+| .24 high | 0.068000483 | -0.284693% | +3.836296% | -1.699838% | -1.158715% | 0.005943986 |
+
+Các contribution đã chuẩn hóa và nhân trọng số; dấu dương là loss thành phần tăng. Phoenix không thay đổi ở cả hai arms và không đi vào extreme trong cửa sổ này. Low làm tổng loss Fairbanks tăng. High giảm tổng loss Fairbanks nhưng làm comfort xấu đi. Theo tiêu chí đã khai trước, high thuộc diện cân nhắc validation rộng hơn vì không tăng loss ở hai cửa sổ và giảm ít nhất một với tolerance 1e-9. Không áp gate 2%; chưa promote, chưa full validation và không tune thêm lambda sau kết quả.
+
+Source thermal baseline SHA256 `66820e011e07f3c81917742cda5abf358c959e849fb31f728d08277bcecc0c7a`; candidate `8b1dc92ec03cfa570359019976192111310b815374bd9440cedf70d3d68ca7a2`. Manifest SHA256 `2d5d34949bb2743b71f0f2ea230361ceb2f357dc757ce519bd669053797b43f7`. Package checksum SHA256 `46e63c3ec43f4fd45e07fe5336010e13c2bf43c135a6b1a68ccd8f449acd3cf2`. Exact job metrics và receipt hashes bổ sung vào [summary hiện có](c07_evidence/summary.json); giữ nguyên entries và receipts lịch sử. Raw package/results được lưu archive ignored mới, tách archive C07 đã đóng băng.
+
+Đóng góp: policy/ML từ nguồn nhóm và official baseline giữ attribution; C quyết định phạm vi nghiên cứu và ngân sách, AI hỗ trợ triển khai ablation, instrumentation, tests, phân tích và lưu evidence; Reviewer kiểm độc lập. Không Git write, Kaggle hoặc holdout. Dừng sau bàn giao để Leader xem tradeoff và chốt bước tiếp.

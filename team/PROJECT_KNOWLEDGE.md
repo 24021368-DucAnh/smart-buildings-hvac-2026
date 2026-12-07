@@ -660,3 +660,17 @@ Dừng sau 63 giây trong ngân sách 600 giây. Dùng HeatTrim đóng băng đ�
 giao bản thử Kaggle theo yêu cầu nhóm. Đã đối chiếu action local, điểm Public
 0,015 chưa được xác nhận. Stage1 V2 giữ mốc đã có 0,04832 theo ảnh của nhóm.
 B05/B06 OFF và holdout vẫn đóng.
+
+
+## C07 — Checkpoint evidence ngày 07/12/2026
+
+[Evidence portable](c07_evidence/summary.json) tách diagnostic HeatTrim V1 khỏi các đối chứng Water Reset V2 script 378972220. Tất cả là cửa sổ reset 288 bước. Fairbanks loss so V2 lần lượt grid -0.089656%, Uniform +0.104527%, Persistence +0.058981%, continuous -0.001969%. Phoenix không đổi trong các đối chứng V2. P cải thiện comfort contribution nhưng tổng loss tăng do phần plant. Continuous phát 173 validated AHU pressure commands ngoài grid cũ ở Fairbanks, chưa có bằng chứng gain đủ để ưu tiên promote.
+
+Receipts giữ SCREEN_REJECT theo gate 2% đã khai trước lượt chạy. Người dùng đã bỏ 2% làm gate cứng sau đó. Các kết quả hiện dùng để đọc tradeoff và quyết định validation rộng hơn, chưa là full validation hoặc quyền nộp. Counter solver failure continuous còn UNKNOWN. Raw evidence/package được sao lưu chỉ đọc tại archive local ignored, có hash. Git index của checkpoint giữ nguyên.
+
+Hướng đọc nguồn tiếp là cost/carbon của phần điện và nhiệt sưởi, rồi joint HWS target–AHU/valve. HWS temperature reset theo peak valve đã tồn tại. Nguồn sơ cấp và giới hạn chuyển giao được ghi trong [log C](log_c.md). AI hỗ trợ các công cụ và thí nghiệm theo scope C duyệt, giữ attribution của official baseline và nguồn nhóm.
+
+
+### C07 — Heat-penalty sensitivity, 07/12/2026
+
+Exact Water Reset V2/lưới 25, chỉ tách estimated heating-lift penalty ở extreme: lambda .06/.12/.24. Six short reset jobs technical VALID trong 153.67 s. Fairbanks low loss +0.677670%; high loss -0.284693%, comfort contribution +3.836296%, cost -1.699838%, carbon -1.158715%; Phoenix không đổi. High đủ tiêu chí cân nhắc validation rộng hơn (paired-loss tolerance 1e-9), chưa promote. Không dùng gate 2%, không full/holdout/Kaggle hoặc tuning thêm. Package/source/receipt hashes và công thức nằm trong [log C](log_c.md) và [evidence hiện có](c07_evidence/summary.json). Archive heat-penalty mới độc lập; lịch sử C07 giữ nguyên. AI hỗ trợ ablation và kiểm chứng theo scope C duyệt, Reviewer PASS trước batch.

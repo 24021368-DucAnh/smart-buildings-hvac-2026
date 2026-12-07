@@ -1,6 +1,6 @@
 # Dự án nhóm — Smart Buildings HVAC 2026
 
-Tiến độ mới nhất của C nằm trong [báo cáo cá nhân](report_c.md); các việc cần kiểm tra sau sprint nằm trong [Debt Register](DEBT_REGISTER.md). Những mục có ngày bên dưới giữ kết quả tại thời điểm ghi nhận.
+Tiến độ mới nhất của C nằm trong [nhật ký cá nhân](log_c.md); các việc cần kiểm tra sau sprint nằm trong [Debt Register](DEBT_REGISTER.md). Những mục có ngày bên dưới giữ kết quả tại thời điểm ghi nhận.
 
 ## Base chung — cập nhật 30/11/2026
 

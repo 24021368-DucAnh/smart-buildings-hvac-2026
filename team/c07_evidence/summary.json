@@ -1,0 +1,729 @@
+{
+  "schema_version": 1,
+  "checkpoint_id": "c07-research-20261207",
+  "harness_checkout": {
+    "head": "2add50fdb4fa7615117615105a9f3640bd8911f9",
+    "merge_head": "027567b3aa1521ba14abe22d2c503cf6ba7191b5",
+    "scope": "Harness checkout only. Policy identity is pinned notebook payload plus each declared experimental delta."
+  },
+  "baseline_v2": {
+    "script_version_id": 378972220,
+    "notebook_sha256": "ebf28ea958339be8d19932d07e35760a7e52fb94b048c8664ffd714dddad475e",
+    "public_score": 0.02403,
+    "public_score_evidence": "REPORTED by Leader from Kaggle review"
+  },
+  "metric_definition": "abs(total_reward / 288). Components are weighted normalized loss contributions per step.",
+  "common_window_conditions": {
+    "steps": 288,
+    "warmup": 0,
+    "reset_at_selected_timestamp": true,
+    "workers": 1,
+    "threads": 1,
+    "suite": "short development windows"
+  },
+  "historical_gate": {
+    "fairbanks_loss_reduction_min_pct": 2.0,
+    "phoenix_loss_regression_max_pct": 1.0,
+    "comfort_contribution_regression_max_pct": 1.0,
+    "status": "Historical predeclared screen rule, retained with original SCREEN_REJECT receipts."
+  },
+  "current_decision": "User removed the 2% threshold as a hard gate after these runs. Current interpretation: short-screen tradeoffs recorded, no priority promotion from these results, broader validation not performed. Heat-penalty .24 is now eligible for considering broader validation under paired-loss tolerance 1e-9, with Fairbanks comfort regression explicitly retained. This is exploratory only; no policy has been promoted.",
+  "diagnostic_v1": {
+    "experiment_id": "sb-c07-diagnostic-20261207-e1af84",
+    "policy": "HeatTrim local B027567b, before Water Reset V2 normal-branch change",
+    "notebook_export_sha256": "8019ecf7b586ac1552d32b85a4603c295da75b7095c7cf5bcd79ad6950e471ac",
+    "batch_wall_s": 52.448566749983,
+    "jobs": [
+      {
+        "job_id": "fairbanks",
+        "scenario": "building_train_1/fairbanks_1",
+        "start": "2023-01-11 17:00",
+        "steps": 288,
+        "warmup": 0,
+        "loss": 0.06819462890052819,
+        "components": {
+          "comfort": 0.01360983536093651,
+          "cost": 0.015482051498697226,
+          "carbon": 0.03910274204344104
+        },
+        "reward_component_rounding_residual": -2.5465879405217606e-12,
+        "wall_s": 15.557014582998818,
+        "cpu_s": 15.282321999999999,
+        "receipt_sha256": {
+          "inputs": "b3c08debe1cc6b6cc33a2809fd0bc9f2730a0fb47a6a384a5be12eee61d50991",
+          "results": "7fdda0714f35a1c4ac7426561885e15bc1d46911d9415ee762dcf059a9cf2281",
+          "summary": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592"
+        }
+      },
+      {
+        "job_id": "phoenix",
+        "scenario": "building_train_4/phoenix_8",
+        "start": "2023-11-20 05:00",
+        "steps": 288,
+        "warmup": 0,
+        "loss": 0.005948937726177266,
+        "components": {
+          "comfort": 0.004269887369150637,
+          "cost": 0.001354777787916343,
+          "carbon": 0.0003242726241220832
+        },
+        "reward_component_rounding_residual": -5.5011797200910095e-11,
+        "wall_s": 21.664254708972294,
+        "cpu_s": 21.420302,
+        "receipt_sha256": {
+          "inputs": "fa0e501b426f0c0389b2ec3645c93761f64e5c2e1134736e5bc85425cf1041da",
+          "results": "ab288cf76a576ad431a27b6bb75e6ae12b413f7adbd11dca1fdf0c867b4f715b",
+          "summary": "91dc7f0355e22a66c0813efaf5f65650890942116b4f82ee13cb4dad03cb8399"
+        }
+      }
+    ],
+    "receipt_sha256": {
+      "batch.json": "0d60ae9068df72d0a2d7c4b0dda96c88c078f14721ecad9706f8443d1f5d28ff",
+      "analysis_receipt.json": "f25eb1265a29a6ed7bd4a880c07f9da467feae8a714e027a76309b41ee63eb76",
+      "SHA256SUMS": "fe1ed9117c8283e8a2cba986b20eacab2cd25b2829f0d62099fedd02981f3494"
+    },
+    "harness_package_manifest_sha256": "c2d9eb57ab9bc328c2ad31bc1abf799a29dbdd1abe98d914ba1356ebc9ff6ce4"
+  },
+  "paired_v2_screens": [
+    {
+      "experiment_id": "sb-pressure-grid-screen-20261207-r1",
+      "baseline_script_version_id": 378972220,
+      "historical_status": "SCREEN_REJECT",
+      "current_interpretation": "Short-screen evidence retained; not prioritized for promotion. The historical 2% rule is no longer a hard gate.",
+      "batch_wall_s": 99.28567483299412,
+      "jobs": [
+        {
+          "job_id": "fairbanks_baseline",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06819462890052819,
+          "components": {
+            "comfort": 0.01360983536093651,
+            "cost": 0.015482051498697226,
+            "carbon": 0.03910274204344104
+          },
+          "reward_component_rounding_residual": -2.5465879405217606e-12,
+          "wall_s": 15.742937625007471,
+          "cpu_s": 15.321679999999999,
+          "receipt_sha256": {
+            "inputs": "ade4b09595a603f2892bc767df0a80d5b1cd4872cc63cb6e312b53894aa34a0c",
+            "results": "9698b52dc7f5fcafb6ed396a7d6c75c30fd7f01ea2873ca757971153df405bd7",
+            "summary": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592"
+          }
+        },
+        {
+          "job_id": "fairbanks_candidate",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06813348833616652,
+          "components": {
+            "comfort": 0.013648804401357968,
+            "cost": 0.015433592828715823,
+            "carbon": 0.039051090990819326
+          },
+          "reward_component_rounding_residual": 1.1527340193495661e-10,
+          "wall_s": 14.926572208991274,
+          "cpu_s": 14.865777,
+          "receipt_sha256": {
+            "inputs": "17ea095da9de657c3532b63d0960ac1af3920bf1a60f7df64ab9696adcc4bd33",
+            "results": "a23485a08674f2be52c0d0e07aecb5c8058d66c40bc74dd496580920b7941abd",
+            "summary": "76cfd8b50df148aec5f83b8988838330e36b0402704b964e790534c2674ca65b"
+          }
+        },
+        {
+          "job_id": "phoenix_baseline",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 24.258273249986814,
+          "cpu_s": 22.290966,
+          "receipt_sha256": {
+            "inputs": "7f7e18b826ef52199cefde73e89363a1ec11026e337e477f397e5126222e7ccf",
+            "results": "52062885dff954a15c67e6ae7ca257c0f84f6da3bd1f8bd3b7be68a75bf81941",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_candidate",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 22.153934000001755,
+          "cpu_s": 21.619065,
+          "receipt_sha256": {
+            "inputs": "5cda9fa2e386efa5cb42f9d01fc26e96f8f03c4b615539cabc0650b0eab506b0",
+            "results": "8f81fc053fbf5fb79c55302ac826ac14d73938c8d232c3784d83a76516a59d0d",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        }
+      ],
+      "package_manifest_sha256": "110d85d0545c5c3aa38d5da44f1cd712a1247d7f9da81dbaff85e3887929973a",
+      "package_checksum_sha256": "fd238f420f62bc91d315f82f65d1f60ca4a85f235f145c167297691177f9ba42",
+      "receipt_sha256": {
+        "batch.json": "e22f62420b320c62b00f4e91120afc90e611cb076cc2cd3014d0a5fbd6e9e60d",
+        "screening.json": "5aadc9cd6c93261a3a4b29f62c5dd89ca7deb14f326ac662b74d9b0aed3a142e",
+        "analysis_receipt.json": "a44212621902a722515a44c29679366c6c1b49029a7e31e2cd857fb3059e0e63",
+        "SHA256SUMS": "414ed548f630acbd7a0623cceb7d7cae924e9628e5f472a16cd0b1ac00ea2b45"
+      }
+    },
+    {
+      "experiment_id": "sb-comfort-weight-screen-20261207-r1",
+      "baseline_script_version_id": 378972220,
+      "historical_status": {
+        "uniform": "SCREEN_REJECT",
+        "persistence": "SCREEN_REJECT"
+      },
+      "current_interpretation": "Short-screen evidence retained; not prioritized for promotion. The historical 2% rule is no longer a hard gate.",
+      "batch_wall_s": 139.0614620410197,
+      "jobs": [
+        {
+          "job_id": "fairbanks_baseline",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06819462890052819,
+          "components": {
+            "comfort": 0.01360983536093651,
+            "cost": 0.015482051498697226,
+            "carbon": 0.03910274204344104
+          },
+          "reward_component_rounding_residual": -2.5465879405217606e-12,
+          "wall_s": 16.103445624990854,
+          "cpu_s": 15.606534000000002,
+          "receipt_sha256": {
+            "inputs": "1cf25dee0d24da04e8c76aa7c3595c11d0d98c9628a9a2138681eab50dcd9e44",
+            "results": "5987f8902d204ffd27f4f7005fbbbe3e79a7272a4775876ab1263608cdff0e7f",
+            "summary": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592"
+          }
+        },
+        {
+          "job_id": "fairbanks_persistence",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06823485073699784,
+          "components": {
+            "comfort": 0.013574422936653717,
+            "cost": 0.015529672051444423,
+            "carbon": 0.03913075563147383
+          },
+          "reward_component_rounding_residual": 1.1742587457952425e-10,
+          "wall_s": 15.55648004199611,
+          "cpu_s": 15.257524,
+          "receipt_sha256": {
+            "inputs": "82cdda70fdfcc1b522e5d262bd0309bc436716bbaf41da8e0d44865179c1d58a",
+            "results": "66c6ad2cf9db0bc7b0445266667d0da1b42ec86d6225f141b03e79721554459b",
+            "summary": "0be893c60f0dcf11126b3560b5d4f2ad5ec87c6dd6f4c3b714ba685bc90ae896"
+          }
+        },
+        {
+          "job_id": "fairbanks_uniform",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.0682659104677441,
+          "components": {
+            "comfort": 0.013679854410293046,
+            "cost": 0.015487739336600094,
+            "carbon": 0.03909831649687274
+          },
+          "reward_component_rounding_residual": 2.239782248558697e-10,
+          "wall_s": 15.105666000017663,
+          "cpu_s": 15.037491000000001,
+          "receipt_sha256": {
+            "inputs": "828c3ed47df1e71682d31ace88b1e29e6bbf92d3dea91484813e3fc556ab75ff",
+            "results": "23353a82999c7c3407df0eb15039745f70aa131054d22b8c2b1380fdaa49de3b",
+            "summary": "dbda19bb44d6fa6538b032d2112fc2293b83a43aa1517472bb72aee4a4572a17"
+          }
+        },
+        {
+          "job_id": "phoenix_baseline",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 22.42834362501162,
+          "cpu_s": 21.507355,
+          "receipt_sha256": {
+            "inputs": "075575117c73115da4192c66696c3ae54993aced44b75e62c55f284ad3d8b2f0",
+            "results": "880aba275a2038bf5938d18a1b9f577e04d32b67c4cbf7d1ffa7e264d88eef59",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_persistence",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 23.165230084006907,
+          "cpu_s": 21.710676,
+          "receipt_sha256": {
+            "inputs": "ab1e33019f43825260afb23ee1df5c0cb2dacd99fda865b3bbc45df57e6a16a1",
+            "results": "e6713dd13ed5000500b5103a3b94bd261d0ca9f372309a4683459cb7544b5959",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_uniform",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 20.973811415984528,
+          "cpu_s": 20.883681,
+          "receipt_sha256": {
+            "inputs": "c69ed20711fd650a43f3b1473262462b050b8ae9e9e4cf416d5014e9a51ef218",
+            "results": "54cc9f291986a9d4ca7ee67daee86d2adafcee0030942b3de6209eba9d8352d7",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        }
+      ],
+      "package_manifest_sha256": "c4efd46f17c2d93d8869efd3503454fbb4e98ea69b9b24b4e415a307bb80dc71",
+      "package_checksum_sha256": "19eb45d86c9bc80734281f3249e2e71133776dfbaf675c902f0521ff8ddb2c60",
+      "receipt_sha256": {
+        "batch.json": "ee47fa16feb569e6350f8e84f057fad9e45b6882191d9ebb180f8e7a1b80aeae",
+        "screening.json": "702976de42db81ebd28d21d8e4d1d613f95ac0469de81ce1f6c5deac69a3e328",
+        "analysis_receipt.json": "96467b1df1583b8a047597033e3d1da0f1048fdbccdb403621e6313d4d10cb29",
+        "SHA256SUMS": "4e492bfaa3dfce376729d50e6a951f388f4bc61e4241cbdf7dd742e6e26f7021"
+      }
+    },
+    {
+      "experiment_id": "sb-continuous-pressure-screen-20261207-r1",
+      "baseline_script_version_id": 378972220,
+      "historical_status": "SCREEN_REJECT",
+      "current_interpretation": "Short-screen evidence retained; not prioritized for promotion. The historical 2% rule is no longer a hard gate.",
+      "batch_wall_s": 113.80154920901987,
+      "jobs": [
+        {
+          "job_id": "fairbanks_baseline",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06819462890052819,
+          "components": {
+            "comfort": 0.01360983536093651,
+            "cost": 0.015482051498697226,
+            "carbon": 0.03910274204344104
+          },
+          "reward_component_rounding_residual": -2.5465879405217606e-12,
+          "wall_s": 18.477434041007655,
+          "cpu_s": 16.276618,
+          "receipt_sha256": {
+            "inputs": "c230a1c126169dd68e84a9260675be65dd753dfe780f5f71eadbf87a1b21a2b1",
+            "results": "d42355e167715bbed35d3eeb6ad174f527d640e228887f1b164df5d9b6c520a3",
+            "summary": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592"
+          }
+        },
+        {
+          "job_id": "fairbanks_candidate",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.06819328629267653,
+          "components": {
+            "comfort": 0.013648751001649846,
+            "cost": 0.015418009627278986,
+            "carbon": 0.03912652589426418
+          },
+          "reward_component_rounding_residual": -2.3051648090355314e-10,
+          "wall_s": 19.793512791016838,
+          "cpu_s": 18.817251,
+          "receipt_sha256": {
+            "inputs": "e78cec48bf007ee040d61b9df8b70b13b7460f23021ceaee83ac17dc57fcb12b",
+            "results": "316b890c8ddb7921f8a47f327f4f6f84f3fe245973d579c6ee3154ed8c39e35d",
+            "summary": "31deb09b587091703478ea6ac1c81ce8490b7366b863f8c0a22a20061bec2a91"
+          }
+        },
+        {
+          "job_id": "phoenix_baseline",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 23.366098083992256,
+          "cpu_s": 22.551824,
+          "receipt_sha256": {
+            "inputs": "f9b6ecf00a4b6327f0936df3dd9a270ecacef5cf5833ed13695d5d8fd19db6ab",
+            "results": "76a3f613510ecfe6ff37fd48033a3e856dece442339bff9e65a780ba7108afb3",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_candidate",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 27.932154625013936,
+          "cpu_s": 26.417517,
+          "receipt_sha256": {
+            "inputs": "3a0fde6429c44b82cde0fc8482cfa36c466c5f1f749cc2a78f7b0162d3926cdd",
+            "results": "981f3692fd64e690faf8c5c3dedafb51c67f94f46e66ac3d928a4f8a01acadd1",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        }
+      ],
+      "package_manifest_sha256": "d8aa473e5dc348cc1987cfaff72216c4c83714eafb03e82292fa832f7fc69e53",
+      "package_checksum_sha256": "44d33c6b678e77b5f95371b341165294036c1de7147e9d8b3008666f5f538bd2",
+      "receipt_sha256": {
+        "batch.json": "499f5a8427d50f1fed0f9266f862b6cc8eecb0af7f15d87a578d95e4ef4c6733",
+        "screening.json": "fdcc7f2076794ce33b81f30fd27921da2b2b3ecc1340ddbd064b899bb85b3cde",
+        "analysis_receipt.json": "28f7200f3cf0e861ef9cd2f6b8c16f1d09da6f2d890c0eeb3777be3fabec5100",
+        "SHA256SUMS": "9c05e9a9bb406b5f0cd6ea6d9a070dd0555f11ee0f4616c74742fdb499685b35"
+      }
+    },
+    {
+      "experiment_id": "sb-heat-penalty-screen-20261207-r1",
+      "baseline_script_version_id": 378972220,
+      "technical_status": "VALID",
+      "exploratory_only": true,
+      "policy_promoted": false,
+      "current_interpretation": "High .24 meets the predeclared paired-loss criterion for considering broader validation, with worse comfort in Fairbanks. Low .06 increases Fairbanks loss. No promotion or additional tuning authorized by these results.",
+      "formula": "error_kW + .12*(fan_kW+cooling_kW) + lambda_heat*sum(estimated_coil_lift_kW); default .12 retains original arithmetic order.",
+      "lambda_heat": {
+        "baseline": 0.12,
+        "low": 0.06,
+        "high": 0.24
+      },
+      "grid_pairs": 25,
+      "source_delta": {
+        "module": "hvac_thermal_dispatch",
+        "baseline_sha256": "66820e011e07f3c81917742cda5abf358c959e849fb31f728d08277bcecc0c7a",
+        "candidate_sha256": "8b1dc92ec03cfa570359019976192111310b815374bd9440cedf70d3d68ca7a2",
+        "unchanged_payload_count": 13
+      },
+      "batch_wall_s": 153.67137475000345,
+      "jobs": [
+        {
+          "job_id": "fairbanks_baseline",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.12,
+          "loss": 0.06819462890052819,
+          "components": {
+            "comfort": 0.01360983536093651,
+            "cost": 0.015482051498697226,
+            "carbon": 0.03910274204344104
+          },
+          "reward_component_rounding_residual": -2.5465879405217606e-12,
+          "wall_s": 18.63349391700467,
+          "cpu_s": 16.502731,
+          "receipt_sha256": {
+            "inputs": "ee65c2ae9c94fd0ed3b245590a3925b7cde14003b752713d09837e4ae124ed78",
+            "results": "6b587b8f37fe3277f46dd8618fcaf5c98997f17ab2aeff63355571125f0a4a6a",
+            "summary": "ec9c143375e5bbeec3dd8c31849c1cc786afc0c74cf7912623c98ea41603a592"
+          }
+        },
+        {
+          "job_id": "fairbanks_low",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.06,
+          "loss": 0.06865676337681886,
+          "components": {
+            "comfort": 0.013617565903890258,
+            "cost": 0.01564329357643146,
+            "carbon": 0.03939590393795495
+          },
+          "reward_component_rounding_residual": -4.145780940767452e-11,
+          "wall_s": 19.188718749996042,
+          "cpu_s": 16.848623,
+          "receipt_sha256": {
+            "inputs": "2b3ce4753ce0b1d01d79e6d4494ea3ca3fcd7fa6033f823a1fa54524bd05d8d3",
+            "results": "599b8c0109b86fce6ff0922f14102158f65136068acb485bec0bd3f7e6315727",
+            "summary": "6b6927aa21a7d67f4df9496db078f7c4a220019cb112568f1d6f1094ed750955"
+          }
+        },
+        {
+          "job_id": "fairbanks_high",
+          "scenario": "building_train_1/fairbanks_1",
+          "start": "2023-01-11 17:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.24,
+          "loss": 0.06800048325723967,
+          "components": {
+            "comfort": 0.014131948959159975,
+            "cost": 0.015218881635600055,
+            "carbon": 0.038649652891793576
+          },
+          "reward_component_rounding_residual": -2.293139289566426e-10,
+          "wall_s": 16.40671424998436,
+          "cpu_s": 15.684883,
+          "receipt_sha256": {
+            "inputs": "b55de453ce8941ad309fa5fb20952e851012eefa0c9d9af16aed1501a0484d0d",
+            "results": "66e54e057c231a515e30cd3f18570c6989918a265f03212fae547b622cfd28a7",
+            "summary": "6709abd3378e5322596046ab1de06ded9a73b09b537b46461255914b288492c7"
+          }
+        },
+        {
+          "job_id": "phoenix_baseline",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.12,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 26.53618333299528,
+          "cpu_s": 23.733968,
+          "receipt_sha256": {
+            "inputs": "9c7d6e757b40f9d1014ea61fa967ce34d5ed5716e53513d473dc571e8e8bc658",
+            "results": "e4b47d76aaaff481ba2e49105dc2a549336f521445aec74c8a68cd3b8d078e97",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_low",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.06,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 21.84907545900205,
+          "cpu_s": 21.450067,
+          "receipt_sha256": {
+            "inputs": "c1427702c55982215e2dc754e6acbbbab8bea9b3151cf7eefaadc955bed06961",
+            "results": "95e38e9f65a2ee2f4db523a1e4a7666b5ed224793057f1af15b9193e16d7cb24",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        },
+        {
+          "job_id": "phoenix_high",
+          "scenario": "building_train_4/phoenix_8",
+          "start": "2023-11-20 05:00",
+          "steps": 288,
+          "warmup": 0,
+          "lambda_heat": 0.24,
+          "loss": 0.005943985900595787,
+          "components": {
+            "comfort": 0.004269891606668352,
+            "cost": 0.0013507462749354697,
+            "carbon": 0.0003233480262199212
+          },
+          "reward_component_rounding_residual": -7.227956080879672e-12,
+          "wall_s": 21.53396254198742,
+          "cpu_s": 21.290629,
+          "receipt_sha256": {
+            "inputs": "6d163cf7119fd24570082c65276a1441af0d17909ec678195bda25c07c8171c6",
+            "results": "d1c9cc15a50871181f6989c979e3a2ee3ec86d0979907ecdd50a6b5209c9310b",
+            "summary": "f2f0b6759a25aecc22b77d45c6f43b0439824dd8e6edd64bb3e24b9ab9b9cc02"
+          }
+        }
+      ],
+      "paired_deltas": {
+        "fairbanks": {
+          "low": {
+            "loss": {
+              "delta": 0.0004621344762906765,
+              "percent": 0.677669904128031
+            },
+            "comfort": {
+              "delta": 7.73054295374713e-06,
+              "percent": 0.05680114967396843
+            },
+            "cost": {
+              "delta": 0.00016124207773423466,
+              "percent": 1.0414774666509974
+            },
+            "carbon": {
+              "delta": 0.00029316189451391444,
+              "percent": 0.7497220890244183
+            }
+          },
+          "high": {
+            "loss": {
+              "delta": -0.00019414564328851247,
+              "percent": -0.2846934522830247
+            },
+            "comfort": {
+              "delta": 0.000522113598223465,
+              "percent": 3.836296210621737
+            },
+            "cost": {
+              "delta": -0.0002631698630971707,
+              "percent": -1.6998384427239221
+            },
+            "carbon": {
+              "delta": -0.0004530891516474622,
+              "percent": -1.1587145247872965
+            }
+          }
+        },
+        "phoenix": {
+          "low": {
+            "loss": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "comfort": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "cost": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "carbon": {
+              "delta": 0.0,
+              "percent": 0.0
+            }
+          },
+          "high": {
+            "loss": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "comfort": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "cost": {
+              "delta": 0.0,
+              "percent": 0.0
+            },
+            "carbon": {
+              "delta": 0.0,
+              "percent": 0.0
+            }
+          }
+        }
+      },
+      "candidate_outcomes": {
+        "low": {
+          "loss_delta": {
+            "fairbanks": 0.0004621344762906765,
+            "phoenix": 0.0
+          },
+          "interpretation": "LOSSES_HIGHER_WITHOUT_PAIRED_IMPROVEMENT"
+        },
+        "high": {
+          "loss_delta": {
+            "fairbanks": -0.00019414564328851247,
+            "phoenix": 0.0
+          },
+          "interpretation": "CONSIDER_BROADER_VALIDATION"
+        }
+      },
+      "numerical_loss_tolerance": 1e-09,
+      "package_manifest_sha256": "2d5d34949bb2743b71f0f2ea230361ceb2f357dc757ce519bd669053797b43f7",
+      "package_checksum_sha256": "46e63c3ec43f4fd45e07fe5336010e13c2bf43c135a6b1a68ccd8f449acd3cf2",
+      "receipt_sha256": {
+        "batch.json": "78f73d4335d20e08a00b0093a72239ceaa12d9304f16a3d7fcd9def5438f20b6",
+        "screening.json": "fb770623bf41aa4599f511784d62b7b4a6d4dad3baffe473fadb9d8513b9e636",
+        "analysis_receipt.json": "624bfd8b73ddb35ea435c483a5803203466e5a27ab7809572622e2ea8064651d",
+        "SHA256SUMS": "5d04efe6b498fdfdbc92b4f8ae1572cd9d0bcbff98bae56a16622bd035698102"
+      },
+      "validation": "Matching config/start/scenario/timestamps/occupancy, finite CSV totals, source/input pins and reward arithmetic checked. Six jobs succeeded.",
+      "limitations": [
+        "Two reset development windows; no full validation, holdout or Kaggle.",
+        "Heating lift and plant power are planner estimates, not measured fuel or exact cost/carbon.",
+        "Call-wise kW sums are descriptive, not a physical energy measurement.",
+        "Comparative outcomes use tolerance 1e-9 and no 2% hard gate; no automatic promotion."
+      ]
+    }
+  ],
+  "local_archive": {
+    "relative_root": "artifacts/c07-research-20261207",
+    "git_ignored": true,
+    "checksum_sha256": "f0ba088be781be33bb9a90620fca46d79227c9590e88b41b2e0d4bd6ad1f5d99"
+  },
+  "limitations": [
+    "288-step reset windows do not establish full validation, hidden transfer, or Kaggle improvement.",
+    "Continuous candidate solver-failure counts are UNKNOWN because the frozen package exposed no counter.",
+    "Weighted U/P same-mean property is for identical input/state, not diverged closed-loop trajectories."
+  ],
+  "contributions": {
+    "official": "PID-water baseline, simulator and scorer inherited under Apache-2.0.",
+    "team": "HeatTrim/Water Reset V2 policy and source lineage belong to the team.",
+    "member_c": "Task approval, research decisions, integration and evidence ownership.",
+    "ai": "Assisted instrumentation, isolated experiments, focused tests, arithmetic verification and evidence packaging.",
+    "prior_B_work": "B already explored lower energy penalties in team_tools/pilot_hvac_cold_sweep.py using ReadbackDispatchPolicy and different settings. The new C experiment isolates the heating penalty of the V2 extreme planner."
+  },
+  "arithmetic_verification": "Scalar reward and normalized components are stored as protobuf float fields. Original values are retained. Contribution reconstruction residual is stored per job and bounded by 1e-9.",
+  "additional_local_archives": [
+    {
+      "relative_root": "artifacts/c07-heat-penalty-20261207-r1",
+      "git_ignored": true,
+      "checksum_sha256": "d3b6fcaa13b20195e79fe2985713182c40f9ba393a769cad8ff7b3f6fe0f6bd9",
+      "experiment_id": "sb-heat-penalty-screen-20261207-r1"
+    }
+  ]
+}
