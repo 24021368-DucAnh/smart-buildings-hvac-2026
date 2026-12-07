@@ -1,0 +1,43 @@
+version: 1
+decision: selected_technical_reference
+human_g1_status: pending_ac_confirmation
+policy:
+  key: pid_water
+  class: smart_buildings.baselines.pid_plus.PIDWaterResetPolicy
+  source_commit: 6fb101e6932ba4c106c8d0d289ac8fe55a29abef
+  upstream_commit: 1fb75606d12e016463fbc63de704967c5b2bf9d5
+  license: Apache-2.0
+  constructor_kwargs: {}
+  source_git_blob_sha256:
+    smart_buildings/baselines/pid.py: c276046e85a147b8a1c3b02d5f609992eb2b2256b87fc27d3750ff802c14412e
+    smart_buildings/baselines/pid_plus.py: 74b551b3089ce8c149054805036bf28b41fa4e979eb42b87fb202c4f215e8881
+evaluation:
+  evaluator: smart_buildings.evaluate
+  adapter: stock
+  suite: dev_small
+  manifest: configs/benchmark_manifest.yaml
+  manifest_sha256: dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101
+  scenarios_dir: smart_buildings/training_scenarios
+  steps_per_case: 8640
+  timestep_seconds: 300
+  score: mean_across_cases_of_abs_total_reward_divided_by_step_count
+  workers: 1
+  numeric_threads: 1
+  python_hashseed: 0
+  python_version: 3.12.10
+  dependency_lock: uv.lock
+  dependency_lock_sha256: 890e43495d82b0b6cc3495f8b96f54473c1dc9a2e3940b9a458f7259f2733b07
+  manifest_git_blob_sha256: 4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3
+  dependency_lock_git_blob_sha256: 63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c
+modules:
+  member_a: false
+  b05: false
+  b06: false
+  member_c: false
+holdout: prepared_not_frozen
+submission_candidate:
+  policy: A Stage1
+  source_commit: e2c9ae5ae73917d55e37964726393e22ceb8e040
+  checkpoint_metadata: team/submission/checkpoints/20261126-a-stage1-e2c9ae5.json
+  public_score_evidence: user_screenshot
+  public_score: 0.04832

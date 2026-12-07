@@ -1,0 +1,14 @@
+[
+  {
+    "case": "building_train_1/fairbanks_1",
+    "observations": 8640,
+    "changed_steps": 6004,
+    "changed_heating_pressure_slots": 17021
+  },
+  {
+    "case": "building_train_4/phoenix_8",
+    "observations": 8640,
+    "changed_steps": 7,
+    "changed_heating_pressure_slots": 21
+  }
+]

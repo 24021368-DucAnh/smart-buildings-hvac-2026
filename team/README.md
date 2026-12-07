@@ -51,6 +51,43 @@ Base DEV-SMALL có contribution Comfort/Energy/Carbon 45,33%/23,75%/30,92%; Fair
 
 45 test C1 đạt; targeted 126; regression 324 +34 subtests,14 warnings. Không chạy simulator mới, không chứng minh gain hoặc đổi Base. B off cho phép Base+C; B enabled chưa handoff thì C trả upstream. Diagnostics tùy chọn, counters và snapshot nhỏ giúp kiểm activation, không coi no-op parity là đánh giá H1. Người dùng kiểm tra phần mã thay đổi trước smoke/full; chưa C06/tuning/Git/Kaggle writes.
 
+## B07 và B08 — hồ sơ Member B
+
+[Hồ sơ review và tái lập](B08_HANDOFF.md) gồm kết quả theo ca, notebook ComposerV3
+đã benchmark, ablation Room 104 và các việc chờ A/C xác nhận. Stage1 V2 là bản
+chính. ComposerV3 giữ làm ứng viên, B05/B06 OFF, holdout đóng.
+
+## A Stage1 — đủ benchmark DEV-SMALL
+
+[Kết quả và quyết định](STAGE1_RESULTS_20261126.md),
+[bằng chứng số](STAGE1_RESULTS_20261126.json): đủ 5/5 ca ×8640. Mean Stage1
+`0.04495711`, A cũ `0.05414362`, PID-water `0.08769696`. Stage1 thắng A cũ 3/5;
+Atlanta regression rõ, Singapore tăng nhẹ. Bỏ Fairbanks để chẩn đoán thì Stage1
+kém A cũ 2.39% trên bốn ca còn lại. Giữ candidate, chưa tự chốt G1/Kaggle.
+Hai receipt/notebook checkpoint trước giữ nguyên; báo cáo mới bổ sung riêng.
+
+## Tiếp nhận nghiên cứu B05 và trạng thái Kaggle — 26/11/2026
+
+[Audit bàn giao](HANDOFF_AUDIT_20261126.json) đã tái hiện thí nghiệm weather,
+truy vết phase và readiness từ clone nghiên cứu khác. Chỉ tiếp nhận công cụ
+offline; [B05_PLAN](B05_PLAN.md) theo thứ tự kiểm tổ hợp lệnh → lịch 30 phút →
+luật nhu cầu → forecast nếu có thêm lợi ích. B05/B06 OFF, holdout đóng, B01 còn
+physical plausibility. Không thay Ridge/corpus hay code numerical của A/C.
+
+Ảnh người dùng cung cấp sau đó hiển thị cả hai lượt Succeeded, Safe PID-water
+V2 có Public Score 0,07414 và Stage1 V2 có 0,04832. Điểm 0,41179 thuộc
+TransferPolicy trước đó. Đã đối chiếu nguồn nhúng trong hai notebook local,
+còn URL/ID và đối chiếu đúng artifact trên tài khoản chờ C. [Bằng chứng trạng
+thái mới](submission/STATUS_SUCCEEDED_20261126.json) · [Ảnh trạng thái
+Notebook Running trước đó](submission/STATUS_20261126.json).
+
+## Chọn checkpoint để nộp thử
+
+[Checkpoint nguồn và bằng chứng](submission/CHECKPOINTS.md) phân biệt main với
+nhánh A mới chưa merge. Bản A_STAGE1 pin `e2c9ae5`; xem JSON cạnh notebook để
+biết scope kiểm chứng và recommendation. Gói Safe/candidate ban đầu không tự
+cập nhật theo Git. B04/B05 không được tự bật và không có C policy được suy đoán.
+
 ## B04: chẩn đoán model đã khóa
 
 [Kết quả và giải thích residual/action/sensor phase](B04_DIAGNOSTICS.md),
@@ -243,6 +280,37 @@ Batch holdout dùng start seed 800, count 5, accepted 0801/0802/0803/0804 và we
 - Bảng `baseline_returns.json` được tạo ở upstream ban đầu `3bb6c32`, không đổi sau cập nhật simulator. Run chẩn đoán cùng policy/scenario/8640 bước tại bản ban đầu khớp reference tuyệt đối; không dùng reference cũ làm mốc paired cho source hiện tại. Cần cùng SHA simulator và cùng suite khi so sánh cải tiến.
 
 ## B03 — thu thập transition và kiểm tra dataset
+
+### Pilot tự thu phản ứng HVAC với Stage1
+
+Chạy từ root bằng `.\.venv\Scripts\python.exe -m team_tools.collect_responses --workers 4`.
+Hàng đợi chạy Fairbanks, Denver và Phoenix với Stage1 V2 và ba cấu hình Worst
+Zone có ngưỡng 1,2, 1,5 và 1,8 K. Mỗi lượt bắt đầu từ đầu ca và thu 1.152 bước.
+Mỗi tiến trình mô phỏng dùng một luồng tính toán. B05/B06 OFF và holdout đóng.
+
+Mở `data/generated/trajectories/stage1-response-pilot-01/reaction_table.csv`
+để so loss đoạn thử, regret, chi phí, carbon và số lần can thiệp. Cột `episode`
+trỏ tới thư mục chứa `arrays.npz` của B03, `metadata.json`, `responses.csv`
+theo bước và `zones.csv` theo phòng. Nhiệt độ sau 5/30 phút trong `zones.csv`
+lấy tại các bước có can thiệp ở bất kỳ AHU nào của tòa, nên dùng để mô tả phản
+ứng. Cần so các cửa sổ ghép cặp để quy hiệu ứng cho một AHU hoặc một lệnh.
+Cột độ lệch nhiệt nhân thời gian dùng lịch tiện nghi/eco, gồm cả ngoài giờ.
+
+Nếu bị ngắt, chạy lại cùng lệnh. Runner xác minh hash rồi bỏ qua episode đã
+xong. Episode dở giữ nguyên log và chạy lại với mã lượt mới. Dữ liệu pilot
+1152 bước dùng kiểm độ phủ và phản ứng, với benchmark chính thức vẫn dùng
+8640 bước. Hàng đợi này chạy 12 việc đã định. Điều phối theo độ phủ và huấn
+luyện mô hình là các bước mở rộng sau pilot.
+
+Policy nền từ commit A `e2c9ae5` và starter kit Apache-2.0. Member B dùng
+Codex hỗ trợ mở rộng collector, điều phối và ghi kết quả. CPU và thời gian chờ
+từng episode nằm trong `episode.json`. Giờ công người cần nhật ký riêng.
+
+Pilot 28/11/2026 đã xác minh 12/12 episode, 13.824 transition và timestamp
+khớp giữa bốn cấu hình trong từng ca. Chạy lại lệnh xác minh và bỏ qua cả
+12 episode. CPU evaluator cộng gộp 1.284,297 giây. Ngưỡng 1,5 K có loss đoạn
+thử thấp nhất ở Fairbanks và Denver, còn 1,2 K thấp nhất ở Phoenix.
+Chưa dùng pilot để chọn policy nộp hoặc huấn luyện mô hình.
 
 Plan/split được khóa trước khi thu trong [`configs/dataset_manifest.yaml`](../configs/dataset_manifest.yaml):
 train = building_train_1/2/4, validation = building_train_5/7; generated-dev

@@ -1,0 +1,457 @@
+{
+  "status": "VERIFIED_FULL_SUITE_ASSEMBLY",
+  "suite": "dev_small",
+  "step_count": 8640,
+  "policy_ref": "e2c9ae5ae73917d55e37964726393e22ceb8e040",
+  "numerical_base": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+  "manifest_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+  "scenario_count": 5,
+  "rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "total_reward": -848.131926902337,
+      "loss": 0.09816341746554827,
+      "policy": "member_a",
+      "experiment_id": "ckpt-20261126-151408-e2c9-1-fairbanks_1-8640",
+      "summary_sha256": "10013b955acee12daf879a405b8aadcdb6418dd698fb4240a2489e554b86096d",
+      "receipt_sha256": "e2a869c44603af1a641166d9ce21c8dc4084768cc619cd2d9e46dbc9dd42cdc1",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -603.9396326271817,
+        "total_normalized_energy_cost": 846.1108992686495,
+        "total_normalized_carbon_emission": 1582.7298376696417,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      },
+      "producer_head": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+      "runtime_wall_s": 479.568,
+      "cpu_core_hours": 0.1276605902777778,
+      "reused": true
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "total_reward": -344.9689473337619,
+      "loss": 0.03992696149696318,
+      "policy": "member_a",
+      "experiment_id": "s1-20261126-185036-e2c9-2-denver_8-8640",
+      "summary_sha256": "673b8fa3de1fabf553ecb1bce40fa2ae44859ad361dffd4b5c11663172b70fd7",
+      "receipt_sha256": "8ea86927b7e0179ab65f398f927aa8039487995e99fe857a078b695182c6e019",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -515.4648320293054,
+        "total_normalized_energy_cost": 83.70361241546857,
+        "total_normalized_carbon_emission": 94.74662838083123,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      },
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "runtime_wall_s": 829.585,
+      "cpu_core_hours": 0.21907552083333334,
+      "reused": false
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "total_reward": -246.25184786829595,
+      "loss": 0.028501371281052772,
+      "policy": "member_a",
+      "experiment_id": "ckpt-20261126-151408-e2c9-4-phoenix_8-8640",
+      "summary_sha256": "fa2edd83bcf8773ab155a8ab397b9f3687b7ba206fac87f640c998649193ec55",
+      "receipt_sha256": "6dbf27cbcb85e18aaa9872b248b3f21628aa9cfe06194f17735f69f3f130d365",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -388.68761116169844,
+        "total_normalized_energy_cost": 50.21015795027051,
+        "total_normalized_carbon_emission": 14.986246491887869,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      },
+      "producer_head": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+      "runtime_wall_s": 499.359,
+      "cpu_core_hours": 0.1342795138888889,
+      "reused": true
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "total_reward": -269.7981719822692,
+      "loss": 0.031226640275725602,
+      "policy": "member_a",
+      "experiment_id": "s1-20261126-185036-e2c9-5-atlanta_6-8640",
+      "summary_sha256": "5b9d173c1d751e6b47e5748060ce61bf2ae19932c4177152a8bc5863b8d13875",
+      "receipt_sha256": "23af76a20cba4b9c35413a356e8b1fad3ccab0ec3c12ce52548d883bf57c8255",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -297.26717714370636,
+        "total_normalized_energy_cost": 347.9331196927278,
+        "total_normalized_carbon_emission": 109.25621113433772,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      },
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "runtime_wall_s": 692.698,
+      "cpu_core_hours": 0.18430989583333332,
+      "reused": false
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "total_reward": -232.99607507062774,
+      "loss": 0.02696713831835969,
+      "policy": "member_a",
+      "experiment_id": "s1-20261126-185036-e2c9-7-singapore_6-8640",
+      "summary_sha256": "3693dfd41f1e38b54e635930625a717953a45f3cc022901ee8be46598dd00ef7",
+      "receipt_sha256": "0c807de643aff1d08ca4c5d89ee67958470a4951b15bb9ba3e0eecffefe7d476",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -231.8680948921001,
+        "total_normalized_energy_cost": 376.3301604688095,
+        "total_normalized_carbon_emission": 93.04592945125842,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      },
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "runtime_wall_s": 373.419,
+      "cpu_core_hours": 0.09789930555555555,
+      "reused": false
+    }
+  ],
+  "comparisons": {
+    "member_a": {
+      "mean_loss": 0.044957105767529905,
+      "baseline_mean_loss": 0.054143620980195616,
+      "mean_delta": -0.00918651521266571,
+      "relative_mean_reduction": 0.16966939126634895,
+      "worst_case_loss": 0.09816341746554827,
+      "baseline_worst_case_loss": 0.14705493192548735,
+      "wins": 3,
+      "ties": 0,
+      "regressions": [
+        "building_train_5/atlanta_6",
+        "building_train_7/singapore_6"
+      ],
+      "paired_delta": {
+        "building_train_1/fairbanks_1": -0.048891514459939084,
+        "building_train_2/denver_8": -0.003917965069022283,
+        "building_train_4/phoenix_8": -0.0025856297534787923,
+        "building_train_5/atlanta_6": 0.00938309190060825,
+        "building_train_7/singapore_6": 7.944131850331701e-05
+      }
+    },
+    "pid_water": {
+      "mean_loss": 0.044957105767529905,
+      "baseline_mean_loss": 0.08769695525584398,
+      "mean_delta": -0.04273984948831407,
+      "relative_mean_reduction": 0.48735841927038803,
+      "worst_case_loss": 0.09816341746554827,
+      "baseline_worst_case_loss": 0.301783887840355,
+      "wins": 4,
+      "ties": 0,
+      "regressions": [
+        "building_train_5/atlanta_6"
+      ],
+      "paired_delta": {
+        "building_train_1/fairbanks_1": -0.2036204703748067,
+        "building_train_2/denver_8": -0.0013810969169788107,
+        "building_train_4/phoenix_8": -0.0017391514127429765,
+        "building_train_5/atlanta_6": 0.0008752461076296757,
+        "building_train_7/singapore_6": -0.00783377484467154
+      }
+    }
+  },
+  "baseline_rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "total_reward": -1270.5546118362108,
+      "loss": 0.14705493192548735,
+      "policy": "member_a",
+      "experiment_id": "base-20261125-214314-8640-building_train_1-member_a",
+      "summary_sha256": "d5dca7a5d64adf6bef718c17162063d3cee05b5da243707fa5f8de7d1ac635e2",
+      "receipt_sha256": "af630fad271963c59050740428820719548fef294783aace3b53b43e352b7c94",
+      "summary_binding": "observed_at_assembly_legacy",
+      "components": {
+        "total_normalized_productivity_regret": -1339.3801025375724,
+        "total_normalized_energy_cost": 859.9689866313711,
+        "total_normalized_carbon_emission": 1474.6637617725646,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "total_reward": -2607.412790940667,
+      "loss": 0.301783887840355,
+      "policy": "pid_water",
+      "experiment_id": "base-20261125-214314-8640-building_train_1-pid_water",
+      "summary_sha256": "d4d5b8e949773255b4fc4e9b23c00697b439e75083ca490b86232ed6a400fefe",
+      "receipt_sha256": "e1a6869d7c8feb7504e62638ac23cb11b1a832d77881617b18c6a6c6b96758df",
+      "summary_binding": "observed_at_assembly_legacy",
+      "components": {
+        "total_normalized_productivity_regret": -1345.0172560629435,
+        "total_normalized_energy_cost": 3550.28645002353,
+        "total_normalized_carbon_emission": 5451.725735815795,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "total_reward": -261.27811607439526,
+      "loss": 0.03024052269379575,
+      "policy": "pid_water",
+      "experiment_id": "base-20261125-214314-8640-building_train_4-pid_water",
+      "summary_sha256": "85118e0a79668d7a73e7cc64c722221ee699d18dc7da4185d0b59c89a3256ec4",
+      "receipt_sha256": "be314fd1139ba119ad4fdd774c7c3e29b664476bd045c72b18129177285b4760",
+      "summary_binding": "observed_at_assembly_legacy",
+      "components": {
+        "total_normalized_productivity_regret": -412.97458852338605,
+        "total_normalized_energy_cost": 51.150709709683724,
+        "total_normalized_carbon_emission": 16.316105090019846,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "total_reward": -268.5916889383527,
+      "loss": 0.031087001034531565,
+      "policy": "member_a",
+      "experiment_id": "base-resume-20261126-phoenix-member_a",
+      "summary_sha256": "2b78d2a73d9627bedf37348905139d660f3ad25f51d4cb4fcb8f89ac3836b9ea",
+      "receipt_sha256": "25575cd7e4e54ce7ae7a9e07c63a704028e45f5e2e17bdb906432925e09c8270",
+      "summary_binding": "observed_at_assembly_legacy",
+      "components": {
+        "total_normalized_productivity_regret": -426.21958433580585,
+        "total_normalized_energy_cost": 50.10712092714243,
+        "total_normalized_carbon_emission": 14.192571105712886,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "total_reward": -300.67988972858984,
+      "loss": 0.03480091316303123,
+      "policy": "pid_water",
+      "experiment_id": "devsmall-20261126-102911-building_train_7-singapore_6-pid_water",
+      "summary_sha256": "f822dc83f6506883b2ff41c972456ff539a0428e7ed282760f7bcf7d818d04b3",
+      "receipt_sha256": "f9d4c8db2b87246b7bde2adcdaa36c773dee82413d86af10cc83c6842845f572",
+      "summary_binding": "observed_at_assembly_legacy",
+      "components": {
+        "total_normalized_productivity_regret": -313.7447270761804,
+        "total_normalized_energy_cost": 434.07703281810154,
+        "total_normalized_carbon_emission": 128.08823491615476,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "total_reward": -232.30970207875907,
+      "loss": 0.026887696999856374,
+      "policy": "member_a",
+      "experiment_id": "devsmall-20261126-104838-building_train_7-singapore_6-member_a",
+      "summary_sha256": "290cc649da2bb8dfb8f1715f76ff0c5c1edcbdbf67ab0f163ee7a466ccc28df0",
+      "receipt_sha256": "525aa40508d74f870af0c65c83e84751483e1e481ed1f19c53e35b77cdb3e7c8",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -243.66209839699604,
+        "total_normalized_energy_cost": 348.60438851618983,
+        "total_normalized_carbon_emission": 81.9578263917283,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "total_reward": -262.2360456123488,
+      "loss": 0.030351394168095926,
+      "policy": "pid_water",
+      "experiment_id": "devsmall-20261126-104838-building_train_5-atlanta_6-pid_water",
+      "summary_sha256": "68c49e2d3684a54a5818805f3073920b9a00b9f4f9a5743c9a0bc9547c5d3e66",
+      "receipt_sha256": "1f0466f688351de11ba2ea1e74333a0ab30003f8f3fabf3344e8c50aa67f48b2",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -287.4792550980942,
+        "total_normalized_energy_cost": 340.616531012045,
+        "total_normalized_carbon_emission": 108.12593129798188,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "total_reward": -188.72825796101392,
+      "loss": 0.02184354837511735,
+      "policy": "member_a",
+      "experiment_id": "devsmall-20261126-104838-building_train_5-atlanta_6-member_a",
+      "summary_sha256": "7392f2fc6a4ec6b53470fc34f9f888236cca8701f9948978296d98baee7ae3e9",
+      "receipt_sha256": "58eef20b376d102a189748c2a80142b2b2a1e368e6dcfd53f158a593971d6100",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -214.0977776999398,
+        "total_normalized_energy_cost": 244.03999421890217,
+        "total_normalized_carbon_emission": 57.307962113744,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "total_reward": -356.90162469645884,
+      "loss": 0.04130805841394199,
+      "policy": "pid_water",
+      "experiment_id": "devsmall-20261126-104838-building_train_2-denver_8-pid_water",
+      "summary_sha256": "6a19f561ba7da5e5cbf974675a3dd5cd67fb08f559f60ac7a320a86effc460ad",
+      "receipt_sha256": "32bab470b5a1be2d1766390dd672a74491644be9d8099e8bbcac9e24ebe5f358",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -503.08303685858846,
+        "total_normalized_energy_cost": 121.8429980896708,
+        "total_normalized_carbon_emission": 153.41601245924994,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "total_reward": -378.8201655301144,
+      "loss": 0.043844926565985466,
+      "policy": "member_a",
+      "experiment_id": "devsmall-20261126-104838-building_train_2-denver_8-member_a",
+      "summary_sha256": "d80b90e4189381356366c7502c6695f3e9d06ef5942932d355e43fe4902e79aa",
+      "receipt_sha256": "dee3005adfbe49e127b3ab98bec72bc4a57514c78a11fbcf9906e2f4d1b5233a",
+      "summary_binding": "producer_bound",
+      "components": {
+        "total_normalized_productivity_regret": -576.1839401423931,
+        "total_normalized_energy_cost": 79.82830546370906,
+        "total_normalized_carbon_emission": 85.72070088454166,
+        "productivity_weight": 0.6,
+        "energy_weight": 0.2,
+        "carbon_weight": 0.2
+      }
+    }
+  ],
+  "source_evidence": [
+    {
+      "experiment_id": "ckpt-20261126-151408-e2c9-1-fairbanks_1-8640",
+      "producer_head": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+      "loader_snapshot_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632",
+      "loader_lf_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632"
+    },
+    {
+      "experiment_id": "s1-20261126-185036-e2c9-2-denver_8-8640",
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "loader_snapshot_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632",
+      "loader_lf_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632"
+    },
+    {
+      "experiment_id": "ckpt-20261126-151408-e2c9-4-phoenix_8-8640",
+      "producer_head": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+      "loader_snapshot_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632",
+      "loader_lf_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632"
+    },
+    {
+      "experiment_id": "s1-20261126-185036-e2c9-5-atlanta_6-8640",
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "loader_snapshot_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632",
+      "loader_lf_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632"
+    },
+    {
+      "experiment_id": "s1-20261126-185036-e2c9-7-singapore_6-8640",
+      "producer_head": "55343d420d1af85166f538793a2c8779c9fd8f44",
+      "loader_snapshot_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632",
+      "loader_lf_sha256": "1e2a01d89016de41878830d33490e4c7abd0b24c330b9e6c4f7047e45a342632"
+    }
+  ],
+  "numerical_source_file_count": 293,
+  "immutable_evidence_refs": {
+    "baseline": "6fb101e6932ba4c106c8d0d289ac8fe55a29abef",
+    "historical_stage1": "55343d420d1af85166f538793a2c8779c9fd8f44",
+    "loader": "0f6d5ebcc8e8fb6597d4a7b62bce925bb53d138e"
+  },
+  "component_units": "Signed official normalized totals, not occupied degree-hours, kWh or kgCO2.",
+  "provenance_note": "Producer HEADs retained. Equivalent protected contents and effective Stage1 loader/ref checked. Legacy baseline summary hashes remain report-time evidence.",
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_accessed": false,
+  "kaggle_score": null,
+  "human_G1_approval": "UNVERIFIED",
+  "ai_assistance": "Codex implementation and verification; A policy attributed to pinned group source.",
+  "review_date": "2026-11-26",
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "official_source": {
+    "url": "https://github.com/smart-buildings-2026/starter-kit",
+    "revision": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "license": "Apache-2.0",
+    "numerical_code_modified": false
+  },
+  "timing": {
+    "new_full_wall_sum_s": 1895.702,
+    "new_full_cpu_core_hours": 0.5012847222222222,
+    "driver_wall_s": 1897.2717917000118,
+    "driver_wall_budget_s": 2400,
+    "reused_full_wall_sum_s": 978.9269999999999,
+    "reused_full_cpu_core_hours": 0.2619401041666667,
+    "interrupted_run": "s1-20261126-184445-e2c9-2-denver_8-8640",
+    "interrupted_cpu_s": null,
+    "interrupted_steps": null,
+    "human_person_hours": null
+  },
+  "sensitivity_without_fairbanks": {
+    "stage1_mean": 0.03165552784302531,
+    "old_a_mean": 0.03091579324387269,
+    "relative_change": 0.023927401549020066,
+    "scope": "Retrospective diagnostic, not a replacement suite score"
+  },
+  "verification": {
+    "full_suite": "234 passed, 34 subtests, 15 dependency warnings, 104.64s",
+    "fresh_clone": "53 passed, 1 warning, 1.71s; HEAD55343d4 plus four source/test overlays; installed environment reused; no generated data",
+    "technical_review": "Independent AI review found 3 provenance gaps; fixed with source/input/published-binding tests; full suite green. Not human G1.",
+    "assembly_exit_code": 0,
+    "partial_suite_negative_exit_code": 2,
+    "actual_weather_tamper_negative_exit_code": 2,
+    "published_baseline_tamper_negative_exit_code": 2,
+    "committed_code_revision": "28ae9f6eb2ae36169cfdf6549ef9488b3aa45444",
+    "final_fresh_clone": "53 passed, 1 warning, 1.64s; clean clone of committed code; no overlays/generated/corpus; installed Python reused; imported source and receipt byte hashes exact",
+    "post_commit_assembly_exit_code": 0
+  },
+  "decision": "Stage1 has lowest mean among measured DEV-SMALL policies, but retain candidate status: Atlanta regression and Fairbanks dependence require A review/ablation. No automatic G1 or Kaggle promotion.",
+  "not_run": [
+    "A PI/preconditioning ablation",
+    "DEV-FULL",
+    "Stage1 generated-dev",
+    "Frozen holdout",
+    "B05/B06 closed-loop controller",
+    "Authenticated Kaggle status/score",
+    "Human A/C G1 approval"
+  ],
+  "component_mean_loss_contributions": {
+    "stage1": {
+      "comfort": 0.028294824275749884,
+      "energy_cost": 0.007890221989795953,
+      "carbon": 0.008772059505222024
+    },
+    "old_a": {
+      "comfort": 0.03888254865434315,
+      "energy_cost": 0.0073266147951727536,
+      "carbon": 0.00793445751050135
+    },
+    "pid_water": {
+      "comfort": 0.0397541508835999,
+      "energy_cost": 0.020823952415060333,
+      "carbon": 0.027118851942496303
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scenario": "building_0501/fairbanks_3",
+  "steps": 8640,
+  "composer": {
+    "loss": 0.12116729781787357,
+    "regret": 1532.7636190354824,
+    "cost": 229.20482183578497,
+    "carbon": 406.93158163469343,
+    "summary_sha256": "21fd1573aa8593b094f453c4a87613c3c45cc06a194dc0183f924f72a4d50da8",
+    "csv_sha256": "ab24b77ed0b08536cf903faf7cb1cec140a17eb550fb61de8579e93bc0cb15fd",
+    "wall_s": 1485.1414141999994,
+    "cpu_s": 1442.953125
+  },
+  "ablation": {
+    "loss": 0.12106586142167838,
+    "regret": 1520.6002482250333,
+    "cost": 247.3220084332006,
+    "carbon": 420.9224593379913,
+    "summary_sha256": "d1a841b994e0302e1ad59b534c710cfb93e6b123fff3630a6d17861f396acd10",
+    "csv_sha256": "e9f905de8946aaed233444ce687361b9cdd18f9ad8128d9077dc1c598400fc97",
+    "wall_s": 1771.2331488999916,
+    "cpu_s": 1633.546875
+  },
+  "composer_decision_sha256": "8749301ffe3f332b73e28557a0a75cdf614e87ca5289ef9c65e9ac22e2453f68",
+  "reused_original_run": true,
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true,
+  "wall_s": 1771.3027255999914
+}

@@ -92,3 +92,46 @@ def test_softheat_bundle_pins_same_sources_and_explicit_overrides(tmp_path):
     assert notebook['metadata']['project_provenance']['zone_overrides'] == dict(max_heating_damper=0., zone_reheat_full_k=2.)
     assert notebook['metadata']['kaggle']['isInternetEnabled'] is False
     compile('\n'.join(''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code'), name, 'exec')
+
+
+def test_checkpoint_ref_requires_full_commit_before_creating_output(tmp_path):
+    with pytest.raises(ValueError,match='full commit'):
+        build(tmp_path/'bundle',policy_ref='feature/a-zone')
+    assert not (tmp_path/'bundle').exists()
+
+
+def test_explicit_ref_embeds_committed_source_not_dirty_worktree(tmp_path,monkeypatch):
+    import subprocess
+    import team_tools.build_kaggle_trial as builder
+    def git(*args):return subprocess.check_output(['git',*args],cwd=tmp_path)
+    git('init','-q')
+    names=['smart_buildings/baselines/pid.py','smart_buildings/baselines/pid_plus.py',
+        'team/policy/zone_controller.py','team/policy/member_a_policy.py']
+    for name in names:
+        path=tmp_path/name;path.parent.mkdir(parents=True,exist_ok=True)
+        imports= 'from smart_buildings.baselines.pid import PIDPolicy\n' if 'pid_plus' in name else ''
+        if 'member_a_policy' in name:imports='from smart_buildings.baselines.pid_plus  import PIDWaterResetPolicy\nfrom team.policy.zone_controller import ZoneController\n'
+        path.write_text(imports+'VERSION = "committed"\n')
+    git('add','.');git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','synthetic source')
+    sha=git('rev-parse','HEAD').decode().strip()
+    (tmp_path/names[-1]).write_text('VERSION = "dirty"\n')
+    monkeypatch.setattr(builder,'ROOT',tmp_path)
+    sources,records=builder.policy_sources('candidate_a',policy_ref=sha)
+    assert 'committed' in sources[-1] and 'dirty' not in sources[-1]
+    assert records[-1]['source_commit']==sha
+    assert records[0]['source_commit']==sha
+
+
+def test_softheat_with_pinned_source_keeps_manifest_and_overrides(tmp_path):
+    import subprocess
+    import team_tools.build_kaggle_trial as builder
+    pinned = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=builder.ROOT, text=True).strip()
+    result = build(tmp_path / 'pinned-softheat', candidate_mode='candidate_a_softheat', policy_ref=pinned)
+    name = 'smart-buildings-candidate-a-softheat.ipynb'
+    notebook = json.loads((tmp_path / 'pinned-softheat' / name).read_text())
+    provenance = notebook['metadata']['project_provenance']
+    assert result['candidate_policy_ref'] == provenance['candidate_policy_ref'] == pinned
+    assert all(record['source_commit'] == pinned for record in provenance['sources'])
+    assert provenance['zone_overrides'] == result['policies']['candidate_a_softheat']['zone_overrides'] == builder.SOFTHEAT_CONFIG
+    code = '\n'.join(''.join(cell['source']) for cell in notebook['cells'] if cell['cell_type'] == 'code')
+    compile(code, name, 'exec')

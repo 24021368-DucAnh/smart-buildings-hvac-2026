@@ -1,0 +1,86 @@
+{
+  "case": "building_0501/fairbanks_3",
+  "window": {
+    "start": "2023-03-29 06:10:00",
+    "first_sample": "2023-03-29 06:15:00",
+    "end": "2023-03-29 14:10:00",
+    "minutes": 480,
+    "bands_K": [
+      294.0
+    ]
+  },
+  "policies": {
+    "composer": {
+      "full": {
+        "room_min_K": 286.1458740234375,
+        "room_mean_K": 291.1334509140281,
+        "room_first_end_step_K": 294.0630187988281,
+        "room_last_end_step_K": 290.7843322753906,
+        "below_minutes": 6505,
+        "degree_hours": 57.3284912109375,
+        "longest_contiguous_below_minutes": 480,
+        "ahu_on_minutes": 18070,
+        "ahu_switches": 906,
+        "ahu_mean_flow_m3_s": 0.9842004275857434,
+        "ahu_total_flow_m3": 2550752.248173971
+      },
+      "original_8h": {
+        "room_min_K": 290.7755432128906,
+        "room_mean_K": 293.4236532847087,
+        "room_first_end_step_K": 290.7755432128906,
+        "room_last_end_step_K": 293.9951171875,
+        "below_minutes": 480,
+        "degree_hours": 4.6107737223307295,
+        "longest_contiguous_below_minutes": 480,
+        "ahu_on_minutes": 480,
+        "ahu_switches": 0,
+        "ahu_mean_flow_m3_s": 2.86013380362758,
+        "ahu_total_flow_m3": 82371.8535444743
+      },
+      "loss": 0.12116729781787357,
+      "regret": 1532.7636190354824,
+      "reward_phase_verified": 8639,
+      "timeseries_sha256": "8f2885beb867147de89c98bf9aec40840176c00d87bac127edc72552ef8f5c43",
+      "ahu_log_sha256": "7560b957813b6da1022b8ca5539e7c8155d84ec760fccc8a28820aea4cccc95e"
+    },
+    "ablation": {
+      "full": {
+        "room_min_K": 286.0074462890625,
+        "room_mean_K": 291.1043880342099,
+        "room_first_end_step_K": 294.0630187988281,
+        "room_last_end_step_K": 290.7701110839844,
+        "below_minutes": 6025,
+        "degree_hours": 80.02543131510417,
+        "longest_contiguous_below_minutes": 195,
+        "ahu_on_minutes": 17655,
+        "ahu_switches": 1002,
+        "ahu_mean_flow_m3_s": 1.0271240975202929,
+        "ahu_total_flow_m3": 2661997.523543343
+      },
+      "original_8h": {
+        "room_min_K": 290.7880554199219,
+        "room_mean_K": 293.1866699854533,
+        "room_first_end_step_K": 293.1070251464844,
+        "room_last_end_step_K": 292.6900329589844,
+        "below_minutes": 345,
+        "degree_hours": 7.473775227864583,
+        "longest_contiguous_below_minutes": 55,
+        "ahu_on_minutes": 480,
+        "ahu_switches": 0,
+        "ahu_mean_flow_m3_s": 3.470925179784556,
+        "ahu_total_flow_m3": 99962.6451777952
+      },
+      "loss": 0.12106586142167838,
+      "regret": 1520.6002482250333,
+      "reward_phase_verified": 8639,
+      "timeseries_sha256": "1b20b75e7cd07ae1099121f9b66bf377a6ef37189eb70633d8d4ccae62c35ac9",
+      "ahu_log_sha256": "a856c06beebd4d13faf1117e31921b554ae191abd353931fa55f73c45bd44b03"
+    }
+  },
+  "decision_sha256": "a49299f33e500986132aa689b2a9cd0c5390164ed857e00dd9cb15e7ba26c2e8",
+  "isolation_sha256": "c0795e961fce9a4dd71a94a48791201cafbc8bff337d4c07703fd9e44c132128",
+  "V2_main": true,
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true
+}

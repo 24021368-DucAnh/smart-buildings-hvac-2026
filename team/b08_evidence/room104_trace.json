@@ -1,0 +1,642 @@
+{
+  "scenario": "building_0501/fairbanks_3",
+  "room": "room_104",
+  "vav": "VAV_104",
+  "ahu": "ahu_11",
+  "ahu_log_suffix": 10,
+  "temperature_csv_col": "zone_6_temp",
+  "window": {
+    "start": "2023-03-29 06:10:00",
+    "first_sample": "2023-03-29 06:15:00",
+    "end": "2023-03-29 14:10:00",
+    "minutes": 480,
+    "bands_K": [
+      294.0
+    ]
+  },
+  "by_mode": {
+    "v2": {
+      "room_start_K": 292.01959228515625,
+      "room_end_K": 292.72222900390625,
+      "room_min_K": 290.2127380371094,
+      "room_mean_K": 293.1104046503703,
+      "room_cold_minutes": 340,
+      "cold_degree_hours": 8.00653076171875,
+      "on_minutes": 480,
+      "rising": 0,
+      "falling": 0,
+      "max_off_minutes": 0,
+      "mean_flow_m3_s": 3.4826807602059553,
+      "total_air_m3": 100301.20589393152,
+      "mean_flow_on_m3_s": 3.4826807602059553,
+      "mean_sat_on_K": 284.585445422402,
+      "run_blocks": [
+        {
+          "start": "2023-03-29 06:10:00",
+          "end": "2023-03-29 14:10:00",
+          "minutes": 480
+        }
+      ],
+      "mean_outside_K": 263.6380208333333
+    },
+    "composer": {
+      "room_start_K": 290.7755432128906,
+      "room_end_K": 293.9951171875,
+      "room_min_K": 290.7755432128906,
+      "room_mean_K": 293.4236532847087,
+      "room_cold_minutes": 480,
+      "cold_degree_hours": 4.6107737223307295,
+      "on_minutes": 480,
+      "rising": 0,
+      "falling": 0,
+      "max_off_minutes": 0,
+      "mean_flow_m3_s": 2.86013380362758,
+      "total_air_m3": 82371.8535444743,
+      "mean_flow_on_m3_s": 2.86013380362758,
+      "mean_sat_on_K": 284.52485960813965,
+      "run_blocks": [
+        {
+          "start": "2023-03-29 06:10:00",
+          "end": "2023-03-29 14:10:00",
+          "minutes": 480
+        }
+      ],
+      "mean_outside_K": 263.6380208333333
+    }
+  },
+  "preceding_30m": {
+    "v2": {
+      "room_start_K": 288.1451416015625,
+      "room_end_K": 290.4269714355469,
+      "room_min_K": 287.0555725097656,
+      "room_mean_K": 288.9166005452474,
+      "room_cold_minutes": 0,
+      "cold_degree_hours": 1.4314041137695312,
+      "on_minutes": 25,
+      "rising": 2,
+      "falling": 1,
+      "max_off_minutes": 5,
+      "mean_flow_m3_s": 2.845434136614397,
+      "total_air_m3": 5121.781445905915,
+      "mean_flow_on_m3_s": 3.4145209639372767,
+      "mean_sat_on_K": 280.38901740719734,
+      "run_blocks": [
+        {
+          "start": "2023-03-29 05:40:00",
+          "end": "2023-03-29 05:55:00",
+          "minutes": 15
+        },
+        {
+          "start": "2023-03-29 06:00:00",
+          "end": "2023-03-29 06:10:00",
+          "minutes": 10
+        }
+      ],
+      "mean_outside_K": 256.40833333333336
+    },
+    "composer": {
+      "room_start_K": 287.11639404296875,
+      "room_end_K": 289.6220397949219,
+      "room_min_K": 287.11639404296875,
+      "room_mean_K": 288.56897989908856,
+      "room_cold_minutes": 0,
+      "cold_degree_hours": 1.556536356608073,
+      "on_minutes": 20,
+      "rising": 2,
+      "falling": 1,
+      "max_off_minutes": 5,
+      "mean_flow_m3_s": 2.1770618865913307,
+      "total_air_m3": 3918.7113958643954,
+      "mean_flow_on_m3_s": 3.2655928298869963,
+      "mean_sat_on_K": 280.294757755472,
+      "run_blocks": [
+        {
+          "start": "2023-03-29 05:45:00",
+          "end": "2023-03-29 05:55:00",
+          "minutes": 10
+        },
+        {
+          "start": "2023-03-29 06:00:00",
+          "end": "2023-03-29 06:10:00",
+          "minutes": 10
+        }
+      ],
+      "mean_outside_K": 256.40833333333336
+    }
+  },
+  "hourly": {
+    "2023-03-29 06:10:00": {
+      "v2": {
+        "room_start_K": 292.01959228515625,
+        "room_end_K": 293.74114990234375,
+        "room_min_K": 292.01959228515625,
+        "room_mean_K": 293.22382100423175,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.7761789957682291,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 4.702747145226151,
+        "total_air_m3": 16929.889722814143,
+        "mean_flow_on_m3_s": 4.702747145226151,
+        "mean_sat_on_K": 282.6494175202799,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 06:10:00",
+            "end": "2023-03-29 07:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 258.78749999999997
+      },
+      "composer": {
+        "room_start_K": 290.7755432128906,
+        "room_end_K": 292.761962890625,
+        "room_min_K": 290.7755432128906,
+        "room_mean_K": 292.1241683959961,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 1.8758316040039062,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.5695419193261255,
+        "total_air_m3": 12850.350909574052,
+        "mean_flow_on_m3_s": 3.5695419193261255,
+        "mean_sat_on_K": 282.445401531531,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 06:10:00",
+            "end": "2023-03-29 07:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 258.78749999999997
+      }
+    },
+    "2023-03-29 07:10:00": {
+      "v2": {
+        "room_start_K": 293.291259765625,
+        "room_end_K": 290.2127380371094,
+        "room_min_K": 290.2127380371094,
+        "room_mean_K": 292.86966196695965,
+        "room_cold_minutes": 45,
+        "cold_degree_hours": 1.1763763427734375,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.9302475097729483,
+        "total_air_m3": 14148.891035182614,
+        "mean_flow_on_m3_s": 3.9302475097729483,
+        "mean_sat_on_K": 283.14859939513894,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 07:10:00",
+            "end": "2023-03-29 08:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 259.90624999999994
+      },
+      "composer": {
+        "room_start_K": 292.83978271484375,
+        "room_end_K": 293.2294616699219,
+        "room_min_K": 292.83978271484375,
+        "room_mean_K": 293.09698486328125,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.90301513671875,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.2652541818205734,
+        "total_air_m3": 11754.915054554063,
+        "mean_flow_on_m3_s": 3.2652541818205734,
+        "mean_sat_on_K": 283.11058480156254,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 07:10:00",
+            "end": "2023-03-29 08:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 259.90624999999994
+      }
+    },
+    "2023-03-29 08:10:00": {
+      "v2": {
+        "room_start_K": 292.8197326660156,
+        "room_end_K": 294.29962158203125,
+        "room_min_K": 290.4833068847656,
+        "room_mean_K": 292.9360936482747,
+        "room_cold_minutes": 35,
+        "cold_degree_hours": 1.1824493408203125,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.9009802909694997,
+        "total_air_m3": 14043.5290474902,
+        "mean_flow_on_m3_s": 3.9009802909694997,
+        "mean_sat_on_K": 283.8768579243804,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 08:10:00",
+            "end": "2023-03-29 09:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 261.73124999999993
+      },
+      "composer": {
+        "room_start_K": 293.22998046875,
+        "room_end_K": 293.4375915527344,
+        "room_min_K": 293.22998046875,
+        "room_mean_K": 293.35137939453125,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.64862060546875,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.0465833434345666,
+        "total_air_m3": 10967.70003636444,
+        "mean_flow_on_m3_s": 3.0465833434345666,
+        "mean_sat_on_K": 283.8266668524514,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 08:10:00",
+            "end": "2023-03-29 09:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 261.73124999999993
+      }
+    },
+    "2023-03-29 09:10:00": {
+      "v2": {
+        "room_start_K": 294.1592712402344,
+        "room_end_K": 291.8896179199219,
+        "room_min_K": 290.6686706542969,
+        "room_mean_K": 292.8779525756836,
+        "room_cold_minutes": 40,
+        "cold_degree_hours": 1.2109044392903645,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.5167475378641093,
+        "total_air_m3": 12660.291136310794,
+        "mean_flow_on_m3_s": 3.5167475378641093,
+        "mean_sat_on_K": 284.4684223556321,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 09:10:00",
+            "end": "2023-03-29 10:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 263.375
+      },
+      "composer": {
+        "room_start_K": 293.47430419921875,
+        "room_end_K": 293.611083984375,
+        "room_min_K": 293.47430419921875,
+        "room_mean_K": 293.5331497192383,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.46685028076171875,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.869832918598243,
+        "total_air_m3": 10331.398506953674,
+        "mean_flow_on_m3_s": 2.869832918598243,
+        "mean_sat_on_K": 284.4401132065005,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 09:10:00",
+            "end": "2023-03-29 10:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 263.375
+      }
+    },
+    "2023-03-29 10:10:00": {
+      "v2": {
+        "room_start_K": 291.88629150390625,
+        "room_end_K": 294.09710693359375,
+        "room_min_K": 291.8338317871094,
+        "room_mean_K": 293.2267023722331,
+        "room_cold_minutes": 45,
+        "cold_degree_hours": 0.9288202921549479,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.275235433683933,
+        "total_air_m3": 11790.847561262159,
+        "mean_flow_on_m3_s": 3.275235433683933,
+        "mean_sat_on_K": 284.74303978155683,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 10:10:00",
+            "end": "2023-03-29 11:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 263.82916666666665
+      },
+      "composer": {
+        "room_start_K": 293.6083068847656,
+        "room_end_K": 293.7080993652344,
+        "room_min_K": 293.6071472167969,
+        "room_mean_K": 293.66319529215497,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.33680470784505206,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.7055483631365367,
+        "total_air_m3": 9739.974107291533,
+        "mean_flow_on_m3_s": 2.7055483631365367,
+        "mean_sat_on_K": 284.68389278821,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 10:10:00",
+            "end": "2023-03-29 11:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 263.82916666666665
+      }
+    },
+    "2023-03-29 11:10:00": {
+      "v2": {
+        "room_start_K": 295.0439147949219,
+        "room_end_K": 292.5859069824219,
+        "room_min_K": 291.5086669921875,
+        "room_mean_K": 293.3180236816406,
+        "room_cold_minutes": 35,
+        "cold_degree_hours": 0.9507802327473959,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 3.157040834997417,
+        "total_air_m3": 11365.3470059907,
+        "mean_flow_on_m3_s": 3.157040834997417,
+        "mean_sat_on_K": 285.6114889286378,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 11:10:00",
+            "end": "2023-03-29 12:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 266.3625
+      },
+      "composer": {
+        "room_start_K": 293.7081298828125,
+        "room_end_K": 293.8187255859375,
+        "room_min_K": 293.7081298828125,
+        "room_mean_K": 293.774175008138,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.22582499186197916,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.543162086968431,
+        "total_air_m3": 9155.383513086352,
+        "mean_flow_on_m3_s": 2.543162086968431,
+        "mean_sat_on_K": 285.568472017933,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 11:10:00",
+            "end": "2023-03-29 12:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 266.3625
+      }
+    },
+    "2023-03-29 12:10:00": {
+      "v2": {
+        "room_start_K": 291.5907287597656,
+        "room_end_K": 293.1407165527344,
+        "room_min_K": 291.5384826660156,
+        "room_mean_K": 293.01720174153644,
+        "room_cold_minutes": 40,
+        "cold_degree_hours": 1.0950698852539062,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.799521689765664,
+        "total_air_m3": 10078.27808315639,
+        "mean_flow_on_m3_s": 2.799521689765664,
+        "mean_sat_on_K": 286.04572712868566,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 12:10:00",
+            "end": "2023-03-29 13:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 267.55
+      },
+      "composer": {
+        "room_start_K": 293.8446960449219,
+        "room_end_K": 293.9294738769531,
+        "room_min_K": 293.8446960449219,
+        "room_mean_K": 293.8814188639323,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.11858113606770833,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.489471183327351,
+        "total_air_m3": 8962.096259978465,
+        "mean_flow_on_m3_s": 2.489471183327351,
+        "mean_sat_on_K": 286.01491992072863,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 12:10:00",
+            "end": "2023-03-29 13:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 267.55
+      }
+    },
+    "2023-03-29 13:10:00": {
+      "v2": {
+        "room_start_K": 294.589599609375,
+        "room_end_K": 292.72222900390625,
+        "room_min_K": 292.2574462890625,
+        "room_mean_K": 293.41378021240234,
+        "room_cold_minutes": 40,
+        "cold_degree_hours": 0.6859512329101562,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.5789256393679225,
+        "total_air_m3": 9284.132301724521,
+        "mean_flow_on_m3_s": 2.5789256393679225,
+        "mean_sat_on_K": 286.1400103449046,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 13:10:00",
+            "end": "2023-03-29 14:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 267.5625
+      },
+      "composer": {
+        "room_start_K": 293.9263916015625,
+        "room_end_K": 293.9951171875,
+        "room_min_K": 293.9263916015625,
+        "room_mean_K": 293.96475474039715,
+        "room_cold_minutes": 60,
+        "cold_degree_hours": 0.035245259602864586,
+        "on_minutes": 60,
+        "rising": 0,
+        "falling": 0,
+        "max_off_minutes": 0,
+        "mean_flow_m3_s": 2.3916764324088082,
+        "total_air_m3": 8610.035156671709,
+        "mean_flow_on_m3_s": 2.3916764324088082,
+        "mean_sat_on_K": 286.10882574620047,
+        "run_blocks": [
+          {
+            "start": "2023-03-29 13:10:00",
+            "end": "2023-03-29 14:10:00",
+            "minutes": 60
+          }
+        ],
+        "mean_outside_K": 267.5625
+      }
+    }
+  },
+  "composer_minus_v2_K": {
+    "min": -1.5177001953125,
+    "max": 3.0167236328125,
+    "mean": 0.3132486343383789
+  },
+  "v2_cold_runs_in_window": [
+    {
+      "start": "2023-03-29 06:10:00",
+      "end": "2023-03-29 07:25:00",
+      "minutes": 75
+    },
+    {
+      "start": "2023-03-29 07:30:00",
+      "end": "2023-03-29 07:50:00",
+      "minutes": 20
+    },
+    {
+      "start": "2023-03-29 08:00:00",
+      "end": "2023-03-29 08:15:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 08:25:00",
+      "end": "2023-03-29 08:40:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 08:50:00",
+      "end": "2023-03-29 09:05:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 09:15:00",
+      "end": "2023-03-29 09:30:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 09:40:00",
+      "end": "2023-03-29 09:55:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 10:00:00",
+      "end": "2023-03-29 10:20:00",
+      "minutes": 20
+    },
+    {
+      "start": "2023-03-29 10:25:00",
+      "end": "2023-03-29 10:45:00",
+      "minutes": 20
+    },
+    {
+      "start": "2023-03-29 10:50:00",
+      "end": "2023-03-29 11:05:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 11:15:00",
+      "end": "2023-03-29 11:30:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 11:40:00",
+      "end": "2023-03-29 11:55:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 12:05:00",
+      "end": "2023-03-29 12:20:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 12:30:00",
+      "end": "2023-03-29 12:45:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 12:55:00",
+      "end": "2023-03-29 13:10:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 13:15:00",
+      "end": "2023-03-29 13:35:00",
+      "minutes": 20
+    },
+    {
+      "start": "2023-03-29 13:40:00",
+      "end": "2023-03-29 13:55:00",
+      "minutes": 15
+    },
+    {
+      "start": "2023-03-29 14:05:00",
+      "end": "2023-03-29 14:10:00",
+      "minutes": 5
+    }
+  ],
+  "log_sha256": {
+    "v2": {
+      "ahu_log.csv": "2ea92c72fc8eee82e45bd3a6db47892b4aa8a009ac530bf40ba9f1e2f8e29443",
+      "timeseries.csv": "d039d100a9ceff6fec47ed2b161ea58c8ec81265551a9e50f0df2adf0eceea7c",
+      "reward_components.csv": "c5f1f1faff9a05ff065a777cab129ba58043480f044002800c5066a456e1b87f"
+    },
+    "composer": {
+      "ahu_log.csv": "7560b957813b6da1022b8ca5539e7c8155d84ec760fccc8a28820aea4cccc95e",
+      "timeseries.csv": "8f2885beb867147de89c98bf9aec40840176c00d87bac127edc72552ef8f5c43",
+      "reward_components.csv": "ab24b77ed0b08536cf903faf7cb1cec140a17eb550fb61de8579e93bc0cb15fd"
+    }
+  },
+  "simulator_steps": 0,
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true
+}

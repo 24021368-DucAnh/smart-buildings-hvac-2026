@@ -1,0 +1,30 @@
+{
+  "scenario": "building_0500/atlanta_4",
+  "steps": 8640,
+  "v2": {
+    "loss": 0.03451446919284833,
+    "regret": 248.24220262723975,
+    "cost": 605.273789999376,
+    "carbon": 141.02467154428905,
+    "summary_sha256": "3006349828df0124747dd18bee17bff05bb993de1fe3bf9257839f23279263ae",
+    "csv_sha256": "2a2b87f084acfd18ad7424ff0bd40748bc673af4bcd9587543beb72be838cdfc",
+    "wall_s": 1994.2451423999992,
+    "cpu_s": 1950.046875
+  },
+  "composer": {
+    "loss": 0.03450974737585273,
+    "regret": 248.20287573314272,
+    "cost": 605.2028222006761,
+    "carbon": 141.00963679558208,
+    "summary_sha256": "56acdc2d4fe84bbf80c5c588b9ff9e5de4c16415550f9022026a5cee854a0c8b",
+    "csv_sha256": "da20d727c50e456231944bda7532f8db78ff9cb10f8b8d7abdb6bedc042b576b",
+    "wall_s": 1993.890647799999,
+    "cpu_s": 1951.25
+  },
+  "recommendation": "WORTH_TRIAL_PENDING_TEAM",
+  "criterion": "strictly lower loss, regret increase at most 5%; trial only",
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true,
+  "wall_s": 1994.2812626999985
+}

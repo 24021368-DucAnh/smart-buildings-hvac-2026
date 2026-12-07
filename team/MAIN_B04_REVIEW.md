@@ -53,9 +53,11 @@ Chưa có composer/cờ enable_a chung; _command_zones ghi tất cả zones mỗ
 được gọi cho một AHU (dư thừa, cần review runtime cho building lớn).
 
 pid_water có nguồn Apache-2.0 từ starter kit, chạy offline, mapping metadata và
-hook _command_zones cho A. So với pid, nó thêm worst-zone AHU demand, economizer,
-reheat tỷ lệ, water-temperature reset và dùng setpoint sensors. Đây là lý do kỹ
-thuật phù hợp làm fallback; không chứng minh nó tốt nhất cho mọi building.
+hook _command_zones cho A. So với pid, nó thêm economizer, reheat tỷ lệ và reset
+nhiệt độ nước nóng theo tải. Đối chiếu source ngày 27/11/2026 xác nhận bản mặc
+định dùng nhiệt độ trung bình tại mỗi AHU và dải nhiệt theo lịch. Cơ chế chọn
+phòng lệch nhất thuộc biến thể pid_worst. Đối chiếu số liệu trong
+[tri thức làm việc chung](PROJECT_KNOWLEDGE.md#đối-chiếu-baseline-của-cuộc-thi--27112026).
 Trong ngân sách phiên này, chỉ đo pid, pid_water và member_a. Các policy official
 bang_bang/fixed_setpoint/all_off/transfer chưa được đo lại; không gán thứ hạng
 cho các ứng viên đó từ snapshot cũ.

@@ -1,0 +1,45 @@
+{
+  "notebook": "Team3_ComposerV3_C_Review.ipynb",
+  "notebook_sha256": "b5affabda09f84726920ebeead68f49dad66a5cdf5570730f8daff698ad8d644",
+  "composer_sha256": "bf2ba2d14ac70dd6295f53c2fa6f6cd018fafbcde038508e6fea98ca8cf1057d",
+  "flags": {
+    "enable_zone_a": true,
+    "enable_worstzone_b": true,
+    "enable_trim_respond_c": true,
+    "enable_hws_cooling_off_c": true,
+    "enable_sat_guard_c": true
+  },
+  "full_dev_small_sha256": "d43fefde6eeea7f513b2f8fb410dce4bd93407e59665dc66d8ff0e840986dbd4",
+  "generated_dev_sha256": "207a5b841cf19107209ff64e445cd0febfb5d3c6eee04c1554d23383335cd28e",
+  "replay": [
+    {
+      "case": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "byte_exact": true,
+      "heating_command_steps": 7262,
+      "cooling_command_steps": 60,
+      "arrays_sha256": "0d97c7bd54e3f1680600cb06eaa66c3247d2d8b8f124c7f1277d2a7ed6653e2a",
+      "metadata_sha256": "2bac421d577334f63a728b13f9f65a98c94452eb5e75603d33a8740df18bc8eb",
+      "wall_s": 14.31188530000145,
+      "cpu_s": 13.90625
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "steps": 8640,
+      "byte_exact": true,
+      "heating_command_steps": 232,
+      "cooling_command_steps": 2633,
+      "arrays_sha256": "d232f2f1599b30a0fc45a52eac97975be2a76ce9136cb8809b201271b06e9324",
+      "metadata_sha256": "944d55605cd42f892d93b78a5ce87d32704874bfdbae84bdc542cf0c65f49986",
+      "wall_s": 16.926737000001594,
+      "cpu_s": 16.359375
+    }
+  ],
+  "C_review": "PENDING",
+  "V2_main": true,
+  "B05": "OFF",
+  "B06": "OFF",
+  "holdout_closed": true,
+  "kaggle_submitted": false,
+  "kaggle_server_tested": false
+}
