@@ -1,0 +1,15 @@
+ThermoShift / Team 3 — nmindui integration, 2026-12-09.
+
+Inherited controller: nmindui, SmartBuildingbynmindui V2,
+https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497
+The upstream Kaggle page identifies the notebook as Apache License 2.0.
+Upstream source is retained unchanged in nmindui_original.py.
+
+policy.py marks the Team 3 adaptations. R01 corrects episode reset state.
+R02 is a research adaptation of the existing Team 3 HeatTrim recurrence.
+Development, testing, review and packaging were assisted by Codex.
+Competition simulator/evaluator belong to their respective upstream authors;
+this package does not modify or redistribute the competition dataset.
+
+No new copyright ownership claim is made over inherited material.
+See LICENSE and PROVENANCE.json.

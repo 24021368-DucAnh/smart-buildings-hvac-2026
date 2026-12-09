@@ -1,0 +1,16 @@
+{
+  "release": "R01",
+  "selected_policy": "Team3HeatBalancePolicy",
+  "notebook": "../../submission/Team3_ThermoShift_R01_20261209.ipynb",
+  "notebook_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+  "upstream_policy_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "adaptation_source_sha256": "e5124f6c96d579b56c1636cc574d65ef5632cb9b04467a3581d6672e61678a2c",
+  "kaggle_score": null,
+  "target_loss": 0.00936,
+  "score_status": "NOT_SUBMITTED_BY_CODEX",
+  "upstream_score_is_not_team_score": true,
+  "portable_import_adaptation": "relative package imports only; notebook bytes preserved",
+  "notebook_policy_parity": "VERIFIED_PORTABLE_POLICY_AND_REAL_TRACE_PARITY",
+  "verified_real_trace_steps": 576,
+  "local_full_suite": "evidence/R01_FULL_RESULTS.json"
+}

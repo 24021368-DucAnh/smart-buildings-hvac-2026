@@ -227,3 +227,20 @@ PublicScore0.41179; bản SafePID-water Version2 vẫn Notebook Running ở th�
 ảnh. Đây là USER_PROVIDED_UI_EVIDENCE, chưa có URL/version-code/runtime độc lập
 để lưu ledger đầy đủ. Không gán0.41179 cho SafePID-water/A hoặc tự ký G0/G1;
 nhận định cũ “chưa thấy bằng chứng submission nào” đã được bổ sung bằng ảnh này.
+
+
+## Bổ sung nguồn và evidence — nmindui integration, 09/12/2026
+
+Xem [bàn giao portable](research/nmindui_20261209/README.md) và
+[provenance](research/nmindui_20261209/PROVENANCE.json). Upstream nmindui V2
+scriptVersionId376604497, Apache-2.0, controller SHA256
+43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b.
+R01 sửa reset last_action, giữ action đường chạy hợp lệ; đủ5full DEV-SMALL local,
+mean0.011331358017268317. Public0.00953 là số upstream quan sát, không là score
+của nhóm. R02 negative pilot; R03 partial3/5 và INCONCLUSIVE_EXECUTION_OR_BUDGET.
+Không gán mean5ca hoặc trạng thái release cho R03. Source/code/tests/summary được
+publish riêng trong team/research; notebook R01 self-contained trong team/submission.
+Raw logs, dữ liệu, đường dẫn máy và model binary giữ local. Runtime hash map ghi
+nguồn đã đo; chưa tuyên bố tái benchmark trên main. Phần kế thừa và hỗ trợ AI được
+ghi rõ; không suy chữ ký hoặc giờ công thành viên từ commit/test. Default policy,
+B05/B06 và quyền truy cập frozen holdout không được thay đổi bởi gói này.

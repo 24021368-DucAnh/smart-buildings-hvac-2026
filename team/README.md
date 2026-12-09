@@ -1,5 +1,15 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+## Tích hợp nmindui / ThermoShift — 09/12/2026
+
+[Bắt đầu ở đây: source, notebook và trạng thái R01/R02/R03](research/nmindui_20261209/README.md).
+R01 đã kiểm đủ5ca×8640, mean local0.011331358017; notebook giữ đúng bytes bản user
+báo đã nộp. R02 chưa có gain; R03 mới3/5ca, Atlanta timeout, Singapore NOT RUN,
+không có mean full-suite hoặc notebook phát hành mới. Điểm Kaggle của nhóm đang
+chờ xác minh, mục tiêu0.00936 chưa được coi là đạt. Gói không đổi controller mặc
+định hoặc simulator/reward, không chứa raw dataset/log hay credential.
+
+
 ## B04: chẩn đoán model đã khóa
 
 [Kết quả và giải thích residual/action/sensor phase](B04_DIAGNOSTICS.md),

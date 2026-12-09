@@ -1,0 +1,66 @@
+{
+  "status": "RESEARCH_ONLY",
+  "reason": "no_pilot_gain",
+  "policy_source_sha256": "e5124f6c96d579b56c1636cc574d65ef5632cb9b04467a3581d6672e61678a2c",
+  "upstream_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+  "pairs": [
+    {
+      "case": "phoenix",
+      "baseline": "r01-phoenix-04",
+      "candidate": "r02-phoenix-01"
+    },
+    {
+      "case": "fairbanks",
+      "baseline": "r01-fairbanks-01",
+      "candidate": "r02-fairbanks-01"
+    }
+  ],
+  "results": [
+    {
+      "case": "phoenix",
+      "baseline": "r01-phoenix-04",
+      "candidate": "r02-phoenix-01",
+      "scenario": "building_train_4/phoenix_8",
+      "baseline_loss": 0.0019050413954396896,
+      "candidate_loss": 0.0019051224289544028,
+      "delta_loss": 8.103351471322288e-08,
+      "relative_delta": 4.253635375441282e-05,
+      "baseline_contributions": {
+        "comfort": -0.0,
+        "cost": 0.0015342871701705008,
+        "carbon": 0.0003707542183595555
+      },
+      "candidate_contributions": {
+        "comfort": -0.0,
+        "cost": 0.0015343154853882071,
+        "carbon": 0.0003708069566452347
+      },
+      "trim_steps": 31
+    },
+    {
+      "case": "fairbanks",
+      "baseline": "r01-fairbanks-01",
+      "candidate": "r02-fairbanks-01",
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline_loss": 0.05196021930047815,
+      "candidate_loss": 0.05197043376230997,
+      "delta_loss": 1.021446183181729e-05,
+      "relative_delta": 0.00019658234644370128,
+      "baseline_contributions": {
+        "comfort": -0.0,
+        "cost": 0.014577740118774172,
+        "carbon": 0.03738247913845246
+      },
+      "candidate_contributions": {
+        "comfort": -0.0,
+        "cost": 0.014581176824867726,
+        "carbon": 0.03738925693032798
+      },
+      "trim_steps": 132
+    }
+  ],
+  "limitations": [
+    "Two short development windows; not full-suite acceptance or predicted Public score",
+    "Do not choose final submission from Public score alone"
+  ]
+}

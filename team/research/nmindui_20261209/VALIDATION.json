@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "publication_base_main": "e5363a08fa76b47f1304bf28cb1f0701864051b6",
+  "portable_tests": {
+    "passed": 13,
+    "command": "python -m pytest tests/test_nmindui_integration.py -q"
+  },
+  "repository_suite": {
+    "passed": 212,
+    "subtests_passed": 34,
+    "warnings": 14,
+    "command": "python -m pytest -q",
+    "environment": "Existing project Python3.12.10 / NumPy2.0.2 / pytest9.2.0"
+  },
+  "independent_technical_review": "No actionable important findings in portable files; parent verified staged file boundary",
+  "source_notebook_byte_preservation": "Narrow Git attributes preserve original upstream and exact submitted notebook",
+  "simulation_rerun_during_publication": false,
+  "R03_full_suite_acceptance": false,
+  "kaggle_score_verification": "PENDING"
+}

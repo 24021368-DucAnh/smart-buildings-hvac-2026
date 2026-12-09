@@ -1,0 +1,109 @@
+{
+  "status": "VERIFIED_FULL_DEV_SMALL_LOCAL",
+  "policy": "R01",
+  "cases": [
+    {
+      "case": "fairbanks",
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "loss": 0.042412084582602566,
+      "contributions": {
+        "comfort": 0.000715012267930509,
+        "cost": 0.012002817493405558,
+        "carbon": 0.029694254823346762
+      },
+      "wall_s": 381.6951095999975,
+      "cpu_s": 370.625,
+      "inference_ms_p50": 0.48394999612355605,
+      "inference_ms_p95": 1.7301900043094052,
+      "reset_fresh_replay": "BIT_EXACT",
+      "reward_csv_sha256": "e4bf4f1c00216f029046c1961fd3370ba59513b03b4eb3434156b30fc3995a14",
+      "replay_sha256": "f964263d64c92a70c51d1dcc42fa630bb18133db4116abdea273fd7be5b26d4f",
+      "inputs_sha256": "fd3928f3eb67a346be0e878c87523ad7000076aa561f824c29a7a82c2f769c25"
+    },
+    {
+      "case": "denver",
+      "scenario": "building_train_2/denver_8",
+      "steps": 8640,
+      "loss": 0.0036609048130508705,
+      "contributions": {
+        "comfort": 7.295620301660853e-05,
+        "cost": 0.0011463332366820902,
+        "carbon": 0.002441615375340647
+      },
+      "wall_s": 724.3811249999999,
+      "cpu_s": 709.75,
+      "inference_ms_p50": 0.6648999988101423,
+      "inference_ms_p95": 3.7311149906599894,
+      "reset_fresh_replay": "BIT_EXACT",
+      "reward_csv_sha256": "308424c6ed120f9a0b00ea9b086812a4b04720e68d5bade7e920d9c23cd93ba7",
+      "replay_sha256": "7cf399406250043622c92603fa63f211d6b626572b852534f4f0b71128e6c395",
+      "inputs_sha256": "ed6dce443cc35c714c3b44d8ad3e7c1a73df42088f09dd838f335366a9339cca"
+    },
+    {
+      "case": "phoenix",
+      "scenario": "building_train_4/phoenix_8",
+      "steps": 8640,
+      "loss": 0.0011937420926554094,
+      "contributions": {
+        "comfort": 1.56783231078508e-06,
+        "cost": 0.0006834473605769947,
+        "carbon": 0.0005087269010817652
+      },
+      "wall_s": 552.4643133999925,
+      "cpu_s": 541.46875,
+      "inference_ms_p50": 0.556999999389518,
+      "inference_ms_p95": 2.734914986649528,
+      "reset_fresh_replay": "BIT_EXACT",
+      "reward_csv_sha256": "4734c863d318b830bf1184ce6fea393adbca922a7a3a544a51eaf48acb536271",
+      "replay_sha256": "dd9bd6a1ee6d8914eb756b9004b607c2247486e4966710f979e3d33b605e12a1",
+      "inputs_sha256": "0d29661c53dae75431e729184e79b04fb41d01b4f3da3064322016862e7314c2"
+    },
+    {
+      "case": "atlanta",
+      "scenario": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "loss": 0.004022855235283919,
+      "contributions": {
+        "comfort": 2.476340902863367e-06,
+        "cost": 0.0032583846352213924,
+        "carbon": 0.0007619942629721917
+      },
+      "wall_s": 554.6987853000028,
+      "cpu_s": 541.609375,
+      "inference_ms_p50": 0.5548499975702725,
+      "inference_ms_p95": 3.1272100044589024,
+      "reset_fresh_replay": "BIT_EXACT",
+      "reward_csv_sha256": "7e143b0e74c91c9f4df9a2f561263f70a8c9c3942e50dddaaf4c4511bdff48ae",
+      "replay_sha256": "18771d8c607e5518ed5761dff10c55c5c98e58f4dd5b49f6c41d4ae463b24fa4",
+      "inputs_sha256": "d76a313d264faa7bcb2e21c8d241c134ad7331c59e2d7f4e686f0f16b6ab5507"
+    },
+    {
+      "case": "singapore",
+      "scenario": "building_train_7/singapore_6",
+      "steps": 8640,
+      "loss": 0.005367203362748817,
+      "contributions": {
+        "comfort": 5.56719367848599e-06,
+        "cost": 0.004345961523462148,
+        "carbon": 0.0010156746486138404
+      },
+      "wall_s": 239.48744919999444,
+      "cpu_s": 233.03125,
+      "inference_ms_p50": 0.40720000106375664,
+      "inference_ms_p95": 1.7115999951784033,
+      "reset_fresh_replay": "BIT_EXACT",
+      "reward_csv_sha256": "33c207178ef5d8d944e9f263db12f8496471990908410adf2daedb906e253c72",
+      "replay_sha256": "cc6cd6bbb290f661d49ee0ea57c4b190b9420a2d77ea997e559fff1e38977edd",
+      "inputs_sha256": "fee8776cfdd056486ef6f33827e4889b4702bc6090554c1c70f11df0c4edd3c7"
+    }
+  ],
+  "mean_loss": 0.011331358017268317,
+  "weighting": "equal per scenario",
+  "warmup": 0,
+  "shifted_start": null,
+  "steps_per_case": 8640,
+  "kaggle_score": null,
+  "note": "Measured in the pinned local runtime; this portable publication does not claim a new main-branch simulation",
+  "raw_data_and_run_receipts": "retained locally; not published"
+}

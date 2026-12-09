@@ -1,0 +1,3 @@
+# Byte-pinned source and already-submitted notebook must survive Windows checkout.
+team/research/nmindui_20261209/nmindui_original.py -text
+team/submission/Team3_ThermoShift_R01_20261209.ipynb -text whitespace=trailing-space,space-before-tab,cr-at-eol

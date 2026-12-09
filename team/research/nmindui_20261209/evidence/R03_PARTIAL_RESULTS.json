@@ -1,0 +1,71 @@
+{
+  "status": "RESEARCH_ONLY_INCONCLUSIVE",
+  "completed_full_pairs": [
+    {
+      "case": "fairbanks",
+      "baseline_loss": 0.042412084582602566,
+      "candidate_loss": 0.042412692502160065,
+      "delta_loss": 6.079195574992813e-07,
+      "relative_delta": 1.4333640128329128e-05,
+      "stop_expansion": false,
+      "baseline_contributions": {
+        "comfort": 0.000715012267930509,
+        "cost": 0.012002817493405558,
+        "carbon": 0.029694254823346762
+      },
+      "candidate_contributions": {
+        "comfort": 0.0007141368717772265,
+        "cost": 0.012005499855928671,
+        "carbon": 0.029693055803888493
+      }
+    },
+    {
+      "case": "denver",
+      "baseline_loss": 0.0036609048130508705,
+      "candidate_loss": 0.003674028515035422,
+      "delta_loss": 1.3123701984551518e-05,
+      "relative_delta": 0.003584824696279028,
+      "stop_expansion": false,
+      "baseline_contributions": {
+        "comfort": 7.295620301660853e-05,
+        "cost": 0.0011463332366820902,
+        "carbon": 0.002441615375340647
+      },
+      "candidate_contributions": {
+        "comfort": 7.408748791047988e-05,
+        "cost": 0.0011457169921625253,
+        "carbon": 0.002454224033686943
+      }
+    },
+    {
+      "case": "phoenix",
+      "baseline_loss": 0.0011937420926554094,
+      "candidate_loss": 0.0011932411013327105,
+      "delta_loss": -5.009913226989085e-07,
+      "relative_delta": -0.00041968137488097,
+      "stop_expansion": false,
+      "baseline_contributions": {
+        "comfort": 1.56783231078508e-06,
+        "cost": 0.0006834473605769947,
+        "carbon": 0.0005087269010817652
+      },
+      "candidate_contributions": {
+        "comfort": 8.687293908830422e-07,
+        "cost": 0.0006776252135543676,
+        "carbon": 0.0005147471600432457
+      }
+    }
+  ],
+  "completed_cases": 3,
+  "declared_cases": 5,
+  "full_suite_mean": null,
+  "atlanta": {
+    "status": "INCONCLUSIVE_TIMEOUT",
+    "timeout_seconds": 135.2724220999953
+  },
+  "singapore": {
+    "status": "NOT_RUN"
+  },
+  "release_allowed": false,
+  "meaning": "Incomplete due execution budget, not proof of global inferiority or a new Kaggle result"
+}
