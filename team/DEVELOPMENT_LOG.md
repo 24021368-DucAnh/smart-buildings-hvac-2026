@@ -168,3 +168,47 @@ Mỗi entry mới: ngày → mục đích/thay đổi → file và commit/source
 Ghi người thực thi và AI hỗ trợ đúng bằng chứng; không tự tạo giờ công. Không
 đưa raw receipts, dataset, đường dẫn riêng, account ID hoặc token vào public Git.
 Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_LOG.md).
+
+
+## 2026-12-10 — Dọn bố cục đọc và viết báo cáo, giữ nguyên thuật toán
+
+- Theo yêu cầu user: giảm file trùng, hướng dẫn lỗi thời và việc sinh thêm tài
+  liệu; không sửa logic/thuật toán. Nhánh `chore/readable-project-layout` từ
+  `origin/main` tại `1725eb3`, làm trong worktree riêng. Chưa commit/push/merge.
+- Bỏ 11 notebook trùng code (R04 M01–M04, R05 M05–M11), 11 manifest đi cùng
+  và 2 hướng dẫn bị thay thế (`R05_NEXT_STEPS.md`, `R04_KAGGLE_STATUS.md`).
+  Tổng 24 file, 907.204 byte nội dung Git; submission từ 15 còn 4 notebook.
+  R01, R04 M13, R05 M12 và CPU R01/R04 được giữ. Nội dung từng mốc cũ vẫn
+  truy được qua Git tại `1725eb3`; không đổi tên lịch sử thành mốc mới.
+- Viết lại `HANDOFF_20261210.md` thành mục lục theo nhu cầu đọc/viết báo cáo;
+  rút `R04_NEXT_STEPS.md` thành trang dẫn để giữ liên kết cũ. Bổ sung chú giải
+  hàm trong `report/A_ALGORITHM_EXPLANATION.md`, cập nhật guide R05/research
+  README, đường dẫn trong kế hoạch/kết quả và `submission/MILESTONE_LOG.md`.
+  Không tạo thêm file. Giữ nguyên `team/README.md` theo quy ước của user.
+- VERIFIED (kiểm tĩnh): 11 notebook bỏ có toàn bộ cell code đúng bằng bản
+  đại diện tương ứng; SHA-256 của 411 file còn lại ngoài Markdown khớp byte
+  checkout từ `1725eb3` (áp dụng `.gitattributes` và CRLF của Git trên Windows).
+  `team/README.md` cũng khớp byte. Không đổi Python, tests, config, evidence,
+  ảnh, notebook giữ lại hoặc simulator/reward. Liên kết file Markdown nội bộ
+  được kiểm trước/sau: không có đường dẫn hỏng; `git diff --check` đạt.
+- Runtime tests/benchmark/train/Kaggle: NOT RUN. Không có điểm mới hoặc claim
+  cải thiện; kết luận R04/R05 được dẫn lại từ evidence đã audit, không đo lại.
+  Kiểm tĩnh không thay cho một lần chạy runtime mới.
+- Dọn tài liệu có AI hỗ trợ; không nhận quyền tác giả thuật toán kế thừa và
+  không suy giờ công. Notion chưa đồng bộ: phiên này không có công cụ Notion.
+- Next: dùng HANDOFF để đọc và lấy bảng/hình đã audit cho báo cáo; chỉ tạo
+  notebook mới khi có nhu cầu đóng gói thay đổi code. Review diff trước khi
+  nhóm quyết định commit/merge; không cần chạy lại mô phỏng chỉ để viết report.
+
+
+## 2026-12-10 — Đóng gói bản dọn để push theo yêu cầu user
+
+- Sau khi nhận bản dọn, user trực tiếp cho phép commit/push nhánh riêng và
+  yêu cầu author/committer dùng danh tính Git của user. Không đổi lịch sử
+  commit cũ, không merge main, không thêm đồng tác giả tự động.
+- Phạm vi vẫn là 24 file bỏ và 10 tài liệu sửa của đợt dọn phía trên;
+  không thay logic hay sinh notebook. Kiểm staged diff và whitespace trước
+  commit; dùng tài khoản GitHub đã đăng nhập để push nhánh.
+- Kiểm byte/cell/link kế thừa kết quả VERIFIED của đợt dọn; runtime tests và
+  benchmark NOT RUN. Không có thay đổi điểm được đo. AI hỗ trợ dọn tài liệu
+  như đã ghi ở trên. Next: nhóm review nhánh trước khi quyết định merge.

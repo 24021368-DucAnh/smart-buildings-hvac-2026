@@ -112,3 +112,21 @@ Nguồn repo: [R01](../research/nmindui_20261209/policy.py),
 [R05](../research/nmindui_20261209/rank_trim.py),
 [nmindui gốc](../research/nmindui_20261209/nmindui_original.py).
 [Nguồn/AI](../research/nmindui_20261209/PROVENANCE.json).
+
+## Chú giải để đọc mã theo thứ tự
+
+Các ghi chú dưới đây giải thích mã sẵn có; không phải bước thay đổi thuật toán.
+
+| Vị trí | Cách đọc và điều cần chú ý |
+| --- | --- |
+| `policy.py / Team3HeatBalancePolicy.reset` | Đọc lớp nền trước, rồi xem thao tác xóa `last_action` khi bắt đầu episode. |
+| `pressure_trim.py / trim_pressure` | Đầu vào là áp suất và độ mở damper; kiểm điều kiện hợp lệ trước khi đọc công thức giảm áp suất. |
+| `pressure_trim.py / _dispatch` | Theo plan của lớp cha, rồi đọc phần điều chỉnh áp suất và damper. Đây là chỗ nối R04 với R01. |
+| `pressure_trim.py / experiment_diagnostics` | Các bộ đếm giải thích mức kích hoạt; không phải điểm reward. |
+| `rank_trim.py / _rank_candidates` | R05 thử thay cách so sánh các phương án; vì có thể đổi winner nên không suy trajectory giữ nguyên. |
+| `rank_trim.py / _trim_selected_plan` | Phân biệt bước chọn phương án với bước chuẩn bị phương án thực thi. |
+
+Các ký hiệu thường gặp: `group` là nhóm phòng cùng AHU; `damper` là độ mở van gió;
+`pressure` là áp suất; `coil` là tải cuộn trao đổi nhiệt; `OFF` là phương án tắt.
+Tên biến tiếng Anh được giữ nguyên để tìm đúng vị trí trong source. Khi viết báo
+cáo, dẫn tên hàm và nguồn thay vì chép lại toàn bộ controller.

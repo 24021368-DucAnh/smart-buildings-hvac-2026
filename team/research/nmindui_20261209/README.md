@@ -1,6 +1,14 @@
 # ThermoShift: tích hợp nmindui — bàn giao ngày 09/12/2026
 
-## Bản nào dùng để nộp?
+## Trạng thái hiện tại
+
+Đọc [mục lục dự án](../../HANDOFF_20261210.md) để chọn notebook và tài liệu.
+R04 đã có đối chứng đầy đủ; R05 đã audit và quyết định KEEP_R04.
+[Báo cáo R04](R04_RESULTS.md) · [Báo cáo R05](r05_verified_20261210/R05_RESULTS.md).
+
+Phần bên dưới là bàn giao R01/R02/R03 ngày 09/12, giữ để tra nguồn và lịch sử.
+
+## Bản R01 tại thời điểm bàn giao
 
 **R01 là bản đã kiểm đủ local và có notebook tự chứa. R02/R03 vẫn là nghiên cứu.**
 
