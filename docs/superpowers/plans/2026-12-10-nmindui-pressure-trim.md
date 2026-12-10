@@ -68,7 +68,7 @@ tests/test_nmindui_pressure_runner.py. Không đổi B02/assembler source nếu 
 - [ ] Afterfull exact10arm, prevalidate every source/input/diag pin then reuse strict
   assemble with current frozenSHA and canonicalconfig hashes. No fabricated legacy.
 - [ ] Export percase return/loss + weighted comfort/cost/carbon from officialsummary;
-  sumcomponents mustmatch absreturn within1e-8 absolute +1e-10relative tolerance.
+  sumcomponents mustmatch abs(return/steps) on per-step scale within1e-8 absolute +1e-10relative tolerance.
   Model saved fanWh separate from measured totalcost/carbon.
 - [ ] Driver outputs driver.json,index.json,assembled.json,report.json; partial
   status never mean. Gate eligibility per spec, notautomaticmerge/release.
@@ -95,6 +95,6 @@ team/README.md,team/PROJECT_KNOWLEDGE.md (decision/results only).
 ## Execution decisions
 
 User explicitly delegated choosing improvement and running comparison; do not pause
-again for routine design approval. Independent checkout on D: is isolated from
-main and olddirtyHeatTrim at user's requested shared workspace. No publicpush or
+again for routine design approval. The user-selected independent checkout is isolated from
+main and the old dirty HeatTrim workspace. No publicpush or
 merge is implied by this protocol. Computation and researchcode are authorized.
