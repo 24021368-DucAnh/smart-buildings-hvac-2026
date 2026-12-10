@@ -1,0 +1,11 @@
+{
+  "schema": "r05-received-evidence-v1",
+  "origin": "User supplied ZIP; summary bytes copied from exactly one fixed ZIP member",
+  "independent_downloaded_summary": false,
+  "pasted_summary_key_fields_match": true,
+  "results_zip_sha256": "e4c5919147d220959229a6c7e1d2610e0371d0407582cd3014d0b514a1e217ed",
+  "summary_sha256": "5bf9220e83151d9140d7999fc29d6d03266524f9b0ee89f6a2d253635b619f1e",
+  "experiment_prefix": "r05-430fae956f99",
+  "snapshot_sha": "e95cec8f1271269cc111031d24ec666243bc9473",
+  "note": "Audit duplicate-summary equality is same-archive equality here, not an independent download. Raw receipt/source/input/reward bindings still require auditor verification."
+}

@@ -116,3 +116,13 @@ văn và Git snapshot. Thêm transition/Ridge/audit walkthrough, giải thích t
 registry catalogue và hỏi đáp. User đã bỏ ngưỡng dừng10%quota; giữ manual-run
 rule. Không chạy lại test/training/simulator; cùng executable cells M11, không
 gain mới. R05 audit thật PENDING; PREPARED_NOT_KAGGLE_VERIFIED.
+
+
+M13 — [R04 sau đối chứng R05](Team3_R04_M13_20261210.ipynb).
+R05 raw audit VERIFIED, KEEP_R04: loss tăng0.0054196016%, Fairbanks/Denver vượt
+regression gate, comfort/provenance/activation đạt. Không promote R05.
+Notebook chọn R04, executable cells giống M04, không cải tiến mới so R04 cũ.
+Thêm 6 sơ đồ kiến trúc, cập nhật Notion/report và kết quả từng ca. Source
+summary byte lấy từ ZIP user gửi, không independently downloaded. Chỉ offline
+audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIED.
+[Bằng chứng](../research/nmindui_20261209/R05_RESULTS.md).
