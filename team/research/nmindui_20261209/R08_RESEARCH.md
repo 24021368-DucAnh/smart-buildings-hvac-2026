@@ -19,7 +19,7 @@ lệ bị loại trước fallback nhiệt độ; feedback quá hạn cũng bị
 
 Hai scores là s_cold=-e và s_hot=e. Với mỗi phía:
 
-    q_next = clip(q + 0.01*(indicator(score>q)-0.05), 0, 0.44) K
+    q_next = clip(q + 0.01*(indicator(score>q_issued)-0.05), 0, 0.44) K
     margin = 0.06 + q.
 
 Đây là projected stochastic gradient của quantile/pinball loss, với mức
@@ -52,3 +52,15 @@ mean loss giảm ít nhất0.1%, mọi delta loss<=1e-7, mọi delta weighted co
 <=1e-6, có margin activation và provenance hợp lệ. Nếu một ca đã vượt gate,
 có thể dừng sớm và giữ kết quả âm; khi đó không báo mean toàn suite.
 Các ca development đã xem không là holdout. Không chọn hệ số từ Public score.
+
+
+## Review correction before evaluation
+
+The initial R08 run was interrupted before a paired outcome. Independent review
+confirmed the k+2 sensor timing and found two feedback details to correct.
+Each forecast now stores validity at issue time and its quantile thresholds.
+An update requires valid sensors at issue and outcome, and a normal occupied
+service band at issue. The delayed gradient uses the stored threshold; it is
+applied to the current bounded parameter. Finite large errors are retained
+because the quantile gradient depends on their sign, not their magnitude.
+The older M19 notebook is retained as the historical pre-correction snapshot.

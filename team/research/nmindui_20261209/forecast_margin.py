@@ -37,17 +37,17 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
             return
         ready = [item for item in self.margin_forecasts if item[0] <= self.k]
         self.margin_forecasts = [item for item in self.margin_forecasts if item[0] > self.k]
-        for due, forecast in ready:
+        for due, forecast, issued_valid, issued_quantiles in ready:
             if due != self.k:
                 continue
             error = reading - forecast
-            valid = self.margin_valid_readings & np.isfinite(error) & (np.abs(error) <= 6.)
+            valid = self.margin_valid_readings & issued_valid & np.isfinite(error)
             if not np.any(valid):
                 continue
             scores = np.stack((-error[valid], error[valid]))
             quantiles = self.margin_quantiles[:, valid]
             quantiles += self.MARGIN_LEARNING_STEP_K * (
-                (scores > quantiles).astype(float) - self.MARGIN_TAIL_RATE)
+                (scores > issued_quantiles[:, valid]).astype(float) - self.MARGIN_TAIL_RATE)
             self.margin_quantiles[:, valid] = np.clip(
                 quantiles, 0., self.MAX_MARGIN - self.BASE_MARGIN)
             self.margin_sample_counts[valid] += 1
@@ -85,7 +85,11 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
             # At call k the sensor is one step old. The issued action's outcome
             # arrives at call k+2. Keep this forecast before later model updates.
             forecast = self._step_model(self.debug[0], record, self._mode_load(record[3]))
-            self.margin_forecasts.append((self.k + 1, forecast.copy()))
+            service_band = ((self.debug[1] >= self.comfort[0])
+                            & (self.debug[2] <= self.comfort[1]))
+            issued_valid = self.margin_valid_readings & service_band
+            self.margin_forecasts.append((self.k + 1, forecast.copy(),
+                                          issued_valid.copy(), self.margin_quantiles.copy()))
         return action
 
     def experiment_diagnostics(self):

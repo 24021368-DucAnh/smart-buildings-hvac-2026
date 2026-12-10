@@ -314,3 +314,18 @@ invalid raw sensors, forecast copies, reset, released rooms and local/embedded
 actions after calibration. These are software checks, not control gain.
 The full comparison retains the R04 gates. A failed per-case gate can stop
 the batch early; incomplete runs will have no full mean.
+
+
+### R08 feedback review correction
+
+Read-only review confirmed forecast timing against the sensor latch in the
+simulator. Two micro-checks found that issue-time sensor validity and the
+issued quantile thresholds also need to be stored. Both are now part of the
+forecast record. Calibration excludes released/idle service bands and uses
+finite errors without a6K censor. The initial R08 full run was interrupted
+before a paired result; preserve r08-full-20261211-01, no gain claimed.
+
+Final R08 feedback review found no further material correctness issue by source
+inspection. Actual focused checks after corrections:12passed,1skipped in0.71s.
+Kaggle UI subsequently confirmed R07 Version1 was canceled after509.4s;
+no submission or score was produced. M20 supersedes the pre-correction M19.

@@ -1,0 +1,81 @@
+{
+  "milestone": "R08_M20_20261211",
+  "note": "Issued-forecast quantiles with validity at both ends, frozen issued thresholds and normal occupied-service calibration.",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R08_M20_20261211.ipynb",
+  "selected_policy": "Team3ForecastMarginPolicy",
+  "control_sha256": "305a4f1475cf34dad987a2fecd8d2fc653a68d15ad3e6c9c8ed0bf5eb7ecd3a7",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "canonical_original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "embedded_sha256": "8d2f4141290d4e8ba7adaea3fdb25585f329b2f6c284a214a7b06aaf3f4d544a",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/forecast_margin.py",
+      "original_sha256": "070040f70070f2ff6b69d297a549ad11b8b66c0aaae5e795e20890845d104b9e",
+      "canonical_original_sha256": "070040f70070f2ff6b69d297a549ad11b8b66c0aaae5e795e20890845d104b9e",
+      "embedded_sha256": "a3ac4878526237d145fa64cf5fd81959ef773a801010ba463e9e7136932d5479",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r08-margin"
+    }
+  ],
+  "source_git_head": "60336cb9e47d34b248d130a576531b417cf72031",
+  "numerical_source_dirty": true,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "6b1e6a252f7fe0db1ab91c32e26ccfa67e76047d7f83fe8ada869852c1ee89be",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "72261fb05672a91fe7eab91a9a89c1492a94061bd9475f05e05f75e8bbb6b1dc"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r08": "Team 3 signed issued-forecast quantile buffers; online pinball-gradient adaptation"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R08"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "3a57561de27a92d809e3fde7034f73609463820d9a5441171392b1da31cb81d1"
+}

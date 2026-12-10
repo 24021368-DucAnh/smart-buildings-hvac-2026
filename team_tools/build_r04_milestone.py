@@ -154,7 +154,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "r08-margin", "forecast_margin.py",
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
-        default_milestone = "R08_M19_20261211"
+        default_milestone = "R08_M20_20261211"
     else:
         raise ValueError("policy must be r04, r05, r07 or r08")
     if milestone is None:
