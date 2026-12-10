@@ -41,14 +41,14 @@ def test_unclipped_heating_duty_can_request_hotter_water():
     assert (np.abs(action["continuous_action"]) <= 1.).all()
 
 
-def test_idle_water_reset_is_slew_limited_and_resettable():
+def test_idle_water_resets_without_charging_and_is_resettable():
     meta, obs, _ = _layout([[1, 2, 3]])
     candidate = Team3DemandWaterPolicy(meta)
     obs[candidate.temp_col] = 295.
     obs[candidate.count_col] = 0.
     obs[candidate.now_col] = 0.
     candidate.get_action(obs)
-    assert candidate.water_target == 331.5
+    assert candidate.water_target == 310.
     candidate.reset()
     assert candidate.water_target == 332.
     assert candidate.water_reset_steps == 0
@@ -70,3 +70,36 @@ def test_notebook_embeds_the_runtime_policy(tmp_path):
             np.testing.assert_array_equal(a[key], b[key])
     assert manifest["selected_policy"] == "Team3DemandWaterPolicy"
     assert manifest["dev_small_reference"]["status"] == "NOT_RUN"
+
+
+def test_impossible_discharge_duty_does_not_force_maximum_water(monkeypatch):
+    meta, _, _ = _layout([[1, 2, 3]])
+    candidate = Team3DemandWaterPolicy(meta)
+    conductance = np.full(3, 500.)
+    supply = np.full(3, 290.)
+    plan = {"run": 1, "conductance": conductance, "supply": supply}
+    monkeypatch.setattr(Team3FlowPreservingPressurePolicy, "_dispatch", lambda *args: plan)
+    group = np.arange(3)
+    candidate._dispatch(group, np.full(3, 290.), np.full(3, 294.), np.full(3, 297.),
+                        np.full(3, -100000.), np.full(3, 290.), 260., 310., np.full(3, 2.), True)
+    duty = 500. * (308.15 - 290.)
+    expected = 290. + duty * np.sqrt(1.03) / (candidate.COIL_WK * np.sqrt(9.)) + .5
+    np.testing.assert_allclose(candidate.required_water_temperature, expected)
+    assert candidate.required_water_temperature < 350.
+    assert candidate.water_discharge_limited_plans == 1
+
+
+def test_active_heating_target_decreases_gradually(monkeypatch):
+    meta, _, _ = _layout([[1, 2, 3]])
+    candidate = Team3DemandWaterPolicy(meta)
+    candidate.water_target = 350.
+
+    def heating_action(self, obs):
+        self.required_water_temperature = 320.
+        self.water_heat_requested = True
+        return {"continuous_action": np.zeros(self.n_continuous, dtype=np.float32),
+                "discrete_action": np.ones(self.n_discrete, dtype=np.int32)}
+
+    monkeypatch.setattr(Team3FlowPreservingPressurePolicy, "_decide", heating_action)
+    candidate._decide(None)
+    assert candidate.water_target == 349.5
