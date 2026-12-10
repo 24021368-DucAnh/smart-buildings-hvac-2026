@@ -290,3 +290,7 @@ R05 audit VERIFIED/KEEP_R04, mean loss tăng0.0054196016%. R06 candidate tách n
 ## R06 offline M15 khi Kaggle đang chạy — 10/12/2026
 
 User báo full R04/R06 đang chạy; unit suite trước32passed/1skipped (USER_REPORTED). Thêm reporter R06 chỉ nhận audit VERIFIED, kiểm7gate và guard diagnostics, tái sử dụng reporter R05 theo context tuần tự có finally; không đổi reporter cũ hoặc source numerical nào. Tests mới NOT RUN, figures mới chưa render; upstream auditor vẫn chịu trách nhiệm raw provenance. Walkthrough A và playbook C giải thích proxy cùng trạng thái, trajectory, acceptance và ba nhánh kết quả. M15 notebook giữ controlhashM14;365file frozen nguồn/input khớp canonical và sourceZIPhash giữ nguyên. Không có kết quả/gain R06, không promote.
+
+## M16 độc lập sau reporter unit — 10/12/2026
+
+Reporter suite user báo29passed/32subtests/14warnings; R06_REPORTER_USER_UNIT_EVIDENCE.json giữ đúng thiếu runSHA/JUnit. Thêm syntheticZIPfixture tests/test_audit_r06_results.py cho audit→report,không sửa production hoặccontroller. Newtests NOT RUN. Ma trận B_R06_AUDIT_FAULT_MATRIX.md nêu các ca invaliddiag đã refreshhash để chạm semanticvalidators. Independent staticreview không Critical/Important;frozen365files/sourceZIP/controlhash không đổi. Chờ fullR06 thật,không suy gain từ dữ liệu giả.

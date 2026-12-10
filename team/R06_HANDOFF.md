@@ -1,5 +1,7 @@
 # R06 bàn giao cho A/B/C — 10/12/2026
 
+**M16 mới nhất:** user đã chạy reporter suite29passed,32subtests passed,14warnings trong1.23s. [Receipt](research/nmindui_20261209/R06_REPORTER_USER_UNIT_EVIDENCE.json) ghi rõ thiếu runSHA/JUnit. Thêm [ma trận lỗi auditor](report/B_R06_AUDIT_FAULT_MATRIX.md) và tests/test_audit_r06_results.py; test mới NOT RUN. Chạy cùng tests/test_audit_r05_results.py nếu kiểm bước này. Controller/payload không đổi, chưa có gain R06.
+
 **M15 trong lúc chờ:** user báo full R04/R06 đang chạy; [walkthrough A](report/A_R06_GUARD_WALKTHROUGH.md) và [checklist B/C](report/C_R06_RESULTS_PLAYBOOK.md) đã thêm. Công cụ report_r06_results chỉ đọc audit VERIFIED; unit mới tests/test_report_r06_results.py + tests/test_report_r05_results.py chờ user chạy. Không cần chạy lại benchmark hoặc sửa notebook đang chạy. M15 có cùng control hash M14.
 
 **Cập nhật unit:** user báo32passed,1skipped trong2.25s sau lệnh dưới; full command/runSHA/skip reason chưa gửi. Source hiện tại khớp payload đã khóa. [Evidence](research/nmindui_20261209/R06_USER_UNIT_EVIDENCE.json). Bước kế tiếp là full Kaggle; benchmark và gain R06 chưa có. Các nhãn NOT RUN bên dưới ghi trạng thái tại thời điểm bàn giao ban đầu.

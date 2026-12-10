@@ -208,3 +208,15 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - C_R06_RESULTS_PLAYBOOK.md: tải đúng2file,audit→report,7gate,3kịch bản báo cáo và checklisthandoff. Không điền mean/gain khi chưa córesult.
 - Notion cùng root bổ sung chương15 và2trang source/test; liên kết root/chương14,không đổi sharing hoặc xóa history. RawpageIDs/manifests giữ local.
 - Đóng gói M15 competition riêng,JSON/AST/hash kiểm,control hash bằngM14; không thay CPU payload đang chạy hoặc auto submit. Không có gain mới/leaderboard. Nhánh giữ riêng,không merge main.
+
+## 2026-12-10 — User chạy reporter:29passed,32subtests,14warnings
+
+- User gửi full command hai filetest_report_r06_results.py/test_report_r05_results.py và summary29passed,32subtests passed,14warnings trong1.23s. USER_REPORTED_PASSED,không có sourcebound runSHA/JUnit;sourcehash tại checkout1ae8f83 ghi riêng trong R06_REPORTER_USER_UNIT_EVIDENCE.json. Agent không chạy lại.
+- Warnings PyparsingDeprecationWarning từ Matplotlib fontconfig/mathtext; không là fail,không đổi dependency/payload đang chạy. Ảnh R06 thật chưa render hoặc kiểm trực quan. Không có benchmarkgain/leaderboard mới.
+
+## 2026-12-10 — M16 độc lập: raw ZIP→auditor R06 fixtures
+
+- Thêm tests/test_audit_r06_results.py adapted từ fixtureR05, không sửa production. Rawreceipts/meters/reward fake chỉ dùng kiểm hợp đồng,tuyệt đối không là evidence14%gain. Phủ validfull→reporter,no-op,missingarm,manifestbytes,branch/gate/summary mismatch,notebookliteral,guardprecedence/profile restore và invalidcounter sau khi refreshhashchain.
+- B_R06_AUDIT_FAULT_MATRIX.md nêu lớp validator cần chạm, kết quảmongđợi,scope/limitations và lệnh user chạy. Plan/checks ở docs/superpowers và R06_AUDIT_FIXTURE_STATIC.json. Independent static review không phát hiện Critical/Important;AST OK. Newtests NOT RUN; không simulator/install/benchmark/inference.
+- 365file frozen nguồn/input giữ canonicalbyte;sourceZIPSHA30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00 không đổi. M16 notebook metadata checkpoint có cùng controlhashM14/M15, không gain mới;không auto submit hoặc merge main.
+- Notion cùngroot,chương15 cập nhật unit và thêm15.3faultmatrix/sourcefixture;privateIDs giữ local. Next:user chạy auditor tests khi tiện;đợi realR06summary/ZIP rồi audit/report/inspectPNG.

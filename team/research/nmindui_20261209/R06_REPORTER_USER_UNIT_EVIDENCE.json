@@ -1,0 +1,32 @@
+{
+  "status": "USER_REPORTED_PASSED",
+  "date": "2026-12-10",
+  "passed": 29,
+  "subtests_passed": 32,
+  "warnings": 14,
+  "wall_seconds": 1.23,
+  "executor": "User; full command and terminal output pasted in chat",
+  "test_files": [
+    "tests/test_report_r06_results.py",
+    "tests/test_report_r05_results.py"
+  ],
+  "command": "python -B -m pytest -q -p no:cacheprovider tests/test_report_r06_results.py tests/test_report_r05_results.py",
+  "reported_summary": "29 passed, 14 warnings, 32 subtests passed in 1.23s",
+  "warning_category": "PyparsingDeprecationWarning from Matplotlib fontconfig/mathtext",
+  "run_revision_reported": null,
+  "raw_log_junit_received": false,
+  "agent_reran_tests": false,
+  "source_inspected_head": "1ae8f8369dc547817413bc7d3fb38197aa6b34af",
+  "canonical_source_sha256": {
+    "team_tools/report_r06_results.py": "149f726b4e29b6affc196cddadc892fb5d5520cb91ec4ff70a6e2be95aae1817",
+    "tests/test_report_r06_results.py": "75a4dbe376208f2ba1b0e3c4df77057a5d250bd76cc2a7dbead3d0d64708a3b7",
+    "team_tools/report_r05_results.py": "b7ce64b6f3aff5e78b5f97b89ee679b88e90565a41f59b7ab631cd5a9997abf8",
+    "tests/test_report_r05_results.py": "f5b9b5e9d9148e802b90ff8ae7718c3c93cd0580e7b96149398d99014e99d667"
+  },
+  "limitations": [
+    "No source-bound run receipt/JUnit supplied; source matches current checkout, not independently bound to the run.",
+    "R06 export figure tests use stubs; R05 PNG tests passed as reported. Actual R06 plots still need inspection."
+  ],
+  "benchmark": "USER_REPORTED_RUNNING",
+  "gain": null
+}

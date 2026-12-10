@@ -140,3 +140,7 @@ audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIE
 - Control SHA256 d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74, bằng M14. Notebook SHA2564a0c135d2f200f89b7c4812a7f5b94efd223c8fb07abf8b1ad97f6ade1e42a24. Không có gain mới.
 - User báo Kaggle fullR04/R06 đang chạy, chưa có kết quả audit/leaderboard. Gói CPU đang chạy giữ sourceZIP30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00; không chạy lại cho mốc tài liệu.
 -32passed/1skipped là suite trước; reporter mới tests NOT RUN. Notebook cạnh tranh để user submit thủ công nếu muốn, không yêu cầu dùng lượt quota chỉ vì mốc docs.
+
+## R06_M16_20261210 — auditor fixture/unit-evidence checkpoint
+
+[Notebook M16](Team3_R06_M16_20261210.ipynb),manifest cùngtên. Controller bằngM14/M15,controlSHA d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74. NotebookSHA47cb185d775ede3522d022e96c9d8647a9ac873157a428ba9224bdbe30d75007. Chỉ đổi note/milestone;không có gain mới hoặc score. Không cần chạy lại CPUtrial. User manualSubmit theoquota nếu muốn. Newauditor testsNOTRUN;reporter suite29passed/32subtests userreported là bằngchứngriêng.

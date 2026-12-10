@@ -1,0 +1,14 @@
+{
+  "status": "STATIC_ONLY",
+  "fixture": "tests/test_audit_r06_results.py",
+  "fixture_canonical_sha256": "9d8fa4e6457a4dcb69a7491a1a1b4e689b09fa37da51958980a20bd8eb17aef0",
+  "runtime_tests": "NOT RUN",
+  "review": "Independent static review: no Critical/Important found; no execution.",
+  "frozen_files_unchanged": 365,
+  "payload_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+  "control_sha256": "d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74",
+  "same_controller_as_M14_M15": true,
+  "gain": null,
+  "reporter_unit_evidence": "R06_REPORTER_USER_UNIT_EVIDENCE.json (user-reported 29 passed,32subtests,14warnings)",
+  "benchmark": "USER_REPORTED_RUNNING"
+}

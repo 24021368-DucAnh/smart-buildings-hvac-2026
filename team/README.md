@@ -1,6 +1,8 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**A/B/C offline M15:** [A — tính tay/bộ lọc](report/A_R06_GUARD_WALKTHROUGH.md), [B/C — nhận/audit/xuất report](report/C_R06_RESULTS_PLAYBOOK.md). Reporter mới chưa chạy unit;32passed/1skipped là suite trước. Controller và payload R04/R06 không đổi.
+**M16:** [ma trận lỗi ZIP→auditor R06](report/B_R06_AUDIT_FAULT_MATRIX.md), [unit reporter user đã chạy](research/nmindui_20261209/R06_REPORTER_USER_UNIT_EVIDENCE.json). Không đổi controller, chỉ thêm fixture/docs/evidence.
+
+**A/B/C offline M15:** [A — tính tay/bộ lọc](report/A_R06_GUARD_WALKTHROUGH.md), [B/C — nhận/audit/xuất report](report/C_R06_RESULTS_PLAYBOOK.md). User báo reporter29passed/32subtests/14warnings. Test auditor R06 mới vẫn NOT RUN. Controller và payload R04/R06 không đổi.
 
 **Candidate R06 (user báo Kaggle đang chạy):** [nghiên cứu từ R05 và SciSpace](research/nmindui_20261209/R06_RESEARCH.md), [chạy unit và Kaggle](R06_KAGGLE_GUIDE.md). R04 giữ baseline; chưa promote R06.
 

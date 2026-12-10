@@ -1,0 +1,97 @@
+{
+  "milestone": "R06_M16_20261210",
+  "note": "Auditor fixture and reporter unit-evidence checkpoint. Controller identical to M14/M15; no new gain. R04/R06 Kaggle run remains unchanged.",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R06_M16_20261210.ipynb",
+  "selected_policy": "Team3ComponentGuardPolicy",
+  "control_sha256": "d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "6b858d8a70a7d8b1da6e547e1c987d66c36f9910c9f5a47e2477270c8cc63f55",
+      "canonical_original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "embedded_sha256": "8d2f4141290d4e8ba7adaea3fdb25585f329b2f6c284a214a7b06aaf3f4d544a",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/rank_trim.py",
+      "original_sha256": "63735563b1618acbb0c1b651d2deffc1dfdc618dd351c3497c5ec691c36c4f4e",
+      "canonical_original_sha256": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+      "embedded_sha256": "6020818207bbbb518c8f9101fd9c0873c8f9eea14dc1a900c64680f27ab0174a",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure"
+      ],
+      "cell_id": "r06-ranking"
+    },
+    {
+      "path": "team/research/nmindui_20261209/guarded_rank.py",
+      "original_sha256": "f6da6e68ec5bdcfbe0c0fbb3b53c4edfb6ef6b392d76c8c2533e1c12716ccc9c",
+      "canonical_original_sha256": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+      "embedded_sha256": "e9eb9aa2370e0bb361fbef5ae6357a792edf6159a3a18895d4db56482d9797d7",
+      "removed_imports": [
+        "from .rank_trim import Team3PostTrimRankingPolicy, _running_pressure_after_trim"
+      ],
+      "cell_id": "r06-guard"
+    }
+  ],
+  "source_git_head": "1ae8f8369dc547817413bc7d3fb38197aa6b34af",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "f90a3e0bcecbfae8a89eeb06621c616e50c17eb8a8014be5b6f8276d1c388bb8",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "d88608f5a114105389b3d95c0b1c8967a79a44f67af881fb80f1d675ff2e0894"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r06": "Team 3 componentwise proxy guard relative to the R04 same-state winner"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R06",
+    "r04_vs_r01_reference": {
+      "evaluated_source_revision": "6cd9e21959cf7f833c32b432104d6a9dd71c4fb1",
+      "relative_mean_loss_reduction_percent_approx": 0.121,
+      "raw_artifact_audit_status": "VERIFIED",
+      "evidence_path": "team/research/nmindui_20261209/R04_VERIFIED_RESULTS.json"
+    }
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "47cb185d775ede3522d022e96c9d8647a9ac873157a428ba9224bdbe30d75007"
+}
