@@ -82,7 +82,7 @@ tests/test_nmindui_pressure_runner.py. Không đổi B02/assembler source nếu 
 team/README.md,team/PROJECT_KNOWLEDGE.md (decision/results only).
 
 - [ ] Independent review Task1/2; allfindings fixed beforefreeze. Source commitclean.
-- [ ] Smoke288 Fairbanks/Phoenix, botharms; confirm activation vs zero/tiny opportunity.
+- [ ] Smoke288 Fairbanks/Denver/Phoenix, botharms; confirm activation vs zero/tiny opportunity.
 - [ ] If activation gate passes, run full10arms onexactmanifest; monitor samebudget,
   no code edits duringbatch. Technicalfailure preservesrun and no suiteclaim.
 - [ ] If gates fail, KEEP_R01; if gates pass, ELIGIBLE_DEV_SMALL_REVIEW only, noKaggle.
