@@ -282,3 +282,7 @@ còn ngân sách. Không dùng bảng3dd6b3a làm điểm baseline của A mới
 PI/damper/lead60phút; Ridge vẫn offline, R01/default/holdout không đổi.
 Tài liệu kế hoạch AI-assisted bởi Codex; implementation/tests/rollout mới đều
 NOT RUN lúc ghi quyết định này. Hướng đã chọn không phải bằng chứng gain.
+
+## R06 component guard — 10/12/2026
+
+R05 audit VERIFIED/KEEP_R04, mean loss tăng0.0054196016%. R06 candidate tách nhánh: chỉ rerank ON khi fan/chiller/coil từng zone/miss từng zone không tăng theo proxy so với winner R04 ở cùng trạng thái. OFF/tie giữ R04; không có safety/return guarantee. Nguồn và phân rã từng ca: research/nmindui_20261209/R06_RESEARCH.md. SciSpace hỗ trợ literature map4paper (abstract/extraction, chưa fulltext). Unit/benchmark NOT RUN, user chạy. Không promote hoặc đổi default; đóng gói Kaggle CPU và competition riêng.

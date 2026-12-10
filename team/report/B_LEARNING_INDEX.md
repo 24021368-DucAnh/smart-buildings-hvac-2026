@@ -1,6 +1,10 @@
 # Lộ trình học toàn bộ phần B
 
-## Cấu trúc hiện tại
+## Bổ sung R06 — 10/12/2026
+
+Chương14 tại cùng hồ sơ private: phân tích R05, bốn nguồn SciSpace, công thức/source/test của component guard và đóng góp B. Đây là source candidate mới ngoài snapshot106df1c của phụ lục cũ, unit/Kaggle NOT RUN. Xem [nghiên cứu R06](../research/nmindui_20261209/R06_RESEARCH.md). Cấu trúc13chương phía dưới mô tả mốc M13 trước bổ sung.
+
+## Cấu trúc tại mốc M13
 
 Hồ sơ Notion đã mở rộng thành **13 chương**, một phụ lục source đầy đủ của
 **19 module chính** và một phụ lục **20 file test**. Root có 13 chương và hai

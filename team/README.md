@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Candidate R06 (nhánh riêng, NOT RUN):** [nghiên cứu từ R05 và SciSpace](research/nmindui_20261209/R06_RESEARCH.md), [chạy unit và Kaggle](R06_KAGGLE_GUIDE.md). R04 giữ baseline; chưa promote R06.
+
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 
 **Hồ sơ học phần B:** [lộ trình 11 chương, 19 module, 20 file test và phạm vi nguồn](report/B_LEARNING_INDEX.md).

@@ -168,3 +168,11 @@ Mỗi entry mới: ngày → mục đích/thay đổi → file và commit/source
 Ghi người thực thi và AI hỗ trợ đúng bằng chứng; không tự tạo giờ công. Không
 đưa raw receipts, dataset, đường dẫn riêng, account ID hoặc token vào public Git.
 Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_LOG.md).
+
+## 2026-12-10 — R06 nghiên cứu và candidate M14 (chưa kiểm runtime)
+
+- Mục đích: khắc phục rủi ro tradeoff proxy từ R05, giữ R04 làm baseline. Phân tích từng ca, weighted components/meter và giới hạn causal; SciSpace4paper hỗ trợ framing, không gán lý thuyết safety cho R06.
+- A: guarded_rank.py chỉ thay chọn row theo dominance từng thành phần; fixtures OFF/tie/per-zone/flagoff/reset. B: evaluator/runner, component_guard fail-closed, auditor và literature/protocol. C: builders Kaggle CPU/submission tách biệt và hướng dẫn. Codex hỗ trợ triển khai; chưa tự gán authorship/person-hours cho ba người.
+- Thiết kế/kế hoạch trong docs/superpowers; kết quả cũ và simulator/reward/R04/R05 không sửa. Notion cùng root bổ sung chương14, source, liên kết chương12/13; các phụ lục cũ giữ snapshot.
+- Static AST8file OK, review độc lập không thấy Critical/Important. Không chạy import policy, tests, benchmark, install hoặc Kaggle. Unit tests và full R04/R06 NOT RUN; chưa có gain/leaderboard. Nhánh codex/r06-component-guard, chưa merge main.
+- Next: user chạy unit mới/regression trước full Kaggle; gửi summary và results để audit; KEEP_R04 nếu bất kỳ acceptance gate thất bại.
