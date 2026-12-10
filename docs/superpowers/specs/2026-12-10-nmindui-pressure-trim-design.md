@@ -68,9 +68,9 @@ Tạo team/research/nmindui_20261209/pressure_trim.py:
 Fixture độc lập kiểm P800,d=[.2,.5]=>P200,d=[.4,1.0]; all-zone flow và fan giảm.
 Kiểm OFF/Pfloor/maxd1 no-op; invalid finite/bounds; normalized real metadata,
 variable AHU layout, input immutability, flag-off identity, reset và fallback.
-Activation smoke288 trên Fairbanks và Phoenix: cần trimmed_plans>0 ở ít nhất1ca,
+Activation smoke288 trên Fairbanks, Denver và Phoenix: cần trimmed_plans>0 ở ít nhất1ca,
 không guarded step và source drift. Smoke chỉ là wiring/activation, không gain.
-Nếu cả2không có activation, giữ kết luận insufficient opportunity, không full
+Nếu cả3không có activation, giữ kết luận insufficient opportunity, không full
 mù; chẩn đoán thêm trước khi có protocol khác. Không tự đổi sang5flags haytuning.
 
 ## Full đối chứng và gate tích hợp (chốt trước kết quả)
