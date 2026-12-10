@@ -1,0 +1,38 @@
+{
+  "status": "USER_REPORTED_PASSED",
+  "date": "2026-12-10",
+  "passed": 32,
+  "skipped": 1,
+  "wall_seconds": 2.25,
+  "executor": "User; reported in chat",
+  "reported_output": "32 passed, 1 skipped in 2.25s",
+  "reported_command_tail": "milestone_notebook.py",
+  "expected_test_files": [
+    "tests/test_r06_component_guard.py",
+    "tests/test_r06_packaging.py",
+    "tests/test_r05_post_trim_ranking.py",
+    "tests/test_r04_milestone_notebook.py"
+  ],
+  "scope_basis": "Inferred from immediately preceding four-file command; full command and run SHA were not included in pasted output.",
+  "run_revision_reported": null,
+  "source_inspected_head": "17a7cd35d88fed022e5240871f8d3c26716ac7a9",
+  "package_source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+  "current_source_matches_frozen_package": true,
+  "canonical_source_sha256": {
+    "tests/test_r06_component_guard.py": "e4ebaf03bff0173596ea0e31f83c1e84550a4c1b6434a9c9f0ad4221ab90b13c",
+    "tests/test_r06_packaging.py": "54f5e13f3acab15ce23f848b5128ac5867b844b14f6bfba5c98c002eef623265",
+    "tests/test_r05_post_trim_ranking.py": "1b09adddf8360241e89537ed3d17b8ee5b9d727ce9a88792e6f3a7dc56091bc2",
+    "tests/test_r04_milestone_notebook.py": "ab90b680ab4a6c70bbebc0edd77a2356c81e89235065616da9b08084b1eef084",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team_tools/run_nmindui_r06.py": "af689c4a1d3b2af8df2d2cabd02d840abedba40179b34927a27fc0410466424a",
+    "team_tools/build_kaggle_r06_cpu.py": "22905fc58ddba8ef9b4dc8ea6daece7eae5411cc294f7d82b805d3418bfb08ef",
+    "team_tools/build_r06_milestone.py": "600187c2a83ad9ad54abc34cd9022ce5876b879e0f3dfff0053ffe5759a92a3e",
+    "team_tools/audit_r06_results.py": "42adefab774d28134c9dd368df59147b4c076d4cfef2ff754d98871f05645e91"
+  },
+  "skip_reason": "Not included in user output. Suite contains pytest.importorskip(nbformat); actual skipped test was not independently confirmed.",
+  "raw_receipt_or_junit_received": false,
+  "agent_reran_tests": false,
+  "benchmark": "NOT RUN",
+  "kaggle_score": null,
+  "decision": "Ready for user-run R04/R06 full comparison; keep R04 baseline."
+}

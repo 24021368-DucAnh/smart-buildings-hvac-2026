@@ -1,5 +1,7 @@
 # R06 bàn giao cho A/B/C — 10/12/2026
 
+**Cập nhật unit:** user báo32passed,1skipped trong2.25s sau lệnh dưới; full command/runSHA/skip reason chưa gửi. Source hiện tại khớp payload đã khóa. [Evidence](research/nmindui_20261209/R06_USER_UNIT_EVIDENCE.json). Bước kế tiếp là full Kaggle; benchmark và gain R06 chưa có. Các nhãn NOT RUN bên dưới ghi trạng thái tại thời điểm bàn giao ban đầu.
+
 Source candidate c5cdc333293d818c97002638b5f985ee52b4ca1f; nhánh codex/r06-component-guard. R04/R05 numerical source không đổi. [Nghiên cứu và lý do](research/nmindui_20261209/R06_RESEARCH.md), [protocol](R06_KAGGLE_GUIDE.md), [static package receipt](research/nmindui_20261209/R06_PACKAGE_STATUS.json). R06 tests và full benchmark NOT RUN; không merge main hoặc promote.
 
 ## Team lấy source

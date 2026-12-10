@@ -183,3 +183,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Notion cùng root: thêm chương14 literature→rationale→formulas→source/fixtures, cập nhật root/chương12/13; không đổi sharing hoặc xóa history. Raw page IDs/manifests chỉ lưu local.
 - Review độc lập source: không Critical/Important, không runtime. Tạo artifact không là benchmark; unit/Kaggle NOT RUN, gain chưa có. Không merge main.
 - Handoff R06 nêu exact CLI/protocol/audit/download; bước kế tiếp user chạy unit trước full, gửi output và kết quả. Candidate giữ nguyên sau source snapshot.
+
+## 2026-12-10 — User báo unit R06:32 passed,1 skipped
+
+- User gửi32passed,1skipped trong2.25s sau lệnh bốn test files R06/new packaging/R05 ranking/R04 milestone. Lưu R06_USER_UNIT_EVIDENCE.json: USER_REPORTED_PASSED; output chưa có full command/runSHA/JUnit hoặc skip reason. Không nâng thành receipt độc lập.
+- Đối chiếu byte canonical9source/test với payload c5cdc33: khớp; không chạy lại tests. Controller, payload và notebook M14 giữ nguyên, control hash d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74.
+- Cập nhật hồ sơ Notion B với bằng chứng mới; lịch sử NOT RUN ở thời điểm đóng gói vẫn giữ nguyên. Chưa có benchmark R06/leaderboard/gain, giữ R04 baseline.
+- Next:user chạy Kaggle CPU full R04/R06 với gói đã khóa; tải r06-summary.json và r06-results.zip để audit. Skip chi tiết chưa xác nhận; không tự cài package hoặc chạy lại.
