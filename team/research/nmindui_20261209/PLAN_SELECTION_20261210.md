@@ -86,7 +86,7 @@ contractđạt, R01/R04 cùng source5ca×8640. Báo toàn bộcase/components, k
 Nếu không đủ cơ hội hoặc không có gain: giữR01 và kết quả âm. H0–H3 giữroadmap
 sau báo cáo; không biến mục tiêu chưa đo thành claim trong bài nộp.
 
-Trạng thái lúc chọn: **R04 implementation/pairedfull chưa hoàn tất; không có
+Trạng thái lịch sử lúc chọn (không phải trạng thái hiện tại): **R04 implementation/pairedfull chưa hoàn tất; không có
 Kagglegain mới hoặc quyết định merge/release.**
 
 
@@ -142,3 +142,6 @@ hay riêng test pass làm bằng chứng cải thiện bài toán.
 bật/tắt, bộ kiểm vật lý/action và đối chứng có provenance. Mức claim hiệu quả chỉ
 đến phạm vi DEV-SMALL thực sự đã chạy. Không gọi đây là ML mới, SOTA hoặc cải
 thiện leaderboard khi chưa có bằng chứng tương ứng.
+
+
+Trạng thái và công việc hiện tại: [R04_TEAM_PLAN](../../R04_TEAM_PLAN.md).

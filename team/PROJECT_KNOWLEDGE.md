@@ -1,5 +1,19 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+## Cập nhật đóng gói Kaggle CPU — 10/12/2026
+
+User yêu cầu dừng benchmark local và tự chạy R01/R04 trên Kaggle CPU.
+Local full run **INTERRUPTED_BY_USER**,1/10 arm đã verified, không có mean;
+receipt hoàn tất được giữ nguyên, dấu ngắt lưu riêng. Smoke6/6 trước đó đạt,
+R04 trims Fairbanks9/52,Denver29/162,Phoenix0/36; không gọi là full score.
+Thiết kế ưu tiên hiện tại là R04 all-zone-flow-preserving pressure trim, xem
+[so sánh và phân công](research/nmindui_20261209/PLAN_SELECTION_20261210.md).
+Gói Kaggle tái sử dụng runner strict, source gốc6cd9e21 và snapshot Git mới được
+phân biệt rõ; official simulator/reward/lockfile giữ nguyên. Packaging và tests
+có AI hỗ trợ; Kaggle run/điểm/release signoff **NOT RUN/NOT INFERRED**.
+Xem [hướng dẫn](KAGGLE_R04_CPU_GUIDE.md). Không mở holdout hoặc tự submit.
+
+
 Ngày cập nhật: **26/11/2026**. Đây là tài liệu kỹ thuật và bàn giao; sinh viên tự
 viết báo cáo học phần từ các bằng chứng đã đọc hiểu. Không dùng số liệu chưa chạy.
 

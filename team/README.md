@@ -1,5 +1,17 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Đọc trước:** [Kế hoạch, cấu trúc, phân công và trạng thái R01/R04](R04_TEAM_PLAN.md).
+Hướng đang làm là R04; kế hoạch preheat bên dưới là lịch sử đã tạm dừng.
+
+## Đối chứng R01/R04 trên Kaggle CPU — 10/12/2026
+
+[Hướng dẫn upload notebook, chạy và tải kết quả](KAGGLE_R04_CPU_GUIDE.md).
+Notebook nghiên cứu dùng source đã khóa, chạy cả R01/R04 trên cùng môi trường;
+không tự submit, không đổi notebook R01 hoặc controller mặc định.
+Benchmark local đã dừng theo yêu cầu user sau1/10 lượt; chưa có suite mean.
+Kaggle execution: **NOT RUN**, user sẽ chạy; không nhận gain trước kết quả.
+
+
 ## Kế hoạch phối hợp preheat — 10/12/2026
 
 [Kế hoạch A/B/C đến hết 11/12](../docs/superpowers/plans/2026-12-10-zone-plant-preheat.md)
