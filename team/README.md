@@ -9,7 +9,7 @@ Hướng đang làm là R04; kế hoạch preheat bên dưới là lịch sử �
 Notebook nghiên cứu dùng source đã khóa, chạy cả R01/R04 trên cùng môi trường;
 không tự submit, không đổi notebook R01 hoặc controller mặc định.
 Benchmark local đã dừng theo yêu cầu user sau1/10 lượt; chưa có suite mean.
-Kaggle execution: **NOT RUN**, user sẽ chạy; không nhận gain trước kết quả.
+User đã gửi log **VERIFIED_FULL**, R04 giảm mean loss≈0.121%; [artifact audit còn chờ](research/nmindui_20261209/R04_KAGGLE_STATUS.md).
 
 
 ## Kế hoạch phối hợp preheat — 10/12/2026

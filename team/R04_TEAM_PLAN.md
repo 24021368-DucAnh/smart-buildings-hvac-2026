@@ -27,15 +27,16 @@ và mức tự viết của từng thành viên chưa được cung cấp, khôn
 | Activation local288bước | VERIFIED,6/6arm | Fairbanks9/52,Denver29/162,Phoenix0/36 lượt ON có trim; guard0; không suite mean |
 | Full local5cặp | INTERRUPTED_BY_USER | User yêu cầu dừng; mới1/10arm, không có mean, không tái chạy local |
 | Kaggle v1 | FAILED_SETUP | Python3.12 thiếu ensurepip; chưa tới simulator |
-| Kaggle v2 | PREPARED; execution NOT RUN | Dùng uv venv --seed;17test đóng gói đạt, chưa xác minh thực chạy Kaggle |
-| Gain/full-suite/release/Kaggle leaderboard | NOT VERIFIED | Không tuyên bố tăng điểm hoặc tự tích hợp |
+| Kaggle v2 | VERIFIED_FULL trong notebook đã đọc; receipt audit PENDING | Run r04-3a8eeaa4eb06 hoàn tất; summary/ZIP chưa được kiểm độc lập |
+| Gain DEV-SMALL | Theo log user, chờ artifact audit | Mean R01≈0.01133136,R04≈0.01131761,giảm≈0.121%; runner ELIGIBLE_FOR_REVIEW |
+| Release/Kaggle leaderboard | NOT VERIFIED | Chưa đổi default hoặc submit |
 
 **Mình (Codex) đang làm:** chốt tài liệu, phân công và công bố nhánh để nhóm cùng
 đọc; đã triển khai R04, runner, notebook và sửa setup thiếu ensurepip. Không còn
 chạy benchmark local, không tự chạy Kaggle, không mở holdout hay submit.
-**Bước tiếp theo thuộc nhóm:** B chạy notebook v2 trên Kaggle CPU; gửi summary
-và ZIP kết quả. Codex chỉ phân tích kết quả/sửa lỗi khi nhóm yêu cầu, chưa có
-kết luận cải thiện hoặc báo cáo kết quả cuối cùng.
+**Bước tiếp theo thuộc nhóm:** B tải summary và ZIP của run đã hoàn tất r04-3a8eeaa4eb06; không cần chạy lại
+chỉ vì đang chờ review. Codex chỉ phân tích kết quả/sửa lỗi khi nhóm yêu cầu, notebook cho thấy loss giảm ở5/5ca; phân rã components/provenance và báo cáo cuối
+cùng còn PENDING.
 
 ## 3. Cấu trúc hiện tại và đường chạy
 
@@ -88,9 +89,9 @@ sourceSHA, package versions và lỗi. Không ghép R01local với R04Kaggle.
 
 ## 5. Thứ tự làm đến ngày mai
 
-1. **Bây giờ:** A/C đọc source và spec; B import notebookv2 và gắn Dataset.
+1. **Bây giờ:** A/C đọc source và spec; B tải output run r04-3a8eeaa4eb06 đã hoàn tất; không chạy lại vô ích.
    [Hướng dẫn](KAGGLE_R04_CPU_GUIDE.md). Không dùng notebookv1 lỗi ensurepip.
-2. **10/12 hoặc trước14:00 ngày11/12:** B hoàn tất full nếu setup thành công,
+2. **10/12 hoặc trước14:00 ngày11/12:** B thu kết quả full đã chạy,
    tải summary+ZIP; nếu lỗi, giữ output và gửi traceback, không sửa gate.
    Mỗi arm tối đa1800s; batch14400s;1worker/thread;0retry tự động.
 3. **11/12,14:00–18:00:** A/C/B kiểm chéo, lập5row R01/R04/delta/comfort/cost/carbon,
@@ -137,3 +138,6 @@ H0–H3, coefficient electricity/gas hoặc learned predictor là roadmap nghiê
 riêng; chưa được triển khai/đánh giá trong thí nghiệm R04 này. Dự báo MAE tốt hơn
 không tự chứng minh control loss tốt hơn. Không dùng leaderboard để thay thế
 đối chứng và không mở frozenholdout khi chưa có quyết định nhóm.
+
+
+Chi tiết trạng thái log mới: [R04_KAGGLE_STATUS](research/nmindui_20261209/R04_KAGGLE_STATUS.md).
