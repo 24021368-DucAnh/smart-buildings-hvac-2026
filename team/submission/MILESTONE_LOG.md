@@ -133,3 +133,10 @@ audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIE
 - Control SHA256 d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74; source chain5module. Đây là thay đổi controller thử nghiệm mới; unit/full/leaderboard NOT RUN, chưa có gain.
 - Đã tạo notebook, kiểm JSON/AST11codecells hai notebook và hash/archive. Review source độc lập không Critical/Important; không thay pytest. Không auto submit hoặc promote.
 - Gói R04/R06 CPU nằm local artifacts/kaggle-r06-cpu-20261210-01; hướng dẫn team/R06_HANDOFF.md. Notebook CPU dùng Internet ON cho setup, submission dùng OFF.
+
+## R06_M15_20261210 — offline reporter/tài liệu, cùng controller M14
+
+- [Notebook M15](Team3_R06_M15_20261210.ipynb) và manifest cùng tên. Thay đổi metadata/note của mốc, không thay codecells/prediction.
+- Control SHA256 d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74, bằng M14. Notebook SHA2564a0c135d2f200f89b7c4812a7f5b94efd223c8fb07abf8b1ad97f6ade1e42a24. Không có gain mới.
+- User báo Kaggle fullR04/R06 đang chạy, chưa có kết quả audit/leaderboard. Gói CPU đang chạy giữ sourceZIP30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00; không chạy lại cho mốc tài liệu.
+-32passed/1skipped là suite trước; reporter mới tests NOT RUN. Notebook cạnh tranh để user submit thủ công nếu muốn, không yêu cầu dùng lượt quota chỉ vì mốc docs.

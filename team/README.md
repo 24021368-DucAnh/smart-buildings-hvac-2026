@@ -1,6 +1,8 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**Candidate R06 (nhánh riêng, NOT RUN):** [nghiên cứu từ R05 và SciSpace](research/nmindui_20261209/R06_RESEARCH.md), [chạy unit và Kaggle](R06_KAGGLE_GUIDE.md). R04 giữ baseline; chưa promote R06.
+**A/B/C offline M15:** [A — tính tay/bộ lọc](report/A_R06_GUARD_WALKTHROUGH.md), [B/C — nhận/audit/xuất report](report/C_R06_RESULTS_PLAYBOOK.md). Reporter mới chưa chạy unit;32passed/1skipped là suite trước. Controller và payload R04/R06 không đổi.
+
+**Candidate R06 (user báo Kaggle đang chạy):** [nghiên cứu từ R05 và SciSpace](research/nmindui_20261209/R06_RESEARCH.md), [chạy unit và Kaggle](R06_KAGGLE_GUIDE.md). R04 giữ baseline; chưa promote R06.
 
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 

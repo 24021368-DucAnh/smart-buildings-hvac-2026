@@ -190,3 +190,21 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Đối chiếu byte canonical9source/test với payload c5cdc33: khớp; không chạy lại tests. Controller, payload và notebook M14 giữ nguyên, control hash d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74.
 - Cập nhật hồ sơ Notion B với bằng chứng mới; lịch sử NOT RUN ở thời điểm đóng gói vẫn giữ nguyên. Chưa có benchmark R06/leaderboard/gain, giữ R04 baseline.
 - Next:user chạy Kaggle CPU full R04/R06 với gói đã khóa; tải r06-summary.json và r06-results.zip để audit. Skip chi tiết chưa xác nhận; không tự cài package hoặc chạy lại.
+
+## 2026-12-10 — A độc lập: walkthrough R06 trong lúc chờ full (M15)
+
+- A_R06_GUARD_WALKTHROUGH.md: units,flow/pressure trim,ví dụ2row tính tay626.888889→351.444444,tradeoff bị loại,OFFlock,per-zone constraint,same-state vs trajectory và liên kết fixtures. Ví dụ synthetic không là experiment.
+- Giữ sourcec5cdc33, không đổi controller/plant/default. Tài liệu có Codex hỗ trợ, không suy authorship/human-hours của A. Không có gain mới; Kaggle user báo đang chạy.
+
+## 2026-12-10 — B độc lập: reporter R06 và fixtures (M15)
+
+- Tạo report_r06_results.py và test_report_r06_results.py: input audit VERIFIED,5ca/10arms/8640steps,7gate,counters/finite/provenance,portable JSON/Markdown/CSV/plots/hash manifest; scoped reuse reporterR05,toolcũ giữ nguyên. Reporter kiểm consistency,không thay raw ZIP auditor.
+- Viết fixtures trước source; RED/GREEN NOT RUN theo manual-run rule. Tests mới chưa chạy, không gán32passed/1skipped cũ cho toolmới. AST2file OK; staticreview độc lập bắt assertion R05 quá rộng, đã sửa và reviewer xác nhận; không Critical/Important còn lại trong phạm vi review. Thêm source pins trong exportmanifest và fixture rollback; figures thật chưa render/inspect.
+- Staticguard365file nguồn/input khớp payload;303textfile chỉ khác CRLF/LF. Lần check đầu thiếu canonicalization .proto, sửa checker rồi đối chiếu lại; không sửa projectsource. SourceZIPhash giữ nguyên30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00.
+- Next:user chạy tests reporter mới và reporterR05; nhận full export rồi audit,report và kiểm PNG. Không benchmark/install/test tự động.
+
+## 2026-12-10 — C độc lập: playbook kết quả/Notion/submission (M15)
+
+- C_R06_RESULTS_PLAYBOOK.md: tải đúng2file,audit→report,7gate,3kịch bản báo cáo và checklisthandoff. Không điền mean/gain khi chưa córesult.
+- Notion cùng root bổ sung chương15 và2trang source/test; liên kết root/chương14,không đổi sharing hoặc xóa history. RawpageIDs/manifests giữ local.
+- Đóng gói M15 competition riêng,JSON/AST/hash kiểm,control hash bằngM14; không thay CPU payload đang chạy hoặc auto submit. Không có gain mới/leaderboard. Nhánh giữ riêng,không merge main.

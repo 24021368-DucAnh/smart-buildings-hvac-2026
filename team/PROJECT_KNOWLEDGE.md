@@ -286,3 +286,7 @@ NOT RUN lúc ghi quyết định này. Hướng đã chọn không phải bằng
 ## R06 component guard — 10/12/2026
 
 R05 audit VERIFIED/KEEP_R04, mean loss tăng0.0054196016%. R06 candidate tách nhánh: chỉ rerank ON khi fan/chiller/coil từng zone/miss từng zone không tăng theo proxy so với winner R04 ở cùng trạng thái. OFF/tie giữ R04; không có safety/return guarantee. Nguồn và phân rã từng ca: research/nmindui_20261209/R06_RESEARCH.md. SciSpace hỗ trợ literature map4paper (abstract/extraction, chưa fulltext). Unit/benchmark NOT RUN, user chạy. Không promote hoặc đổi default; đóng gói Kaggle CPU và competition riêng.
+
+## R06 offline M15 khi Kaggle đang chạy — 10/12/2026
+
+User báo full R04/R06 đang chạy; unit suite trước32passed/1skipped (USER_REPORTED). Thêm reporter R06 chỉ nhận audit VERIFIED, kiểm7gate và guard diagnostics, tái sử dụng reporter R05 theo context tuần tự có finally; không đổi reporter cũ hoặc source numerical nào. Tests mới NOT RUN, figures mới chưa render; upstream auditor vẫn chịu trách nhiệm raw provenance. Walkthrough A và playbook C giải thích proxy cùng trạng thái, trajectory, acceptance và ba nhánh kết quả. M15 notebook giữ controlhashM14;365file frozen nguồn/input khớp canonical và sourceZIPhash giữ nguyên. Không có kết quả/gain R06, không promote.

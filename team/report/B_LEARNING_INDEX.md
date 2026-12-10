@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## Bổ sung M15 — trong lúc chờ R06
+
+Chương15 tại cùng hồ sơ Notion: walkthrough A, reporter R06 và checklist C. Hai trang con chứa source/test nguyên văn của công cụ mới; không thay phụ lục snapshot cũ. [A](A_R06_GUARD_WALKTHROUGH.md) · [B/C](C_R06_RESULTS_PLAYBOOK.md). Unit mới NOT RUN;32passed/1skipped trước đó chưa bao phủ reporter. Controller/payload không đổi.
+
 ## Bổ sung R06 — 10/12/2026
 
 Chương14 tại cùng hồ sơ private: phân tích R05, bốn nguồn SciSpace, công thức/source/test của component guard và đóng góp B. Đây là source candidate mới ngoài snapshot106df1c của phụ lục cũ, unit/Kaggle NOT RUN. Xem [nghiên cứu R06](../research/nmindui_20261209/R06_RESEARCH.md). Cấu trúc13chương phía dưới mô tả mốc M13 trước bổ sung.

@@ -1,0 +1,21 @@
+{
+  "status": "STATIC_ONLY",
+  "AST_files": 2,
+  "frozen_files_unchanged": 365,
+  "line_ending_only_files": 303,
+  "comparison": "Binary exact; UTF8 text permits CRLF to LF canonicalization only.",
+  "payload_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+  "tests": "NOT RUN",
+  "benchmark": "USER_REPORTED_RUNNING",
+  "gain": null,
+  "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+  "new_source_sha256": {
+    "team_tools/report_r06_results.py": "149f726b4e29b6affc196cddadc892fb5d5520cb91ec4ff70a6e2be95aae1817",
+    "tests/test_report_r06_results.py": "75a4dbe376208f2ba1b0e3c4df77057a5d250bd76cc2a7dbead3d0d64708a3b7"
+  },
+  "independent_review": "Important test assertion fixed and statically rechecked; runtime NOT RUN.",
+  "fresh_clone_runtime": "NOT RUN",
+  "new_figures": "NOT RENDERED / NOT VISUALLY INSPECTED",
+  "M15_control_sha256": "d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74",
+  "M15_same_controller_as_M14": true
+}

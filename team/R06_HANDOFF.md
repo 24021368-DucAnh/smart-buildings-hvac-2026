@@ -1,5 +1,7 @@
 # R06 bàn giao cho A/B/C — 10/12/2026
 
+**M15 trong lúc chờ:** user báo full R04/R06 đang chạy; [walkthrough A](report/A_R06_GUARD_WALKTHROUGH.md) và [checklist B/C](report/C_R06_RESULTS_PLAYBOOK.md) đã thêm. Công cụ report_r06_results chỉ đọc audit VERIFIED; unit mới tests/test_report_r06_results.py + tests/test_report_r05_results.py chờ user chạy. Không cần chạy lại benchmark hoặc sửa notebook đang chạy. M15 có cùng control hash M14.
+
 **Cập nhật unit:** user báo32passed,1skipped trong2.25s sau lệnh dưới; full command/runSHA/skip reason chưa gửi. Source hiện tại khớp payload đã khóa. [Evidence](research/nmindui_20261209/R06_USER_UNIT_EVIDENCE.json). Bước kế tiếp là full Kaggle; benchmark và gain R06 chưa có. Các nhãn NOT RUN bên dưới ghi trạng thái tại thời điểm bàn giao ban đầu.
 
 Source candidate c5cdc333293d818c97002638b5f985ee52b4ca1f; nhánh codex/r06-component-guard. R04/R05 numerical source không đổi. [Nghiên cứu và lý do](research/nmindui_20261209/R06_RESEARCH.md), [protocol](R06_KAGGLE_GUIDE.md), [static package receipt](research/nmindui_20261209/R06_PACKAGE_STATUS.json). R06 tests và full benchmark NOT RUN; không merge main hoặc promote.
