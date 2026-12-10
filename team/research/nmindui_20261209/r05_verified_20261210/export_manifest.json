@@ -1,0 +1,31 @@
+{
+  "schema": "r05-results-export-v1",
+  "status": "VERIFIED",
+  "decision": "KEEP_R04",
+  "input_audit_sha256": "1a20b4295be8107feff3e6928238103dd9da315946b9693e990e4a85bd69046a",
+  "source_hashes": {
+    "source_sha": "e38b916721a05c2c69804b0f41968fd194171ce5",
+    "snapshot_sha": "e95cec8f1271269cc111031d24ec666243bc9473",
+    "source_zip_sha256": "2a98842da4610d740899e82c3bb2df8baa7761a328fc94baaa892bb26785be7e",
+    "source_manifest_sha256": "38e4cecb7583bd5da89d7694f7ffd929cb3f9b8a93da0f24cb7d64252c4b7151",
+    "benchmark_manifest_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+    "package_manifest_sha256": "d5e3318ef8970b1d402fb11ae4f614e0d2e839618b60851ed94b5e2c905048dc",
+    "package_notebook_sha256": "446a7fdbbc1183f65a2570a80e0df407a26008436c2612674d3cd0d5f8fd49c9",
+    "expected_source_zip_sha256": "2a98842da4610d740899e82c3bb2df8baa7761a328fc94baaa892bb26785be7e",
+    "observed_source_zip_sha256": "2a98842da4610d740899e82c3bb2df8baa7761a328fc94baaa892bb26785be7e",
+    "policy_source_sha256": {
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+      "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+      "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2"
+    }
+  },
+  "files_sha256": {
+    "component_delta.png": "4c8d2187a7ec6f0af267778a350cfa64a56bc5a97fd6e6ecf12fc089e54c93a3",
+    "loss_delta.png": "cfe5da078937e83fb7cce1ac5bef8e1fb34dfc4a0b37d24738e76b0f07782b2a",
+    "R05_RESULTS.json": "f3ba6f0d35f25fa8465a810952baba118e960e305ce677c5c64182b10d33fbcb",
+    "R05_RESULTS.md": "b84ca24c13bf96e77bf98a5a1502e66b4d5e3b31a64715c1ba8c7ea5d47925fd"
+  }
+}

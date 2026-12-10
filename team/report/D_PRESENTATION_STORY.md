@@ -95,8 +95,8 @@ thay metric hay đổi baseline sau khi xem số, không chỉ chọn ca tốt n
 
 > Từ giai đoạn xây base đến tích hợp và phát triển nhánh tham khảo, nhóm đã bổ sung trim có
 > ràng buộc lưu lượng, xây dựng ranking theo chi phí sau trim và tạo quy trình
-> kiểm chứng tái lập. R04 đã có mức giảm loss nhỏ trên bộ phát triển; R05 đang
-> được đánh giá. Nhóm phân biệt rõ phần kế thừa, phần phát triển và phạm vi
+> kiểm chứng tái lập. R04 đã có mức giảm loss nhỏ trên bộ phát triển; R05 đã
+> được đối chứng và audit nhưng không vượt baseline, nên nhóm giữ R04. Nhóm phân biệt rõ phần kế thừa, phần phát triển và phạm vi
 > bằng chứng, thay vì coi tích hợp hoặc unit test là cải thiện chất lượng.
 
 Tài liệu chuẩn bị: [thuật toán A](A_ALGORITHM_EXPLANATION.md),

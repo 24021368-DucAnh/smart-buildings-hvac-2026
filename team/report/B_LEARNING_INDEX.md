@@ -2,8 +2,8 @@
 
 ## Cấu trúc hiện tại
 
-Hồ sơ Notion đã mở rộng thành **11 chương**, một phụ lục source đầy đủ của
-**19 module chính** và một phụ lục **20 file test**. Root có 11 chương và hai
+Hồ sơ Notion đã mở rộng thành **13 chương**, một phụ lục source đầy đủ của
+**19 module chính** và một phụ lục **20 file test**. Root có 13 chương và hai
 trang phụ lục; code/test được chuyển trong cùng cây private draft, không đổi
 quyền chia sẻ. Không đưa URL/page ID riêng lên public Git.
 
@@ -19,6 +19,8 @@ quyền chia sẻ. Không đưa URL/page ID riêng lên public Git.
 10. Toàn bộ 32 benchmark/diagnostic records, 7 dataset records và 1 forecast
     record trong registry có sẵn; không gọi là 40 rollouts độc lập.
 11. Hỏi đáp có giải thích và từ điển thuật ngữ dự án.
+12. Sáu sơ đồ kiến trúc/luồng dữ liệu/chọn plan/kiểm chứng.
+13. Kết quả R04/R05 đã audit: VERIFIED, KEEP_R04; loss tăng0.0054196016%.
 
 ## Kiểm chứng và phạm vi
 
@@ -35,7 +37,7 @@ lần soạn này. Ví dụ tính tay là minh họa, không kết quả dataset
 Mỗi phần ghi đóng góp thuộc vai B và điều cần hiểu/kiểm. Không tự xác nhận cá
 nhân viết mọi dòng, không nhận thay A/C/nmindui; code/docs có AI hỗ trợ. Hồ sơ
 chỉ phủ nguồn repo đã đọc, chưa đọc lại toàn bộ PDF FINAL v2.1 hoặc nghiên cứu
-ngoài repo. Raw corpus/model/log lớn không được replay. R05 còn PENDING; B05 OFF.
+ngoài repo. Raw corpus/model/log lớn không được replay. R05 đã audit KEEP_R04; B05 OFF. Các số 53 trang/11 chương bên trên là mốc M12; M13 thêm hai trang và cập nhật kết quả.
 
 Context7 đã đối chiếu Ridge/train-only preprocessing; yêu cầu 1.6.1 nhưng
 phục vụ 1.7.1 gần nhất. Implementation Ridge thực tế là NumPy trong forecast.py.
@@ -50,3 +52,13 @@ Các file local này ignored và không được công khai trên Git.
 Đọc bằng repo: [dictionary](../data_dictionary.md), [B03](../B03_PLAN.md),
 [B04](../B04_PLAN.md), [diagnostic](../B04_DIAGNOSTICS.md),
 [phương pháp](B_EXPERIMENT_METHOD.md), [disclosure](../B_DELIVERY_CHECKS.json).
+
+
+## Cập nhật kết quả và sơ đồ M13
+
+[Sơ đồ kiến trúc](E_SYSTEM_ARCHITECTURE.md) và
+[kết quả R05](../research/nmindui_20261209/R05_RESULTS.md) đã có.
+Offline audit/export được chạy từ raw ZIP, không benchmark mới. Summary dùng
+check ngoài/trong được copy từ ZIP; xem received_provenance để hiểu giới hạn.
+Các công việc sau cập nhật cùng Notion root, source/diagrams/evidence khi bị
+ảnh hưởng; không tự thay chia sẻ. M12 coverage JSON giữ lịch sử, không ghi đè.

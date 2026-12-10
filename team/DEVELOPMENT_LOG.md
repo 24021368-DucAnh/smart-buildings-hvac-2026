@@ -6,6 +6,34 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Audit R05 và sơ đồ kiến trúc (M13)
+
+- User gửi kết quả/ZIP r05-430fae956f99 và yêu cầu sơ đồ kiến trúc, duy trì
+  hồ sơ Notion sau các công việc mới. Ghi quy ước cập nhật cùng root vào AGENTS.
+- Input ZIP SHA e4c5919147d220959229a6c7e1d2610e0371d0407582cd3014d0b514a1e217ed.
+  Summary byte được lấy từ fixed member trong ZIP, không independently
+  downloaded; đối chiếu fields chính với summary user dán và lưu provenance.
+- Chạy offline auditor trên raw ZIP và trusted frozen package: VERIFIED,
+  KEEP_R04, 10 arms, errors rỗng. Không rerun benchmark/test/train/install.
+- Mean loss R04 .011317605897921718 → R05 .011318219267071088;
+  tăng .0054196016%. Fairbanks/Denver vượt regression gate; Phoenix/Atlanta
+  tốt hơn, Singapore xấu rất nhỏ. Rank đổi1948,off_to_on0,trim4176→6015.
+  Comfort tốt hơn nhưng cost/carbon bù vượt lợi ích; không promote R05.
+- Export report/JSON/2PNG/hash manifest, mở cả hai ảnh kiểm nhãn/dấu/scale.
+  Portable evidence ở research/nmindui_20261209/r05_verified_20261210;
+  raw ZIP/CSV receipts/dataset giữ local. Cập nhật report và trạng thái hiện tại.
+- Thêm 6 sơ đồ Mermaid: runtime,lineage,data/ML,transition,R04-vs-R05,audit.
+  Notion thêm chương12/13, cập nhật root và phần R05 ở các chương cũ. Source
+  sơ đồ được kiểm tĩnh; chưa inspect render UI từng Mermaid block.
+- Notion chuẩn hóa bold khi đổi 11→13 chương; một câu trạng thái cũ không
+  khớp do dấu cách đã được fetch lại và sửa đúng, không bỏ dở warning.
+- Builder chỉ sửa 2 strings trạng thái audit R04 lịch sử PENDING→VERIFIED;
+  không đổi controller/scorer/runner. Không chạy lại unit suite cho prose.
+- M13 cung cấp notebook R04 (cùng control hash các mốc R04), giữ R05 research
+  lịch sử và kết quả âm. R04 là lựa chọn giữa hai arm, không tự suy human
+  release/default/leaderboard approval. Next: team đọc/trình bày tradeoff;
+  mọi can thiệp mới cần giả thuyết/protocol/evidence riêng.
+
 ## 2026-12-10 — Hoàn thiện walkthrough, tests và lịch sử B (M12)
 
 - User bỏ ngưỡng dừng 10% quota và yêu cầu tiếp tục hoàn tất. Cập nhật AGENTS;

@@ -223,7 +223,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "evaluated_source_revision": DEV_SMALL_SOURCE,
             "relative_mean_loss_reduction_percent_approx": 0.121,
             "source": "Executed R01/R04 research notebook",
-            "raw_artifact_audit_status": "PENDING",
+            "raw_artifact_audit_status": "VERIFIED",
         },
         "kaggle_score": None,
     }
@@ -243,7 +243,7 @@ and encoded-action checks. Codex assisted implementation, tests and packaging.
 Human hours are unknown.
 
 The prior R01/R04 DEV-SMALL comparison showed about **0.121% lower mean loss**.
-Its raw artifacts still await audit. Kaggle leaderboard score is unverified.
+Its raw artifacts passed the offline audit. Kaggle leaderboard score is unverified.
 
 Attach the official `neurips-2026-smart-buildings` competition data, select
 CPU with Internet off, and save a version with **Save & Run All**. Inspect

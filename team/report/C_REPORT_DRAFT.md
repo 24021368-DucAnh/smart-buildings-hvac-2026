@@ -1,8 +1,7 @@
 # C — Bản nháp phương pháp và kết quả cho report
 
 Bản kỹ thuật để nhóm đọc, kiểm và viết báo cáo của mình. Phần R04 lấy từ raw
-audit đã xác minh; mọi số R05 còn PENDING. Không phải báo cáo kết quả R05 hoàn
-chỉnh. Chưa có điểm leaderboard hoặc đánh giá nhiều seed được xác minh.
+audit đã xác minh; R05 đã có audit VERIFIED với quyết định KEEP_R04. Bản này liên kết report số đầy đủ của R05. Chưa có điểm leaderboard hoặc đánh giá nhiều seed được xác minh.
 
 ## 1. Bài toán và cách tiếp cận
 
@@ -71,23 +70,29 @@ mọi khí hậu được lợi cùng mức; chưa có kiểm định ý nghĩa 
 Wh không phải electricity meter; flow invariant tại cùng trạng thái không
 đảm bảo thermal trajectory giống hệt sau 30 ngày.
 
-## 4. Khung kết quả R05 — CHỜ AUDIT
+## 4. R05 so R04 — đã audit, giữ R04
 
-Không điền R04 từ trial cũ vào baseline của bảng sau. Cả hai cột phải lấy từ
-cùng export R04/R05 đã audit.
+**VERIFIED · KEEP_R04**. Mean loss R04=0.011317605897921718,
+R05=0.011318219267071088; loss tăng0.0054196016%, không đạt gain≥0.1%.
+Fairbanks/Denver vượt gate per-case regression; Phoenix/Atlanta tốt hơn,
+Singapore xấu hơn rất nhỏ nhưng trong ngưỡng.
 
-| Kịch bản | R04 của trial mới | R05 | Delta loss | Delta comfort/cost/carbon | Rank change |
-| --- | --- | --- | --- | --- | --- |
-| building_train_1/fairbanks_1 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| building_train_2/denver_8 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| building_train_4/phoenix_8 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| building_train_5/atlanta_6 | PENDING | PENDING | PENDING | PENDING | PENDING |
-| building_train_7/singapore_6 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| Ca | Loss R04 | Loss R05 | Delta R05−R04 | Loss tương đối | Kết luận |
+| --- | ---: | ---: | ---: | ---: | --- |
+| building_train_1/fairbanks_1 | 0.0423486839916 | 0.0423527949124 | +4.11092077802e-06 | +0.00970732% | Xấu hơn, vượt gate |
+| building_train_2/denver_8 | 0.00365700996433 | 0.00365749898978 | +4.89025444915e-07 | +0.01337228% | Xấu hơn, vượt gate |
+| building_train_4/phoenix_8 | 0.00119266194597 | 0.00119234316762 | -3.18778354456e-07 | -0.02672831% | Tốt hơn |
+| building_train_5/atlanta_6 | 0.00402255013218 | 0.00402132858762 | -1.22154456053e-06 | -0.03036742% | Tốt hơn |
+| building_train_7/singapore_6 | 0.00536712345549 | 0.00536713067793 | +7.22243890389e-09 | +0.00013457% | Xấu hơn rất nhỏ, trong gate |
 
-Còn chờ: audit status/decision, đủ arm/horizon, mean/gain, sáu gate, counter,
-gas/comfort tradeoff, thời gian, pins và hai ảnh do reporter tạo. Không chèn
-ảnh giả hoặc số minh họa vào bảng này. rank_changed chỉ là so winner cũ/mới
-tại cùng trạng thái R05 đã thăm, không phải số timestep hai trajectory khác nhau.
+R05 đổi1948winners,trim4176→6015,off_to_on=0. Weighted comfort tổng giảm
+0.3048645998 nhưng cost+carbon tăng0.3313622684, nên total loss tăng. Đây là
+bằng chứng proxy nhất quán hơn chưa đảm bảo reward tốt hơn; chưa quy một
+nguyên nhân duy nhất từ bảng aggregate. Giữ R04, không promote R05.
+
+[Bằng chứng, thành phần, plots và source caveat](../research/nmindui_20261209/R05_RESULTS.md).
+Summary dùng audit được copy từ ZIP user gửi, không independently downloaded;
+raw receipt/source/input bindings vẫn được verifier kiểm. Không là leaderboard.
 
 ## 5. Thảo luận và giới hạn
 
@@ -98,8 +103,7 @@ giả thuyết, thay đổi, protocol và kết quả âm; giữ R04. Nếu qua 
 luận trên suite đã đánh giá và chuyển review. Không tự tuyên bố state of the
 art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát hóa chưa đo.
 
-Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, R05 audit
-thật, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
+Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
 ## 6. Nguồn và công cụ hỗ trợ
@@ -114,8 +118,8 @@ không phải bằng chứng mỗi người đã trực tiếp viết toàn bộ
 ## Checklist trước khi nộp báo cáo
 
 - [ ] A diễn giải được công thức trim, floor, max damper và ranking/OFF.
-- [ ] B nhận đúng hai file r05, audit đủ 10 arm và ghi nguyên quyết định/gates.
-- [ ] C thay bảng PENDING chỉ bằng export VERIFIED; kiểm dấu delta và ảnh thật.
+- [x] B-scope audit đủ 10 arm, ghi nguyên quyết định/gates; summary từ ZIP, không tải độc lập.
+- [x] Bảng đã điền từ audit VERIFIED, hai ảnh đã kiểm; đây là thao tác công cụ có AI hỗ trợ, không xác nhận cá nhân C trực tiếp làm.
 - [ ] Ghi đúng nguồn, AI hỗ trợ, đóng góp và giờ công đã biết.
 - [ ] Tách DEV-SMALL, unit tests, gateway và leaderboard thành các bằng chứng riêng.
-- [ ] Bỏ mọi câu về R05 gain nếu chưa có audit hỗ trợ; trình bày kết quả âm nếu có.
+- [ ] Bỏ mọi câu về R05 gain nếu không có audit hỗ trợ; trình bày kết quả âm nếu có.

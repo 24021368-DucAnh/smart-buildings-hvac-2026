@@ -57,3 +57,9 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   validation source and execution status, demonstrated score effect, and next
   step. Preserve prior entries. Separate software checks, DEV-SMALL and Kaggle
   leaderboard evidence; never invent gain, authorship or human hours.
+
+- User instruction — 10/12/2026: keep the existing Notion B dossier current
+  after later work/results; update affected explanations, architecture diagrams,
+  code references and evidence/status, retaining dated history. Reuse the same
+  private root (navigation in local ignored Notion manifests), do not create a
+  duplicate root or change sharing without instruction.

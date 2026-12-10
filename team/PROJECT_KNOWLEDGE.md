@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
+
 **Cập nhật kiểm chứng:** user đã chạy suite all trên `7538559`: 73 passed,
 1 skipped, 47 subtests passed; hash receipt/log/source khớp. R05 Kaggle vẫn
 chờ kết quả, không có gain R05 hoặc leaderboard score xác minh.

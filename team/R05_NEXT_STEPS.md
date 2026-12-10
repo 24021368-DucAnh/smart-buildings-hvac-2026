@@ -1,5 +1,7 @@
 > Cập nhật: R05 đã merge `main` tại `4480f1b`; user báo Kaggle đang chạy. [Bàn giao hiện tại và công cụ audit/report](HANDOFF_20261210.md). Phần chuẩn bị bên dưới được giữ làm lịch sử.
 
+**Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
+
 # Cập nhật: unit checks R05 đã đạt
 
 User báo31passed,1skipped,14cảnh báo dependency cũ,2subtests passed trong4.89s.
