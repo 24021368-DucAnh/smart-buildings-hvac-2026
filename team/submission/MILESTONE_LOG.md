@@ -162,3 +162,10 @@ Experimental R04 subclass with separate occupied cold/hot quantiles.
 Control SHA-256 5f4b47000f1c91e5f405986fe55610b51ba9844e93e810ba73ece724360bafec.
 Focused checks10passed/1skipped; full and Kaggle results pending.
 [Notebook](Team3_R08_M19_20261211.ipynb).
+
+
+## R08 M20 — issued validity and thresholds
+
+Corrections after independent review. Control SHA-256 305a4f1475cf34dad987a2fecd8d2fc653a68d15ad3e6c9c8ed0bf5eb7ecd3a7.
+12focused tests passed,1optional schema test skipped. Full/Kaggle pending.
+[Notebook](Team3_R08_M20_20261211.ipynb).
