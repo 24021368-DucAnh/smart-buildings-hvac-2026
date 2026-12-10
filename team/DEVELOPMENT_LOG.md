@@ -6,6 +6,25 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Hồ sơ học B trên Notion và phụ lục code (M11)
+
+- User yêu cầu cấu trúc lại tài liệu, giải thích bài toán/kiến thức/ý tưởng,
+  công thức/thí nghiệm và đóng góp B, sau đó bổ sung code để đọc hiểu.
+- Dùng Superpowers để chia scope tài liệu, HumanWriting để soạn giọng giải
+  thích, Notion research workflow để lưu private draft và Context7 đối chiếu
+  Ridge/train-only preprocessing (bản 1.7.1 thay 1.6.1 không có trong index).
+- Đã tạo 7 chương và 19 trang code toàn bộ module chính, chốt nguồn 106df1c.
+  Mỗi module có mục đích/bản đồ hàm/số dòng/hash. Fetch lại 26 trang con:
+  19 source khớp nguyên văn, 7 chương có đóng góp, không truncation.
+- Bảng số lấy từ JSON có sẵn; nguồn có thể chưa phủ PDF gốc/nghiên cứu ngoài
+  repo và không xác nhận cá nhân viết mọi dòng. Code/docs có AI hỗ trợ.
+- Hướng dẫn portable: report/B_LEARNING_INDEX.md; URL Notion và hashes nằm
+  trong manifest local ignored, không công khai private page ID trong Git.
+- Không đổi controller/source modules hoặc chạy test/train/benchmark/install.
+  M11 cùng executable cells như M10; không gain mới. R05 audit còn chờ.
+- Dừng phần phát triển mới gần ngưỡng usage user yêu cầu; next: user đọc chương
+  01→07, đối chiếu code và ghi phần trực tiếp làm; nhận export R05 để audit.
+
 ## 2026-12-10 — Sửa cách kể tiến trình dự án trong tài liệu thuyết trình
 
 - User chỉ ra nhóm xây base trước khi kế thừa nmindui. Đối chiếu Git:
