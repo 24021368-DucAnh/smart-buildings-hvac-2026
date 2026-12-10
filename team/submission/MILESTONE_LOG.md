@@ -100,3 +100,11 @@ kế thừa, ràng buộc flow, ranking và kiểm chứng. Hash source/log/JUni
 user chạy 7538559, không chạy lại test. Executable cells giống M09, không gain
 mới; R05 benchmark result/gateway/leaderboard chưa xác minh.
 PREPARED_NOT_KAGGLE_VERIFIED. [Lịch sử](../DEVELOPMENT_LOG.md).
+
+
+M11 — [Hồ sơ học B trên Notion](Team3_R05_M11_20261210.ipynb).
+Tổ chức bảy chương kiến thức/công việc/thí nghiệm/đóng góp và 19 trang source
+đầy đủ module chính, có hướng dẫn đọc/bản đồ hàm/hash. Fetch lại code nguyên
+văn và chương đóng góp; xem report/B_LEARNING_INDEX.md. Chỉ tài liệu/packaging,
+không test/benchmark mới; R05 vẫn PENDING. Cùng executable cells M10, không gain
+mới. PREPARED_NOT_KAGGLE_VERIFIED.
