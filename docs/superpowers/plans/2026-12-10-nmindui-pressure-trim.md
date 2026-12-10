@@ -83,7 +83,8 @@ team/README.md,team/PROJECT_KNOWLEDGE.md (decision/results only).
 
 - [ ] Independent review Task1/2; allfindings fixed beforefreeze. Source commitclean.
 - [ ] Smoke288 Fairbanks/Denver/Phoenix, botharms; confirm activation vs zero/tiny opportunity.
-- [ ] If activation gate passes, run full10arms onexactmanifest; monitor samebudget,
+- [ ] If all3 valid smoke have noactivation, execute only predeclared Denver8640 diagnosticpair (1200s/arm,2400s total); no suite mean, no retries.
+- [ ] If activation gate passes in smoke or that diagnosticprobe, run full10arms onexactmanifest; monitor samebudget,
   no code edits duringbatch. Technicalfailure preservesrun and no suiteclaim.
 - [ ] If gates fail, KEEP_R01; if gates pass, ELIGIBLE_DEV_SMALL_REVIEW only, noKaggle.
 - [ ] Table5cases baseline/candidate/delta/relative/comfort/cost/carbon; mean/worst;

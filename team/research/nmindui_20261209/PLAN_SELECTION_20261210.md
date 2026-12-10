@@ -79,8 +79,10 @@ Không nhận đây là thuật toánML mới. AI hỗ trợ và công sức th�
 Protocol, cutoff và gate đã khóa trước khi có kết quả:
 [thiết kế](../../../docs/superpowers/specs/2026-12-10-nmindui-pressure-trim-design.md),
 [kế hoạch](../../../docs/superpowers/plans/2026-12-10-nmindui-pressure-trim.md).
-Activation288 lạnh/ôn hòa/nóng trước; nếu có hoạt động và contractđạt, R01/R04
-cùng source5ca×8640. Báo toàn bộcase/components, không đổi gate theo outcome.
+Activation288 lạnh/ôn hòa/nóng trước; nếu cả3 không hoạt động trong cửa sổ
+Chủ nhật→Thứ hai06:00, protocol bổ sung trước outcome cho phép đúng1cặp Denver
+8640 để kiểm cơ hội qua tuần làm việc (không suite mean). Khi có hoạt động và
+contractđạt, R01/R04 cùng source5ca×8640. Báo toàn bộcase/components, không đổi gate theo outcome.
 Nếu không đủ cơ hội hoặc không có gain: giữR01 và kết quả âm. H0–H3 giữroadmap
 sau báo cáo; không biến mục tiêu chưa đo thành claim trong bài nộp.
 
