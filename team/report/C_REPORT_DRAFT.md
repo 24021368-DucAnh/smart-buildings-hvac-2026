@@ -1,0 +1,113 @@
+# C — Bản nháp phương pháp và kết quả cho report
+
+Bản kỹ thuật để nhóm đọc, kiểm và viết báo cáo của mình. Phần R04 lấy từ raw
+audit đã xác minh; mọi số R05 còn PENDING. Không phải báo cáo kết quả R05 hoàn
+chỉnh. Chưa có điểm leaderboard hoặc đánh giá nhiều seed được xác minh.
+
+## 1. Bài toán và cách tiếp cận
+
+Bài toán là điều khiển HVAC theo bước thời gian, phối hợp AHU, phân phối khí
+đến zone và hệ nước nóng nhằm cân bằng comfort, energy cost và carbon theo
+reward cuộc thi. Nhóm sử dụng controller heat-balance của nmindui V2 làm nền,
+giữ observation/action và simulator/reward của starter kit. R01 thêm reset
+adaptation. Vì vậy, việc tích hợp notebook không được trình bày như thuật toán
+mới do nhóm sáng tạo từ đầu.
+
+Nhóm phát triển R04 từ ý tưởng giảm pressure: tăng damper tương ứng để giữ
+modeled flow của tất cả zone cùng AHU. R05 kiểm tra giả thuyết tiếp theo: khi
+plan sẽ được trim trước thực thi, fan cost dùng để chọn plan nên tính ở
+pressure sau trim. Sự thay đổi tập trung vào ranking trước argmin/OFF; observer,
+thermal equations, grid và trọng số surrogate được kế thừa. Cách hiện thực và
+chứng minh đại số xem [phần A](A_ALGORITHM_EXPLANATION.md).
+
+## 2. Phương pháp đánh giá
+
+Đối chứng theo năm cặp building/weather cố định của DEV-SMALL. Mỗi policy chạy
+8640 bước, tổng 10 arm; cùng source snapshot/input/scorer/runtime trong mỗi
+trial. R04 so R01 và R05 so R04 là hai trial khác nhau. Không ghép baseline
+khác snapshot. Loss mỗi ca là abs(total_reward/8640), mean lấy trung bình đều
+năm ca. Báo cáo thêm weighted comfort/cost/carbon, simulator energy costs,
+carbon, activation counter, source hashes và wall/CPU time khi có trong export.
+
+Ngưỡng được khóa trước khi đọc R05: mean loss giảm ít nhất 0.1%, delta total
+loss mỗi ca không vượt 1e-7, delta weighted comfort mỗi ca không vượt 1e-6,
+source/input hợp lệ, guard=0, có trim và có đổi rank. Bằng chứng từng arm được
+hash-bound, strict assembly và audit trước khi ghi VERIFIED. [Protocol B](B_EXPERIMENT_METHOD.md).
+
+Unit test là lớp kiểm phần mềm riêng: user đã chạy 73 passed, 1 skipped,
+47 subtests passed trên tám file được chọn. Test bị skip cần nbformat. Không
+sử dụng số passed như bằng chứng reward tốt hơn hoặc gateway chạy thành công.
+
+## 3. Kết quả đã có — R04 so R01
+
+Nguồn duy nhất cho bảng: [R04_VERIFIED_RESULTS.json](../research/nmindui_20261209/R04_VERIFIED_RESULTS.json),
+VERIFIED, đủ 10 arm và cả năm gate đạt. Bảng làm tròn khi trình bày; tính gain
+bằng số đầy đủ trong JSON, không lấy hiệu các ô đã làm tròn.
+
+| Kịch bản | Loss R01 | Loss R04 | Delta R04−R01 | Delta comfort |
+| --- | ---: | ---: | ---: | ---: |
+| building_train_1/fairbanks_1 | 0.0424120845826 | 0.0423486839916 | -6.34005909652e-05 | +7.89721982781e-08 |
+| building_train_2/denver_8 | 0.00366090481305 | 0.00365700754432 | -3.89726872662e-06 | +2.1397240049e-09 |
+| building_train_4/phoenix_8 | 0.00119374209266 | 0.00119266194597 | -1.0801466858e-06 | -2.74627941129e-09 |
+| building_train_5/atlanta_6 | 0.00402285523528 | 0.00402255013218 | -3.0510310454e-07 | -4.38869405011e-11 |
+| building_train_7/singapore_6 | 0.00536720336275 | 0.00536712345549 | -7.99072613182e-08 | +2.93658659858e-10 |
+
+Mean loss R01 **0.011331358017268317**, R04 **0.011317605413919627**;
+gain tương đối **0.1213676536%**. Cả năm ca giảm total loss. Comfort tăng nhỏ
+ở Fairbanks/Denver/Singapore, tối đa khoảng 7.89722e-8, nằm dưới gate 1e-6.
+Giảm loss chủ yếu từ cost/carbon; tổng gas cost năm ca tăng khoảng 0.235252
+đơn vị chi phí simulator. Nêu rõ tradeoff này thay vì mô tả comfort/gas đều giảm.
+
+Phần lớn độ giảm absolute loss đến Fairbanks. Mean tốt hơn không chứng minh
+mọi khí hậu được lợi cùng mức; chưa có kiểm định ý nghĩa thống kê. Modeled fan
+Wh không phải electricity meter; flow invariant tại cùng trạng thái không
+đảm bảo thermal trajectory giống hệt sau 30 ngày.
+
+## 4. Khung kết quả R05 — CHỜ AUDIT
+
+Không điền R04 từ trial cũ vào baseline của bảng sau. Cả hai cột phải lấy từ
+cùng export R04/R05 đã audit.
+
+| Kịch bản | R04 của trial mới | R05 | Delta loss | Delta comfort/cost/carbon | Rank change |
+| --- | --- | --- | --- | --- | --- |
+| building_train_1/fairbanks_1 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| building_train_2/denver_8 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| building_train_4/phoenix_8 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| building_train_5/atlanta_6 | PENDING | PENDING | PENDING | PENDING | PENDING |
+| building_train_7/singapore_6 | PENDING | PENDING | PENDING | PENDING | PENDING |
+
+Còn chờ: audit status/decision, đủ arm/horizon, mean/gain, sáu gate, counter,
+gas/comfort tradeoff, thời gian, pins và hai ảnh do reporter tạo. Không chèn
+ảnh giả hoặc số minh họa vào bảng này. rank_changed chỉ là so winner cũ/mới
+tại cùng trạng thái R05 đã thăm, không phải số timestep hai trajectory khác nhau.
+
+## 5. Thảo luận và giới hạn
+
+Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
+pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
+reward hiện chỉ hỗ trợ R04 trên DEV-SMALL. Nếu R05 không qua gate, vẫn ghi rõ
+giả thuyết, thay đổi, protocol và kết quả âm; giữ R04. Nếu qua gate, chỉ kết
+luận trên suite đã đánh giá và chuyển review. Không tự tuyên bố state of the
+art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát hóa chưa đo.
+
+Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, R05 audit
+thật, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
+provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
+
+## 6. Nguồn và công cụ hỗ trợ
+
+Starter kit chính thức và nmindui V2 được giữ attribution Apache-2.0; source,
+revision và hash tại [PROVENANCE.json](../research/nmindui_20261209/PROVENANCE.json).
+Codex hỗ trợ hiện thực, review, fixture, packaging, audit/report tooling và bản
+nháp kỹ thuật. Nhóm tự kiểm, giải thích và hoàn thiện báo cáo; giờ công cá nhân
+chưa có dữ liệu, không điền suy đoán. Vai A/B/C là phân công sản phẩm công việc,
+không phải bằng chứng mỗi người đã trực tiếp viết toàn bộ file tương ứng.
+
+## Checklist trước khi nộp báo cáo
+
+- [ ] A diễn giải được công thức trim, floor, max damper và ranking/OFF.
+- [ ] B nhận đúng hai file r05, audit đủ 10 arm và ghi nguyên quyết định/gates.
+- [ ] C thay bảng PENDING chỉ bằng export VERIFIED; kiểm dấu delta và ảnh thật.
+- [ ] Ghi đúng nguồn, AI hỗ trợ, đóng góp và giờ công đã biết.
+- [ ] Tách DEV-SMALL, unit tests, gateway và leaderboard thành các bằng chứng riêng.
+- [ ] Bỏ mọi câu về R05 gain nếu chưa có audit hỗ trợ; trình bày kết quả âm nếu có.

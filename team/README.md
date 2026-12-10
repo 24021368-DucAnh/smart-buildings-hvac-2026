@@ -1,5 +1,10 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Tài liệu A/B/C chờ Kaggle:** [A — thuật toán](report/A_ALGORITHM_EXPLANATION.md) ·
+[B — phương pháp đối chứng/audit](report/B_EXPERIMENT_METHOD.md) ·
+[C — bản nháp report và bảng kết quả](report/C_REPORT_DRAFT.md).
+
+
 **Cập nhật kiểm chứng:** user đã chạy suite all trên `7538559`: 73 passed,
 1 skipped, 47 subtests passed; hash receipt/log/source khớp. R05 Kaggle vẫn
 chờ kết quả, không có gain R05 hoặc leaderboard score xác minh.
