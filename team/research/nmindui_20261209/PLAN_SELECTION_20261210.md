@@ -86,3 +86,57 @@ sau báo cáo; không biến mục tiêu chưa đo thành claim trong bài nộp
 
 Trạng thái lúc chọn: **R04 implementation/pairedfull chưa hoàn tất; không có
 Kagglegain mới hoặc quyết định merge/release.**
+
+
+## Cách phối hợp A/B/C đến khóa kỹ thuật
+
+Chọn một nhánh thực nghiệm chung có phân vai, thay vì hai người tuning leaderboard
+độc lập và một người nghiên cứu tách rời. Thời gian ngắn cần cả implementation,
+bằng chứng và diễn giải; ba người vẫn có sản phẩm độc lập để trình bày đóng góp.
+AI đang hỗ trợ thực hiện các phần kỹ thuật, bảng dưới là trách nhiệm nhóm cần
+kiểm tra và hiểu, không phải xác nhận ba người đã tự viết hoặc hoàn thành.
+
+| Người | File/sản phẩm chịu trách nhiệm đọc, kiểm và hoàn thiện | Đầu vào → đầu ra | Thứ tự và điều kiện xong |
+|---|---|---|---|
+| A: airflow và action contract | `pressure_trim.py`, `tests/test_nmindui_pressure_trim.py` | R01 plan + metadata → phép biến đổi P/d và chứng minh all-zone flow | Kiểm phương trình, mọi zone kể cả inactive, encoded float32, floor/OFF/flag-off/reset; giải thích được vì sao nhiệt dự đoán giữ nguyên |
+| B: thực nghiệm và bằng chứng | `team/evaluate_nmindui.py`, `team_tools/run_nmindui_pressure.py`, tests runner; portable `R04_RESULTS.json` | frozen source/config + fixed roster → receipts và bảng từng ca hợp lệ | Chạy activation trước; chỉ chạy full nếu có hoạt động; kiểm đủ 10 arm, pins, guard, components và gate; không lấy subset mean |
+| C: controller và kết luận hệ thống | `pressure_trim.py`, `R04_RESULTS.md`, `team/README.md`, `PROJECT_KNOWLEDGE.md` | hợp đồng A + bảng B → giải thích gain/regression, quyết định giữ R01 hay đề nghị review R04 | Kiểm pressure/damper là hai field duy nhất đổi, các action plant giữ; chỉ đóng gói notebook sau evidence và quyết định release riêng |
+
+A/C cần thống nhất ownership khi sửa cùng module: C sửa implementation, A sửa test
+và review; không đồng thời sửa cùng file. B chạy benchmark khi source đã commit
+và đứng yên; A/C viết giải thích/test trong nhánh khác nếu cần, không sửa checkout
+đang chạy. Không có nhiệm vụ đua điểm không giới hạn hoặc mở frozen holdout.
+
+- **10/12:** khóa cơ chế và gates, hoàn thành code/tests/review; activation lạnh,
+  ôn hòa, nóng. Giữ baseline R01 làm đường lui.
+- **11/12 trước 14:00:** nếu activation đạt, ưu tiên hoàn tất paired DEV-SMALL;
+  xem từng case và components. Nếu không đạt hoặc lỗi kỹ thuật, ghi trạng thái
+  thật, chẩn đoán trong budget; không cố lấy gain bằng đổi nhiều cơ chế.
+- **11/12 14:00–18:00:** kiểm tra source-only, attribution, bảng kết quả và phản
+  biện chéo A/B/C. Nếu còn thử mới phải có protocol riêng và đủ giờ kiểm.
+- **11/12 20:00:** đề xuất khóa kỹ thuật, dành thời gian viết report tới hạn
+  23:30 thứ Hai 14/12. Đây là mốc điều phối, không phải runtime đã đo.
+
+Nếu activation không có cơ hội, một kết quả âm có giá trị hơn việc tích hợp no-op.
+Hướng nối tiếp ưu tiên là **một coefficient electricity/gas duy nhất** có proxy
+và timing được kiểm, giữ observer/grid/schedule cố định; cần chốt protocol mới
+trước kết quả. HeatTrim H0–H3 và predictor nằm trong roadmap sau báo cáo, không
+chạy song song nhiều nhánh để chọn lại chỉ những kết quả đẹp.
+
+## Cấu trúc phát triển và cách kể đóng góp
+
+Đường thực thi thử nghiệm: R01 nguyên bản → subclass R04 chỉ pressure/damper →
+wrapper chọn policy và xuất diagnostics → B02 chạy scenario → strict assembler
+→ báo cáo quyết định. Module vật lý, runner và bằng chứng tách nhau để có thể
+thay một module mà vẫn giữ baseline và phương pháp đo.
+
+Báo cáo nên trả lời theo thứ tự: (1) khoảng hở pressure grid của baseline là gì;
+(2) ràng buộc nào bảo toàn dịch vụ từng zone; (3) kiểm được điều đó sau encoding
+ra sao; (4) có thực sự kích hoạt và giảm loss trên từng khí hậu không; (5) có ca
+nào xấu đi và có đạt gate không. Không dùng số dòng code, việc nhúng notebook,
+hay riêng test pass làm bằng chứng cải thiện bài toán.
+
+Đóng góp có thể chứng minh gồm thiết kế ràng buộc điều khiển, triển khai có thể
+bật/tắt, bộ kiểm vật lý/action và đối chứng có provenance. Mức claim hiệu quả chỉ
+đến phạm vi DEV-SMALL thực sự đã chạy. Không gọi đây là ML mới, SOTA hoặc cải
+thiện leaderboard khi chưa có bằng chứng tương ứng.

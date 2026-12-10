@@ -1,7 +1,7 @@
 # R04: giảm áp AHU có bảo toàn lưu lượng — thiết kế và protocol khóa
 
-Ngày10/12/2026. Base c8e58b7, branch codex/nmindui-diagnostics, checkout dùng chung
-D:/Projects/HVAC/smart-buildings-hvac-2026 do user chọn. User giao kiểm cost proxy,
+Ngày10/12/2026. Base c8e58b7, branch codex/nmindui-diagnostics, checkout độc lập
+do user chọn. User giao kiểm cost proxy,
 chọn một cải tiến, chạy đối chứng R01, và chỉ tích hợp khi có evidence cải thiện;
 yêu cầu mới bổ sung review phương hướng teammate trước khi chọn.
 
@@ -84,6 +84,9 @@ Budget14400wall seconds, tối đa1800s/case,1worker/thread,0retry. Không bỏ 
 Primary loss=mean_s(abs(return_s/8640)); deltaR04−R01 âm là tốt. Báo đầy đủ5rows,
 weighted comfort/cost/carbon, actual fan/meter nếu có, runtime và pressure counters.
 Mean chỉ khi đủ10arm, đúngroster/steps, finite, no fallback và provenance hợp lệ.
+Weighted comfort/cost/carbon được chia horizon, cùng thang per-step loss; tổng
+components khớp abs(return/steps) với atol1e-8,rtol1e-10. Raw reward residual chỉ
+là diagnostic vì protobuf ghi reward và components bằng float32 độc lập.
 
 Eligibility tích hợp: relative mean loss giảm>=0.1%; mỗi ca total-loss regression
 không vượt1e-7 absolute; mỗi ca weighted comfort-loss tăng không quá1e-6 absolute;
