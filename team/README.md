@@ -1,5 +1,12 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+## Kế hoạch phối hợp preheat — 10/12/2026
+
+[Kế hoạch A/B/C đến hết 11/12](../docs/superpowers/plans/2026-12-10-zone-plant-preheat.md)
+và [giao diện/thiết kế đã chọn](../docs/superpowers/specs/2026-12-10-zone-plant-preheat-design.md).
+Đây là kế hoạch, chưa có implementation hoặc kết quả benchmark mới. A1/A2 được
+so sánh trên cùng source; không đổi controller mặc định hoặc notebook R01.
+
 ## Tích hợp nmindui / ThermoShift — 09/12/2026
 
 [Bắt đầu ở đây: source, notebook và trạng thái R01/R02/R03](research/nmindui_20261209/README.md).

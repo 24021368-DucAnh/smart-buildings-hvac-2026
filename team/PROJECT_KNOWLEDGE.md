@@ -244,3 +244,16 @@ Raw logs, dữ liệu, đường dẫn máy và model binary giữ local. Runtim
 nguồn đã đo; chưa tuyên bố tái benchmark trên main. Phần kế thừa và hỗ trợ AI được
 ghi rõ; không suy chữ ký hoặc giờ công thành viên từ commit/test. Default policy,
 B05/B06 và quyền truy cập frozen holdout không được thay đổi bởi gói này.
+
+## Quyết định preheat zone–plant — 10/12/2026
+
+User đã chọn nghiên cứu phối hợp preheat trên nền A trước nmindui, giao A/B/C
+thực hiện và dừng kỹ thuật sớm để viết báo cáo nộp23:30 ngày14/12/2026.
+[Thiết kế](../docs/superpowers/specs/2026-12-10-zone-plant-preheat-design.md) và
+[kế hoạch A/B/C](../docs/superpowers/plans/2026-12-10-zone-plant-preheat.md) đề xuất
+khóa kỹ thuật20:00 ngày11/12, Asia/Bangkok. A1(zone-only) và A2(zone–plant) phải
+được đo lại trên cùng source, đúng5ca×8640; A0(no-preheat) là đối chứng thêm nếu
+còn ngân sách. Không dùng bảng3dd6b3a làm điểm baseline của A mới. Giữ nguyên
+PI/damper/lead60phút; Ridge vẫn offline, R01/default/holdout không đổi.
+Tài liệu kế hoạch AI-assisted bởi Codex; implementation/tests/rollout mới đều
+NOT RUN lúc ghi quyết định này. Hướng đã chọn không phải bằng chứng gain.
