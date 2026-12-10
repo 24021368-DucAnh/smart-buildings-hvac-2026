@@ -1,6 +1,7 @@
 """Exercise the B02 integration without launching the numerical simulator."""
 
 import atexit
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -148,8 +149,10 @@ def fake_child(monkeypatch):
             {"policy": policy, "action_steps": steps, "counters": counters},
         ]}
         if (key, policy) == options.get("fail_at"):
-            if failure == "guarded":
+            if failure in ("guarded", "guarded_mid_dispatch"):
                 counters["occupancy_guarded_steps"] = 1
+            if failure == "guarded_mid_dispatch":
+                counters["on_plans"] += 1
             if failure == "diagnostic_policy":
                 diagnostic["instances"][0]["policy"] = CANDIDATE
             if failure == "diagnostic_helper":
@@ -157,6 +160,8 @@ def fake_child(monkeypatch):
             if failure == "missing_diagnostic":
                 return subprocess.CompletedProcess(command, 0, "", "")
         put(diag_path, json.dumps(diagnostic))
+        summary["diagnostic_sha256"] = hashlib.sha256(diag_path.read_bytes()).hexdigest()
+        put(summary_dir / "summary.json", json.dumps(summary))
         if change := options.get("after_launch"):
             change()
         return subprocess.CompletedProcess(command, 0, "", "")
@@ -170,7 +175,8 @@ def run(driver, repo, *args):
     return code, repo / "artifacts/nmindui-pressure/pressure-test"
 
 
-def test_evaluator_wrapper_registers_both_policies_and_captures_constructor_only(tmp_path, monkeypatch):
+@pytest.mark.parametrize("name", [BASELINE, CANDIDATE])
+def test_evaluator_wrapper_binds_exit_diagnostics_to_the_summary(tmp_path, monkeypatch, name):
     from smart_buildings import evaluate
     from team.research.nmindui_20261209.policy import Team3HeatBalancePolicy
     from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
@@ -179,6 +185,8 @@ def test_evaluator_wrapper_registers_both_policies_and_captures_constructor_only
     original_map = evaluate.POLICY_MAP.copy()
     hooks = []
     diag = tmp_path / "diagnostics.json"
+    summary_path = tmp_path / "results" / ROSTER[0] / name / "summary.json"
+    original_summary = {"policy": name, "total_steps": 288, "total_reward": -3.5}
     monkeypatch.setenv(DIAG_ENV, str(diag))
     monkeypatch.setattr(atexit, "register", lambda callback, *args: hooks.append((callback, args)))
     monkeypatch.setattr(Team3HeatBalancePolicy, "__init__", lambda self, *args: setattr(self, "k", 288))
@@ -188,13 +196,14 @@ def test_evaluator_wrapper_registers_both_policies_and_captures_constructor_only
                         lambda self: {"occupancy_ahu_on_steps": 0})
 
     def fake_main():
-        for name, parent in real_parents.items():
-            instrumented = evaluate.POLICY_MAP[name]
-            assert issubclass(instrumented, parent)
-            assert instrumented.get_action is parent.get_action
-            assert instrumented._dispatch is parent._dispatch
-            assert instrumented.reset is parent.reset
-            assert instrumented({}, None).name == name
+        parent = real_parents[name]
+        instrumented = evaluate.POLICY_MAP[name]
+        assert issubclass(instrumented, parent)
+        assert instrumented.get_action is parent.get_action
+        assert instrumented._dispatch is parent._dispatch
+        assert instrumented.reset is parent.reset
+        assert instrumented({}, None).name == name
+        put(summary_path, json.dumps(original_summary))
         assert not diag.exists()
 
     monkeypatch.setattr(evaluate, "main", fake_main)
@@ -206,9 +215,11 @@ def test_evaluator_wrapper_registers_both_policies_and_captures_constructor_only
     callback(*args)
     assert load(diag) == {"schema_version": 1, "helper": "team.evaluate_nmindui", "instances": [
         {"policy": name, "action_steps": 288,
-         "counters": {"occupancy_ahu_on_steps": 0, "occupancy_guarded_steps": 0}}
-        for name in (BASELINE, CANDIDATE)
+         "counters": {"occupancy_ahu_on_steps": 0, "occupancy_guarded_steps": 0}},
     ]}
+    assert load(summary_path) == {
+        **original_summary, "diagnostic_sha256": hashlib.sha256(diag.read_bytes()).hexdigest(),
+    }
 
 
 @pytest.mark.parametrize("args", [
@@ -245,6 +256,7 @@ def test_refuses_existing_output(driver, fixture_repo, monkeypatch):
 
 def test_smoke_roster_and_global_cleanup(driver, fixture_repo, fake_child, monkeypatch):
     bootstrap, pin, registry = rb.EVALUATOR_BOOTSTRAP, rb.numeric_source_pin, rb.REGISTRY_PATH
+    original_subprocess = rb.subprocess
     monkeypatch.setenv(DIAG_ENV, "ambient-value")
     code, output = run(driver, fixture_repo, "--steps", "288")
     assert code == 0
@@ -256,6 +268,7 @@ def test_smoke_roster_and_global_cleanup(driver, fixture_repo, fake_child, monke
     assert rb.EVALUATOR_BOOTSTRAP == bootstrap
     assert rb.numeric_source_pin is pin
     assert rb.REGISTRY_PATH == registry
+    assert rb.subprocess is original_subprocess
     assert os.environ[DIAG_ENV] == "ambient-value"
     assert (output / "registry.csv").is_file()
     assert load(output / "report.json")["activation_observed"] is True
@@ -325,7 +338,7 @@ def test_single_full_pair_has_no_mean(driver, fixture_repo, fake_child):
 @pytest.mark.parametrize("failure,status", [
     ("exit", "FAILED"), ("timeout", "TIMED_OUT"), ("missing_diagnostic", "FAILED_VALIDATION"),
     ("diagnostic_policy", "FAILED_VALIDATION"), ("diagnostic_helper", "FAILED_VALIDATION"),
-    ("guarded", "FAILED_VALIDATION"), ("horizon", "FAILED_VALIDATION"),
+    ("guarded", "FAILED_GUARD"), ("horizon", "FAILED_VALIDATION"),
     ("nan", "FAILED_VALIDATION"), ("components", "FAILED_VALIDATION"),
     ("duplicate", "FAILED_VALIDATION"),
 ])
@@ -336,7 +349,14 @@ def test_stops_without_retry_or_mean_after_failed_arm(driver, fixture_repo, fake
     assert len(fake_child["calls"]) == 3
     assert load(output / "driver.json")["status"] == status
     assert (output / "pressure-test-003/run.json").is_file()
-    assert load(output / "report.json")["mean_loss"] is None
+    report = load(output / "report.json")
+    assert report["mean_loss"] is None
+    if failure == "guarded":
+        assert report["status"] == "KEEP_R01"
+        assert report["observed_guard"]["guarded_steps"] == 1
+        assert report["observed_guard"]["experiment_id"] == "pressure-test-003"
+    else:
+        assert report["status"] == "INCONCLUSIVE"
 
 
 def test_budget_is_enforced_between_arms(driver, fixture_repo, fake_child, monkeypatch):
@@ -459,3 +479,72 @@ def test_checks_measured_artifact_binding_after_assembly(driver, fixture_repo, f
     code, output = run(driver, fixture_repo, "--steps", "8640")
     assert code != 0
     assert load(output / "report.json")["mean_loss"] is None
+
+
+def test_rejects_diagnostic_replacement_before_first_driver_observation(
+    driver, fixture_repo, fake_child, monkeypatch,
+):
+    real_batch = rb.run_batch
+
+    def tamper(args):
+        result = real_batch(args)
+        path = args.output_root / args.experiment_id / "diagnostics.json"
+        diagnostic = load(path)
+        diagnostic["instances"][0]["counters"]["occupancy_ahu_on_steps"] = 5
+        put(path, json.dumps(diagnostic))
+        return result
+
+    monkeypatch.setattr(rb, "run_batch", tamper)
+    code, output = run(driver, fixture_repo, "--steps", "8640")
+    assert code != 0
+    assert len(fake_child["calls"]) == 1
+    report = load(output / "report.json")
+    assert report["status"] == "INCONCLUSIVE"
+    assert report["mean_loss"] is None
+    assert "diagnostic" in report["failure"]
+
+
+@pytest.mark.parametrize("setup_seconds, expected_timeout, stage_status", [
+    (4, 3, "TIMED_OUT"),
+    (8, None, "INCOMPLETE_BUDGET"),
+])
+def test_absolute_deadline_after_b02_setup(
+    driver, fixture_repo, fake_child, monkeypatch, setup_seconds, expected_timeout, stage_status,
+):
+    now = [0.0]
+    monkeypatch.setattr(driver, "_clock", lambda: now[0])
+    real_setup = rb.current_worktree_fingerprint
+
+    def slow_setup():
+        now[0] += setup_seconds
+        return real_setup()
+
+    monkeypatch.setattr(rb, "current_worktree_fingerprint", slow_setup)
+    fake_child.update(fail_at=(ROSTER[0], BASELINE), failure="timeout")
+    code, output = run(driver, fixture_repo, "--steps", "8640", "--max-wall-seconds", "7")
+    assert code != 0
+    assert [call[-1] for call in fake_child["calls"]] == (
+        [] if expected_timeout is None else [expected_timeout]
+    )
+    assert load(output / "driver.json")["status"] == stage_status
+    receipt = load(output / "pressure-test-001/run.json")
+    if expected_timeout is None:
+        assert "wall budget exhausted before evaluator launch" in receipt["failure"]
+    else:
+        assert receipt["scenario_runs"][0]["timeout_seconds"] == expected_timeout
+    assert load(output / "report.json")["mean_loss"] is None
+
+
+
+def test_keeps_r01_when_guard_interrupts_candidate_diagnostic_updates(
+    driver, fixture_repo, fake_child,
+):
+    fake_child.update(fail_at=(ROSTER[0], CANDIDATE), failure="guarded_mid_dispatch")
+    code, output = run(driver, fixture_repo, "--steps", "8640")
+    assert code != 0
+    assert len(fake_child["calls"]) == 2
+    report = load(output / "report.json")
+    assert report["status"] == "KEEP_R01"
+    assert report["mean_loss"] is None
+    assert report["observed_guard"]["policy"] == CANDIDATE
+    assert report["observed_guard"]["guarded_steps"] == 1

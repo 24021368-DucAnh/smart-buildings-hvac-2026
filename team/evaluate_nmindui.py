@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import atexit
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -48,15 +49,31 @@ def _write_diagnostics(path: Path) -> None:
                 for key, value in counters.items()
             },
         })
-    payload = json.dumps({
+    payload = (json.dumps({
         "schema_version": 1, "helper": HELPER, "instances": episodes,
-    }, indent=2, allow_nan=False)
-    with path.open("x", encoding="utf-8") as stream:
-        stream.write(payload + "\n")
+    }, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    with path.open("xb") as stream:
+        stream.write(payload)
+
+    summaries = list((path.parent / "results").glob("*/*/*/summary.json"))
+    if len(summaries) != 1 or len(episodes) != 1:
+        return
+    summary_path = summaries[0]
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if summary["policy"] != episodes[0]["policy"] or "diagnostic_sha256" in summary:
+        raise ValueError("unexpected experimental summary for diagnostics binding")
+    # B02 hashes the producer summary after this hook has finished.
+    summary["diagnostic_sha256"] = hashlib.sha256(payload).hexdigest()
+    temporary = summary_path.with_suffix(".json.nmindui-tmp")
+    with temporary.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+    temporary.replace(summary_path)
 
 
 def main() -> None:
     path = Path(os.environ[DIAGNOSTICS_ENV])
+    if path.exists() or (path.parent / "results").exists():
+        raise FileExistsError("experimental evaluator requires a new results directory")
     _instances.clear()
     atexit.register(_write_diagnostics, path)
     official_policies = evaluate.POLICY_MAP
