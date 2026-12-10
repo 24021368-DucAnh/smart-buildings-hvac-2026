@@ -1,5 +1,13 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Tích hợp main theo yêu cầu user:** công cụ audit/report đã được user chạy
+unit checks trên 7538559 (73 passed, 1 skipped, 47 subtests passed), mã công
+cụ hiện tại khớp hash lượt đó. Tài liệu A/B/C và
+[cách thuyết trình](report/D_PRESENTATION_STORY.md) đi cùng đợt merge.
+Controller, simulator, runner, manifest và payload Kaggle giữ nguyên.
+Những câu “chưa merge main” bên dưới là trạng thái lịch sử trước đợt tích hợp.
+
+
 **Tài liệu A/B/C chờ Kaggle:** [A — thuật toán](report/A_ALGORITHM_EXPLANATION.md) ·
 [B — phương pháp đối chứng/audit](report/B_EXPERIMENT_METHOD.md) ·
 [C — bản nháp report và bảng kết quả](report/C_REPORT_DRAFT.md).

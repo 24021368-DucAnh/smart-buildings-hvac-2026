@@ -6,6 +6,23 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Tích hợp công cụ/tài liệu và chuẩn bị thuyết trình (M10)
+
+- User yêu cầu merge nhánh codex/r05-offline-handoff vào main, giữ controller
+  trong lúc chờ Kaggle. Base main 4480f1b; nhánh trước đợt này a2a57aa.
+- Fetch xác nhận main là ancestor; chọn fast-forward để giữ nguyên code đã
+  kiểm. Đối chiếu lại toàn bộ source/hash với receipt user chạy ở 7538559 và
+  hash log/JUnit: khớp, 73 passed/1 skipped/47 subtests passed. Không chạy lại
+  test theo working agreement. Skip nbformat schema vẫn chưa được xác minh.
+- Thêm report/D_PRESENTATION_STORY.md: hướng kể đóng góp theo ràng buộc vật lý,
+  ranking nhất quán, baseline và kiểm chứng; kịch bản slide/câu hỏi/giới hạn.
+- Không đổi controller, simulator, runner, config, lock hoặc trial payload.
+  Đóng gói M10 cùng control hash M05–M09; không có gain mới.
+- Merge/push main theo yêu cầu user; commit và remote là bằng chứng trạng thái
+  giao hàng. Giữ nhánh feature để truy vết, không xóa worktree hoặc raw receipts.
+- Next: tải export R05, audit rồi điền report; gateway/leaderboard, R05 gain
+  và human release signoff vẫn chưa được xác minh. Không nâng R05 thành default.
+
 ## 2026-12-10 — Chuẩn bị thuật toán và phương pháp report A/B/C (M09)
 
 - Theo yêu cầu user, soạn ba phần độc lập trong `team/report/`: A giải thích
