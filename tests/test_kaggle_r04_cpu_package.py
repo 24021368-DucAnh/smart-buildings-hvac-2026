@@ -368,4 +368,3 @@ def test_missing_verified_arms_in_success_receipt_fail_closed(helpers, stub_driv
     assert summary["verified_arms"] == 8
     assert summary["mean_loss"] is None
     assert (output / "r04-results.zip").is_file()
-
