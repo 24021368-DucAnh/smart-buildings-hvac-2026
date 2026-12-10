@@ -91,3 +91,12 @@ Chỉ kiểm tĩnh source/số/liên kết và package hashes; không chạy tes
 Executable cells giống M08; không có gain mới. PREPARED_NOT_KAGGLE_VERIFIED.
 [Tài liệu A](../report/A_ALGORITHM_EXPLANATION.md) ·
 [B](../report/B_EXPERIMENT_METHOD.md) · [C](../report/C_REPORT_DRAFT.md).
+
+
+M10 — [Tích hợp main và cách thuyết trình](Team3_R05_M10_20261210.ipynb).
+Theo yêu cầu user: merge công cụ đã có unit evidence và tài liệu A/B/C vào main;
+giữ nguyên controller/payload. Thêm kịch bản thuyết trình trung thực về phần
+kế thừa, ràng buộc flow, ranking và kiểm chứng. Hash source/log/JUnit khớp lượt
+user chạy 7538559, không chạy lại test. Executable cells giống M09, không gain
+mới; R05 benchmark result/gateway/leaderboard chưa xác minh.
+PREPARED_NOT_KAGGLE_VERIFIED. [Lịch sử](../DEVELOPMENT_LOG.md).
