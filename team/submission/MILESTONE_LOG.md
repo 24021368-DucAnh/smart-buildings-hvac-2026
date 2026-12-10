@@ -154,3 +154,11 @@ the 308.15 K discharge capacity and drops the idle target immediately to310 K.
 cd3e76dbc97fe1e54506341bdd0ea317a3f0dc367b1636f10048a4a6ec8598e2.
 M17 smoke gains do not establish M18 performance. Full/Kaggle results pending.
 [Notebook](Team3_R07_M18_20261211.ipynb).
+
+
+## R08 M19 — signed issued-forecast margins
+
+Experimental R04 subclass with separate occupied cold/hot quantiles.
+Control SHA-256 5f4b47000f1c91e5f405986fe55610b51ba9844e93e810ba73ece724360bafec.
+Focused checks10passed/1skipped; full and Kaggle results pending.
+[Notebook](Team3_R08_M19_20261211.ipynb).
