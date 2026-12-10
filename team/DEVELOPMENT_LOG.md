@@ -329,3 +329,76 @@ Final R08 feedback review found no further material correctness issue by source
 inspection. Actual focused checks after corrections:12passed,1skipped in0.71s.
 Kaggle UI subsequently confirmed R07 Version1 was canceled after509.4s;
 no submission or score was produced. M20 supersedes the pre-correction M19.
+
+
+### 2026-12-11 — R08 full DEV-SMALL verification (KEEP_R04)
+
+Full paired DEV-SMALL evaluation `r08-full-20261211-02` completed 10/10 arms at
+8640 steps (`SUCCEEDED_FULL`, `runtime_wall_s=3292.71`, `source_sha=85a7433`,
+`report_sha256=ceb1920cb4860a03ee32289569fad830f2ec4249a51825a9861f9009c7077b95`).
+Portable summary recorded in `team/research/nmindui_20261209/R08_RESULTS.json`
+and appended to `team/research/nmindui_20261209/R08_RESEARCH.md`.
+
+Mean loss moved from `0.01131708` (R04) to `0.01131211` (R08), `-0.04393%`
+(below the `0.1%` gate). 3/6 gates passed (`activation`,
+`source_and_input_provenance`, `forecast_margin_activation`); 3/6 failed
+(`relative_mean_loss_reduction`, `per_case_total_loss_regression`,
+`per_case_comfort_regression`). Per-case deltas: Denver `-2.145%`, Phoenix
+`-0.004%`, Fairbanks `+0.088%`, Atlanta `+0.130%`, Singapore `+0.205%`.
+
+Hourly log diagnosis showed 93%–101.5% of comfort regression occurred during
+morning startup (`06:00–07:00`) due to non-stationary startup forecast errors,
+and midday energy rebounded in Fairbanks (`09:00–18:00`), Atlanta
+(`07:00–13:00`), and Singapore (`08:00–14:00`). Decision: `KEEP_R04`. Kaggle
+submission status: `NOT_SUBMITTED`. Next: keep R04 and test orthogonal
+improvement (R09).
+
+
+## 2026-12-11 — R09 adaptive statistical empty-day confirmation (implementation + unit tests)
+
+Isolated on local branch `codex/r09-empty-confirm` from `85a7433`. Observed
+that DEV-SMALL `SetpointSchedule` does not configure holidays, so
+`comfort_mode_now == 1` on holidays when `num_occupants == 0` all day, causing
+R04 (`EMPTY_CONFIRM_HOURS = 1.0`) to condition empty buildings for 60 minutes.
+
+Added:
+- `team/research/nmindui_20261209/empty_confirm.py`: `Team3AdaptiveEmptyConfirmPolicy`
+  (subclass of R04 `Team3FlowPreservingPressurePolicy`) computing an online
+  geometric stopping threshold `(1 - 1/36)^(m * peak) <= 1e-4` bounded by
+  `[max(3, latest_first_arrival_steps + 2), 12]` after at least 1 occupied day,
+  with immediate comfort restoration on arrival.
+- `team/research/nmindui_20261209/R09_RESEARCH.md`,
+  `team/evaluate_nmindui_r09.py`, `team_tools/run_nmindui_r09.py`, and
+  `tests/test_empty_confirm.py`.
+
+Offline R04 log replay estimated ~`-0.62%` mean loss across DEV-SMALL with 0
+false triggers over 102 occupied workdays (`ESTIMATE`, not simulator result);
+requires full simulation to verify `fairbanks_1` comfort transition after
+earlier holiday shutoff.
+
+Actual verification: `.venv/bin/python -m pytest -q tests/test_empty_confirm.py`
+passed `11 passed in 0.30s`; combined suite
+`.venv/bin/python -m pytest -q tests/test_empty_confirm.py tests/test_forecast_margin.py tests/test_nmindui_pressure_trim.py`
+passed `44 passed in 0.47s` (software checks only). Simulator smoke/full
+benchmarks and Kaggle execution remain `NOT RUN`. No commit/push made.
+Next: user runs `--smoke` (`team_tools/run_nmindui_r09.py`) and, if clean,
+commits and runs `--full` (8640 steps).
+
+### R09 integration and source-bound validation
+
+The user supplied the R09 implementation, tests and R08 full result summary
+in the working tree. Codex read these files and independently checked the
+completed R08 driver report before integration. R08 mean gain0.04393% fails
+the0.1% gain gate and several per-case/comfort gates, so R04 remains selected.
+Added R09 support to the existing milestone builder and a source/notebook
+action-equivalence regression. Actual focused check:17passed,1skipped in0.72s.
+The optional nbformat schema check remains skipped because that dependency
+is absent; executable cell parsing and equivalence ran successfully.
+
+Direct inspection of the official occupancy implementation derives p=1/36
+from its public6hour arrival window. Conditional independence, timing and
+transfer assumptions remain explicit; no hidden occupancy is used in policy.
+R09's offline0.62% estimate remains an estimate. Preparing a fixed five-case
+R04/R09 comparison,8640steps per arm,1worker/thread,14400s shared budget.
+User authorized committing milestones and pushing improvements, plus Kaggle
+submissions after verification and within the displayed team quota.

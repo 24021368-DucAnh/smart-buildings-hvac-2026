@@ -115,6 +115,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R07 là candidate mới. Kết quả R04 không chứng minh gain của R07."
     if policy == "r08":
         evidence = "R08 là candidate mới. Kết quả R04/R07 không chứng minh gain của R08."
+    if policy == "r09":
+        evidence = "R09 là candidate mới. Ước tính từ log không thay kết quả simulator hoặc Kaggle."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -155,8 +157,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R08_M20_20261211"
+    elif policy == "r09":
+        selected_policy = "Team3AdaptiveEmptyConfirmPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r09-empty", "empty_confirm.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R09_M21_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07 or r08")
+        raise ValueError("policy must be r04, r05, r07, r08 or r09")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -347,6 +356,26 @@ validation and packaging. Human hours are unknown. Results remain pending.
 
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r09":
+        manifest["attribution"]["r09"] = "User-provided Team 3 adaptive empty-building confirmation, AI-assisted integration"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R09"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R09 inherits nmindui V2 (Apache-2.0), Team 3 reset and R04 pressure trim.
+After an observed occupied day, it shortens the initial empty-building delay
+using past peak headcount and first-arrival times, bounded by 15–60 minutes.
+The geometric arrival model is a heuristic assumption, without a calibrated
+false-arrival probability guarantee. Positive observed occupancy restores
+comfort immediately. Earlier log estimates do not establish closed-loop gain.
+Codex assisted integration, review, validation and packaging. Human hours unknown.
+
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -378,7 +407,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

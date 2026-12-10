@@ -169,3 +169,11 @@ Focused checks10passed/1skipped; full and Kaggle results pending.
 Corrections after independent review. Control SHA-256 305a4f1475cf34dad987a2fecd8d2fc653a68d15ad3e6c9c8ed0bf5eb7ecd3a7.
 12focused tests passed,1optional schema test skipped. Full/Kaggle pending.
 [Notebook](Team3_R08_M20_20261211.ipynb).
+
+
+## R09 M21 — arrival-aware empty-building delay
+
+User-provided R09 delta integrated and reviewed. Focused checks17passed,1skipped.
+Control SHA-256 20501fe4b9a2c93c463fa42ad61f22ea33292e5b8492e55b98bcb26cdd5c4f14.
+Closed-loop benchmark and Kaggle score pending; offline estimates are separate.
+[Notebook](Team3_R09_M21_20261211.ipynb).

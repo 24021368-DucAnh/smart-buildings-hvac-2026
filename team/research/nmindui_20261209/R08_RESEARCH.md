@@ -64,3 +64,19 @@ service band at issue. The delayed gradient uses the stored threshold; it is
 applied to the current bounded parameter. Finite large errors are retained
 because the quantile gradient depends on their sign, not their magnitude.
 The older M19 notebook is retained as the historical pre-correction snapshot.
+
+
+## Full DEV-SMALL outcome (r08-full-20261211-02)
+
+- Status: `SUCCEEDED_FULL` (10/10 arms, `steps=8640`, `runtime_wall_s=3292.71`, `source_sha=85a7433735972e4c6e5ff0be250314843c3f9583`, `report_sha256=ceb1920cb4860a03ee32289569fad830f2ec4249a51825a9861f9009c7077b95`). Decision: `KEEP_R04`.
+- Mean loss: R04 `0.01131708` vs R08 `0.01131211` (relative reduction `-0.04393%`, below the `0.1%` gate).
+- Gates: 3/6 passed (`activation`, `source_and_input_provenance`, `forecast_margin_activation`); 3/6 failed (`relative_mean_loss_reduction`, `per_case_total_loss_regression`, `per_case_comfort_regression`).
+- Per-case total loss delta (`R08 - R04`):
+  - `fairbanks_1`: `0.042346` -> `0.042383` (`+3.737e-5`, `+0.088%`; `dComf=+7.447e-5`, `dCost=-1.792e-5`, `dCarb=-1.918e-5`).
+  - `denver_8`: `0.003657` -> `0.003579` (`-7.844e-5`, `-2.145%`; `dComf=-6.137e-5`, `dCost=-4.596e-6`, `dCarb=-1.247e-5`).
+  - `phoenix_8`: `0.001193` -> `0.001193` (`-5.144e-8`, `-0.004%`; `dComf=+1.781e-6`, `dCost=-2.207e-7`, `dCarb=-1.612e-6`).
+  - `atlanta_6`: `0.004023` -> `0.004028` (`+5.235e-6`, `+0.130%`; `dComf=+3.225e-6`, `dCost=+2.491e-6`, `dCarb=-4.813e-7`).
+  - `singapore_6`: `0.005367` -> `0.005378` (`+1.103e-5`, `+0.205%`; `dComf=+1.042e-5`, `dCost=+3.499e-7`, `dCarb=+2.600e-7`).
+- Diagnostic root cause (`reward_components.csv` hourly breakdown):
+  1. `06:00-07:00` morning startup non-stationarity: 93% to 101.5% of net comfort regression across the non-Denver scenarios happens in hour `06:00-07:00` because pooled all-day quantile buffers tighten margins for steady-state daytime steps and under-protect morning startup transitions.
+  2. Midday energy rebound: weighted energy cost+carbon also increased later in the day in Fairbanks (`09:00-18:00`, thermal-mass payback after softer morning heating), Atlanta (`07:00-13:00`), and Singapore (`08:00-14:00`). Guarding `06:00-07:00` alone on top of R08 is therefore not expected to pass all `KEEP` gates cleanly.
