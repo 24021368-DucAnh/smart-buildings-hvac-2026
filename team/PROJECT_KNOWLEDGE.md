@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**Kết quả mới:** R04 DEV-SMALL đã audit VERIFIED, mean loss giảm0.1213676536%; [báo cáo chốt](research/nmindui_20261209/R04_RESULTS.md). Không suy điểm leaderboard hoặc human release approval.
+
 ## Cập nhật đóng gói Kaggle CPU — 10/12/2026
 
 User yêu cầu dừng benchmark local và tự chạy R01/R04 trên Kaggle CPU.

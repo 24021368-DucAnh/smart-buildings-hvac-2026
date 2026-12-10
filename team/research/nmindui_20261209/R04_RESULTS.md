@@ -1,4 +1,29 @@
-# Kết quả sơ bộ R04 trên DEV-SMALL
+# R04: kết quả DEV-SMALL đã audit
+
+**VERIFIED** sau khi user chạy kiểm tra offline trên gói Kaggle. Đủ10arm,
+source/input/summary/diagnostics hashes hợp lệ, không lỗi, mọi gate đạt.
+Mean loss R01=0.011331358017268317; R04=0.011317605413919627;
+giảm **0.1213676536%**, delta=-0.000013752603348689274. Cả5ca giảm loss.
+[JSON số đầy đủ và provenance](R04_VERIFIED_RESULTS.json).
+
+Đây là kết luận kỹ thuật DEV-SMALL, không phải điểm leaderboard, kiểm định
+thống kê hoặc tự suy phê duyệt phát hành. User đã báo43tests passed,1skipped,
+2subtests passed cho bộ A/B/C; nguồn runtime này là stdout user gửi, không
+phải một lần chạy test mới của Codex. Tổng310tests trước đó là mốc riêng,
+không cộng hai bộ test thành một con số mới.
+
+Comfort loss tăng nhỏ ở Fairbanks/Denver/Singapore, tối đa7.89722e-8 < gate1e-6.
+Giảm loss chủ yếu đến cost/carbon; điệncost giảm nhưng gascost cộng5ca tăng
+0.235252. Chứng minh flow ở cùng trạng thái không phải cam kết trajectory
+thermal bằng nhau tuyệt đối qua30ngày. ModelFanWh không phải meter thực đo.
+Human release approval và Kaggle score chưa được cung cấp.
+
+Báo cáo bên dưới giữ tiến trình bằng chứng lịch sử; các nhãn PENDING cũ đã được
+bổ sung bởi kết luận audit ở đầu trang. Không sửa receipt hoặc output lịch sử.
+
+---
+
+# Lịch sử: đọc output notebook và summary
 
 Notebook Kaggle CPU của run `r04-3a8eeaa4eb06` hiển thị mean loss giảm từ
 **0.01133136** (R01) xuống **0.01131761** (R04), tương đương khoảng **0.121%**

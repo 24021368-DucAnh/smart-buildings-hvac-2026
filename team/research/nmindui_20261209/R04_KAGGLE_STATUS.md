@@ -1,3 +1,9 @@
+# Cập nhật: R04 đã audit VERIFIED
+
+Đủ10arm, mọi gateđạt, meanlossgiảm0.1213676536%.
+[Bằng chứng](R04_VERIFIED_RESULTS.json) · [Kết luận](R04_RESULTS.md).
+Các log/PENDING dưới đây là lịch sử trước khi nhận gói và chạy audit.
+
 # Kết quả Kaggle do user cung cấp — chờ kiểm artifact
 
 Run: `r04-3a8eeaa4eb06`. Nguồn bằng chứng hiện có: log notebook user chép vào

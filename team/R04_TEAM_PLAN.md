@@ -3,6 +3,14 @@
 Cập nhật10/12/2026, giờ Việt Nam/Thái Lan (UTC+7). Đây là hướng đã chốt;
 benchmark dùng để kiểm chứng hiệu quả, không phải để chọn lại kế hoạch.
 
+## Trạng thái chốt sau audit
+
+R04 DEV-SMALL đã **VERIFIED**, đủ10arm, gateđạt, mean giảm0.1213676536%.
+[Bằng chứng đầy đủ](research/nmindui_20261209/R04_VERIFIED_RESULTS.json).
+Các phần PENDING bên dưới là lịch sử trước audit; không phải yêu cầu chạy lại.
+Codex không chạy thêm benchmark. A/B/C chuyển sang thử nghiệm R05 riêng với
+R04 làm baseline; không sửa R04 đã xác minh hoặc tự đổi notebook default.
+
 ## 1. Đích đến và phần đóng góp
 
 Giữ R01 kế thừa nmindui làm baseline. R04 chỉ giảm áp suất AHU và tăng damper
