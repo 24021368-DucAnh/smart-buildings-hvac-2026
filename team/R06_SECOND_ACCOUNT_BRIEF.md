@@ -43,3 +43,7 @@ Acc chính tiếp tục nhận/audit realexport,log/Notion và quyết định t
 Xem team/report/R06_DEVELOPMENT_DIRECTION_REVIEW.md,đặc biệt khâu plant nmindui_original.py:544–564. Hãy kiểm: với cùngstate và grid thực, các điều kiện R06 fan/chiller/coil/miss dominance có tự kéo theo want=coil/(water−supply),sharedpump pressure và boost transition không tăng hay không?
 
 Ưu tiên một chứng minh có giả thiết rõ hoặc một witness reachable từ đúng dispatcher. Ví dụ plant-only12000W,water330,supply290→300 làm pressure5.895→10.480 CHƯA là witness: chưa biết hai row đồng thời reachable/qua guard. Không dùng ví dụ đó làm bằng chứng R06 lỗi. Nếu witness không tồn tại ở miền đang xét thì nói rõ và bác bỏ/narrow hypothesis; không thêm guard chỉ vì thiếu nó trong code. Chỉ review/math,không chạy benchmark/test hoặc viếtR07.
+
+## Sufficientbound đã rút ra — 11/12/2026
+
+Đọc report/R06_PLANT_MONOTONICITY_NOTE.md:ởcùng globalcomposition state,coil1<=coil0 vàsupply1<=supply0 từngzone đủ suy pressure1<=pressure0 vàkhông tạo newboostthreshold event. Reviewer kiểm proof/giảthiết trước;ưu tiên tìmwitness reachable ởmiềnít nhất một supply1>supply0. Chưa thêmguard,chưacóactualR06result. Không dùng sốscorehiển thịR04/R05đều0.00952 đểkhẳngđịnhrawscorebằngnhau.

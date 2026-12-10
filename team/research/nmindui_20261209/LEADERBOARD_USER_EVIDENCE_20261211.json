@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-11",
+  "status": "USER_REPORTED_SCORED",
+  "entries": [
+    {
+      "milestone": "R05_M06",
+      "reported_notebook_version": 1,
+      "reported_status": "Succeeded",
+      "displayed_score": 0.00952,
+      "evidence_status": "USER_REPORTED_SCORED",
+      "exact_unrounded_score": null,
+      "uploaded_code_binding": "NOT_VERIFIED",
+      "local_manifest": "team/submission/Team3_R05_M06_20261210.manifest.json",
+      "local_control_sha256": "3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95"
+    },
+    {
+      "milestone": "R05_M05",
+      "reported_notebook_version": 2,
+      "reported_status": "Succeeded",
+      "displayed_score": 0.00952,
+      "evidence_status": "USER_REPORTED_SCORED",
+      "exact_unrounded_score": null,
+      "uploaded_code_binding": "NOT_VERIFIED",
+      "local_manifest": "team/submission/Team3_R05_M05_20261210.manifest.json",
+      "local_control_sha256": "3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95"
+    },
+    {
+      "milestone": "R04_M04",
+      "reported_notebook_version": 2,
+      "reported_status": "Succeeded",
+      "displayed_score": 0.00952,
+      "evidence_status": "USER_REPORTED_SCORED",
+      "exact_unrounded_score": null,
+      "uploaded_code_binding": "NOT_VERIFIED",
+      "local_manifest": "team/submission/Team3_R04_M04_20261210.manifest.json",
+      "local_control_sha256": "00b5286ab45d75d1660f14bde9698920aca121fccaacfcbfa770d5002cd7e687"
+    },
+    {
+      "milestone": "R04_M01",
+      "reported_notebook_version": 2,
+      "reported_status": "Succeeded",
+      "displayed_score": 0.00952,
+      "evidence_status": "USER_REPORTED_SCORED",
+      "exact_unrounded_score": null,
+      "uploaded_code_binding": "NOT_VERIFIED",
+      "local_manifest": "team/submission/Team3_R04_M01_20261210.manifest.json",
+      "local_control_sha256": "00b5286ab45d75d1660f14bde9698920aca121fccaacfcbfa770d5002cd7e687"
+    },
+    {
+      "milestone": "R01",
+      "reported_notebook_version": 2,
+      "reported_status": "Succeeded",
+      "displayed_score": 0.00953,
+      "evidence_status": "USER_REPORTED_SCORED",
+      "exact_unrounded_score": null,
+      "uploaded_code_binding": "NOT_VERIFIED"
+    }
+  ],
+  "verification": "All five supplied Kaggle URLs were attempted with web reader; tool could not access them. No independent UI/code/score verification.",
+  "displayed_difference_R01_minus_R04": 1e-05,
+  "displayed_relative_reduction_percent": 0.10493179433367883,
+  "interpretation": "All R04/R05 variants share displayed .00952. Display precision does not establish exact equality or separate incremental R05 gain.",
+  "scope": "Displayed leaderboard/submission score as supplied by user. Not DEV-SMALL audit loss; no claim that this is a final private leaderboard.",
+  "runtime_R04_R06_elapsed_s_user_reported": 7000,
+  "runtime_completed_arms": null,
+  "R06_score": null,
+  "decision": "KEEP_R04 per verified development gates; await R06 raw export. No controller change."
+}

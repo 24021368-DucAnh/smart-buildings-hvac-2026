@@ -300,3 +300,7 @@ Reporter suite user báo29passed/32subtests/14warnings; R06_REPORTER_USER_UNIT_E
 R06_DEVELOPMENT_DIRECTION_REVIEW.md phân biệt local engineering/experimental contribution với novelty quốc tế. SciSpace priorart xác nhận pressure reset theo damper đã có;R06guard chưa có evidence claim mới toàn cầu. Data reanalysis hai VERIFIEDexports riêng cho thấy92.2016%gainR04 ởFairbanks;gainremaining4=0.0376450% chỉ sensitivity hậu nghiệm,không đổi protocol/holdout.
 
 Hướng ưu tiênnghiêncứu: khoảngcách proxy–reward và AHU→sharedplant composition. Codepump phụ thuộccoil/(water−supply),maxpressure vàboostthreshold9. Ví dụ plant-onlypressure5.895→10.480 chưa chứng minh reachable dispatcherrows hoặc R06 acceptedtradeoff;phải tìm witness/proof trước candidate. Accreviewthứhai nhận addendum này;không sửa controller. R04baseline,R06chờrealexport,không rollout/modeltestmới.
+
+## 11/12 — Userreported leaderboard và plantbound
+
+R01hiểnthị0.00953,R04/R05hiểnthị0.00952 qua5entryusergửi;webtoolkhôngđọcđược,nênchưaindependentverification hoặc uploadedcodebinding. LocalR04M01/M04samecontrol,R05M05/M06samecontrol. Chưa phân biệtrawscore hoặc kếtluậnR05tốtR04;DEVgatesgiữR04. Researchlemma trongreport/R06_PLANT_MONOTONICITY_NOTE.md thu hẹpmechanism:coil1<=coil0 vàsupply1<=supply0 đủcho pressure1<=pressure0 tại cùngcompositionstate. Không implementedguard hoặc returnguarantee. R06Kaggle~7000suserreported,chưaresult.

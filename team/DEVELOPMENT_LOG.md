@@ -234,3 +234,11 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - R06_DEVELOPMENT_DIRECTION_REVIEW.md đánh giá contribution có thể bảo vệ,không hứa điểm/thứhạng. analysis_r06_direction.py chỉ tính lại2export VERIFIED cũ,không simulator/training/test. Reconcile5case/delta/mean vàinputhash;R04gain92.2016%tập trungFairbanks,loại case đó hậu nghiệm chỉ sensitivity với gain0.037645%;không đổi gate/roster hoặc claim holdout.
 - Codeplant sharedpump/boost sau local AHUranking gợi ý researchquestion. Ví dụ composition-only5.895→10.480 chưa là reachablecounterexample vàchưa chứng minhnguyênnhânR05/R06. Cần witness/proof trước candidate mới;không sửacontroller hoặc gọiR06 guaranteed.
 - Bổ sung câu hỏi cho acc thứ hai: kiểm reachability/monotonic implications;giữ nhiệm vụreview-only. Cập nhật Notion cùngroot,bằng chứng/script/literature links,log vàpush. Không tạo notebook mới cho mốc researchdocs. R04baseline,sourceZIP30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00 giữnguyên;chưa córesultR06.
+
+## 2026-12-11 — Điểm hiển thị user gửi và researchproof độc lập
+
+- User gửi5version scored:Succeeded,R01display0.00953,R04M01/M04 vàR05M05/M06display0.00952. Ghi LEADERBOARD_USER_EVIDENCE_20261211.json vàreportstatus. Webreader thử5link không truy cậpđược,nên USER_REPORTED_SCORED,chưa xác thực rawprecision/uploadedcode/leaderboard split. Accountlinks chỉ giữlocal/privateNotion,không đưa vàoGitpublic.
+- Localmanifests xác nhậnR04M01=M04 vàR05M05=M06 theo controlhash;không tựbinduploadedversions. Chênhhiểnthị0.00001≈0.10493% không là exactgain.R05 vẫnKEEP_R04 theo DEV-SMALLgates;không trộn DEVloss vàleaderboard.
+- User báoR04/R06 chạy7000s,chưa cóarms/completion.R05/R04pastelapsed~8485/~9830s vàdriverbudget14400s làthamkhảo,không ETA;không dừng/chạy lại hoặc sửapayload.
+- R06_PLANT_MONOTONICITY_NOTE.md chứngminh sufficientcondition coil<= vàsupply<= mọizone tại cùng globalstate→pump pressure khôngtăng,newboostthreshold eventkhôngtăng. Không claim necessarycondition,actualpower/return/trajectory guarantee hoặc reachablecounterexample. Chưathêmguard. Briefacc2 cậpnhậtưu tiênmiềnS tăng.
+- CậpnhậtNotion vàlog,push;không tạo notebook mới cho mốc evidence/proof. Không benchmark/testsuite/training/install/inference mới. Controller/payload giữnguyên;chờr06summary/ZIP thật.
