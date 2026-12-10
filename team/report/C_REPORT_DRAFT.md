@@ -6,6 +6,14 @@ chỉnh. Chưa có điểm leaderboard hoặc đánh giá nhiều seed được 
 
 ## 1. Bài toán và cách tiếp cận
 
+**Tiến trình trước R01:** nhóm đã xây base A/B trên starter kit trước khi
+nhập nmindui: điều khiển zone, PIDwater, PI/anti-windup, đón đầu và Ridge
+baseline/diagnostics (Git 20–26/11). Đến 09/12 nhóm tích hợp nmindui R01,
+rồi 10/12 phát triển R04/R05. Phần dưới mô tả nhánh controller hiện tại,
+không phải toàn bộ lịch sử bắt đầu từ nmindui. Không suy rằng mọi thành phần
+base A/B hoặc Ridge đã được đưa vào R01/R04/R05. [Timeline và commit](D_PRESENTATION_STORY.md).
+
+
 Bài toán là điều khiển HVAC theo bước thời gian, phối hợp AHU, phân phối khí
 đến zone và hệ nước nóng nhằm cân bằng comfort, energy cost và carbon theo
 reward cuộc thi. Nhóm sử dụng controller heat-balance của nmindui V2 làm nền,

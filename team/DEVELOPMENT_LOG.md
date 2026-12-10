@@ -6,6 +6,17 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Sửa cách kể tiến trình dự án trong tài liệu thuyết trình
+
+- User chỉ ra nhóm xây base trước khi kế thừa nmindui. Đối chiếu Git:
+  62b0dde/e3dc6fc (20/11), PI/anti-windup và đón đầu 56d2329/e2c9ae5,
+  B Ridge 429e234 (26/11), sau đó mới tích hợp R01 3ed9a1a (09/12).
+- Sửa report/D_PRESENTATION_STORY.md và C_REPORT_DRAFT.md: kể đúng base A/B
+  → tích hợp → R04/R05; phân biệt tiến trình dự án và lineage controller.
+  Không khẳng định Ridge hoặc mọi module A/B đã nằm trong policy hiện tại.
+- Chỉnh tài liệu của mốc M10, không thêm mốc thuật toán/notebook mới, không
+  đổi controller/gain hoặc chạy test/benchmark. Giữ attribution đúng giai đoạn.
+
 ## 2026-12-10 — Tích hợp công cụ/tài liệu và chuẩn bị thuyết trình (M10)
 
 - User yêu cầu merge nhánh codex/r05-offline-handoff vào main, giữ controller

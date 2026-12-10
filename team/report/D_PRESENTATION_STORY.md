@@ -5,30 +5,47 @@
 **Phát triển bộ điều khiển HVAC dựa trên mô hình: bảo toàn lưu lượng và nhất
 quán giữa đánh giá phương án với hành động thực thi.**
 
-Đây là cách diễn đạt sát phần đã làm, không đổi tên cho việc tích hợp thành
-thuật toán mới. Nhóm kế thừa nmindui, phát triển R04/R05 có chủ đích và dùng
-đối chứng/audit để đánh giá. Đừng gọi là mô hình ML/RL mới, tối ưu toàn cục,
-thuật toán robust đã chứng minh hay state of the art. Không hứa một cách kể
-sẽ bảo đảm điểm cao; nội dung cần được nhóm hiểu và bảo vệ trước câu hỏi.
+## Tiến trình thật: xây base trước, tích hợp sau
+
+Không bắt đầu câu chuyện dự án từ nmindui. Git ghi nhận nhóm xây base riêng
+trước khi tích hợp: từ 20/11 có module zone/VAV, sau đó PIDwater, PI và
+anti-windup, đón đầu 60 phút; ngày 26/11 có nhánh B Ridge và diagnostics.
+Đến 09/12 mới xuất hiện commit tích hợp nmindui R01. Ngày 10/12 phát triển
+R04/R05 và pipeline audit/report trên nhánh controller này.
+
+| Giai đoạn | Bằng chứng Git | Cách diễn đạt |
+| --- | --- | --- |
+| Base zone/control | 62b0dde, e3dc6fc, 5b1fef1, 98b858e, 56d2329, e2c9ae5 | Nhóm tự phát triển lớp điều khiển zone trên starter kit, PI/anti-windup và đón đầu |
+| Base ML/diagnostics | 429e234 | Nhóm xây Ridge baseline và chẩn đoán; không suy rằng Ridge đã điều khiển online |
+| Tích hợp tham khảo | 3ed9a1a, 09/12 | Sau giai đoạn base, nhóm tích hợp controller nmindui V2 thành R01 |
+| Phát triển hiện tại | 375cc6d, e38b916 | Nhóm phát triển trim bảo toàn modeled flow và ranking sau trim trên R01 |
+
+Phân biệt **tiến trình dự án** với **nguồn gốc code controller đang đánh giá**.
+Base A/B có trước và có đóng góp riêng; R01 hiện tại kế thừa nmindui, không
+được mô tả là toàn bộ logic base A/B đã hợp nhất vào R01. R04/R05 phát triển
+trên R01; Ridge chưa có bằng chứng được tích hợp online. Các hướng cũ có thể
+được giữ như nhánh thử nghiệm hoặc nguồn bài học, không phải tất cả đều đã
+nằm trong notebook hiện tại. Không cộng các gain từ trial khác nhau.
 
 ## Câu mở đầu có thể dùng
 
-> Nhóm chọn phát triển trên một bộ điều khiển heat-balance có sẵn, thay vì
-> coi tích hợp notebook là đóng góp chính. Nhóm tập trung vào hai vấn đề:
-> giảm áp suất quạt mà vẫn giữ lưu lượng mô hình cho mọi zone, và làm cho
-> chi phí dùng để chọn phương án phản ánh áp suất sau trim sẽ thực thi.
-> Chúng em xây dựng các biến thể tách biệt, đối chứng trên cùng kịch bản và
-> kiểm bằng chứng từng lượt để phân biệt cải thiện thật với thay đổi phần mềm.
+> Ban đầu nhóm tự xây dựng base điều khiển zone và pipeline mô hình/đánh giá
+> trên starter kit: nghiên cứu PID, phát triển PI có anti-windup, đón đầu
+> theo lịch và thử mô hình Ridge. Sau giai đoạn đó, nhóm khảo sát và tích hợp
+> controller heat-balance nmindui thành một nhánh tham khảo. Từ nhánh này,
+> nhóm phát triển trim áp suất có ràng buộc lưu lượng và ranking theo chi
+> phí sau trim, rồi kiểm chứng bằng đối chứng theo cặp và audit kết quả.
 
-Cần nói ngay nguồn nmindui V2 và starter kit. Không đợi đến slide cuối mới
-nhắc kế thừa. Tên vai A/B/C mô tả phân công; từng người nói đúng phần mình
-đã trực tiếp làm/đọc/kiểm, không tự gán công việc Codex hay teammate làm.
+Nói nguồn starter kit khi giới thiệu base; nói nguồn nmindui lúc chuyển sang
+giai đoạn tích hợp. Không cần mở đầu bằng câu “nhóm chỉ kế thừa”, cũng không
+bỏ attribution. Vai A/B/C mô tả phân công; từng người nói đúng phần trực tiếp
+làm/đọc/kiểm. Không gọi đây là ML/RL mới hoặc tối ưu toàn cục chưa chứng minh.
 
 ## Mạch trình bày 8–10 phút
 
 | Slide | Thông điệp | Bằng chứng nên đưa |
 | --- | --- | --- |
-| 1. Bài toán và nền kế thừa | Comfort, cost và carbon là mục tiêu phối hợp; R01 là baseline đã tích hợp | Sơ đồ observation→controller→action; ghi nmindui/starter kit |
+| 1. Bài toán và tiến trình phát triển | Base A/B tự xây → khảo sát/tích hợp nmindui → R04/R05 | Timeline commit; nêu starter kit và attribution ở đúng giai đoạn |
 | 2. Vấn đề cụ thể | AHU còn dư damper có thể giảm pressure; R04 cũ xếp hạng trước trim nhưng thực thi sau trim | Hai vị trí ranking/trim trong code, không nói baseline hoàn toàn sai |
 | 3. R04 và ràng buộc vật lý | Giảm pressure phải bù damper ở mọi zone | q=d×qmax×sqrt(P/P_design), công thức P_new và chứng minh một dòng |
 | 4. R05 và giả thuyết | Tính fan cost sau trim trước argmin và so OFF có thể đổi plan thắng | Ví dụ A/B được ghi rõ là minh họa; phần code thay đổi ngắn |
@@ -76,7 +93,7 @@ thay metric hay đổi baseline sau khi xem số, không chỉ chọn ca tốt n
 
 ## Câu kết có thể dùng ở trạng thái hiện tại
 
-> Đóng góp của nhóm là phát triển có kiểm soát từ baseline: bổ sung trim có
+> Từ giai đoạn xây base đến tích hợp và phát triển nhánh tham khảo, nhóm đã bổ sung trim có
 > ràng buộc lưu lượng, xây dựng ranking theo chi phí sau trim và tạo quy trình
 > kiểm chứng tái lập. R04 đã có mức giảm loss nhỏ trên bộ phát triển; R05 đang
 > được đánh giá. Nhóm phân biệt rõ phần kế thừa, phần phát triển và phạm vi
