@@ -1,0 +1,81 @@
+{
+  "milestone": "R09_M21_20261211",
+  "note": "Arrival-aware morning empty-building confirmation; full closed-loop results pending.",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R09_M21_20261211.ipynb",
+  "selected_policy": "Team3AdaptiveEmptyConfirmPolicy",
+  "control_sha256": "20501fe4b9a2c93c463fa42ad61f22ea33292e5b8492e55b98bcb26cdd5c4f14",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "canonical_original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "embedded_sha256": "8d2f4141290d4e8ba7adaea3fdb25585f329b2f6c284a214a7b06aaf3f4d544a",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/empty_confirm.py",
+      "original_sha256": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+      "canonical_original_sha256": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+      "embedded_sha256": "1309d55c90dd8847105cc599d20d54d9eb481257f1da87dc02155982ad28af77",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r09-empty"
+    }
+  ],
+  "source_git_head": "85a7433735972e4c6e5ff0be250314843c3f9583",
+  "numerical_source_dirty": true,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "e11928a5092a5553e9844652167156fa2c47e20214f6662f029fbae1e40c7440",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "b9d6ccc014ecb155a3b3883d470d99246566838d5368b662e621f1abcc6bf180"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r09": "User-provided Team 3 adaptive empty-building confirmation, AI-assisted integration"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R09"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "82e3be282b897a955c1a81f9b5c9162fbc52616aeab9719a4f2ac418203172e8"
+}
