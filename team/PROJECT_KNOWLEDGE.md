@@ -244,3 +244,23 @@ Raw logs, dữ liệu, đường dẫn máy và model binary giữ local. Runtim
 nguồn đã đo; chưa tuyên bố tái benchmark trên main. Phần kế thừa và hỗ trợ AI được
 ghi rõ; không suy chữ ký hoặc giờ công thành viên từ commit/test. Default policy,
 B05/B06 và quyền truy cập frozen holdout không được thay đổi bởi gói này.
+
+## Nhánh nghiên cứu energy/carbon — 10/12/2026
+
+`feature/thermoshift-energy-opt` bổ sung `Team3EnergyCarbonOptPolicy` trên R01
+và đăng ký hai tên CLI chủ động `thermoshift_r01` / `thermoshift_opt` trong
+`team/evaluate_a.py`. Controller mới có năm cờ cho preheat theo AHU, adaptive
+margin, off hysteresis, TOU dispatch và boiler cutoff cuối ngày; tắt toàn bộ
+trả action giống R01 trong fixture. Đây là bản nghiên cứu, chưa có bằng chứng
+gain full-suite hoặc Kaggle; controller mặc định và simulator giữ nguyên.
+
+Nguồn nền, revision, Apache-2.0 và hash upstream theo
+[PROVENANCE.json](research/nmindui_20261209/PROVENANCE.json); lớp tối ưu là
+phần adaptation mới. Codex hỗ trợ kiểm tra, ghi chú và đóng gói lần push này;
+không suy tác giả/AI usage của các thay đổi đã có từ trước phiên đóng gói.
+VERIFIED: 19 tests trong `test_thermoshift_energy_opt.py` và
+`test_nmindui_integration.py` pass (pytest báo 0.94 giây wall; CPU không đo,
+person-hours UNKNOWN). Pytest chạy với `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`
+do plugin môi trường gặp lỗi DLL `_ssl`. Full benchmark và Kaggle: NOT RUN
+trong lần đóng gói này. Independent technical review: NOT RUN; nhánh cần
+review theo workflow repository trước khi merge vào main.

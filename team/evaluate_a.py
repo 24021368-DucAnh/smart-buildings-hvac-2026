@@ -12,9 +12,15 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from smart_buildings.evaluate import POLICY_MAP, main
 from team.policy.member_a_policy import MemberAPolicy
+from team.research.nmindui_20261209 import (
+    Team3EnergyCarbonOptPolicy,
+    Team3HeatBalancePolicy,
+)
 
-# Đăng ký policy của Thành viên A
+# Đăng ký policy của Thành viên A và bộ tối ưu năng lượng/carbon trên nền R01
 POLICY_MAP["member_a"] = MemberAPolicy
+POLICY_MAP["thermoshift_r01"] = Team3HeatBalancePolicy
+POLICY_MAP["thermoshift_opt"] = Team3EnergyCarbonOptPolicy
 
 if __name__ == "__main__":
     main()
