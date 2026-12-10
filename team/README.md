@@ -1,6 +1,6 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**R05 experimental:** [code A/B/C và lệnh chạy tiếp](R05_NEXT_STEPS.md). R04 đã audit; R05 chưa chạy, chưa có gain.
+**Bàn giao mới nhất:** [trạng thái Git, việc A/B/C và lệnh chạy khi về](HANDOFF_20261210.md). R05 đã merge vào main; user báo đối chứng Kaggle đang chạy, chưa nhận kết quả. Công cụ audit/report mới ở nhánh riêng, chưa chạy unit checks.
 
 **Kết quả mới:** R04 DEV-SMALL đã audit VERIFIED, mean loss giảm0.1213676536%; [báo cáo chốt](research/nmindui_20261209/R04_RESULTS.md). Không suy điểm leaderboard hoặc human release approval.
 
@@ -15,7 +15,7 @@ Hướng đang làm là R04; kế hoạch preheat bên dưới là lịch sử �
 Notebook nghiên cứu dùng source đã khóa, chạy cả R01/R04 trên cùng môi trường;
 không tự submit, không đổi notebook R01 hoặc controller mặc định.
 Benchmark local đã dừng theo yêu cầu user sau1/10 lượt; chưa có suite mean.
-User đã gửi log **VERIFIED_FULL**, R04 giảm mean loss≈0.121%; [artifact audit còn chờ](research/nmindui_20261209/R04_KAGGLE_STATUS.md).
+User đã gửi log **VERIFIED_FULL**, R04 giảm mean loss≈0.121%; [raw audit đã VERIFIED](research/nmindui_20261209/R04_RESULTS.md).
 
 
 ## Kế hoạch phối hợp preheat — 10/12/2026

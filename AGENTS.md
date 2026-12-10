@@ -43,3 +43,10 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   No automatic Kaggle upload/submit; obey the account's displayed submission quota.
 - Keep source/AI attribution and execution/release status accurate. Research loss
   improvements are not leaderboard scores or human release approval.
+
+- While the user is away, independent offline tooling/review/docs may proceed.
+  Preserve the frozen Kaggle experiment and manual-run rule. Check usage limits
+  at milestones when available; before about 10% remaining in the five-hour
+  window, stop new work, commit/push authorized portable changes, and write a
+  concrete handoff (done/in progress/next commands). Never infer quota when
+  unavailable or publish account identifiers in Git.

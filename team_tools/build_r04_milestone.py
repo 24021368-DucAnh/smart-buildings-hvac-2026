@@ -279,7 +279,7 @@ pressure-tightening idea into a trim that preserves modeled flow for every
 zone. R05 tests ranking candidate plans by fan cost after the trim. Codex
 assisted implementation, tests and packaging. Team member hours are unknown.
 
-R05 DEV-SMALL evaluation is **NOT RUN**. The audited reduction of about
+R05 DEV-SMALL result is **NOT VERIFIED**. The audited reduction of about
 **0.121%** belongs to R04 versus R01. The R05 Kaggle score is pending.
 
 Attach the official `neurips-2026-smart-buildings` competition data and

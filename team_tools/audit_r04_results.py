@@ -32,6 +32,10 @@ SOURCE_SHA = "6cd9e21959cf7f833c32b432104d6a9dd71c4fb1"
 SOURCE_ZIP_SHA256 = "7b62f01dcc0bd21a638db351bdc7fcdef49c180793bb19537ab485358205242c"
 # Bytes emitted by export_results for the reviewed v2 notebook's SOURCE_MANIFEST.
 SOURCE_MANIFEST_SHA256 = "81db8396c7884c2caaf3a74ce22aba4a990dd3913d5aac4efe757db1b17572cc"
+KAGGLE_WORKSPACE = ".r04-work"
+SNAPSHOT_BRANCH = "kaggle-r04-snapshot"
+SUMMARY_MEMBER = "r04-summary.json"
+AUDIT_SCHEMA = "r04-results-audit-v1"
 MANIFEST = "configs/benchmark_manifest.yaml"
 SCENARIOS = "smart_buildings/training_scenarios"
 SHARED_MODULES = (
@@ -212,7 +216,7 @@ def check_environment(env, runtime, lock, prefix):
     require_fields(env, {
         "platform": runtime["platform"], "uv_lock_sha256": lock,
         "thread_limits": runner.rb.THREAD_LIMITS, "PYTHONHASHSEED": "0",
-        "executable": f"/kaggle/working/.r04-work/{prefix}/venv/bin/python",
+        "executable": f"/kaggle/working/{KAGGLE_WORKSPACE}/{prefix}/venv/bin/python",
     }, "B02 runtime")
     require_equal(env.get("python", "").partition(" ")[0], runtime["python"], "B02 Python version")
     packages = env.get("packages")
@@ -245,7 +249,7 @@ def verify_arm(job, attempt, frozen, snapshot, remote_source, remote_job, prefix
     require_fields(receipt, {
         "status": "SUCCEEDED_FULL", "suite": runner.SUITE, "policy": job.policy,
         "step_count": job.steps, "scenario_count_expected": 1, "workers": 1,
-        "experiment_id": label, "branch": "kaggle-r04-snapshot", "commit_sha": snapshot,
+        "experiment_id": label, "branch": SNAPSHOT_BRANCH, "commit_sha": snapshot,
         "simulator_sha": snapshot, "source_guard": "before_after_sha256_v1",
         "evaluator_bootstrap": runner.BOOTSTRAP, "manifest_sha256": frozen["manifest_sha"],
         "numeric_sources_sha256": {**frozen["source_pins"], **frozen["input_pins"][job.scenario]},
@@ -317,9 +321,9 @@ def verify_results(results, source, external_summary, temporary):
     def metadata(name):
         return decode_json(read_member(results, members, name), name)
 
-    summary_bytes = read_member(results, members, "r04-summary.json")
+    summary_bytes = read_member(results, members, SUMMARY_MEMBER)
     require_equal(external_summary, summary_bytes, "downloaded and archived summary bytes")
-    summary = decode_json(summary_bytes, "r04-summary.json")
+    summary = decode_json(summary_bytes, SUMMARY_MEMBER)
     packaging_bytes = read_member(results, members, "source-manifest.json")
     require_equal(runner.rb.sha256_bytes(packaging_bytes), SOURCE_MANIFEST_SHA256, "v2 source manifest bytes")
     packaging = decode_json(packaging_bytes, "source-manifest.json")
@@ -332,7 +336,7 @@ def verify_results(results, source, external_summary, temporary):
     prefix = summary.get("experiment_prefix")
     if not isinstance(prefix, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,47}", prefix):
         raise BenchmarkError("invalid Kaggle experiment prefix")
-    remote_source = f"/kaggle/working/.r04-work/{prefix}/source"
+    remote_source = f"/kaggle/working/{KAGGLE_WORKSPACE}/{prefix}/source"
     remote_stage = f"{remote_source}/artifacts/nmindui-pressure/{prefix}"
     frozen = load_source(source, source_members, temporary / "source-data", remote_source)
     require_equal(packaging.get("policy_source_sha256"), frozen["policy_pins"],
@@ -506,7 +510,7 @@ def main(argv=None):
         parser.error(f"output must be a fresh directory: {error}")
 
     audit = {
-        "schema": "r04-results-audit-v1", "status": "INCONCLUSIVE", "decision": "INCONCLUSIVE",
+        "schema": AUDIT_SCHEMA, "status": "INCONCLUSIVE", "decision": "INCONCLUSIVE",
         "gates": None, "mean": None, "cases": [], "errors": [], "verified_arms": 0,
         "provenance": {"expected_source_zip_sha256": SOURCE_ZIP_SHA256},
     }
