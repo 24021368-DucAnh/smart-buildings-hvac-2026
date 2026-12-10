@@ -50,3 +50,9 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   window, stop new work, commit/push authorized portable changes, and write a
   concrete handoff (done/in progress/next commands). Never infer quota when
   unavailable or publish account identifiers in Git.
+
+- User instruction — 10/12/2026: after each completed task, append a concise
+  history entry to team/DEVELOPMENT_LOG.md with purpose, changed files/revision,
+  validation source and execution status, demonstrated score effect, and next
+  step. Preserve prior entries. Separate software checks, DEV-SMALL and Kaggle
+  leaderboard evidence; never invent gain, authorship or human hours.
