@@ -65,3 +65,11 @@ R04M04vẫn là bản đã có bằng chứngDEV-SMALL.
 M06 — [R05 sau unitchecks user chạy](Team3_R05_M06_20261210.ipynb):
 31passed/1skipped/14cảnhbáocũ/2subtests; cùngcontrolhashM05, khônggainmới.
 R05benchmark/gateway/leaderboard chưa được cung cấp; Codex không chạy lại.
+
+
+M07 — [R05 offline tooling và bàn giao](Team3_R05_M07_20261210.ipynb).
+Thêm audit R05, xuất báo cáo, fixture kiểm chứng và receipt cho unit checks;
+review độc lập source và hướng dẫn A/B/C. Những test/công cụ mới **NOT RUN**.
+User báo Kaggle R04/R05 đang chạy, chưa nhận kết quả. Controller/hash giống
+M05/M06; không có cải tiến prediction mới. Notebook **PREPARED_NOT_KAGGLE_VERIFIED**.
+[Việc tiếp theo](../HANDOFF_20261210.md). File manifest ghi hash notebook và source.

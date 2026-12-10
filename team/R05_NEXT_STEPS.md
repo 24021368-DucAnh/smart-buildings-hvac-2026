@@ -1,3 +1,5 @@
+> Cập nhật: R05 đã merge `main` tại `4480f1b`; user báo Kaggle đang chạy. [Bàn giao hiện tại và công cụ audit/report](HANDOFF_20261210.md). Phần chuẩn bị bên dưới được giữ làm lịch sử.
+
 # Cập nhật: unit checks R05 đã đạt
 
 User báo31passed,1skipped,14cảnh báo dependency cũ,2subtests passed trong4.89s.
