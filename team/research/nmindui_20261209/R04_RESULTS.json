@@ -1,0 +1,147 @@
+{
+  "run_id": "r04-3a8eeaa4eb06",
+  "suite": "dev_small",
+  "evidence_status": "PROVISIONAL_NOTEBOOK_OUTPUT",
+  "source": {
+    "type": "user_supplied_executed_kaggle_notebook",
+    "notebook_sha256": "67f4998b781af72cb0687d75c1268f3469184bfecd98d806e87e02e0e98e7eb4",
+    "recorded_status": "R04_KAGGLE_STATUS.md",
+    "scenario_manifest": "../../../configs/benchmark_manifest.yaml",
+    "displayed_delta_plot": "R04_DISPLAYED_LOSS_DELTA.png"
+  },
+  "notebook_reported": {
+    "mode": "full",
+    "steps_per_arm": 8640,
+    "status": "VERIFIED_FULL",
+    "driver_recommendation": "ELIGIBLE_FOR_REVIEW"
+  },
+  "displayed_total_loss": {
+    "decimal_places": 8,
+    "rounding": "Notebook independently rounded R01 loss, R04 loss, their delta, and suite means. Values are copied as decimal strings.",
+    "delta_definition": "R04 minus R01; lower is better.",
+    "displayed_equal_weight_mean": {
+      "r01": "0.01133136",
+      "r04": "0.01131761"
+    },
+    "approximate_relative_mean_reduction_percent": 0.121,
+    "approximate_fairbanks_share_of_summed_displayed_reduction_percent": 92,
+    "cases": [
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "r01": "0.04241208",
+        "r04": "0.04234868",
+        "delta_r04_minus_r01": "-0.00006340",
+        "component_loss": {
+          "status": "PENDING",
+          "r01": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          },
+          "r04": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          }
+        }
+      },
+      {
+        "scenario": "building_train_2/denver_8",
+        "r01": "0.00366090",
+        "r04": "0.00365701",
+        "delta_r04_minus_r01": "-0.00000390",
+        "component_loss": {
+          "status": "PENDING",
+          "r01": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          },
+          "r04": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          }
+        }
+      },
+      {
+        "scenario": "building_train_4/phoenix_8",
+        "r01": "0.00119374",
+        "r04": "0.00119266",
+        "delta_r04_minus_r01": "-0.00000108",
+        "component_loss": {
+          "status": "PENDING",
+          "r01": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          },
+          "r04": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          }
+        }
+      },
+      {
+        "scenario": "building_train_5/atlanta_6",
+        "r01": "0.00402286",
+        "r04": "0.00402255",
+        "delta_r04_minus_r01": "-0.00000031",
+        "component_loss": {
+          "status": "PENDING",
+          "r01": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          },
+          "r04": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          }
+        }
+      },
+      {
+        "scenario": "building_train_7/singapore_6",
+        "r01": "0.00536720",
+        "r04": "0.00536712",
+        "delta_r04_minus_r01": "-0.00000008",
+        "component_loss": {
+          "status": "PENDING",
+          "r01": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          },
+          "r04": {
+            "weighted_comfort_loss": null,
+            "weighted_cost_loss": null,
+            "weighted_carbon_loss": null
+          }
+        }
+      }
+    ]
+  },
+  "independent_receipt_audit": {
+    "status": "PENDING",
+    "summary_sha256": null,
+    "results_zip_sha256": null,
+    "receipt_hashes": null,
+    "source_config_package_and_input_pins": null,
+    "verified_arm_count": null,
+    "guard_fallback_and_activation_counts": null,
+    "full_precision_mean_loss": null,
+    "runtime": {
+      "status": "PENDING",
+      "wall_seconds": null,
+      "cpu_seconds": null
+    },
+    "release_decision": null
+  },
+  "human_hours": {
+    "a": null,
+    "b": null,
+    "c": null
+  }
+}

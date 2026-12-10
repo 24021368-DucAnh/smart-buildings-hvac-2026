@@ -1,0 +1,50 @@
+# Nhật ký notebook nộp theo mốc
+
+Mỗi mốc kỹ thuật có một notebook có thể lưu phiên bản và nộp thủ công trên
+Kaggle. Giữ manifest cùng notebook. Chỉ ghi điểm sau khi Kaggle xác nhận.
+Hạn mức nộp lấy từ giao diện cuộc thi khi nhóm chuẩn bị dùng lượt nộp.
+
+| Mốc | Policy nộp | Bằng chứng hiện có | Trạng thái Kaggle |
+| --- | --- | --- | --- |
+| R04_M01_20261210 | R01 + giảm áp giữ lưu lượng mọi VAV | Đối chứng DEV-SMALL của R04 giảm mean loss khoảng 0,121%, audit artifact gốc PENDING | PREPARED_NOT_KAGGLE_VERIFIED, điểm chưa có |
+| R04_M02_20261210 | Cùng controller M01 | Mốc bằng chứng A/B/C, bổ sung metadata nguồn, tài liệu và test. Chưa có kết quả gain mới, audit artifact gốc PENDING | PREPARED_NOT_KAGGLE_VERIFIED, điểm chưa có |
+
+M01 ở `artifacts/r04-milestone-m01-20261210/` và M02 ở
+`artifacts/r04-milestone-m02-20261210/`. Mỗi thư mục có notebook, manifest
+và hướng dẫn upload. Hai mốc có cùng `control_sha256`
+`00b5286ab45d75d1660f14bde9698920aca121fccaacfcbfa770d5002cd7e687`.
+Bản R01 vẫn có thể dùng từ
+[notebook R01 gốc](Team3_ThermoShift_R01_20261209.ipynb).
+
+## Tạo snapshot cho mốc sau
+
+Chạy từ gốc checkout, với một thư mục output mới.
+
+```powershell
+python -m team_tools.build_r04_milestone --milestone R04_M03_20261211 --note "Next evidence checkpoint" --output artifacts/r04-milestone-m03-20261211
+```
+
+Manifest ghi `control_sha256` từ các cell thực thi theo thứ tự, cùng hash
+nguồn và hash notebook. Từ M02, manifest ghi Git HEAD, trạng thái thay đổi
+của ba file policy, SHA-256 trên byte gốc và SHA-256 sau chuẩn hoá xuống dòng
+về LF trước khi lược import. Khi mốc chỉ sửa tài liệu, test hoặc audit mà code
+thực thi giữ nguyên, giữ cùng `control_sha256` và ghi **cùng controller**.
+Mỗi mốc có hash notebook riêng. Cập nhật nhật ký với ID, nội dung thay
+đổi, `control_sha256`, trạng thái xác minh, version Kaggle và submission ID
+nếu người dùng đã nộp. Tách kết quả DEV-SMALL, kết quả dự báo và điểm Kaggle
+theo đúng nguồn bằng chứng.
+
+R01 kế thừa nmindui V2, Apache-2.0. R04 dùng ý tưởng giảm áp của teammate
+`ac3e07c` với ràng buộc bảo toàn lưu lượng cho mọi VAV của Team 3. Việc
+hiện thực, kiểm tra, đóng gói và tài liệu có AI hỗ trợ. Giờ công chưa
+xác nhận. [Nguồn và revision](../research/nmindui_20261209/PROVENANCE.json) · [Kết quả R04](../research/nmindui_20261209/R04_RESULTS.md)
+
+## Kiểm chứng package
+
+Bộ test notebook **NOT RUN** trong phiên chuẩn bị. Chạy từ gốc checkout
+trong môi trường Python của dự án. Kiểm tra schema chuẩn chạy khi môi
+trường đã có `nbformat`.
+
+```powershell
+python -m pytest -q tests/test_r04_milestone_notebook.py
+```

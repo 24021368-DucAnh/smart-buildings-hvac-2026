@@ -38,6 +38,24 @@ chạy benchmark local, không tự chạy Kaggle, không mở holdout hay submi
 chỉ vì đang chờ review. Codex chỉ phân tích kết quả/sửa lỗi khi nhóm yêu cầu, notebook cho thấy loss giảm ở5/5ca; phân rã components/provenance và báo cáo cuối
 cùng còn PENDING.
 
+## Đợt hoàn thiện A/B/C đang thực hiện
+
+User đã giao Codex tiếp tục phát triển cả ba phần. Không đổi policy hoặc chạy
+thêm benchmark/huấn luyện. Các lần chạy Kaggle/local/Ollama mới do user thực hiện
+sau khi nhận lệnh và mục tiêu. Các test mới dưới đây **NOT RUN**, không cộng vào
+310test đã kiểm trước merge.
+
+| Phần | Sản phẩm mới | Việc người thật cần làm tiếp |
+|---|---|---|
+| A | [Chứng minh flow và giới hạn](research/nmindui_20261209/A_FLOW_VERIFICATION.md), test AHU cap/reheat | Đọc, giải thích được phép biến đổi; user chạy test đã chuẩn bị rồi A review kết quả |
+| B | `team_tools/audit_r04_results.py`, test importer, [hướng dẫn audit](R04_RESULTS_AUDIT_GUIDE.md) | Tải summary/ZIP run có sẵn, không rerun; user chạy kiểm tra offline sau khi nhận lệnh |
+| C | [Kết quả sơ bộ](research/nmindui_20261209/R04_RESULTS.md), JSON giá trị hiển thị, biểu đồ có sẵn | Đọc bảng5ca và giới hạn; bổ sung components sau audit raw hợp lệ |
+
+Raw summary/ZIP chưa được user tải về tại thời điểm chuẩn bị. Vì vậy audit và
+phê duyệt phát hành còn PENDING. Tài liệu/fixtures mới không tự chứng minh thêm
+gain; số hiện có vẫn là output notebook đã gửi, được ghi đúng precision hiển thị.
+Code mới phát triển trên nhánh `codex/r04-abc-evidence`; chưa promote default.
+
 ## 3. Cấu trúc hiện tại và đường chạy
 
 ```text
