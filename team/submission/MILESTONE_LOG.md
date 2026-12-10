@@ -126,3 +126,10 @@ Thêm 6 sơ đồ kiến trúc, cập nhật Notion/report và kết quả từn
 summary byte lấy từ ZIP user gửi, không independently downloaded. Chỉ offline
 audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIED.
 [Bằng chứng](../research/nmindui_20261209/R05_RESULTS.md).
+
+## R06_M14_20261210 — component guard candidate
+
+- Notebook [R06 M14](Team3_R06_M14_20261210.ipynb), manifest cùng tên. Source c5cdc333293d818c97002638b5f985ee52b4ca1f, nhánh codex/r06-component-guard; R04 baseline giữ nguyên.
+- Control SHA256 d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74; source chain5module. Đây là thay đổi controller thử nghiệm mới; unit/full/leaderboard NOT RUN, chưa có gain.
+- Đã tạo notebook, kiểm JSON/AST11codecells hai notebook và hash/archive. Review source độc lập không Critical/Important; không thay pytest. Không auto submit hoặc promote.
+- Gói R04/R06 CPU nằm local artifacts/kaggle-r06-cpu-20261210-01; hướng dẫn team/R06_HANDOFF.md. Notebook CPU dùng Internet ON cho setup, submission dùng OFF.

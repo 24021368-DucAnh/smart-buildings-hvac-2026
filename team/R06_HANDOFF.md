@@ -1,0 +1,45 @@
+# R06 bàn giao cho A/B/C — 10/12/2026
+
+Source candidate c5cdc333293d818c97002638b5f985ee52b4ca1f; nhánh codex/r06-component-guard. R04/R05 numerical source không đổi. [Nghiên cứu và lý do](research/nmindui_20261209/R06_RESEARCH.md), [protocol](R06_KAGGLE_GUIDE.md), [static package receipt](research/nmindui_20261209/R06_PACKAGE_STATUS.json). R06 tests và full benchmark NOT RUN; không merge main hoặc promote.
+
+## Team lấy source
+
+```powershell
+git fetch origin
+git switch --track origin/codex/r06-component-guard
+```
+
+Lệnh switch dùng khi chưa có branch local; nếu đã có, dùng switch tên branch rồi pull --ff-only. Giữ code local chưa commit trước khi switch. Không reset/discard thay đổi của người khác.
+
+## User chạy unit trước
+
+Dùng Python của virtualenv dự án đã có numpy/pytest; đứng ở checkout nhánh R06:
+
+```powershell
+& $py -B -m pytest -q -p no:cacheprovider tests/test_r06_component_guard.py tests/test_r06_packaging.py tests/test_r05_post_trim_ranking.py tests/test_r04_milestone_notebook.py
+```
+
+Gửi toàn bộ output kèm git rev-parse HEAD. Nếu fail, chưa full Kaggle. Static review/AST/hash và tạo notebook đã thực hiện; không là test pass.
+
+## Kaggle và tải kết quả
+
+Gói local artifacts/kaggle-r06-cpu-20261210-01/kaggle-r06-cpu-delivery.zip gồm notebook,source ZIP,manifest,guide. Payload khóa c5cdc33; các commit docs/public notebook sau không sửa numerical source. Mở guide đi cùng ZIP, CPU None/Internet ON, input Dataset Private r06-source.zip.bin. MODE full:10arms,8640steps/arm,1worker/thread,0retry,14400s. Tải r06-summary.json và r06-results.zip, giữ nguyên package gốc.
+
+Sau tải, đặt $downloads và $package tới thư mục thực tế, dùng output mới:
+
+```powershell
+& $py -B -m team_tools.audit_r06_results --summary "$downloads/r06-summary.json" --results-zip "$downloads/r06-results.zip" --source-zip "$package/r06-source.zip.bin" --package-manifest "$package/manifest.json" --output artifacts/r06-kaggle-audit-01
+```
+
+Audit tool mới cũng chưa được unit chạy; gửi audit.json và lỗi nếu có. Báo từng ca và các component; không lấy driver recommendation thay audit. Cả7gate phải đạt mới ELIGIBLE_FOR_REVIEW, chưa tự ký release. Nếu full không kích hoạt hoặc kém, KEEP_R04; thiếu evidence INCONCLUSIVE.
+
+## Notebook competition M14
+
+[Team3_R06_M14_20261210.ipynb](submission/Team3_R06_M14_20261210.ipynb) là candidate thử nghiệm, chưa unit/full/leaderboard. File khác CPU research notebook; dùng dữ liệu cuộc thi,CPU,Internet OFF,manual Save&Run rồi Submit theo quota. Control hash d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74. Không gán gain R04 cho R06. R04_M13 vẫn là lựa chọn R04 giữ nguyên.
+
+## Công việc tiếp theo
+
+- A: xem/test OFF,tie,per-zone dominance,thermal parity và flag-off. Chưa đổi model/grid/weights.
+- B: chạy unit, kiểm full export/provenance,gates/counters, phân biệt proxy với meter. Không tune theo ID hoặc mở holdout.
+- C: kiểm notebook server handshake thủ công và ghi score/version nếu nộp; kết quả leaderboard tách DEV-SMALL.
+- Cập nhật cùng hồ sơ Notion B chương14/source/evidence/log sau kết quả. Code/tài liệu có Codex hỗ trợ; human-hours và tác giả trực tiếp của từng phần chưa được suy từ commit.

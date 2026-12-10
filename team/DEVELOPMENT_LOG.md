@@ -176,3 +176,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Thiết kế/kế hoạch trong docs/superpowers; kết quả cũ và simulator/reward/R04/R05 không sửa. Notion cùng root bổ sung chương14, source, liên kết chương12/13; các phụ lục cũ giữ snapshot.
 - Static AST8file OK, review độc lập không thấy Critical/Important. Không chạy import policy, tests, benchmark, install hoặc Kaggle. Unit tests và full R04/R06 NOT RUN; chưa có gain/leaderboard. Nhánh codex/r06-component-guard, chưa merge main.
 - Next: user chạy unit mới/regression trước full Kaggle; gửi summary và results để audit; KEEP_R04 nếu bất kỳ acceptance gate thất bại.
+
+## 2026-12-10 — Đóng gói và Notion R06 M14
+
+- Đã tạo gói CPU/submission từ c5cdc33, kiểm JSON/AST11codecells, output chưa thực thi, SHA256 manifest/source/ZIP và R04/R05 byte identity. Receipt R06_PACKAGE_STATUS.json, notebook/manifest M14 public; frozen payload local, bản sao đặt ở thư mục artifacts checkout chính.
+- Notion cùng root: thêm chương14 literature→rationale→formulas→source/fixtures, cập nhật root/chương12/13; không đổi sharing hoặc xóa history. Raw page IDs/manifests chỉ lưu local.
+- Review độc lập source: không Critical/Important, không runtime. Tạo artifact không là benchmark; unit/Kaggle NOT RUN, gain chưa có. Không merge main.
+- Handoff R06 nêu exact CLI/protocol/audit/download; bước kế tiếp user chạy unit trước full, gửi output và kết quả. Candidate giữ nguyên sau source snapshot.

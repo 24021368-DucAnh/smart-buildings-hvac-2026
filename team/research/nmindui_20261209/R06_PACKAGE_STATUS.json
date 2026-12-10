@@ -1,0 +1,19 @@
+{
+  "status": "STATIC_PACKAGE_CHECKED",
+  "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+  "source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+  "notebook_sha256": "9b858982c4a329ce6d95a709480b266b53eeffa056e80ad0a76e1f2899a1bd2c",
+  "submission_notebook_sha256": "86dade782067d86f52cb9255e5350a82729dc07c47a83ee68d06c3062111878a",
+  "control_sha256": "d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74",
+  "parsed_code_cells": 11,
+  "tests": "NOT RUN",
+  "benchmark": "NOT RUN",
+  "gain": null,
+  "checks": [
+    "JSON/AST unexecuted cells",
+    "manifest/file SHA256",
+    "archive policy and R06 dependency bytes",
+    "R04/R05 unchanged bytes"
+  ],
+  "limitation": "Static inspection and artifact generation only; no runtime correctness or score claim."
+}
