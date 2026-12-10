@@ -1,3 +1,18 @@
+# Cập nhật: unit checks R05 đã đạt
+
+User báo31passed,1skipped,14cảnh báo dependency cũ,2subtests passed trong4.89s.
+[Biên bản](research/nmindui_20261209/R05_UNIT_CHECKS.json). Codex không chạy lại.
+Lý do skipped chưa được cung cấp, không nhận test đó là đã đạt.
+Các nhãn NOTRUN test bên dưới là trạng thái lịch sử lúc chuẩn bị.
+**R05 benchmark/gateway/leaderboard vẫn chưa có kết quả.**
+
+Bước hiện tại: dùng gói nghiên cứu R04/R05 đã gửi, CPU/InternetON, Dataset
+r05-source.zip.bin của đúng gói; không dùng payloadR04. Chạyfull một lần rồi tải
+r05-summary.json/r05-results.zip. Nếu muốn nộp theo mốc, M06 giữ cùngcontroller
+M05, chỉ bổ sung ghi nhận unitchecks; CPU/InternetOFF và dữ liệucompetition.
+
+---
+
 # R05 — candidate mới, chưa có kết quả
 
 R04 đã audit VERIFIED: meanlossgiảm0.1213676536% soR01. GiữM04làm bảnổnđịnh.

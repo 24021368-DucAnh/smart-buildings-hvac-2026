@@ -1,0 +1,21 @@
+{
+  "status": "USER_REPORTED_UNIT_CHECKS_PASSED",
+  "source": "user pasted pytest stdout",
+  "tests": [
+    "tests/test_r05_post_trim_ranking.py",
+    "tests/test_nmindui_r05_runner.py",
+    "tests/test_r05_packaging.py",
+    "tests/test_r04_milestone_notebook.py"
+  ],
+  "passed": 31,
+  "skipped": 1,
+  "subtests_passed": 2,
+  "warnings": 14,
+  "wall_seconds_reported": 4.89,
+  "skip_reason": "NOT PROVIDED",
+  "warnings_scope": "Existing Matplotlib/Pyparsing deprecations; no dependency changes made",
+  "benchmark_status": "NOT RUN",
+  "gateway_status": "NOT VERIFIED",
+  "leaderboard_score": null,
+  "agent_reran_tests": false
+}

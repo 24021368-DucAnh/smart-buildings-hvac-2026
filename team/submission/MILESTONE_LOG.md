@@ -61,3 +61,7 @@ M05 — [R05 experimental](Team3_R05_M05_20261210.ipynb), controller mới
 rankfan sau trim trướcargmin/OFF. Controlhash `3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95`.
 R05tests/benchmark/gateway/leaderboard **NOT RUN**, không cógainclaim;
 R04M04vẫn là bản đã có bằng chứngDEV-SMALL.
+
+M06 — [R05 sau unitchecks user chạy](Team3_R05_M06_20261210.ipynb):
+31passed/1skipped/14cảnhbáocũ/2subtests; cùngcontrolhashM05, khônggainmới.
+R05benchmark/gateway/leaderboard chưa được cung cấp; Codex không chạy lại.
