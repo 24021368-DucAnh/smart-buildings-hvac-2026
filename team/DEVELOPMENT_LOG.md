@@ -220,3 +220,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - B_R06_AUDIT_FAULT_MATRIX.md nêu lớp validator cần chạm, kết quảmongđợi,scope/limitations và lệnh user chạy. Plan/checks ở docs/superpowers và R06_AUDIT_FIXTURE_STATIC.json. Independent static review không phát hiện Critical/Important;AST OK. Newtests NOT RUN; không simulator/install/benchmark/inference.
 - 365file frozen nguồn/input giữ canonicalbyte;sourceZIPSHA30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00 không đổi. M16 notebook metadata checkpoint có cùng controlhashM14/M15, không gain mới;không auto submit hoặc merge main.
 - Notion cùngroot,chương15 cập nhật unit và thêm15.3faultmatrix/sourcefixture;privateIDs giữ local. Next:user chạy auditor tests khi tiện;đợi realR06summary/ZIP rồi audit/report/inspectPNG.
+
+## 2026-12-10 — User chạy auditor:19passed,18subtests trong22.61s
+
+- Ghi R06_AUDITOR_USER_UNIT_EVIDENCE.json: user gửi đầy đủ lệnh tests/test_audit_r06_results.py và test_audit_r05_results.py,summary19passed/18subtests passed/22.61s. USER_REPORTED_PASSED,không có runSHA/JUnit bound source; agent không chạy lại.
+- Unit xác nhận synthetic contract theo outputuser,không là gain/controller benchmark hoặc audit actualKaggle. Controller/evaluator/runner/auditor/payload giữ nguyên;chờ realR04/R06 export.
+- Cập nhật Notion cùng hồ sơ và thêm R06_SECOND_ACCOUNT_BRIEF.md: prompt review khoa học/source ở checkout riêng,chỉ output findings/evidence matrix/hypotheses. Không trùng nhiệm vụ nhận/audit/log của acc chính,không cho phép sửa controller hay chạy benchmark/test tự động.
+- Không tạo notebook submission mới cho mốc chỉ ghi nhận evidence/prompt. M14/M15/M16 giữ cùng controlhash;không cần nộp lại. Next:nhận2fileKaggle thật vàreview từ acc thứ hai nếu user dùng prompt.

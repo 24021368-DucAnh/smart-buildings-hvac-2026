@@ -1,0 +1,35 @@
+{
+  "status": "USER_REPORTED_PASSED",
+  "date": "2026-12-10",
+  "executor": "User; command and terminal summary pasted in chat",
+  "passed": 19,
+  "subtests_passed": 18,
+  "wall_seconds": 22.61,
+  "test_files": [
+    "tests/test_audit_r06_results.py",
+    "tests/test_audit_r05_results.py"
+  ],
+  "command": "python -B -m pytest -q -p no:cacheprovider tests/test_audit_r06_results.py tests/test_audit_r05_results.py",
+  "reported_summary": "19 passed, 18 subtests passed in 22.61s",
+  "run_revision_reported": null,
+  "source_inspected_head": "bca835651eb867aa758682b99a5d2b7ffd857605",
+  "canonical_source_sha256": {
+    "tests/test_audit_r06_results.py": "9d8fa4e6457a4dcb69a7491a1a1b4e689b09fa37da51958980a20bd8eb17aef0",
+    "tests/test_audit_r05_results.py": "2ab6a6133485c5b03ba33eaf3e6cac827ba0425c3671b7e0a9cf1aecb37d28f5",
+    "team_tools/audit_r06_results.py": "42adefab774d28134c9dd368df59147b4c076d4cfef2ff754d98871f05645e91",
+    "team_tools/audit_r05_results.py": "4c4fd1375188b806bc872dce3db9b1cefd0c9e2ea6ee68ab283d32a0fa6291db",
+    "team_tools/audit_r04_results.py": "e6a95d3da13e81ca62d6b48a6141c0806d123a748ad8dbc32972ec2808f0505d",
+    "team_tools/run_nmindui_r06.py": "af689c4a1d3b2af8df2d2cabd02d840abedba40179b34927a27fc0410466424a",
+    "team_tools/report_r06_results.py": "149f726b4e29b6affc196cddadc892fb5d5520cb91ec4ff70a6e2be95aae1817"
+  },
+  "raw_log_junit_received": false,
+  "agent_reran_tests": false,
+  "scope": "Synthetic raw ZIP/receipt audit and R05 regression checks. Not simulator/control efficacy.",
+  "limitations": [
+    "No source-bound run receipt/JUnit supplied. Current sources inspected but not independently bound to execution.",
+    "Synthetic rewards/meters cannot establish R06 gain or actual Kaggle output validity."
+  ],
+  "benchmark": "USER_REPORTED_RUNNING",
+  "gain": null,
+  "controller": "UNCHANGED"
+}
