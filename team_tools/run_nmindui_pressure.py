@@ -6,6 +6,7 @@ import argparse
 from contextlib import contextmanager
 import csv
 from dataclasses import dataclass
+import json
 import math
 import os
 from pathlib import Path
@@ -17,7 +18,8 @@ import time
 from team_tools import run_batch as rb
 from team_tools.assemble_benchmark import assemble
 from team_tools.benchmark import (
-    BenchmarkError, _read_summary, config_fingerprint, load_suite, scenario_key,
+    BenchmarkError, _object_without_duplicate_keys, _read_summary, config_fingerprint,
+    load_suite, scenario_key,
 )
 
 
@@ -71,6 +73,13 @@ def _number(value, name, *, minimum=None):
 
 def _digest(path):
     return rb.sha256_bytes(path.read_bytes())
+
+
+def _json_snapshot(path):
+    raw = path.read_bytes()
+    value = json.loads(raw, object_pairs_hook=_object_without_duplicate_keys)
+    _require(isinstance(value, dict), f"expected a JSON object in {path}")
+    return value, rb.sha256_bytes(raw)
 
 
 def _git(*args):
@@ -203,8 +212,48 @@ def _use_b02(stage, frozen):
             os.environ[DIAGNOSTICS_ENV] = prior_diagnostic
 
 
-def _diagnostics(job):
-    payload = _read_summary(job.diagnostic)
+class _EvaluatorDeadline:
+    """Apply the absolute deadline where B02 calls the evaluator subprocess."""
+
+    def __init__(self, delegate, batch_args, deadline, attempt):
+        self.delegate = delegate
+        self.batch_args = batch_args
+        self.deadline = deadline
+        self.attempt = attempt
+
+    def __getattr__(self, name):
+        return getattr(self.delegate, name)
+
+    def run(self, command, *args, **kwargs):
+        if command[:3] == [sys.executable, "-c", BOOTSTRAP]:
+            remaining = self.deadline - _clock()
+            if remaining <= 0:
+                self.attempt["launch_blocked_by_budget"] = True
+                raise BenchmarkError("wall budget exhausted before evaluator launch")
+            timeout = min(self.batch_args.timeout_seconds, remaining)
+            self.attempt["timeout_seconds"] = timeout
+            self.batch_args.timeout_seconds = timeout
+            kwargs["timeout"] = timeout
+        return self.delegate.run(command, *args, **kwargs)
+
+
+def _bounded_batch(batch_args, deadline, attempt):
+    original = rb.subprocess
+    try:
+        rb.subprocess = _EvaluatorDeadline(original, batch_args, deadline, attempt)
+        return rb.run_batch(batch_args)
+    finally:
+        rb.subprocess = original
+
+
+class _ObservedGuard(BenchmarkError):
+    def __init__(self, count, bindings):
+        super().__init__(f"policy reported {count} guarded action steps")
+        self.count = count
+        self.bindings = bindings
+
+
+def _diagnostics(payload, job, bindings):
     _require(type(payload.get("schema_version")) is int and payload["schema_version"] == 1
              and payload.get("helper") == HELPER, "wrong diagnostic schema or helper")
     instances = payload.get("instances")
@@ -216,10 +265,13 @@ def _diagnostics(job):
              "wrong diagnostic policy or action count")
     counters = instance.get("counters")
     _require(isinstance(counters, dict), "missing diagnostic counters")
+    guarded = counters.get("occupancy_guarded_steps")
+    _require(type(guarded) is int and 0 <= guarded <= job.steps, "invalid diagnostic guarded-step count")
+    # A fallback may interrupt updates to the remaining counters.
+    if guarded:
+        raise _ObservedGuard(guarded, bindings)
     for key, value in counters.items():
         _number(value, key)
-    guarded = counters.get("occupancy_guarded_steps")
-    _require(type(guarded) is int and guarded == 0, "diagnostics do not verify zero guarded steps")
     if job.policy == CANDIDATE:
         on, eligible, trimmed = (counters.get(key) for key in ("on_plans", "eligible_plans", "trimmed_plans"))
         _require(all(type(value) is int for value in (on, eligible, trimmed))
@@ -252,8 +304,7 @@ def _measured_totals(path, steps):
             "total_energy_cost": math.fsum((electricity, gas)), "total_carbon_emitted": carbon}
 
 
-def _reward_metrics(job, measured_path):
-    summary = _read_summary(job.summary)
+def _reward_metrics(summary, job, measured_path):
     _require(summary.get("policy") == job.policy
              and type(summary.get("total_steps")) is int and summary["total_steps"] == job.steps,
              "wrong summary policy or horizon")
@@ -278,20 +329,25 @@ def _reward_metrics(job, measured_path):
     }
 
 
-def _artifact_pins(job):
+def _supplemental_pins(job):
     measured = job.summary.with_name("reward_components.csv")
     return {
-        "receipt_sha256": _digest(job.directory / "run.json"),
         "manifest_snapshot_sha256": _digest(job.directory / "manifest.yaml"),
-        "summary_sha256": _digest(job.summary),
-        "diagnostics_sha256": _digest(job.diagnostic),
         "measured_components_sha256": _digest(measured) if measured.is_file() else None,
     }
 
 
-def _verified_arm(job, frozen):
-    receipt_path = job.directory / "run.json"
-    receipt = _read_summary(receipt_path)
+def _artifact_pins(job):
+    return {
+        "receipt_sha256": _digest(job.directory / "run.json"),
+        "summary_sha256": _digest(job.summary),
+        "diagnostics_sha256": _digest(job.diagnostic),
+        **_supplemental_pins(job),
+    }
+
+
+def _verified_arm(job, frozen, previous=None):
+    receipt, receipt_sha = _json_snapshot(job.directory / "run.json")
     run_config = frozen.run_config(job)
     expected_status = "SUCCEEDED_FULL" if job.steps == FULL_STEPS else "SUCCEEDED_SMOKE"
     expected = {
@@ -323,13 +379,20 @@ def _verified_arm(job, frozen):
              and item.get("return_code") == 0, "run receipt has an invalid completed scenario")
     _require(list((job.directory / "results").rglob("summary.json")) == [job.summary],
              "expected one exact summary per arm")
-    bindings = _artifact_pins(job)
+    summary, summary_sha = _json_snapshot(job.summary)
+    _require(item.get("summary_sha256") == summary_sha, "missing or wrong producer summary pin")
+    diagnostics, diagnostic_sha = _json_snapshot(job.diagnostic)
+    _require(summary.get("diagnostic_sha256") == diagnostic_sha,
+             "missing or wrong producer diagnostic pin")
+    bindings = {
+        "receipt_sha256": receipt_sha, "summary_sha256": summary_sha,
+        "diagnostics_sha256": diagnostic_sha, **_supplemental_pins(job),
+    }
     _require(bindings["manifest_snapshot_sha256"] == frozen.manifest_sha,
              "run manifest snapshot differs from the frozen manifest")
-    _require(item.get("summary_sha256") == bindings["summary_sha256"],
-             "missing or wrong producer summary pin")
-    counters = _diagnostics(job)
-    metrics = _reward_metrics(job, job.summary.with_name("reward_components.csv"))
+    _require(previous is None or bindings == previous, f"verified artifacts changed: {job.directory.name}")
+    counters = _diagnostics(diagnostics, job, bindings)
+    metrics = _reward_metrics(summary, job, job.summary.with_name("reward_components.csv"))
     metrics.update({
         "experiment_id": job.directory.name,
         "runtime_wall_s": _number(item.get("runtime_wall_s"), "runtime_wall_s", minimum=0),
@@ -392,6 +455,8 @@ def _report(driver, complete, selected, assembled):
         "relative_mean_loss_reduction": None, "gates": None,
         "contract_reset_precondition": driver["contract_reset_precondition"],
     }
+    if driver["status"] == "FAILED_GUARD":
+        report.update(status="KEEP_R01", observed_guard=driver["observed_guard"])
     if driver["status"] == "SUCCEEDED_SMOKE" and selected == SMOKE_ROSTER and not activated:
         report["status"] = "INSUFFICIENT_OPPORTUNITY"
     if assembled is None:
@@ -414,6 +479,7 @@ def _report(driver, complete, selected, assembled):
 
 def _run(args):
     started = _clock()
+    deadline = started + args.max_wall_seconds
     full = args.steps == FULL_STEPS
     prefix = _prefix(args.experiment_prefix)
     selected = (args.scenario,) if args.scenario else (ROSTER if full else SMOKE_ROSTER)
@@ -464,32 +530,43 @@ def _run(args):
         with _use_b02(stage, frozen):
             for job in jobs:
                 frozen.verify()
-                remaining = int(args.max_wall_seconds - (_clock() - started))
-                if remaining <= 0:
+                if _clock() >= deadline:
                     driver.update(status="INCOMPLETE_BUDGET", failure="wall budget exhausted")
                     break
-                timeout = min(args.timeout_seconds, remaining)
                 active = {
                     "id": job.directory.name, "scenario": job.scenario, "policy": job.policy,
-                    "steps": job.steps, "status": "RUNNING", "timeout_seconds": timeout,
+                    "steps": job.steps, "status": "RUNNING", "timeout_seconds": None,
                     "directory": str(job.directory),
                 }
                 attempts.append(active)
                 os.environ[DIAGNOSTICS_ENV] = str(job.diagnostic)
-                exit_code = rb.run_batch(argparse.Namespace(
+                batch_args = argparse.Namespace(
                     suite=SUITE, scenario=job.scenario, policy=job.policy, steps=job.steps,
                     manifest=frozen.manifest, scenarios_dir=rb.DEFAULT_SCENARIOS,
-                    experiment_id=job.directory.name, output_root=stage, timeout_seconds=timeout,
-                ))
+                    experiment_id=job.directory.name, output_root=stage, timeout_seconds=args.timeout_seconds,
+                )
+                exit_code = _bounded_batch(batch_args, deadline, active)
                 active["exit_code"] = exit_code
                 frozen.verify()
                 if exit_code:
                     failure = _read_summary(job.directory / "run.json")
-                    status = failure.get("status", "FAILED")
+                    status = "INCOMPLETE_BUDGET" if active.get("launch_blocked_by_budget") else (
+                        failure.get("status", "FAILED")
+                    )
                     active.update(status=status, receipt_sha256=_digest(job.directory / "run.json"))
                     driver.update(status=status, failure=failure.get("failure", "B02 arm failed"))
                     break
-                bindings, metrics = _verified_arm(job, frozen)
+                try:
+                    bindings, metrics = _verified_arm(job, frozen)
+                except _ObservedGuard as guard:
+                    evidence = {
+                        "experiment_id": job.directory.name, "scenario": job.scenario,
+                        "policy": job.policy, "guarded_steps": guard.count,
+                        **guard.bindings,
+                    }
+                    active.update(status="FAILED_GUARD", guarded_steps=guard.count, **guard.bindings)
+                    driver.update(status="FAILED_GUARD", failure=str(guard), observed_guard=evidence)
+                    break
                 active.update(status="VERIFIED", **bindings)
                 validated[job] = bindings
                 complete[job.scenario, job.policy] = metrics
@@ -504,8 +581,7 @@ def _run(args):
         if driver["status"] == "SUCCEEDED_FULL":
             _require(len(validated) == len(jobs) == 10, "full benchmark requires exactly ten verified arms")
             for job, prior in validated.items():
-                bindings, _ = _verified_arm(job, frozen)
-                _require(bindings == prior, f"verified artifacts changed: {job.directory.name}")
+                _verified_arm(job, frozen, previous=prior)
             assembled = assemble(
                 [job.directory for job in jobs], frozen.pairs, POLICIES,
                 frozen.manifest_sha, frozen.sha, SUITE, frozen.canonical_configs,
@@ -514,7 +590,7 @@ def _run(args):
             for job, prior in validated.items():
                 _require(_artifact_pins(job) == prior,
                          f"verified artifacts changed during assembly: {job.directory.name}")
-        if driver["status"].startswith("SUCCEEDED") and _clock() - started >= args.max_wall_seconds:
+        if driver["status"].startswith("SUCCEEDED") and _clock() >= deadline:
             assembled = None
             driver.update(status="INCOMPLETE_BUDGET", failure="wall budget exhausted")
     except (OSError, ValueError, TypeError, KeyError, OverflowError, subprocess.SubprocessError) as error:
