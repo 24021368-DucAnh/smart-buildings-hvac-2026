@@ -10,7 +10,8 @@ Thiết kế ưu tiên hiện tại là R04 all-zone-flow-preserving pressure tr
 [so sánh và phân công](research/nmindui_20261209/PLAN_SELECTION_20261210.md).
 Gói Kaggle tái sử dụng runner strict, source gốc6cd9e21 và snapshot Git mới được
 phân biệt rõ; official simulator/reward/lockfile giữ nguyên. Packaging và tests
-có AI hỗ trợ; Kaggle run/điểm/release signoff **NOT RUN/NOT INFERRED**.
+có AI hỗ trợ; Kaggle DEV-SMALL đã được user báo VERIFIED_FULL/ELIGIBLE_FOR_REVIEW;
+artifact audit và release signoff còn PENDING. Không suy điểm leaderboard.
 Xem [hướng dẫn](KAGGLE_R04_CPU_GUIDE.md). Không mở holdout hoặc tự submit.
 
 
