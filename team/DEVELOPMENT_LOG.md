@@ -297,3 +297,20 @@ Save&RunAll. The rendered page showed the correct M18 control hash. Cancellation
 was requested after local rejection; final session state pending. No submission
 was made and no new score was obtained. The team daily quota was zero.
 Decision: retain R04, reject the current9bar water-reset candidate.
+
+
+## 2026-12-11 — R08 signed issued-forecast margins
+
+After R07 failed its first full per-case gate, R08 tests a distinct mechanism
+on the R04 controller. Water control remains inherited R04. Separate cold/hot
+quantile buffers use stored issued predictions, matched to delayed readings
+at call k+2. Warmup48 valid samples per zone; qinit0.075 K, step0.01 K and
+tail0.05; bounded margins0.06–0.50 K. Room release and preheat are preserved.
+Primary sources and limits: R08_RESEARCH.md. Codex assisted research and code.
+
+Actual focused checks: 10 passed, 1 skipped in0.77s for forecast-margin and
+existing R04 packaging tests. Covered flag-off, feedback timing/direction,
+invalid raw sensors, forecast copies, reset, released rooms and local/embedded
+actions after calibration. These are software checks, not control gain.
+The full comparison retains the R04 gates. A failed per-case gate can stop
+the batch early; incomplete runs will have no full mean.

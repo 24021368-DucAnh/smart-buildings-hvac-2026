@@ -113,6 +113,8 @@ def _upload_guide(milestone, notebook_name, policy):
         )
     if policy == "r07":
         evidence = "R07 là candidate mới. Kết quả R04 không chứng minh gain của R07."
+    if policy == "r08":
+        evidence = "R08 là candidate mới. Kết quả R04/R07 không chứng minh gain của R08."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -146,8 +148,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R07_M17_20261211"
+    elif policy == "r08":
+        selected_policy = "Team3ForecastMarginPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r08-margin", "forecast_margin.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R08_M19_20261211"
     else:
-        raise ValueError("policy must be r04, r05 or r07")
+        raise ValueError("policy must be r04, r05, r07 or r08")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -318,6 +327,26 @@ Human hours are unknown. R07 local and Kaggle results require their own receipts
 
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r08":
+        manifest["attribution"]["r08"] = "Team 3 signed issued-forecast quantile buffers; online pinball-gradient adaptation"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R08"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R08 inherits nmindui V2 (Apache-2.0), the Team 3 reset wrapper and R04 trim.
+It learns separate occupied cold/hot buffers from stored issued forecasts,
+using the existing two-call sensor alignment, a 48-sample warmup and bounded
+online quantile updates. Water control follows R04. Quantile-gradient source:
+Angelopoulos et al., arXiv:2307.16895. This is an experimental bounded buffer,
+with no distribution-free comfort guarantee. Codex assisted research, code,
+validation and packaging. Human hours are unknown. Results remain pending.
+
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -349,7 +378,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
