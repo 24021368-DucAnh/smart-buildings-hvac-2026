@@ -37,3 +37,9 @@ Kết thúc bằng sourceSHA đã đọc,những việc không thực hiện và
 
 ## Cách dùng kết quả
 Acc chính tiếp tục nhận/audit realexport,log/Notion và quyết định theo7gate; acc thứ hai chỉ tạo review/hypotheses. Khi nhận file, đối chiếu từng finding với source/evidence trước sửa,không áp dụng mù. Không cần tài khoản này gửi tin nhắn cho teammate hoặc dùng cùng credentials.
+
+## Câu hỏi nghiên cứu bổ sung sau literature review
+
+Xem team/report/R06_DEVELOPMENT_DIRECTION_REVIEW.md,đặc biệt khâu plant nmindui_original.py:544–564. Hãy kiểm: với cùngstate và grid thực, các điều kiện R06 fan/chiller/coil/miss dominance có tự kéo theo want=coil/(water−supply),sharedpump pressure và boost transition không tăng hay không?
+
+Ưu tiên một chứng minh có giả thiết rõ hoặc một witness reachable từ đúng dispatcher. Ví dụ plant-only12000W,water330,supply290→300 làm pressure5.895→10.480 CHƯA là witness: chưa biết hai row đồng thời reachable/qua guard. Không dùng ví dụ đó làm bằng chứng R06 lỗi. Nếu witness không tồn tại ở miền đang xét thì nói rõ và bác bỏ/narrow hypothesis; không thêm guard chỉ vì thiếu nó trong code. Chỉ review/math,không chạy benchmark/test hoặc viếtR07.

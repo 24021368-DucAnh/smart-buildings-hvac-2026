@@ -1,0 +1,119 @@
+{
+  "kind": "DESCRIPTIVE_REANALYSIS_EXISTING_EXPORTS",
+  "new_rollouts": 0,
+  "causal_claim": false,
+  "statistical_significance_test": false,
+  "trials": {
+    "R04_vs_R01": {
+      "input": "team/research/nmindui_20261209/R04_VERIFIED_RESULTS.json",
+      "input_sha256": "717de913334e0ac6dbc990665546b13078e563d2257988ac741de1f7df038496",
+      "baseline_mean": 0.011331358017268317,
+      "candidate_mean": 0.011317605413919627,
+      "relative_mean_loss_reduction_percent": 0.1213676536186671,
+      "scenario_count": 5,
+      "steps_per_arm": 8640,
+      "first_case_baseline_loss_share": 0.7485790232374454,
+      "first_case_signed_share_of_total_gain": 0.9220158446759152,
+      "leave_one_case_out": [
+        {
+          "omitted_scenario": "building_train_1/fairbanks_1",
+          "baseline_mean_remaining4": 0.0035611763759347548,
+          "candidate_mean_remaining4": 0.003559835769490186,
+          "relative_mean_loss_reduction_percent_remaining4": 0.037645044868551365,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_2/denver_8",
+          "baseline_mean_remaining4": 0.013248971318322679,
+          "candidate_mean_remaining4": 0.01323275488131847,
+          "relative_mean_loss_reduction_percent_remaining4": 0.12239770631688043,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_4/phoenix_8",
+          "baseline_mean_remaining4": 0.013865761998421544,
+          "candidate_mean_remaining4": 0.013848841280907132,
+          "relative_mean_loss_reduction_percent_remaining4": 0.12203236660443778,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_5/atlanta_6",
+          "baseline_mean_remaining4": 0.013158483712764417,
+          "candidate_mean_remaining4": 0.01314136923435469,
+          "relative_mean_loss_reduction_percent_remaining4": 0.13006421395745765,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_7/singapore_6",
+          "baseline_mean_remaining4": 0.012822396680898192,
+          "candidate_mean_remaining4": 0.01280522590352766,
+          "relative_mean_loss_reduction_percent_remaining4": 0.13391238625545612,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        }
+      ]
+    },
+    "R05_vs_R04": {
+      "input": "team/research/nmindui_20261209/r05_verified_20261210/R05_RESULTS.json",
+      "input_sha256": "f3ba6f0d35f25fa8465a810952baba118e960e305ce677c5c64182b10d33fbcb",
+      "baseline_mean": 0.011317605897921718,
+      "candidate_mean": 0.011318219267071088,
+      "relative_mean_loss_reduction_percent": -0.005419601591564791,
+      "scenario_count": 5,
+      "steps_per_arm": 8640,
+      "first_case_baseline_loss_share": 0.748368239247737,
+      "first_case_signed_share_of_total_gain": 1.3404393690932934,
+      "leave_one_case_out": [
+        {
+          "omitted_scenario": "building_train_1/fairbanks_1",
+          "baseline_mean_remaining4": 0.003559836374492798,
+          "candidate_mean_remaining4": 0.0035595753557350063,
+          "relative_mean_loss_reduction_percent_remaining4": 0.007332324588347083,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_2/denver_8",
+          "baseline_mean_remaining4": 0.01323275488131847,
+          "candidate_mean_remaining4": 0.013233399336393954,
+          "relative_mean_loss_reduction_percent_remaining4": -0.004870150480859861,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_4/phoenix_8",
+          "baseline_mean_remaining4": 0.013848841885909744,
+          "candidate_mean_remaining4": 0.01384968829193507,
+          "relative_mean_loss_reduction_percent_remaining4": -0.006111745893986236,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_5/atlanta_6",
+          "baseline_mean_remaining4": 0.013141369839357302,
+          "candidate_mean_remaining4": 0.013142441936934146,
+          "relative_mean_loss_reduction_percent_remaining4": -0.00815818738799104,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        },
+        {
+          "omitted_scenario": "building_train_7/singapore_6",
+          "baseline_mean_remaining4": 0.012805226508530273,
+          "candidate_mean_remaining4": 0.01280599141435726,
+          "relative_mean_loss_reduction_percent_remaining4": -0.005973387713814431,
+          "scope": "Post-hoc descriptive sensitivity, not a new held-out test or replacement acceptance gate."
+        }
+      ]
+    }
+  },
+  "synthetic_plant_only_example": {
+    "coil_W": 12000,
+    "water_K": 330,
+    "supply_K": [
+      290,
+      300
+    ],
+    "COIL_WK": 125.4,
+    "pump_pressure_before_clipping": [
+      5.895011561090635,
+      10.480020553050016
+    ],
+    "boost_threshold": 9,
+    "scope": "Hypothetical inputs to inherited plant composition only; reachable simultaneous dispatch rows and component-guard feasibility NOT ESTABLISHED. Not an observed R05/R06 failure."
+  }
+}

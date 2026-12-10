@@ -294,3 +294,9 @@ User báo full R04/R06 đang chạy; unit suite trước32passed/1skipped (USER_
 ## M16 độc lập sau reporter unit — 10/12/2026
 
 Reporter suite user báo29passed/32subtests/14warnings; R06_REPORTER_USER_UNIT_EVIDENCE.json giữ đúng thiếu runSHA/JUnit. Thêm syntheticZIPfixture tests/test_audit_r06_results.py cho audit→report,không sửa production hoặccontroller. Newtests NOT RUN. Ma trận B_R06_AUDIT_FAULT_MATRIX.md nêu các ca invaliddiag đã refreshhash để chạm semanticvalidators. Independent staticreview không Critical/Important;frozen365files/sourceZIP/controlhash không đổi. Chờ fullR06 thật,không suy gain từ dữ liệu giả.
+
+## Đánh giá hướng và novelty — 10/12/2026
+
+R06_DEVELOPMENT_DIRECTION_REVIEW.md phân biệt local engineering/experimental contribution với novelty quốc tế. SciSpace priorart xác nhận pressure reset theo damper đã có;R06guard chưa có evidence claim mới toàn cầu. Data reanalysis hai VERIFIEDexports riêng cho thấy92.2016%gainR04 ởFairbanks;gainremaining4=0.0376450% chỉ sensitivity hậu nghiệm,không đổi protocol/holdout.
+
+Hướng ưu tiênnghiêncứu: khoảngcách proxy–reward và AHU→sharedplant composition. Codepump phụ thuộccoil/(water−supply),maxpressure vàboostthreshold9. Ví dụ plant-onlypressure5.895→10.480 chưa chứng minh reachable dispatcherrows hoặc R06 acceptedtradeoff;phải tìm witness/proof trước candidate. Accreviewthứhai nhận addendum này;không sửa controller. R04baseline,R06chờrealexport,không rollout/modeltestmới.

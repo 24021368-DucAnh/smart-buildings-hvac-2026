@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10",
+  "provider": "SciSpace",
+  "search_question_groups": [
+    "VAV static pressure reset and critical damper prior art",
+    "HVAC economic objective mismatch and uncertainty",
+    "AHU/reheat coordination and simultaneous heating/cooling",
+    "Baseline filters and multiobjective policy improvement"
+  ],
+  "selected_papers": [
+    {
+      "id": "impact-of-the-duct-static-pressure-reset-control-strategy-on-qw0aefof0q",
+      "title": "Impact of the duct static pressure reset control strategy on the energy consumption by the HVAC system",
+      "url": "https://scispace.com/papers/impact-of-the-duct-static-pressure-reset-control-strategy-on-qw0aefof0q?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "on-the-selection-of-the-most-appropriate-mpc-problem-730q6gt9am",
+      "title": "On the selection of the most appropriate MPC problem formulation for buildings",
+      "url": "https://scispace.com/papers/on-the-selection-of-the-most-appropriate-mpc-problem-730q6gt9am?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "reducing-energy-consumption-for-buildings-under-system-4mq10ynl7w",
+      "title": "Reducing energy consumption for buildings under system uncertainty through robust MPC with adaptive bound estimator",
+      "url": "https://scispace.com/papers/reducing-energy-consumption-for-buildings-under-system-4mq10ynl7w?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "a-general-purpose-real-time-optimization-strategy-applied-to-k0eyyuu9",
+      "title": "A General Purpose Real-Time Optimization Strategy Applied to Minimizing Simultaneous Heating and Cooling in Buildings",
+      "url": "https://scispace.com/papers/a-general-purpose-real-time-optimization-strategy-applied-to-k0eyyuu9?utm_source=chatgpt&utm_medium=tool"
+    }
+  ],
+  "review_scope": "Search abstracts and tool-extracted methods/limitations/assumptions. Not a full-PDF/systematic review. Search absence does not establish novelty.",
+  "project_savings_borrowed_from_papers": false
+}

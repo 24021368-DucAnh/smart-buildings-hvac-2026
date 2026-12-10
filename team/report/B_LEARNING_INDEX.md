@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## Nghiên cứu hướng phát triển
+
+Chương16 Notion bổ sung [prior art,đóng góp và hướng AHU–plant](R06_DEVELOPMENT_DIRECTION_REVIEW.md);trang16.1 có script/JSON/sourcehash. Literature extraction không là fullPDFreview;plant-onlyexample không là reachablecounterexample. Không có codecontroller hoặc rollout mới.
+
 ## Bổ sung M15 — trong lúc chờ R06
 
 Chương15 tại cùng hồ sơ Notion: walkthrough A, reporter R06 và checklist C. Hai trang con chứa source/test nguyên văn của công cụ mới; không thay phụ lục snapshot cũ. [A](A_R06_GUARD_WALKTHROUGH.md) · [B/C](C_R06_RESULTS_PLAYBOOK.md). Unit mới NOT RUN;32passed/1skipped trước đó chưa bao phủ reporter. Controller/payload không đổi.

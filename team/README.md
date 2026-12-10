@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Hướng nghiên cứu:** [đánh giá prior art,mức mới và hướng AHU–plant](report/R06_DEVELOPMENT_DIRECTION_REVIEW.md), [phân tích sensitivity từ export cũ](report/R06_DIRECTION_EVIDENCE.json). Không có candidate/benchmark mới;R04 giữ baseline,R06 chờ Kaggle.
+
 **Review song song:** [prompt cho acc Codex thứ hai](R06_SECOND_ACCOUNT_BRIEF.md) — review source/lập luận khoa học ở checkout riêng,không sửa controller hoặc chạy thí nghiệm. [Unit auditor user chạy](research/nmindui_20261209/R06_AUDITOR_USER_UNIT_EVIDENCE.json).
 
 **M16:** [ma trận lỗi ZIP→auditor R06](report/B_R06_AUDIT_FAULT_MATRIX.md), [unit reporter user đã chạy](research/nmindui_20261209/R06_REPORTER_USER_UNIT_EVIDENCE.json). Không đổi controller, chỉ thêm fixture/docs/evidence.

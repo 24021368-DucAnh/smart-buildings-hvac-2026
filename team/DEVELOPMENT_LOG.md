@@ -227,3 +227,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Unit xác nhận synthetic contract theo outputuser,không là gain/controller benchmark hoặc audit actualKaggle. Controller/evaluator/runner/auditor/payload giữ nguyên;chờ realR04/R06 export.
 - Cập nhật Notion cùng hồ sơ và thêm R06_SECOND_ACCOUNT_BRIEF.md: prompt review khoa học/source ở checkout riêng,chỉ output findings/evidence matrix/hypotheses. Không trùng nhiệm vụ nhận/audit/log của acc chính,không cho phép sửa controller hay chạy benchmark/test tự động.
 - Không tạo notebook submission mới cho mốc chỉ ghi nhận evidence/prompt. M14/M15/M16 giữ cùng controlhash;không cần nộp lại. Next:nhận2fileKaggle thật vàreview từ acc thứ hai nếu user dùng prompt.
+
+## 2026-12-10 — Đánh giá hướng nghiên cứu bằng SciSpace/Data/Superpowers
+
+-4nhóm câu hỏi SciSpace,4paper trọng tâm về pressure reset,objective formulation,reheat vàuncertainty;đã đọc abstract/extraction methods/limitations/assumptions,chưa fullPDF/systematic review. R04 principle có priorart,R06 chưa có basis claim novelty quốc tế.
+- R06_DEVELOPMENT_DIRECTION_REVIEW.md đánh giá contribution có thể bảo vệ,không hứa điểm/thứhạng. analysis_r06_direction.py chỉ tính lại2export VERIFIED cũ,không simulator/training/test. Reconcile5case/delta/mean vàinputhash;R04gain92.2016%tập trungFairbanks,loại case đó hậu nghiệm chỉ sensitivity với gain0.037645%;không đổi gate/roster hoặc claim holdout.
+- Codeplant sharedpump/boost sau local AHUranking gợi ý researchquestion. Ví dụ composition-only5.895→10.480 chưa là reachablecounterexample vàchưa chứng minhnguyênnhânR05/R06. Cần witness/proof trước candidate mới;không sửacontroller hoặc gọiR06 guaranteed.
+- Bổ sung câu hỏi cho acc thứ hai: kiểm reachability/monotonic implications;giữ nhiệm vụreview-only. Cập nhật Notion cùngroot,bằng chứng/script/literature links,log vàpush. Không tạo notebook mới cho mốc researchdocs. R04baseline,sourceZIP30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00 giữnguyên;chưa córesultR06.
