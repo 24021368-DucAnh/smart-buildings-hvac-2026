@@ -1,0 +1,105 @@
+{
+  "schema": "r07-partial-paired-result-v1",
+  "source_commit": "ab2e317",
+  "run_status": "INTERRUPTED",
+  "decision": "REJECT_M18_PER_CASE_GATE",
+  "scope": "One paired Fairbanks development case, 8640 steps per arm. Remaining cases interrupted. No full-suite mean.",
+  "report_sha256": "c31b51acb70ec754c6392a2add2bdd1f80a15533e54b9e69f3531bedf1929a43",
+  "scenario": "building_train_1/fairbanks_1",
+  "steps": 8640,
+  "baseline": {
+    "total_reward": -365.86988688803103,
+    "loss": 0.04234605172315174,
+    "weighted_comfort_loss": 0.0007150289686225935,
+    "weighted_cost_loss": 0.011949689997325347,
+    "weighted_carbon_loss": 0.029681332761567182,
+    "weighted_loss_totals": {
+      "comfort": 6.177850288899208,
+      "cost": 103.245321576891,
+      "carbon": 256.44671505994046
+    },
+    "raw_component_residual": 3.769963541344623e-08,
+    "measured": {
+      "electricity_energy_cost": 338.60611008293927,
+      "natural_gas_energy_cost": 3222.5078879775247,
+      "total_energy_cost": 3561.113998060464,
+      "total_carbon_emitted": 19157.587255804334
+    },
+    "experiment_id": "r07-full-20261211-02-001",
+    "runtime_wall_s": 283.533,
+    "process_cpu_s": 269.43473,
+    "diagnostics": {
+      "occupancy_departures_seen": 1172,
+      "occupancy_departures_credited": 424,
+      "occupancy_released_zone_steps": 2697,
+      "occupancy_ahu_on_steps": 14760,
+      "occupancy_ahu_off_steps": 19800,
+      "occupancy_shortfall_k": 316613.86144101206,
+      "occupancy_signature": 1.3099922935044415,
+      "occupancy_capacity": 2,
+      "occupancy_day_disabled": 0.0,
+      "occupancy_lead_scale": 4.0,
+      "on_plans": 14760,
+      "eligible_plans": 2952,
+      "trimmed_plans": 2952,
+      "modeled_fan_Wh_before": 1567294.43859524,
+      "modeled_fan_Wh_after": 1478453.2301245362,
+      "max_flow_relative_error": 5.575500232929965e-16,
+      "occupancy_guarded_steps": 0
+    },
+    "modeled_fan_Wh_saved": null
+  },
+  "candidate": {
+    "total_reward": -366.4530674038833,
+    "loss": 0.04241354946804205,
+    "weighted_comfort_loss": 0.0007141368941030477,
+    "weighted_cost_loss": 0.012013385175857401,
+    "weighted_carbon_loss": 0.02968602739314789,
+    "weighted_loss_totals": {
+      "comfort": 6.170142765050332,
+      "cost": 103.79564791940794,
+      "carbon": 256.48727667679776
+    },
+    "raw_component_residual": -4.2627277707651956e-08,
+    "measured": {
+      "electricity_energy_cost": 356.79666152317077,
+      "natural_gas_energy_cost": 3220.8932599037653,
+      "total_energy_cost": 3577.689921426936,
+      "total_carbon_emitted": 19157.614400824532
+    },
+    "experiment_id": "r07-full-20261211-02-002",
+    "runtime_wall_s": 261.775,
+    "process_cpu_s": 259.969131,
+    "diagnostics": {
+      "occupancy_departures_seen": 1172,
+      "occupancy_departures_credited": 426,
+      "occupancy_released_zone_steps": 2802,
+      "occupancy_ahu_on_steps": 14828,
+      "occupancy_ahu_off_steps": 19732,
+      "occupancy_shortfall_k": 316345.75734159135,
+      "occupancy_signature": 1.3284898695731133,
+      "occupancy_capacity": 2,
+      "occupancy_day_disabled": 0.0,
+      "occupancy_lead_scale": 4.0,
+      "on_plans": 14828,
+      "eligible_plans": 2940,
+      "trimmed_plans": 2940,
+      "modeled_fan_Wh_before": 1555204.042146525,
+      "modeled_fan_Wh_after": 1467084.8083382505,
+      "max_flow_relative_error": 5.650849821739651e-16,
+      "water_reset_steps": 3257,
+      "water_saturated_steps": 931,
+      "water_discharge_limited_plans": 1619,
+      "water_target_sum_K": 2762911.7299960596,
+      "occupancy_guarded_steps": 0
+    },
+    "modeled_fan_Wh_saved": 88119.23380827461
+  },
+  "relative_loss_increase_percent": 0.1593956039434241,
+  "failed_gate": {
+    "per_case_total_loss_regression_limit": 1e-07,
+    "observed_delta_loss": 6.749774489030885e-05
+  },
+  "kaggle_submission": "NOT_SUBMITTED_DAILY_QUOTA_ZERO",
+  "kaggle_version_run": "Version 1 created, cancellation requested after local rejection; final session state pending."
+}

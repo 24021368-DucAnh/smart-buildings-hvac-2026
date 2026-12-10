@@ -274,3 +274,26 @@ sources, equations, assumptions and the review corrections.
 Corrected-source focused check completed: 11 passed, 1 skipped in 0.76 s.
 M18 control SHA-256 cd3e76dbc97fe1e54506341bdd0ea317a3f0dc367b1636f10048a4a6ec8598e2.
 Full paired run restarts under a new run ID; old outputs remain immutable.
+
+
+### R07 M18 rejected after the first full pair
+
+The source-bound official evaluator completed R04/R07 on Fairbanks, 8640
+steps each. R04 loss0.04234605172315174; R07 loss0.04241354946804205,
+regression0.1593956%. Weighted comfort improved by8.9207452e-7, but weighted
+cost increased6.3695179e-5 and carbon increased4.6946316e-6. Electricity cost
+increased18.19055144 and gas cost decreased1.61462807 in simulator units.
+These reconcile the loss change; they do not identify pump electricity alone.
+AHU ON plans changed14760 to14828.
+
+The existing per-case regression gate (1e-7) already fails. Remaining cases
+were stopped and retained as INTERRUPTED, with no full-suite mean or gain.
+Portable result: R07_RESULTS.json, including hashes, components and diagnostics.
+Baseline values differ slightly from the prior Kaggle CPU environment, so this
+conclusion uses only the paired local arms.
+
+The private M18 notebook was uploaded through Kaggle UI and Version1 began
+Save&RunAll. The rendered page showed the correct M18 control hash. Cancellation
+was requested after local rejection; final session state pending. No submission
+was made and no new score was obtained. The team daily quota was zero.
+Decision: retain R04, reject the current9bar water-reset candidate.
