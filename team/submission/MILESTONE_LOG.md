@@ -56,3 +56,8 @@ Snapshot R04_M03_20261210 dùng cùng controller vớiM01/M02, không có gain m
 M04 — R04 raw auditVERIFIED, mean giảm0.1213676536%, mọi gateđạt.
 [Notebook](Team3_R04_M04_20261210.ipynb) giữ controlhash nhưM01–M03;
 không có cải tiến prediction mới và chưa có điểm leaderboard.
+
+M05 — [R05 experimental](Team3_R05_M05_20261210.ipynb), controller mới
+rankfan sau trim trướcargmin/OFF. Controlhash `3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95`.
+R05tests/benchmark/gateway/leaderboard **NOT RUN**, không cógainclaim;
+R04M04vẫn là bản đã có bằng chứngDEV-SMALL.

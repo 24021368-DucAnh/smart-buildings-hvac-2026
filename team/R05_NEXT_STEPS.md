@@ -42,3 +42,17 @@ INCONCLUSIVE. Sundaypreflight288khôngđủ kết luậnR05no-op cả30ngày.
 Không chạy auditor R04 cũ lên R05: nó cố định payloadv2R04 và sẽ từ chối.
 Gửi outputR05để review bằng workflow/provenance mới, không suy humanrelease
 hoặc leaderboard từ loss development. Không thay đổi controllerdefault.
+
+
+## Gói mốc đã chuẩn bị
+
+- Notebook nộp: `team/submission/Team3_R05_M05_20261210.ipynb`.
+- Gói nghiên cứu local: `artifacts/kaggle-r05-cpu-20261210-01/kaggle-r05-cpu-delivery.zip`.
+- Source payload của gói nghiên cứu: commit `e38b916721a05c2c69804b0f41968fd194171ce5`,
+  SHA256 `2a98842da4610d740899e82c3bb2df8baa7761a328fc94baaa892bb26785be7e`.
+- R05 controlhash `3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95`.
+
+Các package chỉ được tạo/kiểm tĩnh; không có test hoặc gateway execution của
+R05. Notebook nghiên cứu có thể yên lặng lâu trong một arm vì logdriverghi ra
+file. R04lượtcũ mất khoảng2giờ44phút; không dùng thời gian này như cam kếtR05.
+Chờtrạngtháikếtthúc và tải2fileR05, không nhấn chạy lặp vì ít output.
