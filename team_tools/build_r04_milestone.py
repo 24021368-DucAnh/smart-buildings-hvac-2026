@@ -1,4 +1,4 @@
-"""Build a self-contained R04 Kaggle submission notebook without running it."""
+"""Build a self-contained R04 or R05 Kaggle submission notebook without running it."""
 
 import argparse
 import ast
@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("team/research/nmindui_20261209")
 TEMPLATE = Path("team/submission/Team3_ThermoShift_R01_20261209.ipynb")
 DEFAULT_MILESTONE = "R04_M01_20261210"
+DEFAULT_R05_MILESTONE = "R05_M05_20261210"
 STATUS = "PREPARED_NOT_KAGGLE_VERIFIED"
 DEV_SMALL_SOURCE = "6cd9e21959cf7f833c32b432104d6a9dd71c4fb1"
 BOOTSTRAP_SHA256 = "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd"
@@ -22,6 +23,11 @@ POLICY_SOURCES = (
     ("r01-wrapper", "policy.py", "from .nmindui_original import HeatBalanceDispatchPolicy"),
     ("r04-trim", "pressure_trim.py", "from .policy import Team3HeatBalancePolicy"),
 )
+
+R05_POLICY_SOURCES = (*POLICY_SOURCES, (
+    "r05-ranking", "rank_trim.py",
+    "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure",
+))
 
 
 def _sha256(data):
@@ -81,12 +87,12 @@ def _embed_policy(path, removed_import=None):
     }
 
 
-def _source_revision():
+def _source_revision(policy_sources):
     git = ("git", "--no-optional-locks")
     head = subprocess.check_output(
         (*git, "rev-parse", "--verify", "HEAD"), cwd=ROOT, text=True,
     ).strip()
-    paths = [(SOURCE / filename).as_posix() for _, filename, _ in POLICY_SOURCES]
+    paths = [(SOURCE / filename).as_posix() for _, filename, _ in policy_sources]
     status = subprocess.check_output(
         (*git, "status", "--porcelain=v1", "--untracked-files=all", "--", *paths),
         cwd=ROOT, text=True,
@@ -94,7 +100,17 @@ def _source_revision():
     return head, bool(status)
 
 
-def _upload_guide(milestone, notebook_name):
+def _upload_guide(milestone, notebook_name, policy):
+    if policy == "r05":
+        evidence = (
+            "R05 đang NOT RUN trên DEV-SMALL. Mức giảm mean loss khoảng 0,121% "
+            "thuộc đối chứng R01/R04 đã kiểm. Điểm Kaggle của milestone này còn trống."
+        )
+    else:
+        evidence = (
+            "Con số khoảng 0,121% là giảm mean loss DEV-SMALL của đối chứng R01/R04,\n"
+            "audit artifact gốc PENDING. Điểm Kaggle để trống đến khi có kết quả chính thức."
+        )
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -107,13 +123,26 @@ def _upload_guide(milestone, notebook_name):
    lượt nộp. Ghi lại notebook version, submission ID, trạng thái và điểm.
 
 `{STATUS}`. Mốc này có notebook chuẩn bị để người dùng nộp thủ công.
-Con số khoảng 0,121% là giảm mean loss DEV-SMALL của đối chứng R01/R04,
-audit artifact gốc PENDING. Điểm Kaggle để trống đến khi có kết quả chính thức.
+{evidence}
 """
 
 
-def build(output, *, milestone=DEFAULT_MILESTONE, note="R04 submission snapshot"):
+def build(output, *, milestone=None, note=None, policy="r04"):
     """Write a new milestone directory and return its provenance manifest."""
+    if policy == "r04":
+        selected_policy = "Team3FlowPreservingPressurePolicy"
+        policy_sources = POLICY_SOURCES
+        default_milestone = DEFAULT_MILESTONE
+    elif policy == "r05":
+        selected_policy = "Team3PostTrimRankingPolicy"
+        policy_sources = R05_POLICY_SOURCES
+        default_milestone = DEFAULT_R05_MILESTONE
+    else:
+        raise ValueError("policy must be r04 or r05")
+    if milestone is None:
+        milestone = default_milestone
+    if note is None:
+        note = f"{policy.upper()} submission snapshot"
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", milestone):
         raise ValueError("milestone must be a filename-safe identifier")
     output = Path(output)
@@ -124,10 +153,11 @@ def build(output, *, milestone=DEFAULT_MILESTONE, note="R04 submission snapshot"
     template = json.loads(template_raw)
     bootstrap = _template_code(template, 1, BOOTSTRAP_SHA256)
     original_adapter = _template_code(template, 4, ADAPTER_SHA256)
+    adapter_base = "class SubmissionPolicy(Team3HeatBalancePolicy,"
+    if original_adapter.count(adapter_base) != 1:
+        raise ValueError("expected one submission policy declaration in the pinned R01 adapter")
     adapter = original_adapter.replace(
-        "class SubmissionPolicy(Team3HeatBalancePolicy,",
-        "class SubmissionPolicy(Team3FlowPreservingPressurePolicy,",
-        1,
+        adapter_base, f"class SubmissionPolicy({selected_policy},", 1,
     )
     provenance = json.loads((ROOT / SOURCE / "PROVENANCE.json").read_bytes())
     notice = (ROOT / SOURCE / "NOTICE").read_text(encoding="utf-8")
@@ -135,7 +165,7 @@ def build(output, *, milestone=DEFAULT_MILESTONE, note="R04 submission snapshot"
 
     policy_cells = []
     source_records = []
-    for cell_id, filename, import_line in POLICY_SOURCES:
+    for cell_id, filename, import_line in policy_sources:
         source, record = _embed_policy(SOURCE / filename, import_line)
         record["cell_id"] = cell_id
         policy_cells.append(_cell("code", cell_id, source))
@@ -151,13 +181,13 @@ def build(output, *, milestone=DEFAULT_MILESTONE, note="R04 submission snapshot"
     code_texts = ["".join(cell["source"]) for cell in executable]
     control_hash = _sha256(_json_bytes(code_texts))
     notebook_name = f"Team3_{milestone}.ipynb"
-    source_git_head, numerical_source_dirty = _source_revision()
+    source_git_head, numerical_source_dirty = _source_revision(policy_sources)
     manifest = {
         "milestone": milestone,
         "note": note,
         "status": STATUS,
         "notebook": notebook_name,
-        "selected_policy": "Team3FlowPreservingPressurePolicy",
+        "selected_policy": selected_policy,
         "control_sha256": control_hash,
         "control_sha256_scope": (
             "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON "
@@ -223,6 +253,42 @@ The embedded Team 3 files drop the two relative imports listed in notebook
 metadata because their base classes are already defined in earlier cells.
 The embedded server adapter selects R04 using the R01 handshake.
 """
+    if policy == "r05":
+        manifest["attribution"]["r05"] = "Team 3 experimental ranking by post-trim fan cost"
+        manifest["dev_small_reference"] = {
+            "status": "NOT_RUN",
+            "comparison": "R04/R05",
+            "r04_vs_r01_reference": {
+                "evaluated_source_revision": DEV_SMALL_SOURCE,
+                "relative_mean_loss_reduction_percent_approx": 0.121,
+                "raw_artifact_audit_status": "VERIFIED",
+                "evidence_path": (SOURCE / "R04_VERIFIED_RESULTS.json").as_posix(),
+            },
+        }
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+
+R01 inherits [nmindui V2]({provenance["upstream_url"]}) (revision
+`376604497`, Apache-2.0) with Team 3's reset wrapper. R04 develops a teammate's
+pressure-tightening idea into a trim that preserves modeled flow for every
+zone. R05 tests ranking candidate plans by fan cost after the trim. Codex
+assisted implementation, tests and packaging. Team member hours are unknown.
+
+R05 DEV-SMALL evaluation is **NOT RUN**. The audited reduction of about
+**0.121%** belongs to R04 versus R01. The R05 Kaggle score is pending.
+
+Attach the official `neurips-2026-smart-buildings` competition data and
+select CPU with Internet off. Save a version with **Save & Run All** and
+inspect the official inference server log before any manual submission.
+
+The four embedded controller sources are bound to the hashes in
+notebook metadata. The adapter selects R05 via the pinned R01 handshake.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -243,7 +309,7 @@ The embedded server adapter selects R04 using the R01 handshake.
     files = {
         notebook_name: notebook_bytes,
         "manifest.json": _json_bytes(manifest),
-        "UPLOAD.md": _upload_guide(milestone, notebook_name).encode("utf-8"),
+        "UPLOAD.md": _upload_guide(milestone, notebook_name, policy).encode("utf-8"),
     }
     output.mkdir(parents=True, exist_ok=False)
     for name, data in files.items():
@@ -254,11 +320,12 @@ The embedded server adapter selects R04 using the R01 handshake.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--milestone", default=DEFAULT_MILESTONE)
-    parser.add_argument("--note", default="R04 submission snapshot")
+    parser.add_argument("--policy", choices=("r04", "r05"), default="r04")
+    parser.add_argument("--milestone")
+    parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    manifest = build(args.output, milestone=args.milestone, note=args.note)
+    manifest = build(args.output, milestone=args.milestone, note=args.note, policy=args.policy)
     print(json.dumps({
         "notebook": str(args.output / manifest["notebook"]),
         "status": manifest["status"],
