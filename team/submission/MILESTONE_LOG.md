@@ -134,3 +134,13 @@ Thêm 6 sơ đồ kiến trúc, cập nhật Notion/report và kết quả từn
 summary byte lấy từ ZIP user gửi, không independently downloaded. Chỉ offline
 audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIED.
 [Bằng chứng](../research/nmindui_20261209/R05_RESULTS.md).
+
+
+## R07 M17 — demand-based water reset, 11/12/2026
+
+Experimental standalone notebook from the R04 baseline. Targeted checks passed
+9/1 skipped; six 288-step paired arms completed with 0/1/1 occupied steps per
+climate. Full-suite and leaderboard results are pending. This is a distinct
+controller, control SHA-256 3dfa1d07a6ec9560765386f28efb53fd49656c168eea05974d0e78c1b12c50cd.
+[Notebook](Team3_R07_M17_20261211.ipynb) and
+[manifest](Team3_R07_M17_20261211.manifest.json).

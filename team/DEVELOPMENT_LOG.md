@@ -212,3 +212,42 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Kiểm byte/cell/link kế thừa kết quả VERIFIED của đợt dọn; runtime tests và
   benchmark NOT RUN. Không có thay đổi điểm được đo. AI hỗ trợ dọn tài liệu
   như đã ghi ở trên. Next: nhóm review nhánh trước khi quyết định merge.
+
+
+## 2026-12-11 — R07 demand-based hot-water candidate
+
+User authorized autonomous local research, implementation, benchmarks, notebook
+creation and Kaggle submission in this chat, superseding the manual-run agreement
+for this task. Work is isolated on codex/r07-demand-water from 1a898e0.
+R04 remains the reference controller. Kaggle UI was inspected directly: existing
+R04/R05 entries display 0.00952, and the team has zero submissions remaining
+until the next daily reset (about five hours at inspection). No new submission
+was made. Uploaded code binding and unrounded scores remain unverified.
+
+R07 changes only the hot-water temperature command after inherited R04 dispatch.
+It derives required coil heat before water-cap clipping, chooses water temperature
+for a 9-bar reference pressure plus 0.5 K reserve, and limits downward changes
+to 0.5 K per step. This replaces the inherited 350 K / 36-step boost hold.
+Original upstream source, R04, simulator and reward remain byte-identical.
+Codex assisted research, code, targeted regressions and packaging. Human hours
+and causal score improvement remain unknown.
+
+Actual command: pytest tests/test_demand_water.py tests/test_r04_milestone_notebook.py
+with bytecode/cache writes disabled or redirected. Result: 9 passed, 1 skipped
+in 0.71 s. The optional notebook-schema test skipped because nbformat is absent.
+Tests cover disabled identity, unclipped demand, idle downward slew, reset and
+embedded/local action equality. They do not establish control gain.
+
+Paired smoke r07-smoke-20261211-01 completed six arms of 288 steps using the
+existing pinned B02 producer and reward reconciliation. Loss R04/R07:
+Fairbanks 0.003543265361/0.003362734597; Denver 0.002720210816/0.002689494306;
+Phoenix 0.000104800546/0.000008874646. Occupied steps were respectively 0/1/1
+in both arms. Weighted comfort differences are zero on these windows. These
+short windows primarily test vacancy and initialization, not occupied performance.
+Raw results stay in ignored artifacts. Full 5-case comparison is pending.
+
+Notebook R07_M17_20261211 was prepared with control SHA-256
+3dfa1d07a6ec9560765386f28efb53fd49656c168eea05974d0e78c1b12c50cd.
+Kaggle execution and leaderboard score for R07 are NOT RUN.
+Next: fixed 5-case paired 8640-step evaluation, budget 14400 s, one worker/thread;
+retain every case and apply the existing gain/regression gates.

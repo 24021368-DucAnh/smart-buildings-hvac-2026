@@ -111,6 +111,8 @@ def _upload_guide(milestone, notebook_name, policy):
             "Con số khoảng 0,121% là giảm mean loss DEV-SMALL của đối chứng R01/R04,\n"
             "audit artifact gốc PENDING. Điểm Kaggle để trống đến khi có kết quả chính thức."
         )
+    if policy == "r07":
+        evidence = "R07 là candidate mới. Kết quả R04 không chứng minh gain của R07."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -137,8 +139,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         selected_policy = "Team3PostTrimRankingPolicy"
         policy_sources = R05_POLICY_SOURCES
         default_milestone = DEFAULT_R05_MILESTONE
+    elif policy == "r07":
+        selected_policy = "Team3DemandWaterPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r07-water", "demand_water.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R07_M17_20261211"
     else:
-        raise ValueError("policy must be r04 or r05")
+        raise ValueError("policy must be r04, r05 or r07")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -289,6 +298,26 @@ inspect the official inference server log before any manual submission.
 The four embedded controller sources are bound to the hashes in
 notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 """
+    if policy == "r07":
+        manifest["attribution"]["r07"] = "Team 3 demand-based water-temperature reset from published coil equations"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R07"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+
+The controller inherits nmindui V2 (Apache-2.0), the Team 3 reset wrapper
+and R04 all-zone pressure trim. R07 changes the hot-water temperature target
+using coil demand, a 9-bar pressure reference and a 0.5 K downward reset per
+step. It preserves unmet duty before current-water capacity clipping.
+Codex assisted research, implementation, validation and packaging.
+Human hours are unknown. R07 local and Kaggle results require their own receipts.
+
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -320,7 +349,7 @@ notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
