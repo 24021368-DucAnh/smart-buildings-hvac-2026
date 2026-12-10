@@ -70,8 +70,21 @@ Kiểm OFF/Pfloor/maxd1 no-op; invalid finite/bounds; normalized real metadata,
 variable AHU layout, input immutability, flag-off identity, reset và fallback.
 Activation smoke288 trên Fairbanks, Denver và Phoenix: cần trimmed_plans>0 ở ít nhất1ca,
 không guarded step và source drift. Smoke chỉ là wiring/activation, không gain.
-Nếu cả3không có activation, giữ kết luận insufficient opportunity, không full
-mù; chẩn đoán thêm trước khi có protocol khác. Không tự đổi sang5flags haytuning.
+Nếu cả3không có activation, giữ kết luận insufficient opportunity, không chạy
+full-suite mù. Trước khi có outcome, đã kiểm cấu hình: cả3 bắt đầu Chủ nhật06:00,
+288bước kết thúc Thứ hai06:00; cửa sổ này có thể chưa có tải occupied.
+
+**Bổ sung protocol trước outcome (10/12):** nếu cả3 smoke không kích hoạt và đều
+hợp lệ, chạy đúng một paired **Denver diagnostic probe 8640bước**, CLI scenario
+building_train_2/denver_8. Chọn khí hậu ôn hòa đã khai báo để bao phủ ngày làm việc;
+không đổi policy, config, scoring hay gates. Cap1200s/arm,2400s/probe,1worker,
+0retry, prefix mới. Đây là một cặp diagnostic, không phải full-suite, mean=null.
+Nếu probe có trimmed_plans>0, guard0 và pins hợp lệ, được chạy full10arm theo
+protocol dưới; nếu không thì dừng, giữR01 và báo giới hạn. Probe được báo riêng,
+không trộn subset vào mean hay nhận lần lặp là thêm sample độc lập. Full-suite
+nếu chạy dùng prefix mới và lặp lại Denver như mọi ca, không chọn kết quả tốt hơn.
+Full-budget14400s không đổi; probe là budget bổ sung tối đa2400s đã khai báo.
+Không đổi sang5flags hoặc tuning sau khi xem outcome.
 
 ## Full đối chứng và gate tích hợp (chốt trước kết quả)
 
