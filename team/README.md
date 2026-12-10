@@ -1,6 +1,6 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**Hồ sơ học phần B:** [lộ trình bảy chương, 19 module code và phạm vi nguồn](report/B_LEARNING_INDEX.md).
+**Hồ sơ học phần B:** [lộ trình 11 chương, 19 module, 20 file test và phạm vi nguồn](report/B_LEARNING_INDEX.md).
 
 **Tích hợp main theo yêu cầu user:** công cụ audit/report đã được user chạy
 unit checks trên 7538559 (73 passed, 1 skipped, 47 subtests passed), mã công

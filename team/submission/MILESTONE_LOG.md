@@ -108,3 +108,11 @@ Tổ chức bảy chương kiến thức/công việc/thí nghiệm/đóng góp 
 văn và chương đóng góp; xem report/B_LEARNING_INDEX.md. Chỉ tài liệu/packaging,
 không test/benchmark mới; R05 vẫn PENDING. Cùng executable cells M10, không gain
 mới. PREPARED_NOT_KAGGLE_VERIFIED.
+
+
+M12 — [Hồ sơ học B mở rộng](Team3_R05_M12_20261210.ipynb).
+11 chương,19 module source,20 test source; đọc lại53trang,39file khớp nguyên
+văn và Git snapshot. Thêm transition/Ridge/audit walkthrough, giải thích test,
+registry catalogue và hỏi đáp. User đã bỏ ngưỡng dừng10%quota; giữ manual-run
+rule. Không chạy lại test/training/simulator; cùng executable cells M11, không
+gain mới. R05 audit thật PENDING; PREPARED_NOT_KAGGLE_VERIFIED.

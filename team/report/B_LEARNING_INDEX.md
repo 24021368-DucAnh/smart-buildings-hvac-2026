@@ -1,31 +1,52 @@
 # Lộ trình học toàn bộ phần B
 
-Đã tổ chức hồ sơ học trên Notion thành bảy chương và phụ lục source đầy đủ
-của 19 module chính. Trang gốc là private draft theo mặc định của connector;
-không tự chia sẻ hoặc ghi URL riêng vào public Git. Manifest local chứa liên
-kết trang và hash source: artifacts/b-notion-learning-20261210/notion-export.json.
+## Cấu trúc hiện tại
+
+Hồ sơ Notion đã mở rộng thành **11 chương**, một phụ lục source đầy đủ của
+**19 module chính** và một phụ lục **20 file test**. Root có 11 chương và hai
+trang phụ lục; code/test được chuyển trong cùng cây private draft, không đổi
+quyền chia sẻ. Không đưa URL/page ID riêng lên public Git.
 
 1. Bài toán HVAC, kiến thức vật lý/control/ML và bản đồ repo.
-2. B01/B02: đơn vị, policy-visible data, normalization, benchmark/provenance.
-3. B03: transition/schema, collector, building-disjoint split, quality và reuse.
-4. B04: persistence/Ridge, 16 features, train-only scaling, đạo hàm và metrics.
-5. Diagnostic: residual slices, action coverage, readback/floor, sensor phase.
-6. Base benchmark và vai B trong kiểm chứng R04/R05, gates và audit.
-7. Đóng góp/attribution, timeline, lộ trình đọc code, câu hỏi bảo vệ và giới hạn.
+2. B01/B02: units, policy-visible data, normalization, benchmark/provenance.
+3. B03: transitions/schema, collector, building-disjoint split, quality/reuse.
+4. B04: persistence/Ridge, 16 features, train-only scaler, đạo hàm và metrics.
+5. Diagnostic: residual slices, action coverage, floor/readback, sensor phase.
+6. Base benchmark, vai B trong R04/R05, gates và audit.
+7. Attribution, timeline, lộ trình đọc và câu hỏi bảo vệ.
+8. Theo một transition qua code thật; ví dụ Ridge tính tay và đường audit.
+9. Đọc tests: fixture/mutation/assertion, reference độc lập và giới hạn.
+10. Toàn bộ 32 benchmark/diagnostic records, 7 dataset records và 1 forecast
+    record trong registry có sẵn; không gọi là 40 rollouts độc lập.
+11. Hỏi đáp có giải thích và từ điển thuật ngữ dự án.
 
-Mỗi phần có mục đóng góp thuộc vai B, phân biệt ownership và cá nhân trực tiếp viết/chạy/review; phần thiếu chứng cứ cá nhân vẫn cần user xác nhận.
-Code được pin theo 106df1c, có mục đích module, bản đồ hàm/lớp và số dòng.
-19/19 bản source được fetch lại và kiểm nguyên văn; 7/7 chương có mục đóng góp,
-không bị truncation. Source/AST/hash kiểm tĩnh; không chạy module để học.
+## Kiểm chứng và phạm vi
 
-Phạm vi nguồn: source/docs/JSON nhỏ trong repo và unit receipt local có sẵn;
-không đọc lại toàn bộ PDF FINAL v2.1 hoặc raw corpus/model, không tuyên bố phủ
-nghiên cứu ngoài repo. Tables Ridge/base lấy từ B04_checks/DEV_SMALL_RESULTS.
-Context7 được tra theo scikit-learn 1.6.1 nhưng phục vụ 1.7.1 gần nhất; chỉ
-đối chiếu khái niệm. Ridge thực tế hiện thực NumPy trong forecast.py.
+Đã fetch lại **53 trang**: root, 11 chương, hai phụ lục và 39 trang source/test.
+19 source modules và 20 test files khớp nguyên văn; mỗi chương có đóng góp.
+Kiểm hierarchy: root 13 child pages, phụ lục A 19, phụ lục B 20. Đối chiếu
+39 file với Git snapshot 106df1c và source local: không đổi executable.
 
-Không chạy test/training/simulator/install/Ollama/Kaggle trong lần này. R05 vẫn
-PENDING, B05 vẫn OFF; code/controller giữ nguyên. Để học bằng Git, đọc
-[data dictionary](../data_dictionary.md), [B03](../B03_PLAN.md),
+AST tìm 138 định nghĩa hàm test trong 20 file. Đây không phải 138 tests vừa
+chạy/passed. Lượt unit user gần nhất 73/1/47 có phạm vi tám file riêng.
+Không chạy lại tests/model/simulator/install/benchmark/Ollama/Kaggle trong
+lần soạn này. Ví dụ tính tay là minh họa, không kết quả dataset hoặc control.
+
+Mỗi phần ghi đóng góp thuộc vai B và điều cần hiểu/kiểm. Không tự xác nhận cá
+nhân viết mọi dòng, không nhận thay A/C/nmindui; code/docs có AI hỗ trợ. Hồ sơ
+chỉ phủ nguồn repo đã đọc, chưa đọc lại toàn bộ PDF FINAL v2.1 hoặc nghiên cứu
+ngoài repo. Raw corpus/model/log lớn không được replay. R05 còn PENDING; B05 OFF.
+
+Context7 đã đối chiếu Ridge/train-only preprocessing; yêu cầu 1.6.1 nhưng
+phục vụ 1.7.1 gần nhất. Implementation Ridge thực tế là NumPy trong forecast.py.
+
+## Bản local và cách đọc bằng Git
+
+Private navigation/read-back: artifacts/b-notion-learning-20261210/
+notion-expanded-pages.json. Source pins: notion-expanded-sources.json. Bản dự
+phòng 11 chương: cùng thư mục, expanded/chapter-01.md đến chapter-11.md.
+Các file local này ignored và không được công khai trên Git.
+
+Đọc bằng repo: [dictionary](../data_dictionary.md), [B03](../B03_PLAN.md),
 [B04](../B04_PLAN.md), [diagnostic](../B04_DIAGNOSTICS.md),
-[phương pháp](B_EXPERIMENT_METHOD.md) và [disclosure](../B_DELIVERY_CHECKS.json).
+[phương pháp](B_EXPERIMENT_METHOD.md), [disclosure](../B_DELIVERY_CHECKS.json).
