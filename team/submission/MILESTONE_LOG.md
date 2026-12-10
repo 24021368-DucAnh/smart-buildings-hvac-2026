@@ -52,3 +52,7 @@ python -m pytest -q tests/test_r04_milestone_notebook.py
 
 M03 — đã nhận summary/ZIP và bổ sung phân rã kết quả, audit độc lập còn PENDING.
 Snapshot R04_M03_20261210 dùng cùng controller vớiM01/M02, không có gain mới.
+
+M04 — R04 raw auditVERIFIED, mean giảm0.1213676536%, mọi gateđạt.
+[Notebook](Team3_R04_M04_20261210.ipynb) giữ controlhash nhưM01–M03;
+không có cải tiến prediction mới và chưa có điểm leaderboard.

@@ -1,7 +1,7 @@
 {
   "run_id": "r04-3a8eeaa4eb06",
   "suite": "dev_small",
-  "evidence_status": "PROVISIONAL_NOTEBOOK_OUTPUT",
+  "evidence_status": "DISPLAYED_VALUES_ARCHIVED_WITH_VERIFIED_RAW_AUDIT_AVAILABLE",
   "source": {
     "type": "user_supplied_executed_kaggle_notebook",
     "notebook_sha256": "67f4998b781af72cb0687d75c1268f3469184bfecd98d806e87e02e0e98e7eb4",
@@ -143,5 +143,6 @@
     "a": null,
     "b": null,
     "c": null
-  }
+  },
+  "verified_raw_results": "R04_VERIFIED_RESULTS.json"
 }

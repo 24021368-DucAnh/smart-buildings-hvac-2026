@@ -1,0 +1,618 @@
+{
+  "schema": "r04-results-audit-v1",
+  "status": "VERIFIED",
+  "decision": "ELIGIBLE_FOR_REVIEW",
+  "verified_arms": 10,
+  "gates": {
+    "relative_mean_loss_reduction": true,
+    "per_case_total_loss_regression": true,
+    "per_case_comfort_regression": true,
+    "activation": true,
+    "source_and_input_provenance": true
+  },
+  "mean": {
+    "loss": {
+      "team3_heat_balance_r01": 0.011331358017268317,
+      "team3_flow_pressure_r04": 0.011317605413919627
+    },
+    "delta_loss": -1.3752603348689274e-05,
+    "relative_mean_loss_reduction": 0.001213676536186671
+  },
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline": {
+        "total_reward": -366.44041079368617,
+        "loss": 0.042412084582602566,
+        "weighted_comfort_loss": 0.000715012267930509,
+        "weighted_cost_loss": 0.012002817493405558,
+        "weighted_carbon_loss": 0.029694254823346755,
+        "weighted_loss_totals": {
+          "comfort": 6.177705994919597,
+          "cost": 103.70434314302402,
+          "carbon": 256.558361673716
+        },
+        "raw_component_residual": 1.7973434296436608e-08,
+        "measured": {
+          "electricity_energy_cost": 354.1644597481936,
+          "natural_gas_energy_cost": 3222.5072591932258,
+          "total_energy_cost": 3576.6717189414194,
+          "total_carbon_emitted": 19165.898194512818
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-001",
+        "runtime_wall_s": 771.192,
+        "process_cpu_s": 770.101862115,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 424,
+          "occupancy_released_zone_steps": 2697,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "occupancy_shortfall_k": 316613.8659858604,
+          "occupancy_signature": 1.3115470681285484,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -365.8926296877471,
+        "loss": 0.042348683991637395,
+        "weighted_comfort_loss": 0.000715091240128787,
+        "weighted_cost_loss": 0.011950193635535403,
+        "weighted_carbon_loss": 0.02968339911367231,
+        "weighted_loss_totals": {
+          "comfort": 6.17838831471272,
+          "cost": 103.24967301102589,
+          "carbon": 256.46456834212876
+        },
+        "raw_component_residual": -1.9879735191352665e-08,
+        "measured": {
+          "electricity_energy_cost": 338.5940759861842,
+          "natural_gas_energy_cost": 3222.742606769665,
+          "total_energy_cost": 3561.3366827558493,
+          "total_carbon_emitted": 19158.961743554566
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-002",
+        "runtime_wall_s": 764.025,
+        "process_cpu_s": 763.024361077,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 437,
+          "occupancy_released_zone_steps": 2745,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "occupancy_shortfall_k": 316609.9827532006,
+          "occupancy_signature": 1.3163865794047886,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14760,
+          "eligible_plans": 2952,
+          "trimmed_plans": 2952,
+          "modeled_fan_Wh_before": 1567260.4334406278,
+          "modeled_fan_Wh_after": 1478410.7857072672,
+          "max_flow_relative_error": 5.63966781751604e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 88849.64773336053
+      },
+      "delta_loss": -6.340059096517081e-05,
+      "delta_weighted_comfort_loss": 7.897219827808066e-08,
+      "delta_weighted_cost_loss": -5.262385787015503e-05,
+      "delta_weighted_carbon_loss": -1.0855709674444797e-05,
+      "delta_measured": {
+        "electricity_energy_cost": -15.570383762009442,
+        "natural_gas_energy_cost": 0.23534757643938065,
+        "total_energy_cost": -15.335036185570061,
+        "total_carbon_emitted": -6.936450958251953
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "baseline": {
+        "total_reward": -31.63021758475952,
+        "loss": 0.0036609048130508705,
+        "weighted_comfort_loss": 7.295620301660853e-05,
+        "weighted_cost_loss": 0.0011463332366820902,
+        "weighted_carbon_loss": 0.002441615375340647,
+        "weighted_loss_totals": {
+          "comfort": 0.6303415940634977,
+          "cost": 9.90431916493326,
+          "carbon": 21.09555684294319
+        },
+        "raw_component_residual": 1.718042597076419e-08,
+        "measured": {
+          "electricity_energy_cost": 216.18003712035716,
+          "natural_gas_energy_cost": 528.7393858746364,
+          "total_energy_cost": 744.9194229949935,
+          "total_carbon_emitted": 3530.8953385576606
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-003",
+        "runtime_wall_s": 1419.92,
+        "process_cpu_s": 1418.726301186,
+        "diagnostics": {
+          "occupancy_departures_seen": 2539,
+          "occupancy_departures_credited": 459,
+          "occupancy_released_zone_steps": 1931,
+          "occupancy_ahu_on_steps": 28348,
+          "occupancy_ahu_off_steps": 49412,
+          "occupancy_shortfall_k": 7924.348382073017,
+          "occupancy_signature": 1.0534570981366482,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.624,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -31.596545182961563,
+        "loss": 0.003657007544324255,
+        "weighted_comfort_loss": 7.295834274061343e-05,
+        "weighted_cost_loss": 0.0011431711597708308,
+        "weighted_carbon_loss": 0.0024408780391105985,
+        "weighted_loss_totals": {
+          "comfort": 0.6303600812789,
+          "cost": 9.876998820419978,
+          "carbon": 21.08918625791557
+        },
+        "raw_component_residual": -2.3347112687588378e-08,
+        "measured": {
+          "electricity_energy_cost": 214.17452081292868,
+          "natural_gas_energy_cost": 528.7393573361769,
+          "total_energy_cost": 742.9138781491056,
+          "total_carbon_emitted": 3529.8327983133495
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-004",
+        "runtime_wall_s": 1403.896,
+        "process_cpu_s": 1402.5716424450002,
+        "diagnostics": {
+          "occupancy_departures_seen": 2539,
+          "occupancy_departures_credited": 459,
+          "occupancy_released_zone_steps": 1931,
+          "occupancy_ahu_on_steps": 28348,
+          "occupancy_ahu_off_steps": 49412,
+          "occupancy_shortfall_k": 7924.354266580132,
+          "occupancy_signature": 1.0534659639781065,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.624,
+          "on_plans": 28348,
+          "eligible_plans": 948,
+          "trimmed_plans": 948,
+          "modeled_fan_Wh_before": 961581.0656376213,
+          "modeled_fan_Wh_after": 949942.6582528461,
+          "max_flow_relative_error": 4.983725581838643e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 11638.40738477523
+      },
+      "delta_loss": -3.897268726615714e-06,
+      "delta_weighted_comfort_loss": 2.1397240048992875e-09,
+      "delta_weighted_cost_loss": -3.1620769112593924e-06,
+      "delta_weighted_carbon_loss": -7.373362300483639e-07,
+      "delta_measured": {
+        "electricity_energy_cost": -2.005516307428479,
+        "natural_gas_energy_cost": -2.8538459446281195e-05,
+        "total_energy_cost": -2.0055448458879255,
+        "total_carbon_emitted": -1.0625402443110943
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "baseline": {
+        "total_reward": -10.313931680542737,
+        "loss": 0.0011937420926554094,
+        "weighted_comfort_loss": 1.5678323107850803e-06,
+        "weighted_cost_loss": 0.0006834473605769947,
+        "weighted_carbon_loss": 0.0005087269010817652,
+        "weighted_loss_totals": {
+          "comfort": 0.013546071165183093,
+          "cost": 5.904985195385234,
+          "carbon": 4.395400425346452
+        },
+        "raw_component_residual": 1.1354131856933236e-08,
+        "measured": {
+          "electricity_energy_cost": 253.3472725506872,
+          "natural_gas_energy_cost": 59.49743045162177,
+          "total_energy_cost": 312.84470300230896,
+          "total_carbon_emitted": 492.1620600083843
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-005",
+        "runtime_wall_s": 1047.325,
+        "process_cpu_s": 1046.280142532,
+        "diagnostics": {
+          "occupancy_departures_seen": 845,
+          "occupancy_departures_credited": 312,
+          "occupancy_released_zone_steps": 13786,
+          "occupancy_ahu_on_steps": 19542,
+          "occupancy_ahu_off_steps": 32298,
+          "occupancy_shortfall_k": 2.7327422074467336,
+          "occupancy_signature": 0.9784838467966509,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -10.304599213177426,
+        "loss": 0.0011926619459696095,
+        "weighted_comfort_loss": 1.565086031373792e-06,
+        "weighted_cost_loss": 0.0006825834428321253,
+        "weighted_carbon_loss": 0.0005085134183041697,
+        "weighted_loss_totals": {
+          "comfort": 0.013522343311069562,
+          "cost": 5.897520946069562,
+          "carbon": 4.393555934148026
+        },
+        "raw_component_residual": 1.0351232759830964e-08,
+        "measured": {
+          "electricity_energy_cost": 252.94626025948673,
+          "natural_gas_energy_cost": 59.4973632954061,
+          "total_energy_cost": 312.44362355489284,
+          "total_carbon_emitted": 491.95326537359506
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-006",
+        "runtime_wall_s": 1049.997,
+        "process_cpu_s": 1048.926106009,
+        "diagnostics": {
+          "occupancy_departures_seen": 845,
+          "occupancy_departures_credited": 313,
+          "occupancy_released_zone_steps": 13807,
+          "occupancy_ahu_on_steps": 19542,
+          "occupancy_ahu_off_steps": 32298,
+          "occupancy_shortfall_k": 2.7336139359850904,
+          "occupancy_signature": 0.9784838467966509,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "on_plans": 19542,
+          "eligible_plans": 212,
+          "trimmed_plans": 212,
+          "modeled_fan_Wh_before": 823371.3132078683,
+          "modeled_fan_Wh_after": 821321.0627205945,
+          "max_flow_relative_error": 4.834200055451995e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 2050.250487273792
+      },
+      "delta_loss": -1.0801466857998827e-06,
+      "delta_weighted_comfort_loss": -2.746279411288332e-09,
+      "delta_weighted_cost_loss": -8.639177448693932e-07,
+      "delta_weighted_carbon_loss": -2.1348277759556267e-07,
+      "delta_measured": {
+        "electricity_energy_cost": -0.401012291200459,
+        "natural_gas_energy_cost": -6.715621566399932e-05,
+        "total_energy_cost": -0.401079447416123,
+        "total_carbon_emitted": -0.20879463478922844
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "baseline": {
+        "total_reward": -34.757469232853055,
+        "loss": 0.004022855235283919,
+        "weighted_comfort_loss": 2.476340902863367e-06,
+        "weighted_cost_loss": 0.0032583846352213924,
+        "weighted_carbon_loss": 0.0007619942629721917,
+        "weighted_loss_totals": {
+          "comfort": 0.021395585400739492,
+          "cost": 28.15244324831283,
+          "carbon": 6.583630432079736
+        },
+        "raw_component_residual": 3.29402496390685e-08,
+        "measured": {
+          "electricity_energy_cost": 1874.484142838046,
+          "natural_gas_energy_cost": 0.9596905748876452,
+          "total_energy_cost": 1875.4438334129336,
+          "total_carbon_emitted": 990.0725440233364
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-007",
+        "runtime_wall_s": 1085.954,
+        "process_cpu_s": 1084.8960122150002,
+        "diagnostics": {
+          "occupancy_departures_seen": 2509,
+          "occupancy_departures_credited": 1027,
+          "occupancy_released_zone_steps": 5529,
+          "occupancy_ahu_on_steps": 26110,
+          "occupancy_ahu_off_steps": 43010,
+          "occupancy_shortfall_k": 1.5461546105761386,
+          "occupancy_signature": 1.01241246510439,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -34.75483314202984,
+        "loss": 0.004022550132179379,
+        "weighted_comfort_loss": 2.476297015922866e-06,
+        "weighted_cost_loss": 0.0032581351548072097,
+        "weighted_carbon_loss": 0.0007619386841888711,
+        "weighted_loss_totals": {
+          "comfort": 0.02139520621757356,
+          "cost": 28.150287737534292,
+          "carbon": 6.583150231391847
+        },
+        "raw_component_residual": 3.311387075655148e-08,
+        "measured": {
+          "electricity_energy_cost": 1874.3486506454647,
+          "natural_gas_energy_cost": 0.9596906121405482,
+          "total_energy_cost": 1875.3083412576052,
+          "total_carbon_emitted": 990.0013009802788
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-008",
+        "runtime_wall_s": 1083.85,
+        "process_cpu_s": 1081.896929294,
+        "diagnostics": {
+          "occupancy_departures_seen": 2509,
+          "occupancy_departures_credited": 1029,
+          "occupancy_released_zone_steps": 5545,
+          "occupancy_ahu_on_steps": 26110,
+          "occupancy_ahu_off_steps": 43010,
+          "occupancy_shortfall_k": 1.546031908272255,
+          "occupancy_signature": 1.01241246510439,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "on_plans": 26110,
+          "eligible_plans": 58,
+          "trimmed_plans": 58,
+          "modeled_fan_Wh_before": 812694.780269535,
+          "modeled_fan_Wh_after": 811918.1654366482,
+          "max_flow_relative_error": 4.660524191293424e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 776.6148328868439
+      },
+      "delta_loss": -3.0510310453958633e-07,
+      "delta_weighted_comfort_loss": -4.3886940501081155e-11,
+      "delta_weighted_cost_loss": -2.4948041418273656e-07,
+      "delta_weighted_carbon_loss": -5.5578783320531407e-08,
+      "delta_measured": {
+        "electricity_energy_cost": -0.13549219258129597,
+        "natural_gas_energy_cost": 3.725290298461914e-08,
+        "total_energy_cost": -0.13549215532839298,
+        "total_carbon_emitted": -0.07124304305762053
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "baseline": {
+        "total_reward": -46.37263705414978,
+        "loss": 0.005367203362748817,
+        "weighted_comfort_loss": 5.56719367848599e-06,
+        "weighted_cost_loss": 0.004345961523462148,
+        "weighted_carbon_loss": 0.0010156746486138404,
+        "weighted_loss_totals": {
+          "comfort": 0.04810055338211896,
+          "cost": 37.54910756271296,
+          "carbon": 8.77542896402358
+        },
+        "raw_component_residual": 2.596888748485071e-08,
+        "measured": {
+          "electricity_energy_cost": 1250.5011157542467,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_energy_cost": 1250.9058262426927,
+          "total_carbon_emitted": 659.4145432112782
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-009",
+        "runtime_wall_s": 537.97,
+        "process_cpu_s": 535.3929784679999,
+        "diagnostics": {
+          "occupancy_departures_seen": 568,
+          "occupancy_departures_credited": 167,
+          "occupancy_released_zone_steps": 7584,
+          "occupancy_ahu_on_steps": 13068,
+          "occupancy_ahu_off_steps": 21492,
+          "occupancy_shortfall_k": 0.04915405529328609,
+          "occupancy_signature": 1.1078185357476622,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -46.37194665541199,
+        "loss": 0.005367123455487499,
+        "weighted_comfort_loss": 5.567487337145849e-06,
+        "weighted_cost_loss": 0.004345895740311309,
+        "weighted_carbon_loss": 0.0010156602230954699,
+        "weighted_loss_totals": {
+          "comfort": 0.048103090592940136,
+          "cost": 37.54853919628971,
+          "carbon": 8.775304327544859
+        },
+        "raw_component_residual": -4.098448158629253e-08,
+        "measured": {
+          "electricity_energy_cost": 1250.4836534112692,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_energy_cost": 1250.8883638997152,
+          "total_carbon_emitted": 659.4053472502201
+        },
+        "experiment_id": "r04-3a8eeaa4eb06-010",
+        "runtime_wall_s": 575.07,
+        "process_cpu_s": 568.395997942,
+        "diagnostics": {
+          "occupancy_departures_seen": 568,
+          "occupancy_departures_credited": 167,
+          "occupancy_released_zone_steps": 7584,
+          "occupancy_ahu_on_steps": 13068,
+          "occupancy_ahu_off_steps": 21492,
+          "occupancy_shortfall_k": 0.04915405529089867,
+          "occupancy_signature": 1.1071505027623494,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "on_plans": 13068,
+          "eligible_plans": 6,
+          "trimmed_plans": 6,
+          "modeled_fan_Wh_before": 400925.07773599814,
+          "modeled_fan_Wh_after": 400821.6845132174,
+          "max_flow_relative_error": 2.9561703954217274e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 103.39322278072359
+      },
+      "delta_loss": -7.990726131820725e-08,
+      "delta_weighted_comfort_loss": 2.9365865985845805e-10,
+      "delta_weighted_cost_loss": -6.57831508397988e-08,
+      "delta_weighted_carbon_loss": -1.4425518370542872e-08,
+      "delta_measured": {
+        "electricity_energy_cost": -0.017462342977523804,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": -0.017462342977523804,
+        "total_carbon_emitted": -0.009195961058139801
+      }
+    }
+  ],
+  "provenance": {
+    "experiment_prefix": "r04-3a8eeaa4eb06",
+    "source_sha": "6cd9e21959cf7f833c32b432104d6a9dd71c4fb1",
+    "snapshot_sha": "ca617914694d45d8c7d696d768c56b3784fd3b91",
+    "source_zip_sha256": "7b62f01dcc0bd21a638db351bdc7fcdef49c180793bb19537ab485358205242c",
+    "source_manifest_sha256": "81db8396c7884c2caaf3a74ce22aba4a990dd3913d5aac4efe757db1b17572cc",
+    "benchmark_manifest_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+    "policy_source_sha256": {
+      "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50"
+    },
+    "runtime": {
+      "python": "3.12.3",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "numpy": "2.0.2",
+      "numba": "0.60.0",
+      "declared_pins": [
+        "numpy==2.0.2",
+        "numba==0.60.0",
+        "pandas==2.3.3",
+        "matplotlib==3.10.0",
+        "gymnasium==1.2.0",
+        "gin-config==0.5.0",
+        "opencv-python==4.13.0.92",
+        "protobuf==5.29.5",
+        "pillow==11.3.0",
+        "pytz==2025.2",
+        "holidays==0.95",
+        "plotly==5.24.1",
+        "seaborn==0.13.2",
+        "scipy==1.16.3",
+        "scikit-learn==1.6.1",
+        "pyyaml==6.0.3",
+        "google-genai==1.68.0",
+        "google-auth==2.47.0",
+        "absl-py==1.4.0",
+        "importlib_resources==7.1.0",
+        "imageio==2.37.3",
+        "tqdm==4.67.3"
+      ],
+      "accelerator": "cpu",
+      "threads": 1,
+      "workers": 1,
+      "retries": 0,
+      "timeout_seconds": 1800,
+      "max_wall_seconds": 14400,
+      "elapsed_wall_s_including_setup": 9829.972505869999,
+      "driver_wall_s": 9765.309138087
+    },
+    "numeric_source_files_verified": 307,
+    "input_files_verified_by_case": {
+      "building_train_1/fairbanks_1": 5,
+      "building_train_2/denver_8": 5,
+      "building_train_4/phoenix_8": 5,
+      "building_train_5/atlanta_6": 5,
+      "building_train_7/singapore_6": 5
+    },
+    "arm_artifact_sha256": {
+      "r04-3a8eeaa4eb06-001": {
+        "receipt_sha256": "05712da60384569df7ebbfea51b63cbed748f1cb43caa20ca2daeb5772370dac",
+        "summary_sha256": "63f2c28144f55dd4a6b6574e33b75fbe9cd4684d6dbb56512086d201a74e5177",
+        "diagnostics_sha256": "7cca1eb7f70ad87f76b4823f335578cedd6d749ad5a73f0b9f3eec35be85029a",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "f0388083d4c208802ac4513e45a3c0aba4b1a09c58db28b1d00726428a321df4"
+      },
+      "r04-3a8eeaa4eb06-002": {
+        "receipt_sha256": "f592544ae03365388e32c4eef66dd5d2d621276c76736df8d8abe6d346595d03",
+        "summary_sha256": "35607d6be16ccdaa868f768961d16068ce96f8e89eb5f0eb53bdbd442eb3ddc8",
+        "diagnostics_sha256": "b3e26f2cb06fba862a3817341343898410bfdb22fa858b7fa2fe38d3a878efb7",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "6f05ab4cd5ed15f779c36ee08a59aad9d2e9100f553745689a058fdfb4d5ff21"
+      },
+      "r04-3a8eeaa4eb06-003": {
+        "receipt_sha256": "219adcf7104cc84cdc2612c436a4e66348ff4fc70f7f42712dd22fc50d5b32ce",
+        "summary_sha256": "c07962cde9715db8d02593d7a77298251542d9c98012ee4f47e64eb4917eea3d",
+        "diagnostics_sha256": "087cadc2cf8229f7ae8aabc8a5cb156c71b2ffee68c41ab411c486359dd70872",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "01481367e8b3f2cb5575a6b19577899c556999c66033e94c212f01ff9c4cd41d"
+      },
+      "r04-3a8eeaa4eb06-004": {
+        "receipt_sha256": "3c8d7c3cf291e4afedb604b0452026d310a389e6c8062394fcb7361bda4b7daa",
+        "summary_sha256": "2836b32ddcf0cacb9c07c9ddd605795962d31ed397d76a0cf98e07135a39d792",
+        "diagnostics_sha256": "f6d51be1587d7444ea4a646c092a2233c6148ed385e10237c7f9f236251e9b04",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "fbb5d6cedd7e45e7aa15874928717dc075b0740b92fd4169597826fa4f5371e2"
+      },
+      "r04-3a8eeaa4eb06-005": {
+        "receipt_sha256": "ec35b29380c24ee364cf04c293f2d2eace78c8e9a09ab58f59c887f1a9cfc052",
+        "summary_sha256": "cc8d4298d5c58239fa27c8e17b675c4baf01767482a00842cabe4c57b30699c6",
+        "diagnostics_sha256": "bf2725a74cfc23c6f21ccc8bb1bb582d9a803f6edefde05e0f8c32a88c288b33",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "e59d491e7aca6592301260fadef5de3a1450451c0851d1f70b3ba715ce6d5aca"
+      },
+      "r04-3a8eeaa4eb06-006": {
+        "receipt_sha256": "bc82393ab43f54d54d4d18d38332ee5d0c9d75064d11fcd50d751c84ebd19011",
+        "summary_sha256": "8f2b5a2ea5db7d84bbdeb292449a60fd0804116c6cea3f641547d57aab032ef2",
+        "diagnostics_sha256": "135ea66e780911542b32dd208b94f68256d7d6b173a43b8f54c9534b60814db3",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "e45efa2ece0c6e0692acf9ea270c043f0dee3c4a5bceb85a15bf72b068c2becc"
+      },
+      "r04-3a8eeaa4eb06-007": {
+        "receipt_sha256": "850355cfc14479bd292bac65d69cd4e58c017da7a0e7c2f48e8505f8bc624da9",
+        "summary_sha256": "9a6d7e70dd47de41d9ec98f468401ab945fcc78503513696c018b364a18a8c72",
+        "diagnostics_sha256": "233e341b5f060a057c14e4c53f3f5a2b75dd43630d4bc19cd2dbaa764b1b6622",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "a7162ee68a21df533e729be09016a8ffc43972197d42d0d3f112f8fda2d73309"
+      },
+      "r04-3a8eeaa4eb06-008": {
+        "receipt_sha256": "1764c2e444ce11e80526575fe860754aedbeb7a83224507f0c20aedf85b22ba1",
+        "summary_sha256": "16ee844b3a0d5c36866949b9b3d2caba483a808a8a80e333f8d75b144d768d95",
+        "diagnostics_sha256": "6d19fe05e232f342793bf277190f2f8018791399243bedfdc108cb35ff60f51a",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "09113aa75a6c1ef5e3820672b8a4b4d6991bd17c766e7c05c18bc98d7e2e5f92"
+      },
+      "r04-3a8eeaa4eb06-009": {
+        "receipt_sha256": "1cf39451989072a68da064455f4d301577e1d2c67ee2a6d3e3fbfb21ea954485",
+        "summary_sha256": "fe84f66bbba0b502db10ca0f80a1d18efd3309f2edc6d562bcd035971490f6c6",
+        "diagnostics_sha256": "00b53dc32372eae41d91ec7e6d348a28bcf63b6c210cbe9b08bd3c2846268859",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "93cbf828a91506afdbc76a5315dc163a1dcd0332a3f798eb651f00e85ccd2f3e"
+      },
+      "r04-3a8eeaa4eb06-010": {
+        "receipt_sha256": "3472573d851235c90d21047113fa7806a29abac54632279003a9fad110171315",
+        "summary_sha256": "c7e1de293b5db9f9f3a4ea47bfd7e2208b79fc1bdb79c4f140a76ecf43f7c64a",
+        "diagnostics_sha256": "d64bde4317393c715af9ce1f1ccea34cd13985118b31bdbe571a9fe2f1632a53",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "bc27f54b7903b6baaf55adfc794b722dbec307eb28943d232aa36686e0a37dbc"
+      }
+    },
+    "strict_assembly": "VERIFIED_FULL_SUITE_ASSEMBLY",
+    "results_zip_sha256": "b9c17bc55cd05b3b1d5c2e9f0fc2e285e41410bf4ac523af97c71c16510d24ab",
+    "summary_sha256": "5609516460ba792b753a0d964773b21d40c728f32dfa350af3eb10c7b81730f5"
+  },
+  "errors": [],
+  "audit_receipt_sha256": "74201d3362906e81e02d3b42129a0f4d9cee70e036ef310b24599a78db44b37a",
+  "human_release_approval": "NOT_INFERRED",
+  "leaderboard_score": null
+}

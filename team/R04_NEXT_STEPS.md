@@ -1,3 +1,16 @@
+# R04 đã chốt; bước tiếp theo là R05 riêng
+
+User đã chạyunitchecks43passed/1skipped/2subtests và offlineauditVERIFIED,
+đủ10arm,0errors,tấtcảgateđạt. Không cần lặp lại những lần chạy đó chỉ vì tài
+liệu lịch sử dưới đây còn nhãnNOTRUN. M04 giữ nguyên R04 làm baseline ổn định.
+
+A: review nguồn R04 đã xong; phát triển candidateR05 rankfan sau trim.
+B: auditR04 đã xong; chuẩn bị đối chứng mới R04/R05, không sửa runnerR04 cũ.
+C: đóng báo cáo R04 bằng số đã audit; chuẩn bị notebook R05 experimental riêng.
+R05 chưa chạy và chưa cógain; mọi tests/benchmark mới do user chạy.
+
+---
+
 # Việc tiếp theo — không cần chạy lại đối chứng Kaggle
 
 ## File nộp theo mốc

@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Kết quả mới:** R04 DEV-SMALL đã audit VERIFIED, mean loss giảm0.1213676536%; [báo cáo chốt](research/nmindui_20261209/R04_RESULTS.md). Không suy điểm leaderboard hoặc human release approval.
+
 **Đợt A/B/C mới (test/audit chờ user chạy):** [Việc tiếp theo và notebook theo mốc](R04_NEXT_STEPS.md).
 
 **Đọc trước:** [Kế hoạch, cấu trúc, phân công và trạng thái R01/R04](R04_TEAM_PLAN.md).
