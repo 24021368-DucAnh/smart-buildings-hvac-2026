@@ -48,3 +48,7 @@ trường đã có `nbformat`.
 ```powershell
 python -m pytest -q tests/test_r04_milestone_notebook.py
 ```
+
+
+M03 — đã nhận summary/ZIP và bổ sung phân rã kết quả, audit độc lập còn PENDING.
+Snapshot R04_M03_20261210 dùng cùng controller vớiM01/M02, không có gain mới.

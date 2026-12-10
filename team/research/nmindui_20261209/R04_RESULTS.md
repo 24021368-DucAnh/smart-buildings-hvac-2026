@@ -72,3 +72,36 @@ mới nằm ngoài phạm vi kết quả này.
 Nguồn số là output của notebook đã chạy do người dùng cung cấp, SHA-256
 `67f4998b781af72cb0687d75c1268f3469184bfecd98d806e87e02e0e98e7eb4`.
 [Các giá trị hiển thị ở dạng JSON](R04_RESULTS.json)
+
+## Cập nhật: đã nhận ZIP và summary nguyên byte
+
+Đã đọc summary có sẵn trong ZIP của run, hash manifest nguồn khớp bảnv2 đã biết.
+Đây là bước đọc/đối chiếu ban đầu, **audit receipt offline chưa chạy** theo thỏa
+thuận user tự chạy. [Số đầy đủ từ summary](R04_RAW_SUMMARY_FINDINGS.json).
+
+Mean loss R01=0.011331358017268317; R04=0.011317605413919627;
+giảm0.1213676536%. Driver báo đủ10arm, tất cả gates đạt. Bảng dưới lấy trực tiếp
+summary, chưa thay nhãn kiểm chứng độc lập cho raw receipts.
+
+| Ca | Giảm loss (%) | Delta weighted comfort loss | Trim/ON plans |
+|---|---:|---:|---:|
+| Fairbanks |0.149487|+7.89722e-8|2952/14760|
+| Denver |0.106456|+2.13972e-9|948/28348|
+| Phoenix |0.090484|-2.74628e-9|212/19542|
+| Atlanta |0.007584|-4.38869e-11|58/26110|
+| Singapore |0.001489|+2.93659e-10|6/13068|
+
+Comfort không giữ nguyên tuyệt đối suốt30ngày:3ca tăng nhỏ, vẫn dưới gate1e-6.
+Chứng minh bảo toànflow là cùng trạng thái tại một bước trong số học chính xác;
+float32 và điều khiển thích nghi có thể khiến trajectory khác nhau.
+
+Cộng5ca30ngày: chi phí năng lượng ghi trong simulator giảm17.894615 đơn vị tiền
+của reward, carbon ghi giảm8.288225 đơn vị của meter; không phải loss hay một
+building-năm. Electricitycost giảm18.129867, gascost tăng0.235252. Không gọi đây
+là tiết kiệm gas hoặc comfort được cải thiện ở mọi ca. Có4176lượt trim trên101828
+ONplans. ModelFanWhsaved≈103418.31Wh chỉ là ước tính trước AHUcap, không phải
+điện năng tiết kiệm thực đo. Không nhân rộng thành số tiền/kWh ngoài5ca.
+
+Driver9765.31s; cảsetup+chạy9829.97s (khoảng2giờ44phút). Không cần chạy lại
+benchmark để lấy những dữ liệu này. Bước còn lại: user chạy auditor offline và
+gửi audit.json/cases.csv; không suy leaderboard từ mean DEV-SMALL.
