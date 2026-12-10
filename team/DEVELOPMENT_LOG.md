@@ -251,3 +251,26 @@ Notebook R07_M17_20261211 was prepared with control SHA-256
 Kaggle execution and leaderboard score for R07 are NOT RUN.
 Next: fixed 5-case paired 8640-step evaluation, budget 14400 s, one worker/thread;
 retain every case and apply the existing gain/regression gates.
+
+
+### R07 correction before full evaluation
+
+Independent source review found that unmet heat above the 308.15 K terminal
+discharge cap cannot be recovered by hotter water. The initial full run was
+interrupted after 76.85 s, before completing a paired result; its artifacts
+are retained under r07-full-20261211-01. No full gain is claimed.
+Reset duty now retains demand above current-water capacity but caps it by
+G*(308.15-S). The 310 K floor exceeds the discharge cap, so a separate
+S+Q/G temperature request is redundant. Added a regression with infeasible
+heat demand and diagnostics for discharge-limited plans. This changes the
+R07 controller hash; M17 remains the pre-correction historical snapshot.
+
+Review also found that a 0.5 K downward limit could retain a high idle target
+for up to 80 steps. Corrected reset applies that limiter only while heat is
+requested; otherwise it immediately requests 310 K. Water temperature still
+evolves under the unmodified tank balance. R07_RESEARCH.md records four primary
+sources, equations, assumptions and the review corrections.
+
+Corrected-source focused check completed: 11 passed, 1 skipped in 0.76 s.
+M18 control SHA-256 cd3e76dbc97fe1e54506341bdd0ea317a3f0dc367b1636f10048a4a6ec8598e2.
+Full paired run restarts under a new run ID; old outputs remain immutable.

@@ -144,3 +144,13 @@ climate. Full-suite and leaderboard results are pending. This is a distinct
 controller, control SHA-256 3dfa1d07a6ec9560765386f28efb53fd49656c168eea05974d0e78c1b12c50cd.
 [Notebook](Team3_R07_M17_20261211.ipynb) and
 [manifest](Team3_R07_M17_20261211.manifest.json).
+
+
+## R07 M18 — discharge-feasible and idle reset corrections
+
+This changes prediction code relative to M17. It caps water-reset demand by
+the 308.15 K discharge capacity and drops the idle target immediately to310 K.
+11 focused tests passed, one optional schema test skipped. Control SHA-256
+cd3e76dbc97fe1e54506341bdd0ea317a3f0dc367b1636f10048a4a6ec8598e2.
+M17 smoke gains do not establish M18 performance. Full/Kaggle results pending.
+[Notebook](Team3_R07_M18_20261211.ipynb).
