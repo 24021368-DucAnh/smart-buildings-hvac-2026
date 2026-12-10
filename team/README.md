@@ -1,5 +1,11 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Cập nhật kiểm chứng:** user đã chạy suite all trên `7538559`: 73 passed,
+1 skipped, 47 subtests passed; hash receipt/log/source khớp. R05 Kaggle vẫn
+chờ kết quả, không có gain R05 hoặc leaderboard score xác minh.
+[Nhật ký công việc](DEVELOPMENT_LOG.md) · [Phần đóng góp và bằng chứng](CONTRIBUTION_EVIDENCE.md).
+
+
 **Bàn giao mới nhất:** [trạng thái Git, việc A/B/C và lệnh chạy khi về](HANDOFF_20261210.md). R05 đã merge vào main; user báo đối chứng Kaggle đang chạy, chưa nhận kết quả. Công cụ audit/report mới ở nhánh riêng, chưa chạy unit checks.
 
 **Kết quả mới:** R04 DEV-SMALL đã audit VERIFIED, mean loss giảm0.1213676536%; [báo cáo chốt](research/nmindui_20261209/R04_RESULTS.md). Không suy điểm leaderboard hoặc human release approval.

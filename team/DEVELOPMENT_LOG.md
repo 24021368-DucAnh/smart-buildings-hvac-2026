@@ -1,0 +1,58 @@
+# Lịch sử phát triển và kiểm chứng
+
+Nhật ký bắt đầu ghi ngày 10/12/2026. Các mốc trước đó được tổng hợp lại từ
+commit và bằng chứng có sẵn; không suy ra giờ làm hoặc tác giả chưa xác nhận.
+Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác động score và việc
+còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
+entry; tránh tự ghi hash của commit chưa được tạo.
+
+## 2026-12-10 — Ghi bằng chứng unit checks và chuẩn bị report (M08)
+
+- User chạy suite `all` trên commit `75385590d4ebf983d2395ce459933a680bec5486`.
+  Terminal: **73 passed, 1 skipped, 47 subtests passed, 14 warnings**, 25.66 giây.
+  JUnit ghi 121 lượt gồm subtests; không gọi đó là 121 test độc lập đã passed.
+- Codex kiểm hash receipt/log/JUnit và source trước/sau, xác nhận source hiện tại
+  khớp lúc ghi. Không chạy lại test. [Bằng chứng portable](research/nmindui_20261209/R05_OFFLINE_UNIT_EVIDENCE.json).
+- Skip `test_nbformat_schema`: thiếu `nbformat`. Kiểm schema này còn chưa chạy.
+  Chưa chạy fresh-clone check, audit R05 thật, kiểm gateway hoặc kiểm ảnh report.
+- Thêm [bảng đóng góp](CONTRIBUTION_EVIDENCE.md), cập nhật handoff và quy tắc log.
+  M08 giữ cùng controller/hash M05–M07; không phát sinh gain mới.
+- Kaggle user báo: `r05-430fae956f99`, bắt đầu full tại 66.4 giây. Đây là log
+  bắt đầu, chưa biết số arm hoàn tất hay kết quả hiện tại. Chờ hai file r05.
+
+## 2026-12-10 — Công cụ độc lập và bàn giao (M07)
+
+- Commit `7538559`, nhánh `codex/r05-offline-handoff`: auditor R05, reporter,
+  manual unit-check runner, fixture, static review và hướng dẫn A/B/C.
+- Review chéo đã sửa hợp đồng baseline diagnostics, package bindings, counter
+  rank và mean dùng xét gate. [Review](research/nmindui_20261209/R05_STATIC_REVIEW.md).
+- Tại thời điểm commit: AST/hash/whitespace đã kiểm; test mới NOT RUN. Kết quả
+  unit user chạy sau đó nằm ở entry M08 phía trên, không thay lịch sử này.
+- M07 cùng controller M05/M06; chưa có R05 gain hoặc leaderboard score.
+
+## 2026-12-10 — Merge candidate R05 (M05/M06)
+
+- Main được fast-forward tới `4480f1b`, giữ controller mặc định.
+- R05 xếp hạng phương án bằng fan cost sau pressure trim; dùng R04 làm baseline.
+- User trước đó cung cấp 31 passed, 1 skipped, 2 subtests passed; ghi trong
+  [biên bản cũ](research/nmindui_20261209/R05_UNIT_CHECKS.json).
+- Có triển khai và test không đồng nghĩa có cải thiện reward. Đối chứng R04/R05
+  chưa được audit; M05/M06 là experimental, chưa có điểm leaderboard xác minh.
+
+## 2026-12-10 — Chốt R04 so R01 (M04)
+
+- [Raw audit portable](research/nmindui_20261209/R04_VERIFIED_RESULTS.json):
+  VERIFIED, đủ 10 arm/5 ca DEV-SMALL, 8640 bước mỗi arm; cả năm gate đạt.
+- Mean loss R01 0.011331358017268317 → R04 0.011317605413919627;
+  giảm tương đối **0.1213676536%**. Total loss giảm cả năm ca; comfort tăng rất
+  nhỏ ở ba ca trong ngưỡng đã chốt. Không gọi là improvement trên leaderboard.
+- R04 kế thừa nmindui qua R01; nhóm phát triển pressure trim với ràng buộc bảo
+  toàn modeled flow mọi zone. [Chi tiết](research/nmindui_20261209/R04_RESULTS.md).
+
+## Quy tắc ghi tiếp
+
+Mỗi entry mới: ngày → mục đích/thay đổi → file và commit/source → bằng chứng
+đã chạy hoặc NOT RUN → ảnh hưởng score đã xác minh → còn chờ/next step.
+Ghi người thực thi và AI hỗ trợ đúng bằng chứng; không tự tạo giờ công. Không
+đưa raw receipts, dataset, đường dẫn riêng, account ID hoặc token vào public Git.
+Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_LOG.md).

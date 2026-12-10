@@ -73,3 +73,12 @@ review độc lập source và hướng dẫn A/B/C. Những test/công cụ m�
 User báo Kaggle R04/R05 đang chạy, chưa nhận kết quả. Controller/hash giống
 M05/M06; không có cải tiến prediction mới. Notebook **PREPARED_NOT_KAGGLE_VERIFIED**.
 [Việc tiếp theo](../HANDOFF_20261210.md). File manifest ghi hash notebook và source.
+
+
+M08 — [R05 biên bản unit và lịch sử](Team3_R05_M08_20261210.ipynb).
+User chạy suite all trên 7538559: 73 passed, 1 skipped (thiếu nbformat),
+47 subtests passed, 14 warnings. Đã đối chiếu receipt/log/JUnit/source hashes;
+không chạy lại test. [Bằng chứng](../research/nmindui_20261209/R05_OFFLINE_UNIT_EVIDENCE.json).
+Thêm lịch sử, bảng đóng góp và quy tắc cập nhật log. Cùng control hash M05–M07;
+không gain mới. R05 Kaggle research chưa có kết quả; gateway/leaderboard
+chưa xác minh. PREPARED_NOT_KAGGLE_VERIFIED.

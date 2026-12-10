@@ -1,0 +1,75 @@
+{
+  "schema": "r05-unit-evidence-v1",
+  "status": "USER_EXECUTED_PASSED_RECEIPT_HASH_CHECKED",
+  "started_at_utc": "2026-12-10T13:17:47.568849+00:00",
+  "tested_commit": "75385590d4ebf983d2395ce459933a680bec5486",
+  "suite": "all",
+  "tests_selected": [
+    "tests/test_r05_post_trim_ranking.py",
+    "tests/test_nmindui_r05_runner.py",
+    "tests/test_r05_packaging.py",
+    "tests/test_r04_milestone_notebook.py",
+    "tests/test_audit_r04_results.py",
+    "tests/test_audit_r05_results.py",
+    "tests/test_report_r05_results.py",
+    "tests/test_run_validation_checks.py"
+  ],
+  "terminal_summary": {
+    "passed": 73,
+    "skipped": 1,
+    "subtests_passed": 47,
+    "warnings": 14,
+    "pytest_wall_seconds": 25.66
+  },
+  "junit_counters": {
+    "tests": 121,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "runner_wall_seconds": 26.609000000025844,
+  "exit_code": 0,
+  "receipt_sha256": "d296a034675b894bf6d101ab149b99a64b0bf2f2a78da8619f2ab1f2ae41c20d",
+  "artifact_sha256": {
+    "stdout.log": "a47229ac9cba70b19e7874db53c499cfc1ba2635e1e27061071f8fddab4dd0ac",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "junit.xml": "ff2ace9f7ca2d70da5f85a2b1fa90423a5b72b00bf470aa709e211dc57acdd8e"
+  },
+  "before_after_source_hashes_equal": true,
+  "current_source_hashes_matched_at_recording": true,
+  "source_file_count": 169,
+  "tested_source_canonical_lf_sha256": {
+    "team_tools/audit_r04_results.py": "e6a95d3da13e81ca62d6b48a6141c0806d123a748ad8dbc32972ec2808f0505d",
+    "team_tools/audit_r05_results.py": "4c4fd1375188b806bc872dce3db9b1cefd0c9e2ea6ee68ab283d32a0fa6291db",
+    "team_tools/report_r05_results.py": "b7ce64b6f3aff5e78b5f97b89ee679b88e90565a41f59b7ab631cd5a9997abf8",
+    "team_tools/run_validation_checks.py": "eee2c2bd81cefa18859bba595a04e5ec5229c1da184f34690393be7acb0d05a3",
+    "tests/test_r05_post_trim_ranking.py": "1b09adddf8360241e89537ed3d17b8ee5b9d727ce9a88792e6f3a7dc56091bc2",
+    "tests/test_nmindui_r05_runner.py": "b6f84bbbbe8d02492dd995b56cb44f6bc68fc8b5ca78db28d24b627a3a9d1d83",
+    "tests/test_r05_packaging.py": "24112588792411bece74553407448692b8fb20ec1d077c0f47acb8e9e40ac3b5",
+    "tests/test_r04_milestone_notebook.py": "ab90b680ab4a6c70bbebc0edd77a2356c81e89235065616da9b08084b1eef084",
+    "tests/test_audit_r04_results.py": "3ea92f0658501f252eea816157f28f3129e57a797d4371d863660b98fda8b14f",
+    "tests/test_audit_r05_results.py": "2ab6a6133485c5b03ba33eaf3e6cac827ba0425c3671b7e0a9cf1aecb37d28f5",
+    "tests/test_report_r05_results.py": "f5b9b5e9d9148e802b90ff8ae7718c3c93cd0580e7b96149398d99014e99d667",
+    "tests/test_run_validation_checks.py": "36c7de5297fe4d9edff8e3263cd0bda31c4ee5f52e2dbd4c2361f482fc620f71"
+  },
+  "skipped_tests": [
+    {
+      "test": "test_nbformat_schema",
+      "reason": "could not import 'nbformat': No module named 'nbformat'"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+    "packages": {
+      "pytest": "9.1.1",
+      "numpy": "2.0.2",
+      "numba": "0.60.0",
+      "matplotlib": "3.10.0"
+    }
+  },
+  "scope": "User-run eight selected unit files, including synthetic audit-to-report checks; not a benchmark, fresh-clone check, actual-result audit or leaderboard verification.",
+  "codex_actions": "Read and hash-check existing receipt/log/JUnit/source only; no test rerun.",
+  "real_r05_result": "PENDING",
+  "leaderboard_score": "UNVERIFIED",
+  "human_hours": null
+}
