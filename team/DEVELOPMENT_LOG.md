@@ -6,6 +6,23 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Chuẩn bị thuật toán và phương pháp report A/B/C (M09)
+
+- Theo yêu cầu user, soạn ba phần độc lập trong `team/report/`: A giải thích
+  heat balance kế thừa, chứng minh flow invariant R04, ví dụ ranking R05 và
+  diagnostic; B protocol paired trial, metrics/gates, provenance và audit;
+  C bản nháp phương pháp/kết quả R04, bảng R05 PENDING, giới hạn và attribution.
+- Đọc trực tiếp policy.py, pressure_trim.py, rank_trim.py, nmindui_original.py,
+  runner/core, benchmark manifest và raw audit R04. Bảng R04 được tạo từ JSON
+  audit đầy đủ, không chép số từ ảnh hoặc tính gain từ số đã làm tròn.
+- Kiểm tĩnh công thức theo source, các trường/numbers theo audit và liên kết
+  file. Ví dụ surrogate trong A là minh họa được gắn nhãn, không benchmark.
+  Không thêm controller, không chạy test/benchmark/install/render/gateway.
+- Đóng gói M09 với cùng control hash M05–M08. Không có gain mới; R05 Kaggle
+  vẫn chờ export. User/team cần đọc, hiểu và tự hoàn thiện báo cáo trước nộp.
+- Next: nhận r05-summary.json/r05-results.zip, B audit, A diễn giải tradeoff,
+  C xuất report/ảnh từ audit VERIFIED. Chưa có số thì giữ PENDING.
+
 ## 2026-12-10 — Ghi bằng chứng unit checks và chuẩn bị report (M08)
 
 - User chạy suite `all` trên commit `75385590d4ebf983d2395ce459933a680bec5486`.

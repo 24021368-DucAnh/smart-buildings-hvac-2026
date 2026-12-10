@@ -82,3 +82,12 @@ không chạy lại test. [Bằng chứng](../research/nmindui_20261209/R05_OFFL
 Thêm lịch sử, bảng đóng góp và quy tắc cập nhật log. Cùng control hash M05–M07;
 không gain mới. R05 Kaggle research chưa có kết quả; gateway/leaderboard
 chưa xác minh. PREPARED_NOT_KAGGLE_VERIFIED.
+
+
+M09 — [R05 tài liệu report A/B/C](Team3_R05_M09_20261210.ipynb).
+Soạn giải thích thuật toán/flow proof, phương pháp paired trial/audit và bản nháp
+report có bảng R04 từ audit VERIFIED. R05 giữ PENDING, không có số giả lập.
+Chỉ kiểm tĩnh source/số/liên kết và package hashes; không chạy test/benchmark.
+Executable cells giống M08; không có gain mới. PREPARED_NOT_KAGGLE_VERIFIED.
+[Tài liệu A](../report/A_ALGORITHM_EXPLANATION.md) ·
+[B](../report/B_EXPERIMENT_METHOD.md) · [C](../report/C_REPORT_DRAFT.md).
