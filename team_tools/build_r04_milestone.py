@@ -1,0 +1,271 @@
+"""Build a self-contained R04 Kaggle submission notebook without running it."""
+
+import argparse
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path("team/research/nmindui_20261209")
+TEMPLATE = Path("team/submission/Team3_ThermoShift_R01_20261209.ipynb")
+DEFAULT_MILESTONE = "R04_M01_20261210"
+STATUS = "PREPARED_NOT_KAGGLE_VERIFIED"
+DEV_SMALL_SOURCE = "6cd9e21959cf7f833c32b432104d6a9dd71c4fb1"
+BOOTSTRAP_SHA256 = "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd"
+ADAPTER_SHA256 = "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad"
+POLICY_SOURCES = (
+    ("upstream", "nmindui_original.py", None),
+    ("r01-wrapper", "policy.py", "from .nmindui_original import HeatBalanceDispatchPolicy"),
+    ("r04-trim", "pressure_trim.py", "from .policy import Team3HeatBalancePolicy"),
+)
+
+
+def _sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _text_sha256(text):
+    return _sha256(text.encode("utf-8"))
+
+
+def _json_bytes(value):
+    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def _cell(kind, cell_id, source):
+    result = {
+        "cell_type": kind,
+        "id": cell_id,
+        "metadata": {},
+        "source": source.splitlines(keepends=True),
+    }
+    if kind == "code":
+        ast.parse(source, filename=cell_id)
+        result.update(execution_count=None, outputs=[])
+    return result
+
+
+def _template_code(template, index, expected_hash):
+    cell = template["cells"][index]
+    source = "".join(cell["source"])
+    if cell["cell_type"] != "code" or _text_sha256(source) != expected_hash:
+        raise ValueError(f"R01 template code cell {index} differs from the pinned original")
+    return source
+
+
+def _embed_policy(path, removed_import=None):
+    original = (ROOT / path).read_bytes()
+    canonical = original.decode("utf-8").replace("\r\n", "\n")
+    source = canonical
+    removed_imports = []
+    if removed_import is not None:
+        lines = source.splitlines(keepends=True)
+        if lines.count(removed_import + "\n") != 1:
+            raise ValueError(f"expected exactly one import line in {path}: {removed_import}")
+        lines.remove(removed_import + "\n")
+        source = "".join(lines)
+        removed_imports.append(removed_import)
+    tree = ast.parse(source, filename=path.as_posix())
+    if any(isinstance(node, ast.ImportFrom) and node.level for node in ast.walk(tree)):
+        raise ValueError(f"unexpected relative import in embedded source: {path}")
+    return source, {
+        "path": path.as_posix(),
+        "original_sha256": _sha256(original),
+        "canonical_original_sha256": _text_sha256(canonical),
+        "embedded_sha256": _text_sha256(source),
+        "removed_imports": removed_imports,
+    }
+
+
+def _source_revision():
+    git = ("git", "--no-optional-locks")
+    head = subprocess.check_output(
+        (*git, "rev-parse", "--verify", "HEAD"), cwd=ROOT, text=True,
+    ).strip()
+    paths = [(SOURCE / filename).as_posix() for _, filename, _ in POLICY_SOURCES]
+    status = subprocess.check_output(
+        (*git, "status", "--porcelain=v1", "--untracked-files=all", "--", *paths),
+        cwd=ROOT, text=True,
+    )
+    return head, bool(status)
+
+
+def _upload_guide(milestone, notebook_name):
+    return f"""# Upload {milestone} lên Kaggle
+
+1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
+   `neurips-2026-smart-buildings`. Chọn CPU và tắt Internet.
+2. Dùng **Save Version → Save & Run All**. Mở log của bản đã lưu để kiểm
+   tra inference server chính thức. Notebook tự chứa policy và dùng các thư
+   viện của môi trường Kaggle.
+3. Nếu bản lưu chạy thành công và bạn muốn chấm điểm, dùng **Submit** trong
+   giao diện cuộc thi. Kiểm tra hạn mức hiện trong giao diện trước khi dùng
+   lượt nộp. Ghi lại notebook version, submission ID, trạng thái và điểm.
+
+`{STATUS}`. Mốc này có notebook chuẩn bị để người dùng nộp thủ công.
+Con số khoảng 0,121% là giảm mean loss DEV-SMALL của đối chứng R01/R04,
+audit artifact gốc PENDING. Điểm Kaggle để trống đến khi có kết quả chính thức.
+"""
+
+
+def build(output, *, milestone=DEFAULT_MILESTONE, note="R04 submission snapshot"):
+    """Write a new milestone directory and return its provenance manifest."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", milestone):
+        raise ValueError("milestone must be a filename-safe identifier")
+    output = Path(output)
+    if output.exists():
+        raise FileExistsError(output)
+
+    template_raw = (ROOT / TEMPLATE).read_bytes()
+    template = json.loads(template_raw)
+    bootstrap = _template_code(template, 1, BOOTSTRAP_SHA256)
+    original_adapter = _template_code(template, 4, ADAPTER_SHA256)
+    adapter = original_adapter.replace(
+        "class SubmissionPolicy(Team3HeatBalancePolicy,",
+        "class SubmissionPolicy(Team3FlowPreservingPressurePolicy,",
+        1,
+    )
+    provenance = json.loads((ROOT / SOURCE / "PROVENANCE.json").read_bytes())
+    notice = (ROOT / SOURCE / "NOTICE").read_text(encoding="utf-8")
+    license_cell = "".join(template["cells"][5]["source"])
+
+    policy_cells = []
+    source_records = []
+    for cell_id, filename, import_line in POLICY_SOURCES:
+        source, record = _embed_policy(SOURCE / filename, import_line)
+        record["cell_id"] = cell_id
+        policy_cells.append(_cell("code", cell_id, source))
+        source_records.append(record)
+    if source_records[0]["embedded_sha256"] != provenance["upstream_source_sha256"]:
+        raise ValueError("nmindui source differs from its pinned upstream SHA-256")
+
+    executable = [
+        _cell("code", "bootstrap", bootstrap),
+        *policy_cells,
+        _cell("code", "official-server", adapter),
+    ]
+    code_texts = ["".join(cell["source"]) for cell in executable]
+    control_hash = _sha256(_json_bytes(code_texts))
+    notebook_name = f"Team3_{milestone}.ipynb"
+    source_git_head, numerical_source_dirty = _source_revision()
+    manifest = {
+        "milestone": milestone,
+        "note": note,
+        "status": STATUS,
+        "notebook": notebook_name,
+        "selected_policy": "Team3FlowPreservingPressurePolicy",
+        "control_sha256": control_hash,
+        "control_sha256_scope": (
+            "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON "
+            "with ensure_ascii=False, two-space indent and a final LF."
+        ),
+        "sources": source_records,
+        "source_git_head": source_git_head,
+        "numerical_source_dirty": numerical_source_dirty,
+        "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+        "builder_sha256": _sha256(Path(__file__).read_bytes()),
+        "r01_template": {
+            "path": TEMPLATE.as_posix(),
+            "original_sha256": _sha256(template_raw),
+            "bootstrap_sha256": BOOTSTRAP_SHA256,
+            "original_adapter_sha256": ADAPTER_SHA256,
+            "embedded_adapter_sha256": _text_sha256(adapter),
+        },
+        "upstream": {
+            "author": provenance["upstream_author"],
+            "url": provenance["upstream_url"],
+            "revision": "376604497",
+            "license": provenance["upstream_license_observed"],
+            "source_sha256": provenance["upstream_source_sha256"],
+        },
+        "attribution": {
+            "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+            "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+            "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+            "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+            "human_hours": "UNKNOWN",
+        },
+        "dev_small_reference": {
+            "evaluated_source_revision": DEV_SMALL_SOURCE,
+            "relative_mean_loss_reduction_percent_approx": 0.121,
+            "source": "Executed R01/R04 research notebook",
+            "raw_artifact_audit_status": "PENDING",
+        },
+        "kaggle_score": None,
+    }
+    explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `Team3FlowPreservingPressurePolicy`.
+
+{note}
+
+Control SHA-256 `{control_hash}`. This binds the executable cells in order.
+
+R01 inherits [nmindui V2]({provenance["upstream_url"]}) (Kaggle revision
+`376604497`, Apache-2.0, source SHA-256 `{provenance["upstream_source_sha256"]}`)
+and adds a reset wrapper. R04 follows the teammate's pressure-tightening idea
+(`ac3e07c)) with Team 3's all-zone airflow constraint, isolated implementation
+and encoded-action checks. Codex assisted implementation, tests and packaging.
+Human hours are unknown.
+
+The prior R01/R04 DEV-SMALL comparison showed about **0.121% lower mean loss**.
+Its raw artifacts still await audit. Kaggle leaderboard score is unverified.
+
+Attach the official `neurips-2026-smart-buildings` competition data, select
+CPU with Internet off, and save a version with **Save & Run All**. Inspect
+that version's gateway log before using Kaggle's manual **Submit** action.
+
+The embedded Team 3 files drop the two relative imports listed in notebook
+metadata because their base classes are already defined in earlier cells.
+The embedded server adapter selects R04 using the R01 handshake.
+"""
+    notebook = {
+        "nbformat": 4,
+        "nbformat_minor": 5,
+        "cells": [
+            _cell("markdown", "milestone", explanation),
+            *executable,
+            _cell("markdown", "license", license_cell + "\n## Attribution notice\n\n" + notice),
+        ],
+        "metadata": {
+            "kernelspec": template["metadata"]["kernelspec"],
+            "language_info": template["metadata"]["language_info"],
+            "kaggle": {**template["metadata"]["kaggle"], "accelerator": "none"},
+            "team3": manifest.copy(),
+        },
+    }
+    notebook_bytes = _json_bytes(notebook)
+    manifest["notebook_sha256"] = _sha256(notebook_bytes)
+    files = {
+        notebook_name: notebook_bytes,
+        "manifest.json": _json_bytes(manifest),
+        "UPLOAD.md": _upload_guide(milestone, notebook_name).encode("utf-8"),
+    }
+    output.mkdir(parents=True, exist_ok=False)
+    for name, data in files.items():
+        with (output / name).open("xb") as handle:
+            handle.write(data)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--milestone", default=DEFAULT_MILESTONE)
+    parser.add_argument("--note", default="R04 submission snapshot")
+    parser.add_argument("--output", required=True, type=Path)
+    args = parser.parse_args()
+    manifest = build(args.output, milestone=args.milestone, note=args.note)
+    print(json.dumps({
+        "notebook": str(args.output / manifest["notebook"]),
+        "status": manifest["status"],
+        "control_sha256": manifest["control_sha256"],
+        "notebook_sha256": manifest["notebook_sha256"],
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

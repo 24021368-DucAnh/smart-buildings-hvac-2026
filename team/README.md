@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Đợt A/B/C mới (test/audit chờ user chạy):** [Việc tiếp theo và notebook theo mốc](R04_NEXT_STEPS.md).
+
 **Đọc trước:** [Kế hoạch, cấu trúc, phân công và trạng thái R01/R04](R04_TEAM_PLAN.md).
 Hướng đang làm là R04; kế hoạch preheat bên dưới là lịch sử đã tạm dừng.
 

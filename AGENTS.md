@@ -29,3 +29,17 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   not authorize Kaggle submission, holdout opening or signing G1 for A/C.
 - Update the project knowledge and portable evidence when a result/decision
   changes; preserve immutable historical receipts and distinguish superseded runs.
+
+## Working agreement — 10/12/2026
+
+- User runs new Kaggle/local/Ollama experiments and new runtime tests when given
+  exact commands and purpose. Do not start benchmarks, training, installations,
+  inference servers or test suites automatically. Static inspection/parsing and
+  packaging already-authorized artifacts are allowed. Mark unexecuted tests NOT RUN.
+- At each development milestone, provide a versioned Kaggle leaderboard notebook
+  plus a short change record/control-source hash for the user to submit manually.
+  Distinguish it from the CPU research/benchmark notebook. If only docs/tests/audit
+  changed, state that prediction code/hash is unchanged; do not claim a new gain.
+  No automatic Kaggle upload/submit; obey the account's displayed submission quota.
+- Keep source/AI attribution and execution/release status accurate. Research loss
+  improvements are not leaderboard scores or human release approval.
