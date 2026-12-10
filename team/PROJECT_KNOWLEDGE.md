@@ -282,3 +282,20 @@ còn ngân sách. Không dùng bảng3dd6b3a làm điểm baseline của A mới
 PI/damper/lead60phút; Ridge vẫn offline, R01/default/holdout không đổi.
 Tài liệu kế hoạch AI-assisted bởi Codex; implementation/tests/rollout mới đều
 NOT RUN lúc ghi quyết định này. Hướng đã chọn không phải bằng chứng gain.
+
+
+## Bố cục đọc và báo cáo — 10/12/2026
+
+[Mục lục hiện hành](HANDOFF_20261210.md) gom đường đọc kiến trúc, thuật toán,
+phương pháp, báo cáo và thuyết trình. Tài liệu lịch sử dùng để tra nguồn;
+không lấy trạng thái PENDING cũ làm kết luận hiện tại.
+
+Đợt dọn trên `1725eb3` giữ nguyên toàn bộ mã/config/evidence và 4 notebook
+đại diện: R01, R04 M13, R05 M12, CPU R01/R04. Notebook trùng và manifest cũ
+được tra qua liên kết Git cố định trong [nhật ký mốc](submission/MILESTONE_LOG.md).
+Không sinh thêm notebook cho thay đổi tài liệu thuần túy. Chú giải đọc hàm
+nằm trong [giải thích thuật toán](report/A_ALGORITHM_EXPLANATION.md).
+
+Thay đổi chỉ bố cục/tài liệu, có AI hỗ trợ, không tạo gain mới. Kiểm byte,
+code cells và liên kết đạt; runtime NOT RUN. Chi tiết phạm vi và giới hạn ở
+[nhật ký phát triển](DEVELOPMENT_LOG.md). Chưa commit/push/merge.

@@ -1,6 +1,11 @@
 # Chạy đối chứng R04/R05 trên Kaggle CPU
 
-**R05 NOT RUN.** Đối chứng DEV-SMALL so R04 với R05. R05 tính fan cost sau trim
+**Kết quả đã audit: VERIFIED, KEEP_R04.**
+[Báo cáo R05](research/nmindui_20261209/r05_verified_20261210/R05_RESULTS.md)
+ghi mean loss tăng 0,0054196016% so R04. Hướng dẫn dưới đây dùng khi cần
+tái tạo một đối chứng mới; không phải tác vụ còn đang chờ.
+
+Đối chứng DEV-SMALL so R04 với R05. R05 tính fan cost sau trim
 cho mỗi phương án trước khi chọn, vì thế lựa chọn nhiệt độ cấp, hồi lưu hoặc
 bật/tắt có thể thay đổi. Mức giảm khoảng **0,121%** thuộc đối chứng đã kiểm
 R01/R04. [Thiết kế R05](../docs/superpowers/specs/2026-12-10-r05-post-trim-ranking-design.md) ·
@@ -45,7 +50,10 @@ Một batch đủ 10 lượt có thể kết thúc **KEEP_R04**. Nhãn
 
 ## Notebook nộp thủ công
 
-Dùng milestone riêng khi nhóm chọn chuẩn bị notebook inference R05.
+Bản nghiên cứu đã có: [R05 M12](submission/Team3_R05_M12_20261210.ipynb).
+Ưu tiên tái dùng bản này khi source không đổi. Chỉ tạo snapshot vào thư mục
+mới khi nhóm cần đóng gói một thay đổi code; M05 dưới đây là ví dụ ID của builder,
+không phải notebook cần tìm trong thư mục hiện hành.
 
 ```powershell
 python -m team_tools.build_r04_milestone --policy r05 --milestone R05_M05_20261210 --output artifacts/r05-milestone-m05-20261210

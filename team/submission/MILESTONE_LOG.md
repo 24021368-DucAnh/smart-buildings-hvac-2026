@@ -1,8 +1,16 @@
 # Nhật ký notebook nộp theo mốc
 
-Mỗi mốc kỹ thuật có một notebook có thể lưu phiên bản và nộp thủ công trên
-Kaggle. Giữ manifest cùng notebook. Chỉ ghi điểm sau khi Kaggle xác nhận.
+Đây là lịch sử các snapshot đã tạo, không phải danh sách việc phải chạy lại.
+Thư mục hiện hành giữ R01, R04 M13, R05 M12 và notebook CPU R01/R04;
+giữ manifest đi cùng các snapshot có manifest. Chỉ ghi điểm sau khi Kaggle xác nhận.
 Hạn mức nộp lấy từ giao diện cuộc thi khi nhóm chuẩn bị dùng lượt nộp.
+
+Sau đợt dọn ngày 10/12/2026, các notebook R04 M01–M04 và R05 M05–M11
+cùng manifest được tra trong [cây Git trước khi dọn](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/1725eb3/team/submission).
+Các liên kết mốc bên dưới trỏ đúng phiên bản lịch sử, không thay bằng notebook mới.
+Cell code từng nhóm giống hệt bản đại diện; giữ tài liệu lịch sử trong Git.
+Chỉnh tài liệu thuần túy không cần sinh thêm notebook.
+[Mục lục sử dụng hiện tại](../HANDOFF_20261210.md).
 
 | Mốc | Policy nộp | Bằng chứng hiện có | Trạng thái Kaggle |
 | --- | --- | --- | --- |
@@ -54,20 +62,20 @@ M03 — đã nhận summary/ZIP và bổ sung phân rã kết quả, audit độ
 Snapshot R04_M03_20261210 dùng cùng controller vớiM01/M02, không có gain mới.
 
 M04 — R04 raw auditVERIFIED, mean giảm0.1213676536%, mọi gateđạt.
-[Notebook](Team3_R04_M04_20261210.ipynb) giữ controlhash nhưM01–M03;
+[Notebook](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R04_M04_20261210.ipynb) giữ controlhash nhưM01–M03;
 không có cải tiến prediction mới và chưa có điểm leaderboard.
 
-M05 — [R05 experimental](Team3_R05_M05_20261210.ipynb), controller mới
+M05 — [R05 experimental](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M05_20261210.ipynb), controller mới
 rankfan sau trim trướcargmin/OFF. Controlhash `3f28137cc74ca5a94b3e2be0f8b11eddc5d86070e0a6130e0dda624c1759ad95`.
 R05tests/benchmark/gateway/leaderboard **NOT RUN**, không cógainclaim;
 R04M04vẫn là bản đã có bằng chứngDEV-SMALL.
 
-M06 — [R05 sau unitchecks user chạy](Team3_R05_M06_20261210.ipynb):
+M06 — [R05 sau unitchecks user chạy](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M06_20261210.ipynb):
 31passed/1skipped/14cảnhbáocũ/2subtests; cùngcontrolhashM05, khônggainmới.
 R05benchmark/gateway/leaderboard chưa được cung cấp; Codex không chạy lại.
 
 
-M07 — [R05 offline tooling và bàn giao](Team3_R05_M07_20261210.ipynb).
+M07 — [R05 offline tooling và bàn giao](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M07_20261210.ipynb).
 Thêm audit R05, xuất báo cáo, fixture kiểm chứng và receipt cho unit checks;
 review độc lập source và hướng dẫn A/B/C. Những test/công cụ mới **NOT RUN**.
 User báo Kaggle R04/R05 đang chạy, chưa nhận kết quả. Controller/hash giống
@@ -75,7 +83,7 @@ M05/M06; không có cải tiến prediction mới. Notebook **PREPARED_NOT_KAGGL
 [Việc tiếp theo](../HANDOFF_20261210.md). File manifest ghi hash notebook và source.
 
 
-M08 — [R05 biên bản unit và lịch sử](Team3_R05_M08_20261210.ipynb).
+M08 — [R05 biên bản unit và lịch sử](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M08_20261210.ipynb).
 User chạy suite all trên 7538559: 73 passed, 1 skipped (thiếu nbformat),
 47 subtests passed, 14 warnings. Đã đối chiếu receipt/log/JUnit/source hashes;
 không chạy lại test. [Bằng chứng](../research/nmindui_20261209/R05_OFFLINE_UNIT_EVIDENCE.json).
@@ -84,7 +92,7 @@ không gain mới. R05 Kaggle research chưa có kết quả; gateway/leaderboar
 chưa xác minh. PREPARED_NOT_KAGGLE_VERIFIED.
 
 
-M09 — [R05 tài liệu report A/B/C](Team3_R05_M09_20261210.ipynb).
+M09 — [R05 tài liệu report A/B/C](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M09_20261210.ipynb).
 Soạn giải thích thuật toán/flow proof, phương pháp paired trial/audit và bản nháp
 report có bảng R04 từ audit VERIFIED. R05 giữ PENDING, không có số giả lập.
 Chỉ kiểm tĩnh source/số/liên kết và package hashes; không chạy test/benchmark.
@@ -93,7 +101,7 @@ Executable cells giống M08; không có gain mới. PREPARED_NOT_KAGGLE_VERIFIE
 [B](../report/B_EXPERIMENT_METHOD.md) · [C](../report/C_REPORT_DRAFT.md).
 
 
-M10 — [Tích hợp main và cách thuyết trình](Team3_R05_M10_20261210.ipynb).
+M10 — [Tích hợp main và cách thuyết trình](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M10_20261210.ipynb).
 Theo yêu cầu user: merge công cụ đã có unit evidence và tài liệu A/B/C vào main;
 giữ nguyên controller/payload. Thêm kịch bản thuyết trình trung thực về phần
 kế thừa, ràng buộc flow, ranking và kiểm chứng. Hash source/log/JUnit khớp lượt
@@ -102,7 +110,7 @@ mới; R05 benchmark result/gateway/leaderboard chưa xác minh.
 PREPARED_NOT_KAGGLE_VERIFIED. [Lịch sử](../DEVELOPMENT_LOG.md).
 
 
-M11 — [Hồ sơ học B trên Notion](Team3_R05_M11_20261210.ipynb).
+M11 — [Hồ sơ học B trên Notion](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/1725eb3/team/submission/Team3_R05_M11_20261210.ipynb).
 Tổ chức bảy chương kiến thức/công việc/thí nghiệm/đóng góp và 19 trang source
 đầy đủ module chính, có hướng dẫn đọc/bản đồ hàm/hash. Fetch lại code nguyên
 văn và chương đóng góp; xem report/B_LEARNING_INDEX.md. Chỉ tài liệu/packaging,

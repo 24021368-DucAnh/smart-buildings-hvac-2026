@@ -166,4 +166,4 @@ không tự chứng minh control loss tốt hơn. Không dùng leaderboard để
 đối chứng và không mở frozenholdout khi chưa có quyết định nhóm.
 
 
-Chi tiết trạng thái log mới: [R04_KAGGLE_STATUS](research/nmindui_20261209/R04_KAGGLE_STATUS.md).
+Chi tiết trạng thái log mới: [R04_KAGGLE_STATUS](research/nmindui_20261209/R04_RESULTS.md).

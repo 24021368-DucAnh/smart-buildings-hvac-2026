@@ -92,7 +92,7 @@ run này để đối chiếu loss đủ độ chính xác, các thành phần v
 duyệt đã chốt. Kết luận hiện tại giới hạn ở năm ca phát triển cố định.
 Đánh giá leaderboard, kiểm định ý nghĩa thống kê và tuyên bố về mô hình ML
 mới nằm ngoài phạm vi kết quả này.
-[Trạng thái run](R04_KAGGLE_STATUS.md) · [Cách lấy tệp của run](../../KAGGLE_R04_CPU_GUIDE.md)
+[Trạng thái run](R04_RESULTS.md) · [Cách lấy tệp của run](../../KAGGLE_R04_CPU_GUIDE.md)
 
 Nguồn số là output của notebook đã chạy do người dùng cung cấp, SHA-256
 `67f4998b781af72cb0687d75c1268f3469184bfecd98d806e87e02e0e98e7eb4`.
