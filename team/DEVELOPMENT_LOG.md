@@ -6,6 +6,26 @@ Mỗi việc hoàn tất ghi: thay đổi, file/commit, kiểm chứng, tác đ�
 còn chờ. Thêm entry mới, giữ lịch sử cũ. Git log cung cấp commit chính xác của
 entry; tránh tự ghi hash của commit chưa được tạo.
 
+## 2026-12-10 — Hoàn thiện walkthrough, tests và lịch sử B (M12)
+
+- User bỏ ngưỡng dừng 10% quota và yêu cầu tiếp tục hoàn tất. Cập nhật AGENTS;
+  giữ manual-run rule và payload/controller, không suy quyền chạy benchmark.
+- Notion mở rộng từ 7 lên 11 chương: transition/code walkthrough, Ridge tính
+  tay, giải thích tests, đầy đủ các registry records và hỏi đáp nguyên lý.
+- Thêm source đầy đủ 20 file test vào phụ lục riêng; 19 source modules giữ
+  nguyên và gom vào phụ lục A. Chỉ chuyển các trang mới tạo trong cùng cây
+  private draft; không đổi/chia sẻ workspace hoặc trang ngoài phạm vi.
+- Fetch lại 53 trang: 39 source/test khớp nguyên văn, 11 chương có đóng góp,
+  hierarchy đủ root13/A19/B20. 39 file còn khớp Git106df1c/local canonical LF.
+- Registry có32 benchmark/diagnostic,7dataset,1forecast records. Giữ failure,
+  timeout,interrupt/resume; assembly/reuse không là rollout độc lập mới.
+- AST có138 test definitions, không gọi là138 tests passed. Không chạy runtime,
+  refit,render hoặc simulation. Ví dụ số là minh họa được gắn nhãn.
+- Giữ manifest M11, thêm manifests/readback và backup 11 chương local ignored.
+  Hướng dẫn portable ở report/B_LEARNING_INDEX.md; private URLs không vào Git.
+- M12 là mốc tài liệu, cùng controller M11, không gain mới. R05 vẫn PENDING;
+  bước tiếp là user đọc/đối chiếu/ghi công việc cá nhân và nhận export để audit.
+
 ## 2026-12-10 — Hồ sơ học B trên Notion và phụ lục code (M11)
 
 - User yêu cầu cấu trúc lại tài liệu, giải thích bài toán/kiến thức/ý tưởng,

@@ -45,11 +45,12 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   improvements are not leaderboard scores or human release approval.
 
 - While the user is away, independent offline tooling/review/docs may proceed.
-  Preserve the frozen Kaggle experiment and manual-run rule. Check usage limits
-  at milestones when available; before about 10% remaining in the five-hour
-  window, stop new work, commit/push authorized portable changes, and write a
-  concrete handoff (done/in progress/next commands). Never infer quota when
-  unavailable or publish account identifiers in Git.
+  Preserve the frozen Kaggle experiment and manual-run rule. The earlier request
+  to stop near 10% remaining in the five-hour window was explicitly revoked by
+  the user on 10/12/2026; continue authorized work to completion rather than
+  stopping at that threshold. Never infer unavailable quota or publish account
+  identifiers in Git. The revocation does not authorize automatic runtime tests,
+  training, benchmarks, installations, holdout access or Kaggle submission.
 
 - User instruction — 10/12/2026: after each completed task, append a concise
   history entry to team/DEVELOPMENT_LOG.md with purpose, changed files/revision,
