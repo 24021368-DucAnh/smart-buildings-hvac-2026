@@ -500,3 +500,18 @@ real learner updates and pump-aware energy comparison remain. Latest focused
 check14passed,1skipped in0.79s, including inverse/forward endpoint consistency.
 No measured gain or runtime improvement yet. M26/M27 are historical prepared
 snapshots; the queued R14 run will bind M28.
+
+
+## 2026-12-11 — R15 recovery/pulse composition
+
+Added recovered_pulse.py by reusing the cooperative R13/R14 lifecycle, the
+matching evaluator/runner, builder support and focused composition checks.
+No parent controller equations changed. Actual focused software check:
+12passed,1skipped in1.26s; evaluator CLI help passed. Ablations match R04, R13
+and R14 in action bytes/core learner state across two resets. Recovery and a
+selected pulse operate in one instance; embedded/local actions agree.
+R15_RESEARCH.md records methods, source evidence and limits. R13 mean gain
+and R14's partial Denver gain are not added or claimed for R15. Next: commit
+source, package M29, freeze and run the existing full paired protocol after
+R14; keep one simulator worker and the05:04UTC sprint deadline. Simulator
+and Kaggle NOT RUN for R15 at this entry. AI-assisted; human hours unknown.
