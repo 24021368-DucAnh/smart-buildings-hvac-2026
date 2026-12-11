@@ -1,6 +1,6 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**Đọc trước: [CURRENT_STATUS](CURRENT_STATUS.md).** Một trang gom baseline, candidate, gói đang chạy và bước tiếp theo; các mục bên dưới giữ lịch sử. R15/M29 từ nhánh đồng đội là ưu tiên thử competition sau khi kiểm source và59tests, nhưng full report vẫn KEEP_R04 vì2ca regression; chưa raw audit độc lập/score. R08 full đã audit KEEP_R04; R11 pilot giảm0.05181660% nhưng dưới gate0.1%, chưa full/score. [Kết quả và đóng góp A/B/C](report/R08_FULL_R11_PILOT_20261211.md). Các mục chờ full phía dưới lưu lịch sử.
+**Đọc trước: [CURRENT_STATUS](CURRENT_STATUS.md).** M29 đang chạy/chờ chấm theo user; [phân rã pulse/recovery](report/R15_ABLATION_DIAGNOSIS_20261211.md) đã kiểm offline, không đổi prediction. Một trang gom baseline, candidate, gói đang chạy và bước tiếp theo; các mục bên dưới giữ lịch sử. R15/M29 từ nhánh đồng đội là ưu tiên thử competition sau khi kiểm source và59tests, nhưng full report vẫn KEEP_R04 vì2ca regression; chưa raw audit độc lập/score. R08 full đã audit KEEP_R04; R11 pilot giảm0.05181660% nhưng dưới gate0.1%, chưa full/score. [Kết quả và đóng góp A/B/C](report/R08_FULL_R11_PILOT_20261211.md). Các mục chờ full phía dưới lưu lịch sử.
 
 **R09/R10 đã chạy building pilot và bị loại:** [kết quả, code và notebook lưu nghiên cứu](report/R09_R10_RESULTS_20261211.md). Loss tăng0.75482%/0.79763% trên Fairbanks2016; không mở full, R04/R08 frozen không đổi. Đây là các thay đổi controller thật, không phải thêm gain đã chứng minh.
 

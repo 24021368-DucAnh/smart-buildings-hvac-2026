@@ -1,0 +1,204 @@
+{
+  "schema": "r15-reported-ablation-v1",
+  "status": "REPORTED_ARITHMETIC_CHECKED_NOT_RAW_AUDIT",
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "reported_baseline_csv_sha256": "0695bf2ed6373e2d5337c7804696b1375d22e428c89958cec884b8234d620bc4",
+      "r15_pulse_plans": 0,
+      "r15_early_confirm_steps": 7,
+      "r15_recovery_steps": 12,
+      "r15_vs_r13_reported_candidate_csv_identical": true,
+      "delta_r15_minus_r13": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      },
+      "delta_r15_minus_r14": {
+        "loss": -0.00013524108590327877,
+        "comfort": -1.2543514058052153e-05,
+        "cost": -4.163667011669939e-05,
+        "carbon": -8.106093042711815e-05
+      },
+      "interaction": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "reported_baseline_csv_sha256": "1e2e2e4a066052a19f556047bfc860c6e8de691433dfb5881e3bd52a4aabfe09",
+      "r15_pulse_plans": 75,
+      "r15_early_confirm_steps": 16,
+      "r15_recovery_steps": 0,
+      "r15_vs_r13_reported_candidate_csv_identical": false,
+      "delta_r15_minus_r13": {
+        "loss": -6.258063307608679e-05,
+        "comfort": -6.290550191792477e-05,
+        "cost": 8.841253239309614e-08,
+        "carbon": 2.364506131182463e-07
+      },
+      "delta_r15_minus_r14": {
+        "loss": -3.796242768927451e-05,
+        "comfort": -2.0151518379899794e-07,
+        "cost": -1.0883838574921468e-05,
+        "carbon": -2.6877076499524834e-05
+      },
+      "interaction": {
+        "loss": -5.011630289826485e-07,
+        "comfort": 1.6269167165059426e-08,
+        "cost": -1.9128600359718737e-08,
+        "carbon": -4.98315190877556e-07
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "reported_baseline_csv_sha256": "e45efa2ece0c6e0692acf9ea270c043f0dee3c4a5bceb85a15bf72b068c2becc",
+      "r15_pulse_plans": 38,
+      "r15_early_confirm_steps": 5,
+      "r15_recovery_steps": 0,
+      "r15_vs_r13_reported_candidate_csv_identical": false,
+      "delta_r15_minus_r13": {
+        "loss": 2.900783852055654e-06,
+        "comfort": 3.867614026691827e-07,
+        "cost": 1.2536554364757065e-06,
+        "carbon": 1.2603687941413824e-06
+      },
+      "delta_r15_minus_r14": {
+        "loss": -2.817221149632905e-07,
+        "comfort": 1.3272748826116502e-11,
+        "cost": -9.32782465189793e-09,
+        "carbon": -2.7240709439655016e-07
+      },
+      "interaction": {
+        "loss": 1.8419639470981797e-07,
+        "comfort": 1.7723591333328345e-07,
+        "cost": 7.590565440258878e-08,
+        "carbon": -6.894227192746297e-08
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "reported_baseline_csv_sha256": "756b30b05fd6a0ed9abc7c1880503b35a5fbd920b9368352f7a171b1969e28f4",
+      "r15_pulse_plans": 0,
+      "r15_early_confirm_steps": 8,
+      "r15_recovery_steps": 0,
+      "r15_vs_r13_reported_candidate_csv_identical": true,
+      "delta_r15_minus_r13": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      },
+      "delta_r15_minus_r14": {
+        "loss": 8.559078230104683e-07,
+        "comfort": 1.354510584761214e-07,
+        "cost": 5.500992092833529e-07,
+        "carbon": 1.7035134213211171e-07
+      },
+      "interaction": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "reported_baseline_csv_sha256": "bc27f54b7903b6baaf55adfc794b722dbec307eb28943d232aa36686e0a37dbc",
+      "r15_pulse_plans": 0,
+      "r15_early_confirm_steps": 0,
+      "r15_recovery_steps": 0,
+      "r15_vs_r13_reported_candidate_csv_identical": true,
+      "delta_r15_minus_r13": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      },
+      "delta_r15_minus_r14": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      },
+      "interaction": {
+        "loss": 0.0,
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    }
+  ],
+  "mean_reported_relative_reductions": {
+    "R13": 0.0030451732921986923,
+    "R14": 0.0010490847162597915,
+    "R15": 0.0040998595701933075
+  },
+  "regression_removal_counterfactual": {
+    "mean_loss_removed": 6.581546330786027e-07,
+    "extra_relative_gain": 5.8155865784851047e-05,
+    "resulting_relative_gain": 0.004158015435978158,
+    "assumption": "Replace only the observed positive R15-minus-R04 case deltas with zero; all other case losses unchanged.",
+    "limit": "Arithmetic prioritization only, not a feasible controller, global bound or Kaggle prediction."
+  },
+  "limits": [
+    "Reports and participating source bytes are bound to immutable Git revisions.",
+    "Reported CSV hash identity is not independent authentication of raw CSV contents or execution.",
+    "Differences describe complete trajectories, not event-level causal attribution.",
+    "Do not sum gains, open holdout, infer a Kaggle score or promote from this analysis."
+  ],
+  "provenance": {
+    "R13": {
+      "report_git_revision": "233661abe78972f20bc6cf981d906519252ce8c2",
+      "run_source_sha": "7650b0e04ffa275fdd731802f628aeb6ccfa8bb1",
+      "report_sha256": "c60e51cc69e178f8dc93bc37bf879ecaa3a12bb53dab5ac23b6625182e44100a",
+      "component_source_sha256_lf": {
+        "empty_confirm.py": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+        "empty_recovery.py": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+        "nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50"
+      }
+    },
+    "R14": {
+      "report_git_revision": "dcc83c6b61f3c047364c48bbbdc1402c33cc71f3",
+      "run_source_sha": "bc8f06a02a9e0ecdd63a17f8ebccc4a61b589d71",
+      "report_sha256": "2342d92940803616e8605ac94e645beca12d68da732e87a471e12d852d350dd3",
+      "component_source_sha256_lf": {
+        "two_step_pulse.py": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+        "nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e"
+      }
+    },
+    "R15": {
+      "report_git_revision": "b791f870548798f07abed6174e7460bbc6446d1d",
+      "run_source_sha": "a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef",
+      "report_sha256": "b3289ff958d246ac219c248b9ad4c59c9b71e261ac366830342f6f971a11f7b8",
+      "component_source_sha256_lf": {
+        "empty_confirm.py": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+        "empty_recovery.py": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+        "two_step_pulse.py": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+        "recovered_pulse.py": "8b959de38ce464e5a29013b042dd9707cf36877bcba728bb5fb843dd39f89daa",
+        "nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e"
+      },
+      "notebook_source_manifest_sha256": "67cd0b45ca28c044a2de9a6857a449e019dbea9ccbdc815d1d52adee30768cd4"
+    }
+  },
+  "shared_dependency_check": {
+    "pressure_trim_bytes_identical": false,
+    "pressure_trim_normalized_ast_identical": true,
+    "pressure_trim_difference": "R13 inline trim versus R14/R15 helper extraction; helper inlining gives identical complete module AST.",
+    "composition_order": [
+      "Team3TwoStepPulsePolicy",
+      "Team3EmptyRecoveryPolicy"
+    ],
+    "limit": "Source arithmetic normalization is not a general proof of runtime equivalence under arbitrary subclass overrides."
+  }
+}

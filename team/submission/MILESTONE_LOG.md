@@ -151,3 +151,8 @@ audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIE
 [Notebook M21](experimental/Team3_R11_M21_20261211.ipynb), manifest cùng tên. Policy `Team3PostTrimRedispatchPolicy`, sourcef6068e7dbaf344b0f428f7b644c87e6c0b400108, controlSHA152d1f23d3b728a6d76e07825082b4c091e4c78f66e7e11161d43aea99866517, notebookSHAfd0344e1c763177508ccb31d18d8e39f788b9e30d6bc6cafcb7971c0e134c8e9. Có thay đổi prediction thật so với R04: một dispatcherrow sau pressuretrim, component/per-zone guards. Fairbanks2016 giảmloss0.05181660%, dưới preset0.1%; không mởfull hoặc promote.68tests/30subtests pass cả workspace và cleanclone. Gateway/scoreNOTRUN. CPU comparison làgói riêng, chỉbuild. R08full KEEP_R04.
 
 Saufetch phát hiệnnhánhđồngđội R15/M29cóbáocáofullmean giảm0.409985957% nhưng failPhoenix/Atlanta; agentđãkiểm7source/embeddedhashes và59testscheckout sạch, chưa raw10armsaudit/gateway/score. ƯutiênM29nguyênbyte đểthửleaderboard, R04baseline, M21checkpointphụ. Đây khônglàR11economicwater/M23 củanhánhkia; ghibranch+policy+SHA/controlhash đểtránhtrùngtên. Không nhậncodeR15làđónggópmớicủachatnày. [Kết quả/phạmvi](../report/R08_FULL_R11_PILOT_20261211.md).
+
+
+## 11/12 — R15 ablation analysis only, prediction unchanged
+
+No new competition notebook. User reports M29 running/awaitingscore; preserve controlSHA169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6. New reported-ablation tool18focused tests pass, no simulator or score. [Mechanism split and evidence](../report/R15_ABLATION_DIAGNOSIS_20261211.md). R08userZIP reconfirmedKEEP_R04; M21 unchanged. Do not submit another renamed M29 for a docs/tooling milestone.

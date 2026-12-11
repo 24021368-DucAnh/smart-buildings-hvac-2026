@@ -2,6 +2,12 @@
 
 Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.
 
+## M29 đang chờ chấm theo người dùng
+
+Người dùng xác nhận R15/M29 đang chạy hoặc chờ chấm; chưa có version URL/score để kiểm độc lập. Giữ nguyên notebook. R08 user ZIP/summary vừa gửi khớp exact bản audit cũ, KEEP_R04. Không chạy lại benchmark.
+
+[Phân rã R13/R14/R15 mới](report/R15_ABLATION_DIAGNOSIS_20261211.md): Atlanta không chọn pulse, reported candidate CSV giống R13; Phoenix38pulse regressed, Denver75pulse cải thiện comfort nhưng weightedcost/carbon tăng. Chỉ xóa hai regression giữ nguyên mọi ca khác sẽ tăng DEVgain0.4100→0.4158%, chưa là đòn bẩy chính cho goal. Tool/nguồn/arithmetic được kiểm,18tests pass; chưa independentrawfullaudit hoặc score mới. Không tạo notebook mới vì prediction không đổi.
+
 ## Ưu tiên thử competition sau khi fetch Git
 
 Đã phát hiện nhánh đồng đội `codex/r15-recovered-pulse`, remote tip b791f870548798f07abed6174e7460bbc6446d1d: báo cáo full R15 giảmmean0.409985957%, nhưng Phoenix/Atlanta fail per-case gate. Agent tại đây đã kiểm source/embedded/notebook hashes và59tests ở checkout sạch; chưa audit raw10arms hoặc gateway/score. **Ưu tiên thử M29 nguyên byte nếu muốn đo leaderboard; giữ R04 bản chính.** [Chi tiết và giới hạn](report/R08_FULL_R11_PILOT_20261211.md). M21 posttrim là checkpoint phụ; tên R11 ở hai nhánh khác thuật toán, luôn dùng policy/hash để phân biệt. Không merge tự động.

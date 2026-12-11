@@ -1,0 +1,40 @@
+{
+  "schema": "r15-ablation-software-checks-v1",
+  "status": "FOCUSED_TESTS_PASSED_NOT_CONTROL_GAIN",
+  "pytest_result": "18 passed in0.13s",
+  "junit_counts": {
+    "tests": "18",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "0.051"
+  },
+  "junit_sha256": "c21d01d241aa2023c7ea565f757737879d05e01f7b84253180d63852cefc107a",
+  "software_source_sha256_lf": {
+    "team_tools/analyse_r15_ablation.py": "c5b91ee32d6984b3de63daadf2b28f99e941fe8e8e58c99b40beef76c8900bfd",
+    "tests/test_analyse_r15_ablation.py": "97dc915c11d5fc1376ca23d65e4c1fb08bd40c6d43d1d4057719544faac37114"
+  },
+  "review": {
+    "scope": "Independent static source/arithmetic/provenance review only",
+    "critical_open": 0,
+    "important_open": 0,
+    "resolved": "Bound pressure-trim and composition wrapper, disclose/in-line expected helper extraction in AST, M29 exact7source manifest binding."
+  },
+  "unchanged_competition_notebook_sha256": {
+    "R15_M29": "5d1978761b2b845c8cd105c03e66da6f636485f8b1611148999ccc1da662ebd8",
+    "R11_POSTTRIM_M21": "fd0344e1c763177508ccb31d18d8e39f788b9e30d6bc6cafcb7971c0e134c8e9"
+  },
+  "r08_user_reconfirmation": {
+    "results_zip_sha256": "06737548482f2bc310180d05e349c128ec040fddb4a165a839fed45059ae5f78",
+    "same_as_previous_raw_audit": true,
+    "pasted_summary_semantically_equal_to_zip_summary": true,
+    "decision": "KEEP_R04"
+  },
+  "m29_status": "USER_REPORTED_RUNNING_OR_AWAITING_SCORE",
+  "live_job_handle_verified": false,
+  "kaggle_score": null,
+  "new_benchmark": "NOT_RUN",
+  "new_prediction_code": false,
+  "human_hours": null,
+  "AI_assistance": "Codex analysis/tooling/tests/docs and separate static AI review"
+}

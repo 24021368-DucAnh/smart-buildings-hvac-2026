@@ -16,3 +16,5 @@ team/submission/rejected/** -text whitespace=cr-at-eol
 
 team/report/r08_r11_evidence_20261211/** -text whitespace=cr-at-eol
 team/submission/experimental/** -text whitespace=cr-at-eol
+
+team/report/r15_ablation_20261211/** -text whitespace=cr-at-eol
