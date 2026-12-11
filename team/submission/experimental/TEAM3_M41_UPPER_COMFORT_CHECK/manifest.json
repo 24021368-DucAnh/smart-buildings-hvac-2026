@@ -1,0 +1,17 @@
+{
+  "notebook": "TEAM3_M41_UPPER_COMFORT_CHECK.ipynb",
+  "new_module": {
+    "path": "team/research/nmindui_20261209/upper_comfort_check.py",
+    "original_sha256": "dca97b49c9e51ae09fda117794e26a03d59f2c6c6699b9ffaccb15c42fb4abdb",
+    "canonical_original_sha256": "dca97b49c9e51ae09fda117794e26a03d59f2c6c6699b9ffaccb15c42fb4abdb",
+    "embedded_sha256": "b8ea75ba96071e3cd033ec045b3aa05c2d828fc55093fbf6d464724475296f35",
+    "removed_imports": [
+      "from .independent_observer import independent_observer_policy"
+    ]
+  },
+  "source_freeze": "6eedfc2c1c62673442c2c40261e66f30163e4929",
+  "notebook_sha256": "e444be7791bf07ddcb418f37ce897ccf99b9f0f4d8da57190ef3fe4910a41f3d",
+  "control_sha256": "7a4631a69d2e51a38186d9845527aa89faa6302cfff489d563c5c6eda0be8384",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "kaggle_score": null
+}
