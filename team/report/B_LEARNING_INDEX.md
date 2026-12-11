@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## R07 implementation và SciSpace
+
+Chương18 Notion có phương pháp, hướng dẫn, sáu module và hai file test đầy đủ. [Cách chạy R07](../R07_KAGGLE_GUIDE.md) · [Cơ sở/giới hạn nghiên cứu](R07_RESEARCH_AND_METHOD.md) · [Delivery receipt](../research/nmindui_20261209/R07_DELIVERY_20261211.json). Unit/smoke/full/Kaggle vẫn NOT RUN; R04 baseline không đổi. Source snapshot5188e8f có candidate/code; các commit delivery/docs sau không đổi numerical source.
+
 ## Kết quả R06 đã về
 
 [Chốt R06 VERIFIED/KEEP_R04](../research/nmindui_20261209/R06_RESULTS.md): R06 không chấp nhận lần đổi phương án nào; metrics cả 5 ca bằng R04. Chương 17 Notion lưu kết quả, phân tích và provenance. Các ghi chú pending ở chương trước được giữ như lịch sử. Witness verifier vẫn NOT RUN.

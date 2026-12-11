@@ -1,0 +1,35 @@
+{
+  "schema": "r07-delivery-evidence-v1",
+  "date": "2026-12-11",
+  "status": "PREPARED_RUNTIME_NOT_RUN",
+  "source_sha": "5188e8f224f65779cc85db88cc08d903c240d4ed",
+  "source_zip_sha256": "af88992b34b150d72395538a587201c692118b1aef6c303dc6a8c201ea2e3219",
+  "cpu_notebook_sha256": "2320ad52b5f1f288b8276210c9adbb3ace6cf9d3a3257989c4ee50b2b209b466",
+  "competition_notebook_sha256": "5e38417c4922554a601018e2c435a3e7c487a087e6dcd453e5cc7ca01026e4e6",
+  "competition_control_sha256": "1726284d8b096ca278f1713ce1e5ca0291f58d9d33e6c716ef80afe5f4eb1cea",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+    "team/research/nmindui_20261209/water_reset.py": "9c42802450f219c257e43141b0668da39a0f8b66bc59c21a37e1af6b160fed07"
+  },
+  "r07_source_sha256": {
+    "team_tools/run_nmindui_r07.py": "b8e5c1b1c8301b84987f71d22dd09d03a7e97b33e2a928c23a2bf56af5ead802",
+    "team/evaluate_nmindui_r07.py": "b65ffb0484dbcf11689c1d05e4d4125345922f66d49fb81eee2a7b418c9b691a",
+    "team/research/nmindui_20261209/water_reset.py": "9c42802450f219c257e43141b0668da39a0f8b66bc59c21a37e1af6b160fed07"
+  },
+  "checks": "Archive hashes/notice/dependency membership; fresh-extracted relevant Python ASTs; CPU and competition notebook ASTs, source metadata and ordered executable control hash. No fresh source execution.",
+  "independent_review": "Static only; material fixes added with unexecuted regression definitions.",
+  "unit_tests": "NOT RUN",
+  "smoke": "NOT RUN",
+  "full_comparison": "NOT RUN",
+  "Kaggle_server": "NOT RUN",
+  "Kaggle_score": null,
+  "baseline": "R04 unchanged; fallback release until full evidence/team decision",
+  "AI_assistance": "Codex implementation/tests/research/docs/packaging",
+  "human_hours": null
+}
