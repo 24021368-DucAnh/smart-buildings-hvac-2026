@@ -1,0 +1,3 @@
+# Experimental controller checkpoints
+
+R11/M21 here means post-trim redispatch on codex/r06-component-guard, not economic-water R11/M23 on the teammate branch. Pilot Fairbanks2016 loss reduction0.05181660%, below preset0.1% progression gate. No full, gateway or leaderboard score. R04 remains baseline. See ../../R11_KAGGLE_GUIDE.md and ../../report/R08_FULL_R11_PILOT_20261211.md. R15/M29 from the teammate branch is the preferred exploratory competition trial on currently available five-case evidence; it also fails two per-case gates. Do not combine gains or auto-merge colliding module names.

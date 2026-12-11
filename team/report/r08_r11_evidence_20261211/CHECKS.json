@@ -62,5 +62,18 @@
     "Software/synthetic fixture checks are not DEV full performance, gateway success or Kaggle score.",
     "R11 pilot below progression gate; no full launched. R15 rawfull not independently audited here.",
     "No person-hours inferred."
-  ]
+  ],
+  "r11_clean_checkout": {
+    "source_sha": "f6068e7dbaf344b0f428f7b644c87e6c0b400108",
+    "pytest_result": "68 passed,30subtests passed in59.07s",
+    "junit_counts": {
+      "tests": "98",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "59.068"
+    },
+    "junit_sha256": "ef5f977d182f7bfc3a85e3b2c22b2c5c746c6d3b6654848efea88ba3822c8365",
+    "generated_data": "No original workspace generated artifacts copied into clone."
+  }
 }

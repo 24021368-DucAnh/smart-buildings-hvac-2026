@@ -144,3 +144,10 @@ audit/report/packaging, không benchmark/test rerun. PREPARED_NOT_KAGGLE_VERIFIE
 ## R06_M16_20261210 — auditor fixture/unit-evidence checkpoint
 
 [Notebook M16](Team3_R06_M16_20261210.ipynb),manifest cùngtên. Controller bằngM14/M15,controlSHA d45a99cddb838e2345e51348837bf450a5f3bd1af18e42efadab8cb9c36bba74. NotebookSHA47cb185d775ede3522d022e96c9d8647a9ac873157a428ba9224bdbe30d75007. Chỉ đổi note/milestone;không có gain mới hoặc score. Không cần chạy lại CPUtrial. User manualSubmit theoquota nếu muốn. Newauditor testsNOTRUN;reporter suite29passed/32subtests userreported là bằngchứngriêng.
+
+
+## R11_POSTTRIM_M21_20261211 — experimental, below pilot progression gate
+
+[Notebook M21](experimental/Team3_R11_M21_20261211.ipynb), manifest cùng tên. Policy `Team3PostTrimRedispatchPolicy`, sourcef6068e7dbaf344b0f428f7b644c87e6c0b400108, controlSHA152d1f23d3b728a6d76e07825082b4c091e4c78f66e7e11161d43aea99866517, notebookSHAfd0344e1c763177508ccb31d18d8e39f788b9e30d6bc6cafcb7971c0e134c8e9. Có thay đổi prediction thật so với R04: một dispatcherrow sau pressuretrim, component/per-zone guards. Fairbanks2016 giảmloss0.05181660%, dưới preset0.1%; không mởfull hoặc promote.68tests/30subtests pass cả workspace và cleanclone. Gateway/scoreNOTRUN. CPU comparison làgói riêng, chỉbuild. R08full KEEP_R04.
+
+Saufetch phát hiệnnhánhđồngđội R15/M29cóbáocáofullmean giảm0.409985957% nhưng failPhoenix/Atlanta; agentđãkiểm7source/embeddedhashes và59testscheckout sạch, chưa raw10armsaudit/gateway/score. ƯutiênM29nguyênbyte đểthửleaderboard, R04baseline, M21checkpointphụ. Đây khônglàR11economicwater/M23 củanhánhkia; ghibranch+policy+SHA/controlhash đểtránhtrùngtên. Không nhậncodeR15làđónggópmớicủachatnày. [Kết quả/phạmvi](../report/R08_FULL_R11_PILOT_20261211.md).

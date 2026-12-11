@@ -1,0 +1,24 @@
+{
+  "schema": "r11-delivery-v1",
+  "status": "EXPERIMENTAL_PILOT_BELOW_PROGRESSION_GATE",
+  "source_sha": "f6068e7dbaf344b0f428f7b644c87e6c0b400108",
+  "milestone_notebook": "Team3_R11_M21_20261211.ipynb",
+  "control_sha256": "152d1f23d3b728a6d76e07825082b4c091e4c78f66e7e11161d43aea99866517",
+  "notebook_sha256": "fd0344e1c763177508ccb31d18d8e39f788b9e30d6bc6cafcb7971c0e134c8e9",
+  "cpu_status": "NOT_RUN_ON_KAGGLE",
+  "cpu_source_zip_sha256": "04608a6956b19af76b4d31eb3a2548345a32a7b4966712e4a91586c858bb0d89",
+  "cpu_notebook_sha256": "1e8e68f916dd4d721216f915bf98f928c68deac0fcbe539dbeea314303473998",
+  "recommendation": "R15_M29_PREFERRED_EXPLORATORY_TRIAL_KEEP_R04_RELEASE",
+  "r15_remote_tip": "b791f870548798f07abed6174e7460bbc6446d1d",
+  "kaggle_score": null,
+  "verified": [
+    "Actual notebook JSON/AST/orderedcodehash",
+    "Actual frozen source ZIP policy/helper/runner digests",
+    "Exact teammate M29 bytes independently checked"
+  ],
+  "limits": [
+    "R11 full/gateway/score NOT RUN; pilot below progression gate.",
+    "R15 raw full not independently audited; original per-case gates failed.",
+    "No automatic upload/submit/merge."
+  ]
+}

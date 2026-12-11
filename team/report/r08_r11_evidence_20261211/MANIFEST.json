@@ -6,7 +6,8 @@
   "r11_decision": "STOP_R11_PILOT_REGRESSION_OR_NO_GAIN",
   "scope": "Aggregate source-bound export checks, not leaderboard or human release approval. Raw logs/datasets remain local.",
   "files_sha256": {
-    "CHECKS.json": "6c82976752c4899398a702e3b37864c02421e23e9a1c22f133c179fcc9f2776e",
+    "CHECKS.json": "a1f24ee781060e2de35dfbf8f0baa0789e567e176167f756ed5e999f043dd005",
+    "DELIVERY.json": "3962bd0ea2af93f73d023418edde95fb9360f3268b903e690fd4c95694ec0d7e",
     "FROZEN_CHECK.json": "fa55ca9f99d3e1b8cb7909a75fbc46abda57c40fc6805c26fbef009213d85756",
     "R08_AUDIT.json": "878161bda9307bd977836b90ba7b7c5c611346fc65ed1279953cd993ddca69a3",
     "R08_component_delta.png": "a7b6c5a22efb2f7d26031f91fc82116c08ab1521fca06787d2a5515ccbe28d8a",
