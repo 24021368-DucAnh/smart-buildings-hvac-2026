@@ -58,6 +58,25 @@ def test_rollout_does_not_mutate_real_learner_or_inputs():
         np.testing.assert_array_equal(new, old)
 
 
+@pytest.mark.parametrize('other_running', [False, True])
+@pytest.mark.parametrize('coil_request', [.5, 1., 1.5])
+def test_reference_applies_executor_low_heat_cutoff_without_mutating_proposal(other_running, coil_request):
+    meta, _, _ = _layout([[1, 2, 3], [4]])
+    p = Team3EconomicHorizonPolicy(meta)
+    _, a, _ = _toy()
+    group = a[0]
+    base = Team3HeatBalancePolicy._dispatch(p, *a)
+    base['coil'] = np.full(3, coil_request)
+    if other_running:
+        heat = np.array([0., 0., 0., 2.])
+        p.applied.append((np.zeros(4), np.full(4, 290.), heat, True, np.full(4, 294.)))
+    profile = np.full((1, p.HORIZON, 4), .3)
+    output = p._rollout(*a[:-1], profile, first_override=base)
+    expected = base['coil'] if other_running or coil_request > 1. else np.zeros(3)
+    np.testing.assert_array_equal(output[1]['coil'][0], expected)
+    np.testing.assert_array_equal(base['coil'], np.full(3, coil_request))
+
+
 def test_uncertainty_and_terminal_checks_reject_comfort_and_price_storage_debt():
     p, a, _ = _toy()
     profiles = np.full((2, p.HORIZON, 4), .3)

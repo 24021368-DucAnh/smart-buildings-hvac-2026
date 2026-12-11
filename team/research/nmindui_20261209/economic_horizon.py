@@ -142,6 +142,8 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
                                max_flow, flow, profiles[:, step], other)
             if step == 0 and first_override is not None:
                 plan = {key: np.array([value]) for key, value in first_override.items() if key != 'miss'}
+                if not (np.any(plan['coil'] > 1.) or other[2]):
+                    plan['coil'] = np.zeros_like(plan['coil'])
             back = (flow*state).sum(axis=1)/np.maximum(flow.sum(axis=1), 1e-9)
             costs += self._energy(plan, back, outside, water, other)
             state = self._predict(group, state, slab, load, plan)

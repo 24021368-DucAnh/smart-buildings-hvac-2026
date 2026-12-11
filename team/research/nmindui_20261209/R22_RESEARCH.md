@@ -114,3 +114,19 @@ zones respectively, wall totals were0.080809,0.095288,0.129306s; CPU totals
 0.070838,0.082708,0.114537s. All eight calls selected alternatives per layout
 and no controller guards fired. These observations only size the next pilot,
 not production runtime or evidence of savings. Independent review pending.
+
+
+Review correction before simulator: the reference now applies the same inherited
+pump cutoff as the candidate stage. If no group coil exceeds1W and other groups'
+last issued heat leaves the pump off, modeled delivered reheat is zero. The raw
+R04 proposal remains unchanged. Two regressions cover pump off/on. Other groups'
+CURRENT not-yet-issued actions are not available here; the marginal-pump and
+first-stage thermal model remain conditional on prior-issued other heat. The
+reference is exact for the R04 AHU proposal, not a certified joint plant action.
+
+Expanded regression initially failed collection because pytest reserves the
+parameter name request. Renamed the fixture argument coil_request. The final
+focused run passed45tests with1optional schema skip in1.22s. Cases cover0.5W,
+exactly1W and1.5W with/without another pump user.
+The first temporary M42 build is superseded before publication; rebuild from
+the corrected clean source.
