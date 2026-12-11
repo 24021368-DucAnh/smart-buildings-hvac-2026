@@ -196,3 +196,12 @@ Upward-only active reset, retaining R04's idle timeout. Focused checks13passed,
 baab02be566ac1ae396ae187013e484e4f3d44d33d0638bfb6187391fa5f715e.
 Simulator/Kaggle NOT RUN; model savings do not establish measured gain.
 [Notebook](Team3_R11_M23_20261211.ipynb).
+
+
+## R12 M24 — continuous economizer mixing candidates
+
+Adds analytic recirculation breakpoints to the original R04 candidate grid.
+Combined focused checks18passed,1skipped. Control SHA-256
+e86356415cbacd3625037ce42e30d8f607d25d1b887725d235499852e0346eac.
+Simulator/Kaggle NOT RUN. No measured gain; separate from R10/R11.
+[Notebook](Team3_R12_M24_20261211.ipynb).

@@ -424,3 +424,13 @@ The surrogate explicitly omits tank charging and future demand; real rollout
 will decide effectiveness. Reuses R04 actions and its existing idle timeout.
 Actual checks13passed,1skipped in0.91s; simulator/Kaggle NOT RUN. No measured gain.
 Source, equations, assumptions and queued validation are in R11_RESEARCH.md.
+
+
+## 2026-12-11 — R12 analytic economizer breakpoints
+
+Added intermediate recirculation candidates from the sensible mixed-air
+equation to the existing R04 dispatch grid. Old candidates remain available;
+all grid state is restored on exception. No change to observer, water or bands.
+R12_RESEARCH.md records the derivation, LBNL G36 reference and physical limits.
+Actual combined focused check18passed,1skipped in1.02s. Simulator/Kaggle NOT RUN;
+no measured gain. A separate paired R04/R12 run follows R11.
