@@ -515,3 +515,12 @@ and R14's partial Denver gain are not added or claimed for R15. Next: commit
 source, package M29, freeze and run the existing full paired protocol after
 R14; keep one simulator worker and the05:04UTC sprint deadline. Simulator
 and Kaggle NOT RUN for R15 at this entry. AI-assisted; human hours unknown.
+
+
+## 2026-12-11 — R15 M29 package
+
+Created M29 from committed clean numerical sourceb0974cd. Verified every
+embedded source, executable-cell compilation, notebook/manifest hash and
+control hash169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
+No server/notebook execution, simulator gain or Kaggle score claimed.
+Next: freeze this package commit for the bounded full R04/R15 comparison.
