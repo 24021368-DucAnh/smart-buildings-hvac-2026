@@ -60,3 +60,15 @@ def test_combination_preserves_earned_air_targets_and_observer(nz):
     a,b=candidate.get_action(obs),fresh.get_action(obs)
     for key in a:
         np.testing.assert_array_equal(a[key],b[key])
+
+
+@pytest.mark.parametrize('args,code',[(['--help'],0),(['--policy','unknown'],2)])
+def test_cli_preflight_does_not_need_simulator_startup(args,code):
+    import subprocess
+    import sys
+    from pathlib import Path
+    result=subprocess.run([sys.executable,'-m','team_tools.evaluate_thermoshift',*args],
+                          cwd=Path(__file__).resolve().parents[1],
+                          capture_output=True,text=True,timeout=15)
+    assert result.returncode==code
+    assert 'earned_hydraulic' in result.stdout+result.stderr

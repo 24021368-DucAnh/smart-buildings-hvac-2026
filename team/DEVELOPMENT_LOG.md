@@ -318,3 +318,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - New tests/test_earned_hydraulic.py verifies all flag-off parents, reset, same-input air/discrete/observer/margin identity and activation across1/3/12zones. Initial fixture ran only192 warm steps and failed3 activation assertions (44passed); extending the fixed diagnostic sequence through night/day and heating activates both mechanisms. Final47passed3.79s. No parameter changes made to satisfy tests.
 - One new milestone notebook Team3_EarnedHydraulic_20261211.ipynb with manifest. All cells compile;864 same-input source/package action pairs exact, zero guards. ControlSHA3a284f741ad55f2f59930402ffd7ee07d396b7cb3c377ec2e8f4ad86d36b2408, notebookSHA05017d673266326f0be57258019d7515dd46c434febe6bf6c432fe74426aa926. PREPARED_NOT_KAGGLE_VERIFIED, combined simulation NOT RUN, no score claim.
 - Keep the prospective four-arm protocol in HANDOFF: first Fairbanks2016 then Atlanta2016, then full only if gates pass. Wait for current hydraulic batch to finish before starting another simulation worker. Both current5case mean and actual Kaggle gain remain unverified. Goal active, holdout closed, main unchanged. This milestone is implementation and packaging progress, not controller gain.
+
+
+### CLI preflight fix after implementation checkpoint
+
+- Source/package checkpoint32d7bf2 pushed to origin/feature/earned-hydraulic, author+committer Benn326. Existing hydraulic sweep remains live in its original checkout.
+- Checking --help exposed eager official-evaluator import taking over a minute; that read-only CLI probe was INTERRUPTED (session86091). Move this import inside main after argument validation, so help/invalid args exit without loading simulator dependencies. Dynamics/reward/controller code unchanged. Added subprocess contract tests with15s ceiling for help and invalid policy.
+- Final focused suite49passed4.60s (including two CLI cases). The earlier47pass result remains historical. Notebook numerical cells and control hash unchanged. Combined simulation NOT RUN; current hydraulic full sweep stillRUNNING. No new leaderboard result.

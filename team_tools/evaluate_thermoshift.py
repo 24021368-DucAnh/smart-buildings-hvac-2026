@@ -19,7 +19,6 @@ for key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS',
     os.environ[key] = '1'
 
 import numpy as np
-from smart_buildings import evaluate as official
 from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
 from team.research.nmindui_20261209.hydraulic_trim import Team3HydraulicTrimPolicy
 from team.research.nmindui_20261209.earned_margin import Team3EarnedMarginPolicy
@@ -40,6 +39,8 @@ def main():
     args = parser.parse_args()
     if args.budget_seconds <= 0:
         parser.error('budget must be positive')
+    # Parse help/errors before loading the simulator and its heavy dependencies.
+    from smart_buildings import evaluate as official
     os.chdir(ROOT)
     _, pairs = load_suite(ROOT/'configs/benchmark_manifest.yaml', 'dev_small', ROOT)
     pair = next((p for p in pairs if scenario_key(p) == args.scenario), None)
