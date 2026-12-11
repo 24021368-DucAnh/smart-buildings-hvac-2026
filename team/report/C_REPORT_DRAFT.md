@@ -104,18 +104,22 @@ một giờ đầu. Cả hai đều chạy đủ năm cặp DEV-SMALL, mỗi pol
 | --- | ---: | ---: | ---: | --- |
 | R09 | 0.0113170808172 | 0.0112920608290 | 0.2211% | Giữ R04: comfort Fairbanks và loss Atlanta vượt ngưỡng |
 | R10 | 0.0113170808172 | 0.0112951711061 | 0.1936% | Giữ R04: comfort Fairbanks, loss Atlanta/Singapore vượt ngưỡng |
+| R13 | 0.0113170808172 | 0.0112826183449 | 0.3045% | Giữ R04: loss Atlanta vượt ngưỡng; mọi gate comfort đạt |
 
 Nguồn: [R09_RESULTS.json](../research/nmindui_20261209/R09_RESULTS.json) và
 [R10_RESULTS.json](../research/nmindui_20261209/R10_RESULTS.json). Đây là kết quả
 mô phỏng phát triển, chưa phải điểm Kaggle. Mean tốt hơn chưa đủ để kết luận
-mọi khí hậu đều tốt hơn. Hai trial này cũng không chứng minh tác dụng khi ghép
-R09 với R10.
+mọi khí hậu đều tốt hơn. Các trial này cũng không chứng minh tác dụng khi ghép
+R09 với R10. [R13_RESULTS.json](../research/nmindui_20261209/R13_RESULTS.json)
+lưu đủ năm ca và kiểm chứng nguồn của R13.
 
 R13 và R14 đặt hai câu hỏi tiếp theo. R13 kiểm tra phục hồi nhiệt sau một ngày
 đã xác nhận vắng người sớm. R14 kiểm tra liệu cấp nhiệt trước cho từng phòng
-có giúp AHU nghỉ ở bước sau mà tổng chi phí thấp hơn không. Cả hai đang chờ
-kết quả đầy đủ tại thời điểm bổ sung mục này; không ghi mức cải thiện dự kiến
-vào bảng kết quả.
+có giúp AHU nghỉ ở bước sau mà tổng chi phí thấp hơn không. R13 đã có kết quả đầy đủ ở bảng trên; R14 đang chạy, chưa có
+kết luận hiệu quả. Trong ca Fairbanks, tổng phạt comfort của R13 thấp hơn
+R04 khoảng 0.1084 đơn vị reward; riêng ngày 17/1 giảm khoảng 0.1029. Cùng ngày
+đó R09 từng làm comfort xấu hơn R04. Kết quả này ủng hộ giả thuyết phục hồi
+trên ca đã thử, chưa chứng minh lợi ích ở tình huống khác.
 
 Với R14, mô hình hiện có dự báo nhiệt độ sau hành động đầu tiên, rồi dự báo
 thêm một bước khi AHU tắt. Thuật toán tính ngược khoảng nhiệt độ cần đạt cho

@@ -69,3 +69,34 @@ Package M25, then use the same paired five-case R04/R13 protocol and unchanged
 promotion gates. Queue after the existing trials, within the sprint deadline;
 if budget is insufficient, mark NOT RUN rather than invent a suite score.
 Frozen holdout remains closed. Kaggle NOT RUN at packaging.
+
+
+## Full result — 11/12/2026, supersedes packaging status above
+
+VERIFIED_FULL, run r13-full-20261211-01 at7650b0e. Ten full arms,8640steps
+each; wall3260.08s, one worker. The frozen producer/artifact audit was rerun
+without simulator execution:317numerical source pins, exact inputs/runtime,
+all ten receipt/summary/diagnostic/component hashes, finite reward CSVs and
+full means verified. No guarded fallback.
+
+Mean R040.011317080817151976; R130.011282618344901931, reduction0.3045173%.
+Mean weighted comfort delta-2.5606139982e-6. Three cases improve loss, Singapore
+is identical, Atlanta increases8.5590782301e-7 (0.0212777%). Atlanta exceeds
+the original1e-7 total-loss gate; every comfort gate passes. KEEP_R04 remains
+the original promotion decision. R13 is the lowest mean among the completed
+R09/R10/R13 development trials, not a promoted or Kaggle-verified controller.
+
+The Fairbanks reward CSVs contain2964positive-occupancy steps per arm. R13
+reduces episode weighted comfort sum by0.1083759615 versus R04; on17January
+the reduction is0.1029010655. Against R09, the total comfort sum is lower by
+0.3057976879, including0.2975448880 on17January. Episode weighted cost and
+carbon sums also decrease versus R09. The R04 reward CSVs from the R09 and
+R13 trials are byte-identical. These comparisons support the recovery
+hypothesis on this development case; they do not prove generalization.
+The sums are reward units, not temperature or energy units.
+
+Portable metrics and CSV hashes: R13_RESULTS.json. M25 source/compile/hash
+checks passed; the immutable GitHub copy matches local bytes. Kaggle remains
+NOT_SUBMITTED while the Mac is locked. No new notebook is generated for the
+result-only documentation update. Next: finish the already-frozen R14 trial
+and compare its measured activation, comfort, plant cost and runtime.

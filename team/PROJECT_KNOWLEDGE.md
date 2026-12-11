@@ -341,3 +341,14 @@ relevant open-preprint sections were read. Forecast horizon, stored thermal
 state and uncertainty remain material limitations. Current observation clock
 has hour/day-of-week, not month: a monthly tariff inferred without a date is
 an approximation. No new control gain is established by this documentation.
+
+
+### Full R13 outcome
+
+R13 completed10/10full arms at7650b0e. Source-bound receipt/artifact re-audit
+passed, no guards. Mean reduction0.3045173%, mean weighted comfort delta
+-2.5606139982e-6. Atlanta loss+8.5590782301e-7 fails the original per-case
+gate; KEEP_R04. R13 is the strongest completed new development candidate by
+mean, not a verified leaderboard gain. See research/nmindui_20261209/R13_RESULTS.json.
+R14 M28 is now running atbc8f06a; keep its worktree frozen. R13 M25 on GitHub
+was fetched and verified byte-identical to local. Kaggle NOT_SUBMITTED.

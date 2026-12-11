@@ -228,3 +228,13 @@ source is unchanged. Exploratory Kaggle scoring is next; no Kaggle gain yet.
 R10 completes10/10arms x8640steps; mean loss reduction0.193599%.
 Mean comfort improves, but original per-case loss/comfort gates fail. KEEP_R04.
 M22 control source is unchanged. No Kaggle submission by this agent.
+
+
+M25 — R13 full DEV-SMALL result VERIFIED_FULL: mean loss reduction0.3045173%,
+mean comfort improved; Atlanta exceeds the original loss gate, KEEP_R04.
+[Portable result](../research/nmindui_20261209/R13_RESULTS.json). Existing M25
+control hash046c1ad10dd67165df603ddccee3f333d24d478c548d1e138dcfb2b4fd2e5cd6
+is unchanged. Static source/compile check and immutable GitHub byte equality
+verified. Kaggle NOT_SUBMITTED, score unknown. No result-only notebook copy.
+Current R14 experiment is M28 on codex/r14-two-step-pulse atbc8f06a; M26/M27
+are prior unscored prototypes, not extra submission candidates.

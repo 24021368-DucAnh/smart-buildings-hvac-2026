@@ -492,3 +492,17 @@ example times. These are calculations, not measured controller gains or runtime
 features. The observation clock does not provide month. Numerical sources,
 notebooks and running benchmarks are unchanged. R14 branch was pushed at
 bc8f06a; fresh focused checks14passed,1skipped. Kaggle remains NOT_SUBMITTED.
+
+
+## 2026-12-11 — verified full R13 and recovery comparison
+
+Run r13-full-20261211-01 completed10arms x8640steps, wall3260.08s. A read-only
+source-bound re-audit verified317numerical pins, inputs/runtime, ten artifact
+bindings and reward CSV totals; no simulator rerun. Mean loss reduces
+0.3045173%, comfort improves on average and every comfort gate passes. Atlanta
+loss delta exceeds the old gate, so KEEP_R04; preserve R13 as an exploratory
+Kaggle candidate. R13_RESULTS.json includes portable metrics and the
+Fairbanks17January comfort-recovery comparison with CSV hashes. Updated
+research note, student report, README, knowledge and milestone log. M25
+compile/source hashes verified, remote notebook byte-identical. No controller
+or benchmark source changed. Kaggle NOT_SUBMITTED; R14 M28 is running next.
