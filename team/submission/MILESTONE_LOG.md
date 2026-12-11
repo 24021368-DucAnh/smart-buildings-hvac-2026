@@ -238,3 +238,17 @@ is unchanged. Static source/compile check and immutable GitHub byte equality
 verified. Kaggle NOT_SUBMITTED, score unknown. No result-only notebook copy.
 Current R14 experiment is M28 on codex/r14-two-step-pulse atbc8f06a; M26/M27
 are prior unscored prototypes, not extra submission candidates.
+
+
+M28 — R14 full result VERIFIED_FULL atbc8f06a: mean loss reduces0.1049085%,
+Phoenix exceeds the original loss gate, KEEP_R04. Every comfort gate passes;
+measured energy cost/carbon increase.
+[Portable result](../research/nmindui_20261209/R14_RESULTS.json). Control hash
+is unchanged, no result-only notebook generated. Kaggle NOT_SUBMITTED.
+
+M29 — [R15 package](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef/team/submission/Team3_R15_M29_20261211.ipynb).
+Combines unchanged R13/R14 modules. Source/embedded/notebook hashes and
+remote byte equality verified;12focused checks passed,1optional schema skip.
+Control hash169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
+Paired full run is active; individual gains are not evidence for this bundle.
+Kaggle NOT_SUBMITTED.

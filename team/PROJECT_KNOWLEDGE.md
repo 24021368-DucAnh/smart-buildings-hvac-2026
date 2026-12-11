@@ -352,3 +352,22 @@ gate; KEEP_R04. R13 is the strongest completed new development candidate by
 mean, not a verified leaderboard gain. See research/nmindui_20261209/R13_RESULTS.json.
 R14 M28 is now running atbc8f06a; keep its worktree frozen. R13 M25 on GitHub
 was fetched and verified byte-identical to local. Kaggle NOT_SUBMITTED.
+
+
+### Full R14 and current R15 comparison
+
+R14 completed all10full arms atbc8f06a, independently re-audited318source
+pins and all producer/artifact/reward bindings. Mean loss reduces0.1049085%,
+mean comfort delta-1.2542449119e-5, but Phoenix fails the original total-loss
+gate. KEEP_R04. Eighty-two pulses selected; summed measured energy cost and
+carbon increase slightly, so this is mainly a comfort benefit. See
+research/nmindui_20261209/R14_RESULTS.json.
+
+R15 reuses unchanged R13/R14 modules through their cooperative target/reset
+chain. Sourceb0974cd, M29 package/frozen benchmark sourcea8ccb8f on
+codex/r15-recovered-pulse; control hash169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
+Actual focused checks12passed,1skipped in1.26s. Embedded/local and parent
+ablation parity verified; full source/input preflight passed. R15 is RUNNING,
+not measured gain. Prioritized after the uninterrupted R14 trial and before
+R11/R12, retaining one worker and05:04UTC deadline. R15 remote notebook bytes
+match local. Kaggle NOT_SUBMITTED while the Mac remains locked.

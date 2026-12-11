@@ -506,3 +506,19 @@ Fairbanks17January comfort-recovery comparison with CSV hashes. Updated
 research note, student report, README, knowledge and milestone log. M25
 compile/source hashes verified, remote notebook byte-identical. No controller
 or benchmark source changed. Kaggle NOT_SUBMITTED; R14 M28 is running next.
+
+
+## 2026-12-11 — full R14 evidence and R15 integration trial
+
+Saved portable R14 metrics and updated the student report, README, knowledge
+and milestone log. R14 completed10arms x8640steps, wall3275.97s; re-audit
+verified318numerical pins, all source/input/runtime/artifact bindings and
+CSV/mean arithmetic. Mean loss reduces0.1049085%, comfort improves, Phoenix
+loss fails the original gate. KEEP_R04; measured plant cost/carbon increase.
+No numerical code or notebook payload changed in this checkout.
+
+R15 composition and M29 were separately implemented, checked12passed/1skipped
+and pushed at a8ccb8f. Parent controllers are unchanged. Reprioritized only
+unstarted trials; R14 completed without interruption. R15 is now running
+paired full five-case comparison, one worker, fixed05:04UTC sprint deadline.
+R11/R12 follow only within budget. Combined gain and Kaggle remain NOT VERIFIED.

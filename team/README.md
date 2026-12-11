@@ -4,7 +4,9 @@
 cải thiện comfort trung bình. Atlanta tăng loss nhỏ, vượt gate đã khóa nên
 **giữ R04** làm bản dự phòng. [Kết quả R13](research/nmindui_20261209/R13_RESULTS.json).
 R09 giảm 0,2211%, R10 giảm 0,1936%; cả hai cũng chưa qua mọi gate.
-R14 M28 đang chạy trên [nhánh riêng](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r14-two-step-pulse).
+R14 giảm mean 0,1049%, chủ yếu nhờ comfort Denver; Phoenix tăng loss nên
+chưa qua gate. [Kết quả R14](research/nmindui_20261209/R14_RESULTS.json).
+R15/M29 ghép R13/R14 đang đối chứng trên [nhánh riêng](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r15-recovered-pulse).
 Các số này chưa phải điểm Kaggle.
 
 

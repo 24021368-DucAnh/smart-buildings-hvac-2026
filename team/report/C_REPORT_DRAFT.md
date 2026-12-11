@@ -105,6 +105,7 @@ một giờ đầu. Cả hai đều chạy đủ năm cặp DEV-SMALL, mỗi pol
 | R09 | 0.0113170808172 | 0.0112920608290 | 0.2211% | Giữ R04: comfort Fairbanks và loss Atlanta vượt ngưỡng |
 | R10 | 0.0113170808172 | 0.0112951711061 | 0.1936% | Giữ R04: comfort Fairbanks, loss Atlanta/Singapore vượt ngưỡng |
 | R13 | 0.0113170808172 | 0.0112826183449 | 0.3045% | Giữ R04: loss Atlanta vượt ngưỡng; mọi gate comfort đạt |
+| R14 | 0.0113170808172 | 0.0113052082406 | 0.1049% | Giữ R04: loss Phoenix vượt ngưỡng; mọi gate comfort đạt |
 
 Nguồn: [R09_RESULTS.json](../research/nmindui_20261209/R09_RESULTS.json) và
 [R10_RESULTS.json](../research/nmindui_20261209/R10_RESULTS.json). Đây là kết quả
@@ -115,8 +116,7 @@ lưu đủ năm ca và kiểm chứng nguồn của R13.
 
 R13 và R14 đặt hai câu hỏi tiếp theo. R13 kiểm tra phục hồi nhiệt sau một ngày
 đã xác nhận vắng người sớm. R14 kiểm tra liệu cấp nhiệt trước cho từng phòng
-có giúp AHU nghỉ ở bước sau mà tổng chi phí thấp hơn không. R13 đã có kết quả đầy đủ ở bảng trên; R14 đang chạy, chưa có
-kết luận hiệu quả. Trong ca Fairbanks, tổng phạt comfort của R13 thấp hơn
+có giúp AHU nghỉ ở bước sau mà tổng chi phí thấp hơn không. R13 và R14 đã có kết quả đầy đủ ở bảng trên. Trong ca Fairbanks, tổng phạt comfort của R13 thấp hơn
 R04 khoảng 0.1084 đơn vị reward; riêng ngày 17/1 giảm khoảng 0.1029. Cùng ngày
 đó R09 từng làm comfort xấu hơn R04. Kết quả này ủng hộ giả thuyết phục hồi
 trên ca đã thử, chưa chứng minh lợi ích ở tình huống khác.
@@ -134,6 +134,19 @@ năng lượng nạp bồn nước. Tổng quan của Drgoňa và cộng sự (2
 2.2.8 và 7, cho thấy cần xét thời gian dự báo, trạng thái tích nhiệt và sai số
 mô hình. Bài này giúp xác định giới hạn phương pháp; không cung cấp mức gain
 có thể chuyển thẳng sang cuộc thi.
+
+R14 chọn 82 phương án cấp nhiệt rồi dự kiến nghỉ: 44 ở Denver, 38 ở Phoenix.
+Denver giảm loss, Phoenix tăng loss; ba ca còn lại giữ nguyên. Tổng chi phí
+năng lượng đo được của năm ca tăng khoảng 0.6432 đơn vị chi phí, carbon tăng
+khoảng 2.3778 theo đơn vị export chính thức. Phần giảm loss đến chủ yếu từ
+comfort. Vì vậy không gọi kết quả này là tiết kiệm năng lượng thực đo.
+[R14_RESULTS.json](../research/nmindui_20261209/R14_RESULTS.json) lưu số đầy đủ.
+
+R15 ghép phần phục hồi của R13 với phần quyết định trong giờ sử dụng của R14.
+Dù hai cơ chế tác động trực tiếp ở các thời điểm khác nhau, chúng vẫn làm đổi
+nhiệt độ và dữ liệu mà mô hình học được. Cần chạy bản ghép riêng; không cộng
+hai mức gain trong bảng. R15/M29 đang được đối chứng, chưa có kết luận hiệu quả.
+[Source và notebook R15 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef).
 
 Một khác biệt khác nằm ở hàm mục tiêu. R04 dùng tỷ lệ điện/gas cố định 1.9.
 Reward chính thức cộng riêng chi phí và phát thải sau chuẩn hóa. Hệ số tương
