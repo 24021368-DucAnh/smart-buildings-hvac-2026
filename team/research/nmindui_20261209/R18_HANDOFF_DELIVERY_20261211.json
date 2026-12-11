@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "source_sha": "1571519cea4181e843588b0c69cd592beb516a91",
+  "baseline": "R04",
+  "goal": 0.00938,
+  "goal_status": "UNACHIEVED",
+  "user_requested_immediate_handoff": true,
+  "r18_runs": {
+    "pilot": "NOT_RUN",
+    "full": "NOT_RUN",
+    "gateway": "NOT_RUN",
+    "leaderboard": "NOT_RUN"
+  },
+  "competition": {
+    "notebook": "Team3_R18_M34_20261211.ipynb",
+    "selected_policy": "Team3OccupancyRearmPolicy",
+    "control_sha256": "0215a614964caff1e0d8317ff170f6891de3233245ff0680f800d161086f4797",
+    "notebook_sha256": "7003aea980bc86d1acb1cd3ae32017723d5c255f07942421e874ea9f39b02f23",
+    "builder_sha256": "0ec565f34ee95c97847b01ff98c0c87b9e27c6bb50dc2c396154e8da0d2f1cfa"
+  },
+  "cpu": {
+    "notebook": "kaggle-r18-cpu.ipynb",
+    "source_zip": "r18-source.zip.bin",
+    "source_zip_sha256": "fe68953884f6f1f23fa354222ce874e79715af37b78620dba3048d6ca9e0c4b4",
+    "notebook_sha256": "c12990662ab3c080c6d0731399629c73b342934edd5cff14c23fcede1bf7f12f",
+    "builder_sha256": "8fd2a1783e980d2550bfcb24931b2be13de35a9f32ad618575c3f986c0e75567"
+  },
+  "software_checks": {
+    "workspace": {
+      "passed": 92,
+      "subtests_passed": 44,
+      "wall_s": 76.59,
+      "junit_local": "artifacts/r18-unit-20261211-01.xml"
+    },
+    "clean_checkout": {
+      "source_sha": "1571519cea4181e843588b0c69cd592beb516a91",
+      "passed": 69,
+      "wall_s": 1.72,
+      "scope": "R18 policy/runner/pilot/packaging plus inherited R04/integration; no generated workspace data; full auditor separately covered in workspace92checks"
+    }
+  },
+  "static_review": {
+    "policy": "NO_CRITICAL_OR_IMPORTANT",
+    "branch_final_fixes": "NO_CRITICAL_OR_IMPORTANT",
+    "scope": "STATIC_ONLY"
+  },
+  "build_verification": [
+    "notebook_executable_AST",
+    "canonical_control_hash",
+    "competition_notebook_hash",
+    "cpu_source_zip_hash",
+    "cpu_notebook_hash"
+  ],
+  "public_competition": "team/submission/experimental/Team3_R18_M34_20261211.ipynb",
+  "public_cpu": "team/submission/research/R18_CPU_20261211",
+  "handoff": "team/HANDOFF_R18_20261211.md",
+  "raw_artifacts": "LOCAL_IGNORED_NOT_PUBLIC_GIT",
+  "AI_assistance": "Codex assisted implementation/tests/research/tooling/docs",
+  "human_hours": null
+}

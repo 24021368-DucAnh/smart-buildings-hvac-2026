@@ -156,3 +156,17 @@ Saufetch phát hiệnnhánhđồngđội R15/M29cóbáocáofullmean giảm0.4099
 ## 11/12 — R15 ablation analysis only, prediction unchanged
 
 No new competition notebook. User reports M29 running/awaitingscore; preserve controlSHA169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6. New reported-ablation tool18focused tests pass, no simulator or score. [Mechanism split and evidence](../report/R15_ABLATION_DIAGNOSIS_20261211.md). R08userZIP reconfirmedKEEP_R04; M21 unchanged. Do not submit another renamed M29 for a docs/tooling milestone.
+
+
+## 2026-12-11 — R18 M34 prepared for handoff, NOT RUN
+
+- New optional occupancy rearm candidate on R04; clear all stale departure
+  credits after return, then retain unchanged classifier for new departures.
+- Source1571519cea4181e843588b0c69cd592beb516a91; controlSHA256
+  0215a614964caff1e0d8317ff170f6891de3233245ff0680f800d161086f4797.
+- Competition: experimental/Team3_R18_M34_20261211.ipynb. Paired CPU:
+  research/R18_CPU_20261211; source ZIP reproducible from pinned Git commit.
+- Status PREPARED_NOT_KAGGLE_VERIFIED. Pilot/full/gateway/leaderboard NOT RUN.
+  Workspace92tests/44subtests pass; cleancheckout69focused checks pass.
+  Neither software checks nor packaging establish gain. R04 remains baseline.
+- User requested immediate packaging/push; no automatic full, submit or merge.

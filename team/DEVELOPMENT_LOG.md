@@ -463,3 +463,11 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
   Handoff lists owners, exact commands/gates, immutable history and unfinished
   pilots/full/gateway/futureideas. New code/docs AI-assisted; humanhoursunknown.
   Delivery/source/freshcheckout checks recorded separately after actual build.
+
+- Actual delivery at source1571519: competition M34 and CPU comparison built;
+  AST/control/notebook/sourceZIP hashes verified. No numerical drift afterfreeze.
+  Workspace92passed/44subtests/76.59s; cleancheckout1571519 gives69focused
+  checks in1.72s without generateddata. Full auditor covered by workspace suite.
+  CPUsourceZIPfe68953884f6f1f23fa354222ce874e79715af37b78620dba3048d6ca9e0c4b4.
+  Same private Notion B dossier18.12.8 saved research, fullpolicy and handoff;
+  historical18.12.7 prepended actualM29score0.00952. Raw data/logs stay local.

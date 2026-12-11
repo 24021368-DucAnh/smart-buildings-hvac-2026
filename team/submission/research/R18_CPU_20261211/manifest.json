@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "source_sha": "1571519cea4181e843588b0c69cd592beb516a91",
+  "source_zip": "r18-source.zip.bin",
+  "source_zip_sha256": "fe68953884f6f1f23fa354222ce874e79715af37b78620dba3048d6ca9e0c4b4",
+  "builder_sha256": "8fd2a1783e980d2550bfcb24931b2be13de35a9f32ad618575c3f986c0e75567",
+  "inherited_builder_sha256": "2e491bd679c964a3e4b214868634217ce15b68679bf8e6041b6fd91037f218f6",
+  "notebook": "kaggle-r18-cpu.ipynb",
+  "runner_module": "team_tools.run_nmindui_r18",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/airflow_redispatch.py": "04c141902a5585d47e18a331c0ecd9ae668ef269f3e0498c05be8243608496e9",
+    "team/research/nmindui_20261209/anticipatory_boost.py": "5ebf6087861f8a5b99293ca3752f648b984d76abac7d79eed980db0c0f8432dd",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team/research/nmindui_20261209/mass_prestart.py": "6c054d6424d4ff113458c6bf25d67ba633d282f71865d490d34cee74f8a92b67",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/occupancy_rearm.py": "1b9cb60cf57cbd8e7f3f83de09c797295754a94d6c2fb15a357987bcba7dfc60",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+    "team/research/nmindui_20261209/water_reset.py": "9c42802450f219c257e43141b0668da39a0f8b66bc59c21a37e1af6b160fed07",
+    "team/research/nmindui_20261209/zonal_prestart.py": "9082cf259e03e4c05385ccfacc28d058566469bd6db02378cbf5f8c15c37db3f"
+  },
+  "r18_source_sha256": {
+    "team_tools/run_nmindui_r18.py": "bda7013a817cd0ea9c6e11830cced9f41dadd8a58a9596fbb503f9ed87624003",
+    "team/evaluate_nmindui_r18.py": "f4743e9492a076ce0c88fbe22b3fc189370fb205450b8515ed08eef30e916d1e",
+    "team/research/nmindui_20261209/occupancy_rearm.py": "1b9cb60cf57cbd8e7f3f83de09c797295754a94d6c2fb15a357987bcba7dfc60"
+  },
+  "pilot_status": "NOT_RUN",
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R18"
+  },
+  "attribution": {
+    "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+    "starter_kit": {
+      "url": "https://github.com/smart-buildings-2026/starter-kit",
+      "revision": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+      "license": "Apache-2.0"
+    },
+    "nmindui_url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "R04": "Inherited nmindui plus Team3 reset wrapper and all-zone flow-preserving trim",
+    "R18": "Clear stale departure ledger after a delayed return; unchanged classifier for later departures; no occupancy/comfort guarantee",
+    "AI_assistance": "Codex assisted implementation, tests, research, packaging and docs",
+    "human_hours": null
+  },
+  "protocol": {
+    "suite": "dev_small",
+    "scenarios": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8",
+      "building_train_4/phoenix_8",
+      "building_train_5/atlanta_6",
+      "building_train_7/singapore_6"
+    ],
+    "policies": [
+      "team3_flow_pressure_r04",
+      "team3_occupancy_rearm_r18"
+    ],
+    "full_steps_per_arm": 8640,
+    "preflight_steps_per_arm": 288,
+    "workers": 1,
+    "threads": 1,
+    "retries": 0,
+    "timeout_seconds": 1800,
+    "max_wall_seconds": 14400
+  },
+  "notebook_sha256": "c12990662ab3c080c6d0731399629c73b342934edd5cff14c23fcede1bf7f12f"
+}
