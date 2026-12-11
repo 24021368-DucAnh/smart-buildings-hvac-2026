@@ -1,5 +1,9 @@
 # R23 — Expected normalized-regret MPC
 
+**Latest:** [R23_RESULTS.json](R23_RESULTS.json) is VERIFIED_PARTIAL for two
+full-length paired cases. M43 was submitted and is awaiting leaderboard
+scoring. R04 remains selected; the checkpoints below preserve design history.
+
 ## Why a second formulation
 
 R22's completed Fairbanks pair improved total loss0.0530% and comfort, but
@@ -144,3 +148,57 @@ R22 screen has now stopped after two full pairs, rather than continuing.
 Fairbanks/Denver relative loss changes: -0.053033%/-0.013126%; carbon rose
 in both. No five-case mean. R22 results are on codex/r22-economic-horizon
 commit 383c331, with benchmark source a6a0310; they do not establish R23 gain.
+
+
+## Kết quả chốt để review, 12/12/2026
+
+[Portable evidence](R23_RESULTS.json): VERIFIED_PARTIAL, source c3916a8,
+4 completed arms, each8640 steps and2964 occupied steps. Source/input/runtime/
+receipt/reward bindings audited before changing HEAD. One worker/thread.
+Batch wall2477.740674s; Phoenix baseline interrupted after the user's stop
+request, partial evidence retained. No simulator process remains.
+
+| Case | Relative loss change | Weighted comfort change | Weighted cost change | Weighted carbon change |
+|---|---:|---:|---:|---:|
+| Fairbanks | -0.1938926% | -5.8165854% | -0.0838572% | -0.1027412% |
+| Denver | -0.0371702% | +0.2871131% | -0.0843022% | -0.0247886% |
+
+Both completed cases satisfy the declared per-case loss/comfort bounds,
+including the original strict comfort limit. No full-roster mean/gates.
+KEEP_R04_R23_STOPPED_FOR_USER_REVIEW is a partial decision, not rejection
+of the formulation or approval to replace R04. Fairbanks candidate wall/CPU
+478.292/429.809402s; Denver968.671/879.821318s.
+
+M43 version1, scriptVersionId381420745, passed the Kaggle gateway in848.1s
+(8641 reported steps of building_train_1/atlanta_2, episode reward-23.2780215).
+Submitted at02:03:38 Asia/Ho_Chi_Minh; the new row and Submission Details
+bind the entry to that version. Status observed NOTEBOOK RUNNING, score null.
+This is an exploratory submission before completing the roster. R04 retained.
+Editor showed InternetOFF/CPU None; imported version-preview metadata still
+says isInternetEnabled=true, so actual network state is not inferred from JSON.
+
+## Follow-up hypotheses, NOT IMPLEMENTED
+
+The completed Fairbanks reward/AHU logs were joined by identical timestamps.
+Baseline: zero-occupancy/any-AHU-ON726steps contribute93.3584849 loss-sum;
+zero-occupancy/all-AHU-OFF4950steps contribute0.0631051. Thus almost all
+zero-occupancy loss lies in ON periods, not passive night temperature drift.
+Outside engagement the dispatcher already returns OFF, so lowering the night
+setback alone has no heating-saving mechanism. The idle water310K target is
+already the public lower action bound; recirculation above0.7 is clipped by
+the public AHU default. These observations do not prove any avoidable saving.
+
+Two distinct directions remain: partial heat allocation per room (analytic
+cold-hinge marginal proposal reviewed; full pump/horizon/knee must be priced)
+and deadline MPC for startup sequences. The latter must gate on observed
+zero occupancy, define delay/deadline once, preserve both-band/mass recovery,
+handle fixed-water uncertainty and keep actual R04 fallback. An all-ON anchor
+is not the future R04 policy, and model feasibility is not a comfort guarantee.
+Do not use observed holidays or detailed posthoc occupancy as inference inputs.
+No R24/startup implementation or experiment started in this closing iteration.
+
+Source read12/12: https://www.kaggle.com/competitions/neurips-2026-smart-buildings/discussion/759041
+The author explicitly attributes0.00944 to a separate private controller,
+not the paper's public supervisory layer. The public comfort rules showed
+no gain or a loss on the leaderboard. This resource supports decomposition
+and controlled testing, not transplanting a claimed0.00944 controller.

@@ -1,5 +1,11 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Cập nhật 12/12:** [R23](research/nmindui_20261209/R23_RESULTS.json) đã kiểm
+hai cặp Fairbanks/Denver, loss giảm lần lượt0,194%/0,037%; chưa có mean năm ca.
+[M43 trên Kaggle](https://www.kaggle.com/code/dxngcm/team3-r23-expectedregret-m43?scriptVersionId=381420745)
+đã qua gateway và được submit, đang chờ điểm. Giữ R04. Phiên cải tiến dừng
+theo yêu cầu người dùng; các trạng thái cũ bên dưới là lịch sử.
+
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 
 **Hồ sơ học phần B:** [lộ trình 11 chương, 19 module, 20 file test và phạm vi nguồn](report/B_LEARNING_INDEX.md).

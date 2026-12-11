@@ -295,3 +295,12 @@ bootstrap preserved, adapter selects Team3ExpectedRegretPolicy. Fresh checkout:
 11 focused checks passed in 1.73s without generated data. No gain from packaging.
 Closed-loop DEV-SMALL, gateway and Kaggle: NOT RUN at package checkpoint.
 New source/tests/package/docs have Codex assistance; human hours unknown.
+
+
+M43 execution update,12/12: gateway V1/script381420745 SUCCEEDED848.1s;
+submitted02:03:38 Asia/Ho_Chi_Minh. New submission row and Details select
+M43 expected-regret V1; status NOTEBOOK RUNNING, score unknown. The gateway
+reported8641steps on building_train_1/atlanta_2, not a paired DEV comparison.
+Fairbanks/Denver full pairs audited VERIFIED_PARTIAL at c3916a8; relative loss
+-0.1938926%/-0.0371702%, no five-case mean. See R23_RESULTS.json. R04 retained.
+User requested closing this iteration; no further candidate launched.

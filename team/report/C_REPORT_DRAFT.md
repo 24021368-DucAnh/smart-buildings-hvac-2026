@@ -1,7 +1,9 @@
 # C — Bản nháp phương pháp và kết quả cho report
 
-Bản kỹ thuật để nhóm đọc, kiểm và viết báo cáo của mình. Phần R04 lấy từ raw
-audit đã xác minh; R05 đã có audit VERIFIED với quyết định KEEP_R04. Bản này liên kết report số đầy đủ của R05. Chưa có điểm leaderboard hoặc đánh giá nhiều seed được xác minh.
+Bản nháp phần phương pháp và kết quả để nhóm ghép vào báo cáo chung. R04 và
+R05 đã có đối chứng đủ năm ca. R22 và R23 mới có hai cặp kết quả đầy đủ ở
+Fairbanks và Denver. R23/M43 đã nộp Kaggle, đang chờ điểm. Các số dưới đây là
+kết quả mô phỏng local; chưa đánh giá nhiều seed.
 
 ## 1. Bài toán và cách tiếp cận
 
@@ -94,19 +96,99 @@ nguyên nhân duy nhất từ bảng aggregate. Giữ R04, không promote R05.
 Summary dùng audit được copy từ ZIP user gửi, không independently downloaded;
 raw receipt/source/input bindings vẫn được verifier kiểm. Không là leaderboard.
 
-## 5. Thảo luận và giới hạn
+## 5. Tối ưu chuỗi điều khiển bằng MPC (R22)
 
-Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
-pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
-reward hiện chỉ hỗ trợ R04 trên DEV-SMALL. Nếu R05 không qua gate, vẫn ghi rõ
-giả thuyết, thay đổi, protocol và kết quả âm; giữ R04. Nếu qua gate, chỉ kết
-luận trên suite đã đánh giá và chuyển review. Không tự tuyên bố state of the
-art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát hóa chưa đo.
+R04 chọn operating point cho bước kế tiếp trên một tập cấu hình định sẵn.
+Nhóm thử R22 để xét cả ảnh hưởng của lệnh hiện tại lên nhiệt độ trong 60 phút
+tới. Thuật toán CEM tìm chuỗi pressure, supply-air setpoint và recirculation,
+chia thành ba đoạn 20 phút. Mỗi lần ra quyết định, controller thực thi lệnh
+đầu rồi tính lại khi nhận observation mới. Mô hình nhiệt từng phòng, bộ học
+online và vòng nước nóng được kế thừa từ R04.
 
-Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
-provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
+Hàm mục tiêu R22 cộng chi phí điện, nhiệt cấp và độ lệch khỏi dải target qua
+12 bước. Độ lệch nhiệt vẫn dùng hệ số 30.000 W/K cho mỗi phòng. Controller
+còn kiểm tra comfort dự báo và lượng nhiệt bị dời sang cuối horizon. Thời
+tiết, tải nhiệt và nhiệt độ nước được giữ cố định trong dự báo. Reference dùng
+lệnh đầu R04 rồi tiếp tục với cấu hình AHU cố định, nên chỉ là xấp xỉ phản ứng
+tương lai của R04.
 
-## 6. Nguồn và công cụ hỗ trợ
+Đối chứng chạy 8.640 bước cho mỗi policy ở mỗi ca. Fairbanks giảm loss
+0,0530%, Denver giảm 0,0131%. Phần phạt carbon tăng ở cả hai ca; chi phí tại
+Fairbanks cũng tăng. Nhóm dừng screen để thử cách xây dựng hàm mục tiêu R23.
+Đây là kết quả hai ca, chưa có trung bình năm ca. Chi tiết và source snapshot
+nằm trong [R22_RESULTS.json](../research/nmindui_20261209/R22_RESULTS.json).
+
+## 6. Tối ưu expected regret theo cách chấm điểm (R23)
+
+Khi đọc scorer, nhóm thấy comfort được tính theo mức giảm productivity trung
+bình trên người. Hàm mục tiêu cũ lại cộng độ lệch nhiệt của từng phòng bằng
+cùng hệ số 30.000 W/K. Hai cách tính có thể đánh giá khác nhau về lợi ích
+của việc cấp thêm nhiệt.
+
+R23 giữ mô hình và CEM của R22, thay hàm mục tiêu bằng:
+
+    J = sum_t [0,6 * sum_z q_z * E[psi(d_z,t)]
+               + a_e,t * P_e,t + a_g,t * P_g,t] + terminal_debt
+
+Trong đó q_z là tỷ phần người ước lượng ở phòng z, P_e và P_g là công suất
+điện và nhiệt ước lượng. Các hệ số a_e, a_g được suy ra từ trọng số và cách
+chuẩn hóa chi phí, carbon công khai của cuộc thi. Hàm psi dùng độ lệch d
+ngoài dải comfort: d/5 khi d không quá 5 K, và 1 + ((d−5)/5)^2 khi d lớn hơn
+5 K. Nhóm tính kỳ vọng của hàm này dưới giả định sai số nhiệt độ Gaussian,
+để chấm trực tiếp rủi ro vượt band. R04 dùng margin dựa trên sai số gần đây;
+R23 tìm target trong band thật. CEM cũng tìm chuỗi ON/OFF
+để giữ được những lệnh có lợi ở các bước sau.
+
+Số người hiện tại được giữ cố định trong horizon; tỷ phần theo phòng dựa
+vào capacity và departures đã suy luận. Độ bất định được ước lượng từ sai số
+dự báo gần đây, chưa được hiệu chuẩn thành phân phối Gaussian thực tế.
+Chi phí boiler vẫn dùng coil heat làm proxy, chưa mô phỏng đầy đủ tank.
+Các giả định và công thức hệ số nằm trong
+[R23_RESEARCH.md](../research/nmindui_20261209/R23_RESEARCH.md).
+
+Bảng sau lấy từ [R23_RESULTS.json](../research/nmindui_20261209/R23_RESULTS.json).
+Mỗi arm có 8.640 bước, trong đó 2.964 bước có người. Các tỷ lệ đều so với
+R04 trong cùng lượt đối chứng; số âm nghĩa là thành phần loss giảm.
+
+| Ca | Total loss | Weighted comfort | Weighted cost | Weighted carbon |
+|---|---:|---:|---:|---:|
+| Fairbanks | −0,1939% | −5,8166% | −0,0839% | −0,1027% |
+| Denver | −0,0372% | +0,2871% | −0,0843% | −0,0248% |
+
+Tại Denver, comfort tăng 2,0947e−7 theo giá trị tuyệt đối, nằm trong ngưỡng
+đã đặt trước. Cả hai ca giảm total loss, cost và carbon. Người dùng yêu cầu
+dừng sau lượt hiện tại nên nhóm kết thúc screen ở hai cặp đã hoàn tất; ca
+Phoenix đang khởi chạy được dừng và giữ receipt. Chưa có mean năm ca hoặc
+kết luận thay R04. Source khi chạy là c3916a8, với action guard bằng 0 ở bốn
+arm đã hoàn tất. Audit kiểm lại source, đầu vào, receipt và reward trước khi
+lưu kết quả.
+
+Notebook M43 (version 1, scriptVersionId 381420745) chạy gateway thành công
+trong 848,1 giây và đã được submit. Gateway dùng building_train_1/atlanta_2,
+khác ca Atlanta của DEV-SMALL, nên kết quả gateway được ghi riêng. Trạng thái
+lúc chốt là Notebook Running, chưa có điểm leaderboard.
+
+Phân rã Fairbanks cho hướng nghiên cứu tiếp: R04 có 726 bước không có người
+nhưng vẫn có AHU chạy, đóng góp 93,3585 vào tổng loss. 4.950 bước không có
+người và tất cả AHU OFF chỉ đóng góp 0,0631. Điều này giúp ưu tiên kiểm tra
+lịch preheat và phân bổ nhiệt trước giờ làm việc. Nó chưa chứng minh các
+khoản năng lượng đó có thể cắt bỏ mà vẫn phục hồi comfort đúng giờ.
+
+## 7. Thảo luận và giới hạn
+
+Nhóm đã kiểm chứng pressure trim R04 trên đủ năm ca và ghi lại kết quả âm
+của R05. R22 và R23 mở rộng sang tối ưu nhiều bước; bằng chứng hiện có mới
+phủ hai khí hậu. R23 cho thấy cách xây dựng mục tiêu có thể ảnh hưởng kết quả,
+nhưng chưa tách riêng lợi ích của normalization, Gaussian expectation và
+chuỗi ON/OFF bằng ablation.
+
+Mô hình dự báo còn dùng thời tiết, tải và nước nóng cố định trong horizon.
+Occupancy từng phòng và độ bất định đều là ước lượng. Một kế hoạch được mô
+hình chấp nhận vẫn có thể gây thiếu comfort khi thực thi. Cần hoàn tất các ca
+còn lại và kiểm tra chuyển giao trước khi thay controller chính. Chưa có
+holdout hoặc đánh giá nhiều seed; R23 đang chờ điểm Kaggle.
+
+## 8. Nguồn và công cụ hỗ trợ
 
 Starter kit chính thức và nmindui V2 được giữ attribution Apache-2.0; source,
 revision và hash tại [PROVENANCE.json](../research/nmindui_20261209/PROVENANCE.json).
