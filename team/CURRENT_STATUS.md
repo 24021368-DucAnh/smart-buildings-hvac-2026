@@ -1,3 +1,15 @@
+# Cập nhật thực chạy — R18, 11/12/2026
+
+R18 đã chạy Fairbanks 2016 bước mỗi bên và audit đầy đủ. Không có rearm
+hoặc release sau rearm; hai CSV reward giống từng byte, gain bằng 0. Dừng
+theo pilot gate; chưa mở Atlanta/full hoặc nộp R18. Xem
+[portable audit](research/nmindui_20261209/R18_PILOT_LOCAL_RESULTS.json).
+R04 vẫn là baseline. Kết quả này không chứng minh R18 vô ích ở mọi tình huống.
+Kaggle R13/M25 và R15/M29 đã được đọc trực tiếp: Succeeded, cùng displayed
+Public 0.00952. Local model-preheat candidate mới mang tên R19 để tránh trùng.
+
+---
+
 # Trạng thái hiện tại — đọc trang này trước
 
 Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.

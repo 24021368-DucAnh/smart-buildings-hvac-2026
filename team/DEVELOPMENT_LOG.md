@@ -471,3 +471,20 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
   CPUsourceZIPfe68953884f6f1f23fa354222ce874e79715af37b78620dba3048d6ca9e0c4b4.
   Same private Notion B dossier18.12.8 saved research, fullpolicy and handoff;
   historical18.12.7 prepended actualM29score0.00952. Raw data/logs stay local.
+
+
+## 11/12/2026 — R18 Fairbanks pilot executed on Mac
+
+Fetched teammate branch codex/r18-occupancy-rearm and evaluated clean source
+1aa2ef98ed3efacf60e396f188142dbd0c6e0200 in a separate checkout. One worker,
+2016steps per arm, bounded1200s batch/600s arm; actual142.545s wall. Official
+positive-occupancy steps624 per arm. Candidate rearm events0 and post-rearm
+released zone-steps0; baseline/candidate reward CSVs byte-identical, loss
+0.03822765255790728 each. Audit INTEGRITY_VERIFIED_PILOT_ONLY and decision
+STOP_R18_PILOT_REGRESSION_OR_NO_GAIN. No Atlanta/full or R18 submission.
+R18_PILOT_LOCAL_RESULTS.json preserves source/input/child/CSV bindings and
+raw accounting. First audit invocation used a mistyped expectedSHA and was
+correctly rejected; corrected invocation used exact Git HEAD, with no rerun
+or rebinding of simulation evidence. Historical M34 remains unchanged.
+Next research model-preheat candidate is R19/M35 on a separate branch, avoiding
+collision with this R18. No R19 result is evidence for R18.

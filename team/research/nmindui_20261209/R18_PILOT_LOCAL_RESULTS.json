@@ -1,0 +1,211 @@
+{
+  "schema": "r18-pilot-reconciliation-v1",
+  "status": "INTEGRITY_VERIFIED_PILOT_ONLY",
+  "source_sha": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+  "scenario": "building_train_1/fairbanks_1",
+  "steps_per_arm": 2016,
+  "accounting": {
+    "steps": 2016,
+    "occupied": {
+      "steps": 624,
+      "baseline": {
+        "reward_sum": -64.61864709074143,
+        "loss_contribution": 0.03205290034262968,
+        "mean_loss_within_window": 0.1035555241838805,
+        "weighted_comfort_loss_contribution": 1.3725889086691452e-05,
+        "weighted_cost_loss_contribution": 0.008947572746038777,
+        "weighted_carbon_loss_contribution": 0.023091601739655573,
+        "electricity_energy_cost": 52.89574672281742,
+        "natural_gas_energy_cost": 588.7874355912209,
+        "total_carbon_emitted": 3495.094460560009,
+        "total_energy_cost": 641.6831823140383
+      },
+      "candidate": {
+        "reward_sum": -64.61864709074143,
+        "loss_contribution": 0.03205290034262968,
+        "mean_loss_within_window": 0.1035555241838805,
+        "weighted_comfort_loss_contribution": 1.3725889086691452e-05,
+        "weighted_cost_loss_contribution": 0.008947572746038777,
+        "weighted_carbon_loss_contribution": 0.023091601739655573,
+        "electricity_energy_cost": 52.89574672281742,
+        "natural_gas_energy_cost": 588.7874355912209,
+        "total_carbon_emitted": 3495.094460560009,
+        "total_energy_cost": 641.6831823140383
+      },
+      "delta_loss_contribution": 0.0,
+      "delta_weighted_loss_contributions": {
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    },
+    "unoccupied": {
+      "steps": 1392,
+      "baseline": {
+        "reward_sum": -12.448300465999637,
+        "loss_contribution": 0.006174752215277597,
+        "mean_loss_within_window": 0.008942744587643417,
+        "weighted_comfort_loss_contribution": 0.0,
+        "weighted_cost_loss_contribution": 0.0018395908747065517,
+        "weighted_carbon_loss_contribution": 0.0043351613749658255,
+        "electricity_energy_cost": 9.616323660127819,
+        "natural_gas_energy_cost": 108.49930701137055,
+        "total_carbon_emitted": 644.2773478282616,
+        "total_energy_cost": 118.11563067149837
+      },
+      "candidate": {
+        "reward_sum": -12.448300465999637,
+        "loss_contribution": 0.006174752215277597,
+        "mean_loss_within_window": 0.008942744587643417,
+        "weighted_comfort_loss_contribution": 0.0,
+        "weighted_cost_loss_contribution": 0.0018395908747065517,
+        "weighted_carbon_loss_contribution": 0.0043351613749658255,
+        "electricity_energy_cost": 9.616323660127819,
+        "natural_gas_energy_cost": 108.49930701137055,
+        "total_carbon_emitted": 644.2773478282616,
+        "total_energy_cost": 118.11563067149837
+      },
+      "delta_loss_contribution": 0.0,
+      "delta_weighted_loss_contributions": {
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    },
+    "total": {
+      "steps": 2016,
+      "baseline": {
+        "reward_sum": -77.06694755674107,
+        "loss_contribution": 0.03822765255790728,
+        "mean_loss_within_window": 0.03822765255790728,
+        "weighted_comfort_loss_contribution": 1.3725889086691452e-05,
+        "weighted_cost_loss_contribution": 0.010787163620745329,
+        "weighted_carbon_loss_contribution": 0.0274267631146214,
+        "electricity_energy_cost": 62.51207038294524,
+        "natural_gas_energy_cost": 697.2867426025914,
+        "total_carbon_emitted": 4139.37180838827,
+        "total_energy_cost": 759.7988129855366
+      },
+      "candidate": {
+        "reward_sum": -77.06694755674107,
+        "loss_contribution": 0.03822765255790728,
+        "mean_loss_within_window": 0.03822765255790728,
+        "weighted_comfort_loss_contribution": 1.3725889086691452e-05,
+        "weighted_cost_loss_contribution": 0.010787163620745329,
+        "weighted_carbon_loss_contribution": 0.0274267631146214,
+        "electricity_energy_cost": 62.51207038294524,
+        "natural_gas_energy_cost": 697.2867426025914,
+        "total_carbon_emitted": 4139.37180838827,
+        "total_energy_cost": 759.7988129855366
+      },
+      "delta_loss_contribution": 0.0,
+      "delta_weighted_loss_contributions": {
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    }
+  },
+  "relative_loss_reduction": 0.0,
+  "arms": [
+    {
+      "role": "baseline",
+      "policy": "team3_flow_pressure_r04",
+      "summary_sha256": "a476af06a574c3c41e6bc6e4405798d29c3c112049e9be119676ecdb04f978ec",
+      "reward_csv_sha256": "58cf93544d3752727b92b00fabc22e845b84df20a45a8797419f4efcf02c70d3",
+      "receipt_sha256": "eb0ad33141f51a96a0a3c4240f77e0d9d63f732e957c184052b3be8f70f674aa",
+      "wall_s": 68.59922954201465,
+      "process_cpu_s": 66.551186,
+      "diagnostics": {
+        "occupancy_departures_seen": 266,
+        "occupancy_departures_credited": 102,
+        "occupancy_released_zone_steps": 536,
+        "occupancy_ahu_on_steps": 2904,
+        "occupancy_ahu_off_steps": 5160,
+        "occupancy_shortfall_k": 50255.27273405736,
+        "occupancy_signature": 1.149086506513795,
+        "occupancy_capacity": 2,
+        "occupancy_day_disabled": 0.0,
+        "occupancy_lead_scale": 1.49520384,
+        "on_plans": 2904,
+        "eligible_plans": 772,
+        "trimmed_plans": 772,
+        "modeled_fan_Wh_before": 274674.8293844576,
+        "modeled_fan_Wh_after": 260845.8556288712,
+        "max_flow_relative_error": 4.999434873489349e-16
+      }
+    },
+    {
+      "role": "candidate",
+      "policy": "team3_occupancy_rearm_r18",
+      "summary_sha256": "9e20597837e0d233b3ab679dea2a73f90dbb3a740ae39a310a4efe7c70cc1612",
+      "reward_csv_sha256": "58cf93544d3752727b92b00fabc22e845b84df20a45a8797419f4efcf02c70d3",
+      "receipt_sha256": "1356d215429c68b97d05d34a43b87455dc1fe4fbea8d57244508bb4aa286335d",
+      "wall_s": 67.3651119999704,
+      "process_cpu_s": 65.939603,
+      "diagnostics": {
+        "occupancy_departures_seen": 266,
+        "occupancy_departures_credited": 102,
+        "occupancy_released_zone_steps": 536,
+        "occupancy_ahu_on_steps": 2904,
+        "occupancy_ahu_off_steps": 5160,
+        "occupancy_shortfall_k": 50255.27273405736,
+        "occupancy_signature": 1.149086506513795,
+        "occupancy_capacity": 2,
+        "occupancy_day_disabled": 0.0,
+        "occupancy_lead_scale": 1.49520384,
+        "on_plans": 2904,
+        "eligible_plans": 772,
+        "trimmed_plans": 772,
+        "modeled_fan_Wh_before": 274674.8293844576,
+        "modeled_fan_Wh_after": 260845.8556288712,
+        "max_flow_relative_error": 4.999434873489349e-16,
+        "r18_flag_enabled": 1,
+        "r18_zone_count": 39,
+        "r18_decisions": 2016,
+        "r18_rearm_events": 0,
+        "r18_discarded_departures": 0,
+        "r18_released_zone_steps": 0
+      }
+    }
+  ],
+  "pilot_gates": {
+    "relative_gain_at_least_0p1pct": false,
+    "total_loss_regression": true,
+    "comfort_regression": true,
+    "target_activation": false
+  },
+  "required_pilot_gates": [
+    "relative_gain_at_least_0p1pct",
+    "total_loss_regression",
+    "comfort_regression",
+    "target_activation"
+  ],
+  "decision": "STOP_R18_PILOT_REGRESSION_OR_NO_GAIN",
+  "pilot_summary_sha256": "0eeb13638589935f2ef8fd76b45644001914eb96452685b01920ea90b9789d65",
+  "source_input_manifest_sha256": "c84ff25963bbfb029ea6f47a3ab75579ff47876ee0047004cf3bf19e2cef306b",
+  "postrun_accounting_source_sha256": "7ac7fc7a234937be3dc37e9e7b5c70a5467dfb5a1abf877936949cc7ca8c4204",
+  "inventory_verification": {
+    "expected_source_sha": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+    "source_files": 195,
+    "original_inputs": 5,
+    "staged_inputs": 5,
+    "current_file_exemptions": [
+      "team_tools/audit_r18_pilot.py",
+      "tests/test_r18_occupancy_rearm.py"
+    ],
+    "exemption_reason": "Postrun auditor and strengthened tests may differ; their run-start pins still match the complete expected Git commit. Numerical code must match."
+  },
+  "postrun_sources_sha256_lf": {
+    "team_tools/audit_r18_pilot.py": "5acf1b0f65e6c028b892d5fff78420f94f1073a56e5eb73f35af77369db72dc0",
+    "team_tools/analyse_r07_windows.py": "7ac7fc7a234937be3dc37e9e7b5c70a5467dfb5a1abf877936949cc7ca8c4204",
+    "team_tools/run_nmindui_r18.py": "bda7013a817cd0ea9c6e11830cced9f41dadd8a58a9596fbb503f9ed87624003"
+  },
+  "limits": [
+    "Accounting source pinned from run start and independently recomputed against original summaries/CSV.",
+    "One short development case; not a full5case result or a Kaggle score/promotion.",
+    "Activation counts released target zone-steps after rearming, not a count of changed final actuator actions.",
+    "Source/input consistency checks and child receipts are not cryptographic execution attestation.",
+    "Clearing the ledger is conservative about returns; unchanged departure classification can still be wrong."
+  ]
+}
