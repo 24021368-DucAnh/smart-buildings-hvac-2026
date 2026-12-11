@@ -598,3 +598,39 @@ R22/M42 source/package review PASS, pushed atf25deb1. Smoke288 finished and
 288-step arms had0occupied steps and0horizon evaluations; no gain claimed.
 Proceed to the frozen8640suite with Fairbanks as early screen,1200s/arm and
 7200s total; stop on failed per-case gates and keep partial artifacts.
+
+
+## 12/12/2026 — R23 expected normalized-regret formulation
+
+While R22 stayed frozen in its own checkout, inspected the official scorer.
+It averages comfort per person, while the inherited objective sums target gaps
+with30000W/K. Derived public-prior normalized energy/carbon coefficients and
+a conditional occupancy-share comfort cost; independent math review confirmed
+the illustrative11576.724W/K slope and identified required assumptions.
+R23 reuses CEM but scores the true comfort band with analytic Gaussian expected
+shortfall, not a five-point quadrature or a claimed exact hidden reward.
+Published prior scales, fixed observed occupancy across horizon, independence,
+capped-error proxy and omitted tank dynamics are explicit limitations.
+
+Changed: expected_regret.py, owned hooks in economic_horizon.py, evaluator/
+runner R23, existing milestone builder and tests/test_expected_regret.py.
+38passed/1optional schema skip4.16s; scalar scorer, independent integration,
+historical M42 replay, flag-off, reset and embedding verified. No R23 simulator
+or leaderboard result. Prospective bounded-comfort gates differ from R22 and
+are reported separately; old strict rule remains visible, not relabeled PASS.
+Source/analysis/tests are AI-assisted. No new dependency install or holdout use.
+
+
+### 12/12/2026 — R23 pre-simulator source freeze
+
+AUTO mode now scores the same expected comfort objective as the rollout;
+explicit per-block ON/OFF is retained through whole-trajectory CEM scoring.
+Default R22 sampling and active M42 replay remain unchanged. Independent
+review verified the old-stage regression fails and the corrected path passes.
+Focused final check: 41 passed, 1 optional schema skip in 2.49s; diff check clean.
+Final 8-dispatch fixtures (1/12/60 rooms) wall 0.096665/0.120088/0.193344s,
+CPU 0.091856/0.113807/0.176021s. No simulator or leaderboard gain at this point.
+R22 stopped after two pairs with small gains/carbon increases; its separate
+383c331 result commit was pushed. Next: source-bound M43, package review,
+then R23 full Fairbanks screen under the prospectively declared gates.
+New code/tests/docs have Codex assistance; human hours remain unknown.
