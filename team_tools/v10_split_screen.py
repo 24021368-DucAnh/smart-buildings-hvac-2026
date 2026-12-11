@@ -15,10 +15,10 @@ from team_tools.upstream_factorial import CASES, PUBLIC_CELL, load_v10
 ARMS = ('neither', 'observer', 'decision', 'both')
 
 
-def child(out, source, case, arm):
+def child(out, source, case, arm, build_policy=split_policy):
     from smart_buildings import evaluate
     instances = []
-    cls = split_policy(load_v10(source), arm)
+    cls = build_policy(load_v10(source), arm)
     def factory(meta, spec):
         p = cls(meta, spec)
         instances.append(p)
