@@ -250,3 +250,10 @@ infeasible coast choices.14focused checks passed,1optional check skipped.
 Control SHA-256 9a860102439a26e08fd57dfaa91513818f611c037293398c42abe632251aa4f7.
 M26/M27 remain pre-rollout snapshots. Simulator/Kaggle NOT RUN.
 [Notebook](Team3_R14_M28_20261211.ipynb).
+
+
+M28 — full R14 result VERIFIED_FULL atbc8f06a. Mean loss reduces0.1049085%;
+Phoenix exceeds the original loss gate, KEEP_R04. Every comfort gate passes.
+[Result](../research/nmindui_20261209/R14_RESULTS.json). Eighty-two pulses
+selected; measured total plant cost/carbon increase, so no net plant-saving
+claim. M28 control hash unchanged. Kaggle NOT_SUBMITTED.

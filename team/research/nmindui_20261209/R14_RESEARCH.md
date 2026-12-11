@@ -150,3 +150,32 @@ agreement. The declared toy system still selects a feasible pulse. There is no
 claim that M28 actions equal M27: the per-room proposal is intentionally changed.
 R04 accounting extraction and its128-step frozen-source replay are unchanged.
 Actual runtime savings and control gain remain NOT RUN at packaging.
+
+
+## Full outcome — 11/12/2026, supersedes packaging status above
+
+VERIFIED_FULL atbc8f06a, run r14-full-20261211-01:10arms x8640steps, one
+worker, wall3275.97s. A read-only re-audit checked318numerical pins, exact
+inputs/runtime, all receipt/summary/diagnostic/component hashes, CSV counts
+and finite totals, and recomputed the five-case means. No guarded steps.
+
+Mean R040.011317080817151976, R140.011305208240634025: reduction0.1049085%.
+Mean weighted comfort delta-1.2542449119e-5. There are82selected pulses:
+44in Denver and38in Phoenix. Fairbanks, Atlanta and Singapore remain equal
+to R04 in measured metrics. Denver loss decreases6.2079470047e-5, mainly
+comfort (-6.2921771085e-5). Phoenix loss increases2.7165874573e-6; it exceeds
+the original per-case total-loss gate. Every comfort gate passes. KEEP_R04.
+
+Across the five cases, measured total energy cost increases0.643193914
+and carbon increases2.377838796 in official exported units. Thus the full
+loss benefit is comfort-led; modeled energy savings are not net measured
+plant savings. This does not isolate one cause of proxy/model mismatch.
+Do not promote R14 over R13 based on the Denver percentage alone.
+
+The conditional budget-stop rule recorded after Fairbanks was not triggered:
+it required no selected pulses in both full cold cases; Denver activated.
+The full R14 trial therefore completed without interruption. R15 tests
+combining recovery and occupied planning, with its own source and paired
+trial. R13/R14 gains are not added. R14_RESULTS.json preserves the portable
+result and artifact hashes. M28 control source is unchanged, no result-only
+notebook copy. Kaggle NOT_SUBMITTED.

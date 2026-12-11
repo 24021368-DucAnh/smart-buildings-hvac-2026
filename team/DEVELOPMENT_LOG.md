@@ -500,3 +500,16 @@ real learner updates and pump-aware energy comparison remain. Latest focused
 check14passed,1skipped in0.79s, including inverse/forward endpoint consistency.
 No measured gain or runtime improvement yet. M26/M27 are historical prepared
 snapshots; the queued R14 run will bind M28.
+
+
+## 2026-12-11 — R14 full result and R15 priority
+
+R14 completed10/10arms atbc8f06a; independent read-only source/receipt audit
+verified318numerical pins and all artifact/reward bindings. Mean loss reduces
+0.1049085%, mean comfort improves; Phoenix fails the total-loss gate, so
+KEEP_R04. Eighty-two pulses were selected. Measured plant cost/carbon rise
+slightly: the reward benefit comes from comfort, not net energy savings.
+Saved R14_RESULTS.json and updated the research/milestone notes. No numerical
+source or M28 control hash changed. R15 at a8ccb8f is now running in its own
+frozen worktree. Only the waiting coordinator was replaced; R14 completed
+without interruption. Kaggle NOT_SUBMITTED.
