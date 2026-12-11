@@ -1,0 +1,219 @@
+{
+  "schema": "m29-directional-research-v1",
+  "baseline": "R04",
+  "target_kaggle": 0.00938,
+  "target_status": "UNACHIEVED",
+  "source_sha": "456d49a275be032c892759f133481032c0eb3d3a",
+  "source_tree": "80ae9aee92b687edf77c95cb5ce15c767a838a54",
+  "initial_orchestrator_status": "FAILED_FLOAT32_RECONCILIATION_AFTER_R04",
+  "continuation_status": "COMPLETE",
+  "initial_receipt_sha256": "082b63abdbca4a6abf470160ff58e6dca5370fb84ad880b0faf4fb1c66690a55",
+  "continuation_receipt_sha256": "d4c69d34e98d94100cfe4b461f1fec42a440cff823c78afe214200e72f2c2b0b",
+  "continuation_procedure_sha256": "d14e6ab48869ffc1daff7d59fad409cb994628a36bb28040b6fc428a7c7f270d",
+  "source_input_receipt_audit": "INDEPENDENT_NUMERIC_CHECK_MATCHED",
+  "repeated_arms": [],
+  "metrics": {
+    "r04": {
+      "loss": 0.03822765338842028,
+      "weights": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "weighted_comfort": 1.3726191766528118e-05,
+      "weighted_cost": 0.010787163784142545,
+      "weighted_carbon": 0.0274267633716446
+    },
+    "symmetric_half": {
+      "loss": 0.038146908111677515,
+      "weights": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "weighted_comfort": 1.4866071938020536e-05,
+      "weighted_cost": 0.010758714413916294,
+      "weighted_carbon": 0.027373327616595135
+    },
+    "directional": {
+      "loss": 0.03824828322981445,
+      "weights": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "weighted_comfort": 1.2796172851873503e-05,
+      "weighted_cost": 0.010789529705830534,
+      "weighted_carbon": 0.027445957294519988
+    }
+  },
+  "activation": {
+    "directional_vs_r04_target_steps": 672,
+    "directional_vs_r04_action_steps": 674,
+    "directional_vs_half_target_steps": 675,
+    "directional_vs_half_action_steps": 679
+  },
+  "gate": {
+    "decision": "STOP_NO_PROMOTION",
+    "gain_percent": -0.05396575401727345,
+    "delta_loss": 2.062984139417079e-05,
+    "delta_weighted_comfort": -9.300189146546152e-07,
+    "directional_contribution_gate": true,
+    "activation_gate": true
+  },
+  "child_runtime": {
+    "r04": {
+      "wall_s": 116.01832547100003,
+      "cpu_s": 115.83786080099999,
+      "steps": 2016,
+      "guarded_steps": 0,
+      "actual_heat_margin_mean_K": 0.08995770726033873,
+      "actual_cool_margin_mean_K": 0.08995770726033873,
+      "actual_cap_edges": 42
+    },
+    "symmetric_half": {
+      "wall_s": 109.34004191199983,
+      "cpu_s": 109.18635349499999,
+      "steps": 2016,
+      "guarded_steps": 0,
+      "actual_heat_margin_mean_K": 0.07522146833087028,
+      "actual_cool_margin_mean_K": 0.07522146833087028,
+      "actual_cap_edges": 0
+    },
+    "directional": {
+      "wall_s": 111.1289319030002,
+      "cpu_s": 110.987324026,
+      "steps": 2016,
+      "guarded_steps": 0,
+      "actual_heat_margin_mean_K": 0.07865699233338996,
+      "actual_cool_margin_mean_K": 0.07149129178607973,
+      "actual_cap_edges": 0
+    }
+  },
+  "original_elapsed_upper_s": 447.97914969688645,
+  "software": {
+    "focused_tests": 77,
+    "wall_s": 2.67,
+    "junit_sha256": "b10b5d1f0a769ec7ba2da5abe22d78483dd2d36d6e59687da7c27e71dccb372e",
+    "clean_checkout": {
+      "tests": 13,
+      "wall_s": 1.18,
+      "generated_data_present": false,
+      "git_status": "CLEAN",
+      "junit_sha256": "27e225a11156d8b4142c2b4386b753a6b65e4e83871a08e937b91f2a6ab6f874"
+    }
+  },
+  "packaging": {
+    "milestone": "DIB_M35_20261211",
+    "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+    "research_decision": "STOP_NO_PROMOTION",
+    "control_sha256": "2d059aac4a4c8a30a24db59eb1fc493ce65021c75675ecbb40d490e07299a2e2",
+    "notebook_sha256": "f98ce6b57f9082ad9d44d94d9c42c6747cba7edf420bf69e86e2a3022b41d66e",
+    "source_git_head": "456d49a275be032c892759f133481032c0eb3d3a"
+  },
+  "atlanta": "NOT_RUN_GATE_FAILED",
+  "full": "NOT_RUN_GATE_FAILED",
+  "actual_gateway": "NOT_RUN",
+  "leaderboard_score": null,
+  "notion": "BLOCKED_OBJECT_NOT_FOUND_EXISTING_B_DOSSIER_NO_DUPLICATE",
+  "ai_assistance": "Codex research/design/code/tests/execution/analysis/packaging; human hours unknown",
+  "diagnostic_source_binding": {
+    "actual_diagnostic_source": "c5fc7fc7d54d3afcdcf9efc73e3487030725635c",
+    "public_per_file_source": "456d49a275be032c892759f133481032c0eb3d3a",
+    "pinned_source_files": 206,
+    "all_pinned_bytes_match": true,
+    "scope": "per-file runtime source equivalence, not identical Git commit/tree"
+  },
+  "offline_coast_replay": {
+    "status": "ACTION_EXACT_OFFLINE_REPLAY",
+    "steps": 2016,
+    "guarded_steps": 0,
+    "source_receipt_sha256": "afd60f06b95300293532b5bacc5db89afde1a4ac99253834d7bfa3c84ff31ae8",
+    "categories": {
+      "all_observed_coasts": {
+        "events": 11791,
+        "zone_values": 111365,
+        "first_mean_K": -0.002658352624429993,
+        "coast_mean_K": -0.005726440101162921,
+        "coast_q05_K": -0.04903017453679012,
+        "coast_q95_K": 0.048299987979680575,
+        "coast_min_K": -1.5077917904161495,
+        "coast_max_K": 3.4844787494908473
+      },
+      "ordinary_first_on": {
+        "events": 44,
+        "zone_values": 420,
+        "first_mean_K": -0.010677792681703328,
+        "coast_mean_K": -0.32767447077436723,
+        "coast_q05_K": -0.4734129861837402,
+        "coast_q95_K": -0.00023002970349355608,
+        "coast_min_K": -0.7635814213001595,
+        "coast_max_K": 0.07758359567924344
+      },
+      "ordinary_first_heating": {
+        "events": 42,
+        "zone_values": 400,
+        "first_mean_K": -0.010818804829176258,
+        "coast_mean_K": -0.3242794884265537,
+        "coast_q05_K": -0.47715009933458247,
+        "coast_q95_K": 0.0005078219796671112,
+        "coast_min_K": -0.7635814213001595,
+        "coast_max_K": 0.07758359567924344
+      },
+      "ordinary_first_on_stable_schedule": {
+        "events": 8,
+        "zone_values": 80,
+        "first_mean_K": -0.016672194199788493,
+        "coast_mean_K": -0.030464865801221208,
+        "coast_q05_K": -0.09459313686816699,
+        "coast_q95_K": 0.0269986883673738,
+        "coast_min_K": -0.18825464439345296,
+        "coast_max_K": 0.07758359567924344
+      },
+      "ordinary_first_on_all_zones_eligible": {
+        "events": 4,
+        "zone_values": 40,
+        "first_mean_K": -0.0072195330917253385,
+        "coast_mean_K": -0.017914307050033072,
+        "coast_q05_K": -0.10388423345563921,
+        "coast_q95_K": 0.0269986883673738,
+        "coast_min_K": -0.18825464439345296,
+        "coast_max_K": 0.03859105628072257
+      },
+      "ordinary_first_on_some_zones_eligible": {
+        "events": 8,
+        "zone_values": 80,
+        "first_mean_K": -0.016672194199788493,
+        "coast_mean_K": -0.030464865801221208,
+        "coast_q05_K": -0.09459313686816699,
+        "coast_q95_K": 0.0269986883673738,
+        "coast_min_K": -0.18825464439345296,
+        "coast_max_K": 0.07758359567924344
+      },
+      "ordinary_first_off": {
+        "events": 2,
+        "zone_values": 20,
+        "first_mean_K": -0.00443198148192323,
+        "coast_mean_K": -0.02068150603836614,
+        "coast_q05_K": -0.08282223518965282,
+        "coast_q95_K": 0.017351997848507494,
+        "coast_min_K": -0.09183184401388189,
+        "coast_max_K": 0.01936242202145877
+      },
+      "selected_pulse": {
+        "events": 8,
+        "zone_values": 80,
+        "first_mean_K": -0.016672194199788493,
+        "coast_mean_K": -0.030464865801221208,
+        "coast_q05_K": -0.09459313686816699,
+        "coast_q95_K": 0.0269986883673738,
+        "coast_min_K": -0.18825464439345296,
+        "coast_max_K": 0.07758359567924344
+      }
+    },
+    "limitation": "One Denver trajectory; clustered/selected OFF outcomes, not independent training samples or calibrated guarantees"
+  },
+  "offline_coast_procedure_sha256": "25627a02cab5350097f87543c8c8fbcbe486eb694b447de09e546fcf8787e8e5",
+  "report_sha256": "65e4bb25cc18b6729ef8a6a4d5b168e57813a93ac5faec6ce3f0caa773906da4",
+  "offline_coast_interpretation": "No demonstrated extra eligible support; equal aggregate counts/statistics do not independently prove event-set identity"
+}

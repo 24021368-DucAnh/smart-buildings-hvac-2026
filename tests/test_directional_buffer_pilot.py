@@ -47,3 +47,18 @@ def test_paired_objective_weights_must_be_identical():
     common_objective(m)
     m['directional']['weights']=[.5,.25,.25]
     with pytest.raises(ValueError,match='weights'):common_objective(m)
+
+
+def test_actual_proto_float32_roundoff_is_accepted_without_relaxing_performance_gates(tmp_path):
+    # Independently rounded protobuf fields from the completed baseline;
+    # their exact real-valued identity differs at1.19e-8, without data corruption.
+    path=tmp_path/'r.csv'
+    frame=pd.DataFrame(dict(timestamp=pd.date_range('2023-01-01',periods=STEPS,freq='5min'),agent_reward=np.full(STEPS,-.1700149476528167),
+        normalized_productivity_regret=np.zeros(STEPS),normalized_energy_cost=np.full(STEPS,.2481878697872162),
+        normalized_carbon_emission=np.full(STEPS,.6018869280815125),total_occupancy=np.zeros(STEPS)))
+    frame.to_csv(path,index=False)
+    s=dict(productivity_weight=.6,energy_weight=.2,carbon_weight=.2,total_steps=STEPS,total_reward=-.1700149476528167*STEPS)
+    result,_=accounting(path,s)
+    assert result['loss']==pytest.approx(.1700149476528167)
+    frame.loc[5,'agent_reward']+=1e-5;frame.to_csv(path,index=False)
+    with pytest.raises(ValueError,match='decomposition'):accounting(path,s)

@@ -29,7 +29,9 @@ def accounting(csv,summary):
     w=np.array([summary[k] for k in ('productivity_weight','energy_weight','carbon_weight')],dtype=float)
     if not np.isfinite(w).all() or (w<0).any() or w.sum()<=0:raise ValueError('invalid weights')
     parts=df[cols[1:4]].to_numpy()*np.array([-1.,1.,1.])*w/w.sum()
-    if not np.allclose(parts.sum(axis=1),-df.agent_reward,rtol=0,atol=1e-10):raise ValueError('reward decomposition')
+    # RewardResponse independently stores reward and components as float32.
+    bound=2*np.finfo(np.float32).eps*(np.abs(parts).sum(axis=1)+np.abs(df.agent_reward))+1e-15
+    if not np.all(np.abs(parts.sum(axis=1)+df.agent_reward)<=bound):raise ValueError('reward decomposition')
     loss=-math.fsum(df.agent_reward)/STEPS
     if summary['total_steps']!=STEPS or not math.isfinite(summary['total_reward']) or abs(summary['total_reward']-math.fsum(df.agent_reward))>1e-8:raise ValueError('summary mismatch')
     return dict(loss=loss,weights=w.tolist(),weighted_comfort=float(parts[:,0].mean()),weighted_cost=float(parts[:,1].mean()),weighted_carbon=float(parts[:,2].mean())),df

@@ -9,3 +9,5 @@ Spec: ../specs/2026-12-11-directional-innovation-buffer-design.md.
 3. Freeze all source in Git; one Fairbanks2016×3 screen, 600s/arm and1800s total, one worker/thread, no retries. Source/input pins, exact CSV cadence/occupancy, finite actions and zero guards required. Preserve failed outputs.
 4. Audit independently. Apply original design gates without adjustment. Only a pass permits Atlanta; only both screens and budget permit full. A failure stops runtime for this candidate.
 5. Preserve exact run source and private raw evidence, publish sanitized aggregate results and attribution, versioned experimental notebook if predictions change. Keep R04 selected until actual promotion evidence. Update existing dossier if accessible; no duplicate root. AI assistance disclosed, person-hours unknown.
+
+Completed:77focusedchecks and independent reviews; Fairbanks STOP_NO_PROMOTION. OriginalFAILEDroundoff plus continuation disclosed, no armretry. Atlanta/full NOTRUN_GATE_FAILED. M35 archive only; KEEP_R04.
