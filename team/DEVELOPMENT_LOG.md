@@ -487,3 +487,16 @@ comfort feasibility; it does not label comfort-penalty reductions as energy
 savings. Regression matches the real pump and checks issued-record immutability.
 Latest focused checks12passed,1skipped in0.76s. M26 is retained as the earlier
 software snapshot; benchmark will use M27. Control gain and Kaggle NOT RUN.
+
+
+### R14 M28 — room-specific backward reachable bands
+
+Replaced the fixed1K proposal by solving the two-state passive model backward
+for each room: the first-step band is intersected with the preimage of next-
+step comfort plus noise reserve. This avoids heating rooms that can already
+coast, rejects impossible coast intervals before extra planner queries, and
+defers the next baseline plan until the pulse is feasible. Original bounds,
+real learner updates and pump-aware energy comparison remain. Latest focused
+check14passed,1skipped in0.79s, including inverse/forward endpoint consistency.
+No measured gain or runtime improvement yet. M26/M27 are historical prepared
+snapshots; the queued R14 run will bind M28.

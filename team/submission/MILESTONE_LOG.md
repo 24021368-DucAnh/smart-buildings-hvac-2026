@@ -241,3 +241,12 @@ Control SHA-256 5a905336ccdbf6acc1a3a9db5fa619d529dc7e0f0693b5b378fb38f110b76479
 M26 is the pre-correction snapshot; its checks do not establish M27 gain.
 Simulator/Kaggle NOT RUN.
 [Notebook](Team3_R14_M27_20261211.ipynb).
+
+
+## R14 M28 — backward reachable room targets
+
+Replaces the blanket1K target with per-room inverse-model bounds and prunes
+infeasible coast choices.14focused checks passed,1optional check skipped.
+Control SHA-256 9a860102439a26e08fd57dfaa91513818f611c037293398c42abe632251aa4f7.
+M26/M27 remain pre-rollout snapshots. Simulator/Kaggle NOT RUN.
+[Notebook](Team3_R14_M28_20261211.ipynb).
