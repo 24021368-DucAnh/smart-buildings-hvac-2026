@@ -241,8 +241,17 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R15_M29_20261211"
+    elif policy == "r22":
+        selected_policy = "Team3EconomicHorizonPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r22-horizon", "economic_horizon.py", (
+                "from .policy import Team3HeatBalancePolicy",
+                "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+            ),
+        ))
+        default_milestone = "R22_M42_20261212"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14 or r15")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15 or r22")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -563,6 +572,27 @@ or a comfort certificate. The nmindui V2 base is Apache-2.0; Codex assisted
 composition, checks and packaging. Human hours unknown. Attach the official
 competition data, select CPU and disable Internet. Kaggle score unverified.
 """
+    if policy == "r22":
+        manifest["attribution"]["r22"] = "Team 3 NumPy CEM economic horizon on inherited thermal balances, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R22"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds ordered executable cells.
+R22 searches continuous AHU trajectories over twelve five-minute steps with
+CEM and executes only the first action. Each zone uses its inherited learned
+heat balance. The forecast assumes constant weather, water and load; it is
+not a probabilistic ensemble or official reward model. First-step uncertainty
+and terminal comfort/energy-debt checks are modeled checks, not a comfort guarantee.
+The R04 reference continuation uses fixed AHU settings, not its entire future
+dispatcher. Water-loop commands remain inherited. See R22_RESEARCH.md for
+sources, formulae and evaluation. New NumPy planner is AI-assisted; nmindui
+V2 remains Apache-2.0. Human hours unknown. No gain is claimed by packaging.
+Attach competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -594,7 +624,7 @@ competition data, select CPU and disable Internet. Kaggle score unverified.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

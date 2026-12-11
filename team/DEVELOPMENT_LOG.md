@@ -565,3 +565,22 @@ Portable delivery check: clean committed checkout without generatedartifacts pas
 ### 11 Dec 2026 — attributed margin, release and transfer tests
 
 Fetched R18–R21 evaluation branches. Recalculated R20 five-case total-loss reduction 0.270469% from team summaries and confirmed its local M36 control hash. The new R20 directional coast rule improved comfort against R20 in Fairbanks/2016, but increased loss 0.021158% against R04. Stop. Partial-departure consensus and the four-arm elreyleon V10 transfer screen also stopped on comfort. Existing team pressure trim transferred to V10 with a 0.117580% within-parent pilot benefit. No team leaderboard gain established. See team/report/R20_PASSIVE_RESERVE_20261211.md and team/report/DEPARTURE_CONSENSUS_20261211.md for source freezes, gates, attribution and raw-accounting scope. AI-assisted.
+
+
+## 12/12/2026 — R22 economic horizon implementation
+
+Đã fetch cập nhật nhóm; dùng b300f9f (M39–M41) làm nền của nhánh
+`codex/r22-economic-horizon`, giữ nguyên checkout và các bằng chứng R04–R21.
+User yêu cầu tiếp tục triển khai tự động và tìm thay đổi lớn, thay cho việc
+chỉnh ngưỡng nhỏ. R22 tìm chuỗi AHU liên tục trong 60 phút bằng CEM, tái dùng
+mô hình từng phòng và chỉ thực thi lệnh đầu. Giữ learner/occupancy/preheat/HWS;
+không sửa simulator/reward hoặc mở holdout.
+
+Source mới: economic_horizon.py, evaluator/runner R22, nhánh builder hiện có
+và tests/test_economic_horizon.py. Thiết kế, công thức và nguồn tại R22_RESEARCH.md.
+39 tests passed, 1 optional schema skip (1.00s); microbenchmark đo 10–16ms mỗi
+dispatch trên fixture 1/12/60 phòng, zero guards. Đây là kiểm chứng phần mềm,
+chưa phải cải thiện điều khiển. Reviewer đang kiểm độc lập trước pilot.
+Không có điểm R22; lần đọc UI mới nhất R20 vẫn Notebook Running, R04/R13/R15
+hiển thị 0.00952. Bước tiếp: review source, package sạch, smoke và pilot có
+đối chứng. Nguồn và code mới có Codex hỗ trợ; giờ công cá nhân chưa biết.
