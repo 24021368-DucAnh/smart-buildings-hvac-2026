@@ -279,3 +279,9 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 
 - Package02 đã tạo từ ac1895c9d83793da9a073f51e2c4ccb4ca25b057; sourceZIPsha8766d9b7b3575cec2cbedf494d6fc215efa0507bda2f525272e9a2fcce10d01e. Kiểm archive hashes/notice/fixture membership, giải nén fresh để parse AST Python và notebook cells; không execute fresh source. Portable manifest receipt R06_SHADOW_PACKAGE_20261211.json ghi unit/preflight/diagnosis NOT RUN. Gói private và lệnh setup cá nhân đã giao local; không đưa raw ZIP hoặc internal machine paths vào public Git.
 - Notion chương17.2 có hướng dẫn và ba trang full source; builder source cập nhật sau fix namespace. Chưa merge main; R04 action source/controller hashes giữ nguyên. User chạy test và gửi output trước khi đánh giá preflight/diagnostic results.
+
+## 2026-12-11 — Sửa ON fixture sau user unit FAILED
+
+- User báo 31 passed,1 failed trong2.67s; test_finish_step_masks_other_ahu_and_keeps_counting_after_sample_cap dừng ở baseline=None. Không có JUnit hoặc runSHA, lưu USER_REPORTED evidence; preflight chưa nhận.
+- Root cause: fixture coil nâng lên16650/16159.77 nhưng giữ default OFF cost1500, thấp hơn native ON costs17266.89/17325.55 nên OFF là đúng. Chỉ đổi OFF cost của test này thành20000 và thêm assertion kiểm fixture ON; giữ winner/pump/masking/cap assertions. Không sửa analyse_grid, R04/R06, guard, simulator hoặc payload điều khiển.
+- Kiểm tĩnh AST, frozen hashes và tính lại scalar fixture; không import controller, chạy test/benchmark/inference. Post-fix unit vàpreflight NOT RUN. Đóng gói snapshot mới để shipped regression fixture đồng bộ, giữ nguyên gói cũ. Notion/log được cập nhật vàpush; next:user chạy lại3file unit rồi preflight288 nếupass. Mục tiêu notebook hôm nay giữ nguyên, chưa chọnR07 từ một lỗi testfixture.

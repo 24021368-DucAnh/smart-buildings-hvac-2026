@@ -1,5 +1,7 @@
 # Chạy shadow R06, giữ nguyên action R04
 
+**Cập nhật 11/12:** user báo 31 passed/1 failed ở large-coil pump fixture. Đã đặt OFF cost riêng của ca đó từ 1500 lên 20000 để test nhánh ON; controller/tool không đổi. Unit sau sửa và preflight NOT RUN. Dùng gói snapshot mới hoặc checkout đã có fix; giữ kết quả/gói cũ để truy vết.
+
 Trạng thái giao ban đầu: **IMPLEMENTED, RUNTIME TESTS NOT RUN**. Không phải R07, notebook leaderboard hay bằng chứng tăng điểm. User chạy runtime; Codex viết công cụ/test, kiểm tĩnh, đóng gói và hỗ trợ phân tích.
 
 ## Công cụ làm gì?

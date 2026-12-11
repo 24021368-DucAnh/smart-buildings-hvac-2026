@@ -192,8 +192,12 @@ def test_finish_step_masks_other_ahu_and_keeps_counting_after_sample_cap():
     import copy
     from types import SimpleNamespace
     collector = ShadowCollector(max_samples=1)
-    policy, args = fixture(coil=[[16650., 0.], [16159.774269067711, 0.]])
+    # This ON-branch composition test uses much larger coil proxies than the
+    # helper's default ~10. Its default OFF cost 1500 would correctly beat both
+    # ON rows (~17267 and ~17326), preventing the pump/cap assertions being reached.
+    policy, args = fixture(coil=[[16650., 0.], [16159.774269067711, 0.]], off=20000.)
     report = analyse_grid(policy, *args)
+    assert report['cost_off'] > max(report['native_cost'])
     assert report['baseline'] == 0 and report['selected'] == report['unrestricted'] == 1
     rows = [dict(index=0, coil_proxy_by_zone=[16650., 0.], supply_kelvin=285.),
             dict(index=1, coil_proxy_by_zone=[16159.774269067711, 0.], supply_kelvin=286.5)]

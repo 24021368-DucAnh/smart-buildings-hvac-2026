@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Shadow unit cập nhật 11/12:** user báo 31 passed/1 failed do OFF cost của large-coil fixture quá thấp. Đã sửa đúng fixture, giữ production tool/controller; unit sau sửa và preflight vẫn NOT RUN. [Bằng chứng lỗi và sửa](research/nmindui_20261209/R06_SHADOW_USER_UNIT_20261211.json).
+
 **Công cụ shadow R06 đã đóng mã, runtime NOT RUN:** [hướng dẫn unit/preflight/Kaggle CPU](R06_SHADOW_GUIDE.md). R04 là action authority, có so khớp exact với R04 tham chiếu; probe chỉ chẩn đoán rejection và pump composition cùng state. Chưa phải R07 hoặc bằng chứng tăng điểm. Không nộp leaderboard cho mốc tooling này.
 
 **R06 đã chốt:** [VERIFIED/KEEP_R04 — no-op trên5case](research/nmindui_20261209/R06_RESULTS.md). MeanR04=R06,accepted0/101855;1953proposals bịloại. Các nhãn đangchạy/chờkếtquả phía dưới là lịch sử. Controller không đổi.

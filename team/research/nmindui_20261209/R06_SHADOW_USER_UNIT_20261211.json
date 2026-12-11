@@ -1,0 +1,24 @@
+{
+  "schema": "r06-shadow-user-unit-evidence-v1",
+  "date": "2026-12-11",
+  "validation_source": "USER_REPORTED console output; no JUnit/run SHA supplied",
+  "status": "FAILED",
+  "passed": 31,
+  "failed": 1,
+  "duration_seconds": 2.67,
+  "failing_test": "test_finish_step_masks_other_ahu_and_keeps_counting_after_sample_cap",
+  "observed_baseline": null,
+  "expected_baseline": 0,
+  "run_source_sha": null,
+  "root_cause": "Large-coil ON-branch fixture inherited OFF cost 1500, below both native ON costs.",
+  "fixture_native_costs_scalar_recalculation": [
+    17266.88888888889,
+    17325.55204684549
+  ],
+  "fixture_posttrim_candidate_cost_scalar_recalculation": 16502.218713512157,
+  "fix": "Only this test sets off=20000 and asserts OFF cost exceeds both native costs; winner/pump/cap assertions retained.",
+  "post_fix_unit_status": "NOT RUN",
+  "preflight_status": "NOT RUN",
+  "controller_change": false,
+  "score_effect": "none established"
+}

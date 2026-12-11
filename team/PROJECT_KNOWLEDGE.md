@@ -326,3 +326,7 @@ R06 Kaggle vẫn KEEP_R04: accepted 0, mean bằng R04. Đề xuất nghiên c�
 User đã giao triển khai observation-only shadow. Code mới trong team_tools/{r06_shadow,run_r06_shadow,build_r06_shadow_package}.py, hướng dẫn team/R06_SHADOW_GUIDE.md. R04 gốc vẫn tạo action, probe chỉ đọc bản sao; wrapper có exact action comparison với R04 tham chiếu trên cùng obs. Reason overlap/cost OFF/strict grid rows được tách, pump composition giữ toàn bộ AHU khác tại R04. Có started/failure/timeout receipts và bounded first-N samples; aggregation vẫn full.
 
 Static review và đóng gói không xác nhận actual-episode identity, runtime hoặc gain; tất cả tests/preflight/Kaggle mới NOT RUN. Không thay frozen controller/payload và không phát hành leaderboard notebook cho tooling-only milestone. R04 vẫn baseline; R07 chưa triển khai. Next: user chạy unit suite, preflight 288 và chỉ sau đó diagnosis tối đa2016 bước; không dùng short-run reward làm đối chứng gain.
+
+## 11/12 — Shadow unit lần đầu FAILED do fixture, chưa preflight
+
+USER_REPORTED:31passed/1failed,2.67s. Test composition dùng largecoil nhưng defaultOFF1500 nên baseline=None đúng theo proxy. Test riêng đã đặtOFF20000 để chạm nhánhON vàgiữ mọiassertion cơ chế. Productiontool/controller khôngđổi; post-fix tests/preflight vẫn NOT RUN. Xem research/nmindui_20261209/R06_SHADOW_USER_UNIT_20261211.json. Không quy lỗi fixture thành R06 regression hoặc gain.
