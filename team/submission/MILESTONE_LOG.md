@@ -177,3 +177,12 @@ User-provided R09 delta integrated and reviewed. Focused checks17passed,1skipped
 Control SHA-256 20501fe4b9a2c93c463fa42ad61f22ea33292e5b8492e55b98bcb26cdd5c4f14.
 Closed-loop benchmark and Kaggle score pending; offline estimates are separate.
 [Notebook](Team3_R09_M21_20261211.ipynb).
+
+
+## R10 M22 — startup-conditioned forecast margins
+
+R04 targets during the first scheduled hour; R08 quantiles outside startup.
+Focused checks15passed,1skipped. Control SHA-256
+ebed692aca7a52bed0720e083c2f608c5f3c75a7175c71b989558c6e48c2ad21.
+Simulator/Kaggle NOT RUN. This is a new candidate, without measured gain.
+[Notebook](Team3_R10_M22_20261211.ipynb).
