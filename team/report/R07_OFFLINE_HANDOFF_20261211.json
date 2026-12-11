@@ -1,0 +1,57 @@
+{
+  "schema": "r07-offline-handoff-static-v1",
+  "status": "STATIC_CHECKED_RUNTIME_NOT_RUN",
+  "date": "2026-12-11",
+  "base_commit": "2ab5f6393d50ccac6d3ea200dabef03e31cfca53",
+  "source_snapshot": "5188e8f224f65779cc85db88cc08d903c240d4ed",
+  "source_zip_sha256": "af88992b34b150d72395538a587201c692118b1aef6c303dc6a8c201ea2e3219",
+  "competition_notebook_sha256": "5e38417c4922554a601018e2c435a3e7c487a087e6dcd453e5cc7ca01026e4e6",
+  "control_sha256": "1726284d8b096ca278f1713ce1e5ca0291f58d9d33e6c716ef80afe5f4eb1cea",
+  "checked_source_paths": [
+    "team/evaluate_nmindui_r07.py",
+    "team/research/nmindui_20261209/__init__.py",
+    "team/research/nmindui_20261209/guarded_rank.py",
+    "team/research/nmindui_20261209/nmindui_original.py",
+    "team/research/nmindui_20261209/policy.py",
+    "team/research/nmindui_20261209/policy_next.py",
+    "team/research/nmindui_20261209/pressure_trim.py",
+    "team/research/nmindui_20261209/rank_trim.py",
+    "team/research/nmindui_20261209/water_reset.py",
+    "team_tools/audit_r07_results.py",
+    "team_tools/run_nmindui_r07.py",
+    "tests/test_nmindui_pressure_trim.py",
+    "tests/test_r07_packaging.py",
+    "tests/test_r07_water_reset.py"
+  ],
+  "offline_source_sha256": {
+    "team_tools/report_r07_results.py": "3a45b1883fe5d4a4ba501784fc4c5375bb44d915457eccbb5de859bdcb54b074",
+    "team_tools/analyse_r07_windows.py": "7ac7fc7a234937be3dc37e9e7b5c70a5467dfb5a1abf877936949cc7ca8c4204",
+    "tests/test_report_r07_results.py": "1c4496db871261e916d9929495e707c4b3fa57f2bfadf2231e788ec66ea87111",
+    "tests/test_analyse_r07_windows.py": "75dada80ad0ae5b311be6fe30ca7a8a820d9887febf9d3a97a5330bc2c8b6d38"
+  },
+  "review": "Independent static review; coverage finding addressed by synthetic raw ZIP tests; no further important findings.",
+  "unit_execution": "NOT_RUN",
+  "full_r07": "USER_REPORTED_RUNNING",
+  "leaderboard_score": "NOT_VERIFIED",
+  "goal": {
+    "target": "0.00938",
+    "displayed_baseline": "0.00952",
+    "baseline_status": "USER_REPORTED_ROUNDED",
+    "absolute_gap": 0.00014,
+    "required_relative_reduction": 0.014705882352941176,
+    "status": "ACTIVE_UNACHIEVED"
+  },
+  "deadline": {
+    "date": "2026-12-11",
+    "timezone": "Asia/Bangkok",
+    "user_cutoff": "23:59",
+    "proposed_freeze": "23:00",
+    "proposed_last_full_start": "17:30"
+  },
+  "limitations": [
+    "AST/static review do not replace runtime tests.",
+    "No full-result export or leaderboard prediction generated.",
+    "No controller or frozen package mutation; no new simulation or submission."
+  ],
+  "cpu_notebook_sha256": "2320ad52b5f1f288b8276210c9adbb3ace6cf9d3a3257989c4ee50b2b209b466"
+}

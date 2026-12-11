@@ -318,3 +318,20 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - User gửi 57passed/0.99s, không JUnit/exact unitrunSHA; lưu USER_REPORTED_PASSED. Đọc actual local smoke Fairbanks288 hai arms: SUCCEEDED_SMOKE/PREFLIGHT_ONLY, attempts VERIFIED2/2, sourceSHAc12b518. Kiểm numeric-source/original-input hashes, diagnostic/summary bindings và source/tests canonical bytes bằng CPU package5188e8f. Không chạy lại test/simulator bởi agent.
 - R07 heating13steps,lowered5steps,maxreduction15.798248291K, capture/metadata/bounds/targetincrease/predictedpressureexcess/fallback0. Measured gas8.9521004→8.4000578, electricity0.62100997→0.63154647,totalcost9.57311038→9.03160428 trong smoke. Không gọi đây là full gain. Cả288rewardrows/arm totaloccupancy0, weightedcomfortloss0 nên chưa kiểm occupiedcomfort.
 - Portable R07_USER_VALIDATION_20261211.json ghi hashes/counters/limitations; rawlogs/results giữlocal. Giữ nguyên controller và immutable CPU/M17 notebooks; không sweep/tune hoặc chạy thêm shadow. Next:user CPU Kaggle MODE=full5pairs×8640, tải r07-summary.json/r07-results.zip; release vẫn cần full audit/gates/teamdecision, R04 fallback. Notion/log/guide cập nhật vàpush; không merge main.
+
+
+## 2026-12-11 — A: invariants R07 và lộ trình mục tiêu0.00938
+
+- User đang chạy full R04/R07 và yêu cầu giữ controller; target0.00938, cutoff notebook trước23:59. Thêm ROADMAP_00938_20261211.md và A_R07_INVARIANTS_AND_FAILURES.md: cùng-state identity không là future guarantee, requestedcoil đã capped, float32 và thermal/electrical/recovery tradeoffs. Đề xuất freeze23:00/no new full sau17:30, tối đa một candidate nữa nếu evidence/time cho phép; không là deadline Kaggle hoặc ETA được đảm bảo.
+- Displayed0.00952/rank307overall/13class là USER_REPORTED, web không có nội dung đọc được để xác minh. Gap0.00014/~1.470588% chỉ arithmetic của displayed scores, không forecast từDEV hoặc lời hứa đạt hôm nay. Goal ACTIVE_UNACHIEVED. Không benchmark/controller changes, score effect chưa có.
+
+## 2026-12-11 — B: reporter và raw window accounting R07
+
+- Tests viết trước tool implementation; thêm report_r07_results.py, analyse_r07_windows.py và hai test files. Reporter yêu cầu full VERIFIED audit10arms/5cases/8640, recompute exact gates/water diagnostics, whitelist portable metrics. Window tool pin rawZIP/summary/CSV SHA, align timestamp300s/occupancy/weights và reconcile reward/components/meters, tách occupied/unoccupied theo full denominator; empty mean null. Không quy điện building thành pump điện, không causal claim từ grouping.
+- Independent STATIC review nêu coverage gap ở ZIP/CLI path; đã thêm synthetic five-pair archive, hash/summary/reconciliation/fullsteps/freshness tests. Re-review không còn Important/Critical finding; không execute/import/tests. Agent chỉ AST4file, kiểm14source paths và hash CPUZIP/hai notebooks unchanged; receipt R07_OFFLINE_HANDOFF_20261211.json. New runtime tests NOT RUN, full USER_REPORTED_RUNNING, chưa xuất full report thật/gain.
+
+## 2026-12-11 — C: release/handoff và Notion
+
+- Thêm B_R07_ACCOUNTING_METHOD.md và C_R07_RELEASE_PLAYBOOK.md: exact manual unit→audit→report→windows, source-bound M17/gateway/quota/manual submission, R04 fallback. Source/evaluator/runner/auditor/gates/holdout/CPU/M17 không đổi; không phát hành notebook prediction mới cho mốc tooling/docs. Unit/smoke R07 trước giữ status user-reported/receipt-checked, không coi như full/Kaggle.
+- Đã cập nhật cùng Notion B tree:18.9 chứa roadmap/A/B/C,3childpages chứa full reporter/analyzer/test source. Private page-panel mở qua plugin Notion; không đổi sharing. Public navigation/project knowledge/learning index cập nhật; raw results/private paths/Notion IDs không đưa Git. Code/docs/tests có Codex hỗ trợ; human hours unknown.
+- Commit/push delivery trên codex/r06-component-guard, không merge main khi unit mới chưa chạy. Next:user chạy unit tools; chờ tải r07-summary.json/r07-results.zip để audit nguồn gốc rồi quyết định R07 hoặc giữ R04. Không suy gain từ tooling/static checks; mục tiêu0.00938 còn mở.

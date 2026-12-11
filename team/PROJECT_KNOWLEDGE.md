@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**11/12 — R07 full USER_REPORTED_RUNNING:** user xác nhận cutoff notebook trước23:59. Đề xuất freeze23:00/no new full sau17:30, tối đa một candidate tiếp nếu có cơ chế và đủ budget. [Roadmap](ROADMAP_00938_20261211.md); target0.00938 cần khoảng1.47% từ displayed0.00952 USER_REPORTED, không là DEV→LB forecast. Reporter/window tools mới IMPLEMENTED/runtime NOT RUN; independent static review và freeze source/package hashes đã kiểm. R04 baseline, controller/runner/auditor/CPU/M17 unchanged; no benchmark/test/submission mới bởi agent.
+
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 
 **Cập nhật kiểm chứng:** user đã chạy suite all trên `7538559`: 73 passed,

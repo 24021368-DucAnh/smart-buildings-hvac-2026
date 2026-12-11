@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R07 đang full Kaggle (USER_REPORTED_RUNNING):** giữ nguyên controller và gói CPU/M17. [Lộ trình A/B/C hướng tới 0.00938](ROADMAP_00938_20261211.md) chốt trước 23:59 ngày11/12, đề xuất freeze23:00. [A invariants](report/A_R07_INVARIANTS_AND_FAILURES.md), [B accounting](report/B_R07_ACCOUNTING_METHOD.md), [C unit/audit/release](report/C_R07_RELEASE_PLAYBOOK.md). Công cụ offline mới IMPLEMENTED / unit NOT RUN; chưa có full gain hoặc điểm R07. Các nhãn full NOT RUN cũ bên dưới là lịch sử.
+
 **R07 unit/smoke đã về:** user báo 57 passed/0.99s; Fairbanks 288 hai arm SUCCEEDED_SMOKE đã kiểm receipt/source/input hashes. Water reset kích hoạt 5/13 bước heating, lỗi 0; cả 288 dòng reward có occupancy0 nên chưa kiểm occupied comfort. [Evidence](research/nmindui_20261209/R07_USER_VALIDATION_20261211.json). Giữ nguyên gói/code để chạy full Kaggle; chưa gain/release, R04 vẫn baseline. Các nhãn unit/smoke NOT RUN bên dưới là lịch sử; full/Kaggle vẫn NOT RUN.
 
 **R07 đã implementation, chưa runtime:** [unit/smoke/Kaggle và notebook competition](R07_KAGGLE_GUIDE.md). Candidate chỉ reset water target; R04 giữ baseline. [Cơ sở SciSpace và giới hạn](report/R07_RESEARCH_AND_METHOD.md). Review tĩnh độc lập đã thực hiện; unit/benchmark/Kaggle NOT RUN. Các nhãn R07 NOT_IMPLEMENTED phía dưới là lịch sử trước mốc này.

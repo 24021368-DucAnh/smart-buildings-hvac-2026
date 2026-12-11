@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## R07 đang full: A/B/C, code và hạn23:59
+
+[Lộ trình](../ROADMAP_00938_20261211.md) · [A invariants](A_R07_INVARIANTS_AND_FAILURES.md) · [B phương pháp đọc reward/windows và code](B_R07_ACCOUNTING_METHOD.md) · [C unit/audit/release commands](C_R07_RELEASE_PLAYBOOK.md). Công cụ mới runtime NOT RUN; source, ZIP và notebooks đóng băng. Full USER_REPORTED_RUNNING, chưa có gain R07. Các nhãn NOT RUN cũ bên dưới giữ lịch sử.
+
 ## R07 implementation và SciSpace
 
 Chương18 Notion có phương pháp, hướng dẫn, sáu module và hai file test đầy đủ. [Cách chạy R07](../R07_KAGGLE_GUIDE.md) · [Cơ sở/giới hạn nghiên cứu](R07_RESEARCH_AND_METHOD.md) · [Delivery receipt](../research/nmindui_20261209/R07_DELIVERY_20261211.json). Unit/smoke/full/Kaggle vẫn NOT RUN; R04 baseline không đổi. Source snapshot5188e8f có candidate/code; các commit delivery/docs sau không đổi numerical source.
