@@ -170,3 +170,12 @@ No new competition notebook. User reports M29 running/awaitingscore; preserve co
   Workspace92tests/44subtests pass; cleancheckout69focused checks pass.
   Neither software checks nor packaging establish gain. R04 remains baseline.
 - User requested immediate packaging/push; no automatic full, submit or merge.
+
+
+## R20 M36 — earned margins, 11/12/2026
+
+Source b6c29522bde9577b26846a80be39ff7b91ae7466 committed clean; source review PASS.
+Control SHA256 453cfefb09eba6953ae877b1f12979fc35c0b9030bb293f5d004e3a1d8195e21.
+Original source/notebook hashes and executable AST checked. Ten focused
+tests passed/one optional schema skip. Benchmark, public gateway and
+competition score NOT RUN at packaging. Experimental artifact, R04 retained.

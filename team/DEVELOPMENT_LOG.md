@@ -504,3 +504,11 @@ Source earned_margin.py, tests, evaluator/runner and existing builder extension.
 No measured control gain, benchmark or R20 submission at source milestone.
 Next: clean package M36, bounded paired R04/R20 after R19 stops, then select
 only evidence-supported exploratory submissions. User stop after1–2new entries.
+
+
+R18 reachability follow-up: randomized_arrival_departure_occupancy constructor
+enforces latest_arrival < earliest_departure; Fairbanks uses6–12arrivals and
+13–19departures, with forced departure by19. Thus its within-day departure-then-
+return condition is not reachable under this model/config, and nightly zeros
+reset the inherited latch. This supports stopping rather than extending an
+inactive pilot. Do not extrapolate to other occupancy models or hidden sources.
