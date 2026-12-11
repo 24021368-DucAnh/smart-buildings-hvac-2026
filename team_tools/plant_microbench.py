@@ -89,7 +89,7 @@ def rollout(profile, strategy, *, ambient=270., ratio=1.9):
     q0, s0 = _inputs(*profile[0], 332.)
     b = boiler.Boiler(332., heating_rate=.5, device_id='rollout_boiler')
     initial = float(b.supply_water_temperature_sensor)
-    heat_clock, boost_until = 0, 0
+    heat_clock, boost_until = 10**6, -1  # frozen HeatBalanceDispatchPolicy.reset
     totals = dict(gas_j=0., pump_j=0., standing_loss_j=0.,
                   requested_heat_j=0., delivered_heat_j=0., deficit_j=0.)
     peaks, switches, previous, choices = [], 0, None, {}

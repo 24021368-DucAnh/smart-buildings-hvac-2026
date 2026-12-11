@@ -78,3 +78,18 @@ def test_bad_fuel_weight_rejected(ratio):
 
 def test_unknown_strategy_rejected():
     with pytest.raises(ValueError):m.rollout([(np.ones(1),np.array([294.]))],'invented')
+
+
+def test_initial_idle_matches_frozen_reset_no_recent_heating():
+    # Frozen controller starts heat_clock=10**6: no24step carryover at reset.
+    profile=[(np.zeros(1),np.array([294.])) for _ in range(288)]
+    actual=m.rollout(profile,'threshold04')
+    # Independent official-component reference: immediate310, common350tail.
+    from smart_buildings.smart_control.simulator import boiler
+    tank=boiler.Boiler(332.,heating_rate=.5,device_id='idle_reference')
+    gas_j=0.
+    for k in range(304):
+        tank.supply_water_temperature_setpoint=310. if k<288 else 350.
+        tank.apply_heat_draw(0.,270.,300.)
+        gas_j+=tank.compute_thermal_energy_rate(0.,270.,0.)*300.
+    assert actual['gas_j']==pytest.approx(gas_j,abs=1e-7)
