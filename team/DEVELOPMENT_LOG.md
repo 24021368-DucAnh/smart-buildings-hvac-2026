@@ -584,3 +584,10 @@ chưa phải cải thiện điều khiển. Reviewer đang kiểm độc lập t
 Không có điểm R22; lần đọc UI mới nhất R20 vẫn Notebook Running, R04/R13/R15
 hiển thị 0.00952. Bước tiếp: review source, package sạch, smoke và pilot có
 đối chứng. Nguồn và code mới có Codex hỗ trợ; giờ công cá nhân chưa biết.
+
+
+R22 source review found one Medium reference mismatch below the inherited1W
+pump threshold. Corrected before any simulator run: reference uses delivered
+heat after cutoff, as the candidate stage does. Regression includes0.5/1/1.5W
+and another heat user. No R04/official code changed; old temporary package is
+not a competition version and will be replaced by a clean source-bound build.
