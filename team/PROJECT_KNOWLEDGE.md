@@ -429,3 +429,15 @@ See research/nmindui_20261209/R12_RESULTS.json. R04 stays retained. R13/R15
 Kaggle submissions still Notebook Running at this UI check;3remaining today.
 R12 was not submitted. Next: model-consistent heating preheat targets on R04,
 with the existing start schedule and occupied control kept for isolation.
+
+
+## Kaggle outcomes and next experiments — 11/12/2026
+
+Direct UI check: R13/M25 version381139872 and R15/M29 version381130148 both
+Succeeded with displayed Public0.00952, the same rounded value as R04.
+Nmindui public notebook still Version2of2, no comments, source hash unchanged.
+Teammate update1aa2ef9 adds R18 occupancy rearm, prepared but previously NOT RUN.
+It is being evaluated separately. Local model-derived preheat is renamed R19
+to avoid collision; source review PASS, latest focused18passed/1schema skip,
+no simulator or score yet. User requested one or two further submissions then
+stop for review; do not start another open-ended sprint.

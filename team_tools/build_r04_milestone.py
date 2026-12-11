@@ -125,6 +125,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R12 là candidate mới; điểm proxy không chứng minh gain closed loop."
     if policy == "r13":
         evidence = "R13 là candidate mới; kết quả R09 không chứng minh gain R13."
+    if policy == "r19":
+        evidence = "R19 thay ramp sưởi trước ca làm; kết quả local và Kaggle chưa có."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -206,8 +208,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .empty_confirm import Team3AdaptiveEmptyConfirmPolicy",
         ))
         default_milestone = "R13_M25_20261211"
+    elif policy == "r19":
+        selected_policy = "Team3ModelPreheatPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r19-preheat", "model_preheat.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R19_M35_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12 or r13")
+        raise ValueError("unknown experimental policy")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -488,6 +497,24 @@ R09 results do not establish R13 gain. Inherited nmindui V2 is Apache-2.0.
 Codex assisted analysis and implementation. Human hours unknown.
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r19":
+        manifest["attribution"]["r19"] = "Team 3 model-derived preheat targets, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R19"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds executable cells in order.
+R19 replaces the heating preheat ramp with the first step of a constant-heat
+terminal-temperature calculation using the inherited air/mass estimates.
+It retains R04's start rule, occupied control, cooling targets and actuator limits.
+The horizon model assumes constant load and does not guarantee target reachability.
+Inherited nmindui V2 is Apache-2.0; Codex assisted derivation and implementation.
+Human hours unknown. Software checks do not establish control or Kaggle gain.
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -519,7 +546,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r19"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

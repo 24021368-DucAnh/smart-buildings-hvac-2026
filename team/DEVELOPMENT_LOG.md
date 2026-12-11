@@ -629,3 +629,19 @@ retains the result; original receipts stay local. No R12 competition submission.
 Kaggle UI rechecked R13/R15 still Notebook Running and3submissions remaining.
 Import of a new R12 draft did not complete; no remote controller run is claimed.
 Next proposed test is a model-consistent heating preheat ramp, isolated on R04.
+
+
+## 11/12/2026 — R19 source milestone and team update
+
+Preserved the model-preheat work and renamed it R19/M35 because the newly
+fetched teammate branch already uses R18/M34 for occupancy rearm. Added
+model_preheat.py, tests, evaluator and runner; extended existing builder only.
+Latest R19/builder checks18passed/1optional schema skipped,14dependency warnings
+in3.78s. Independent source review PASS includes state-space oracle and two
+actual synthetic decisions; no extra learner update or action guard observed.
+Reviewer requires committed sources and package binding before rollout.
+No simulator gain or R19 submission. Group update1aa2ef9 is checked out
+separately for an R18 Fairbanks2016 pilot; inherited R04 numerical sources
+match this branch. Kaggle UI now verifies R13/M25 version381139872 and
+R15/M29 version381130148 both Succeeded, displayed Public0.00952. No rounded
+leaderboard improvement established. Codex assisted new code/tests/docs.
