@@ -272,3 +272,14 @@ succeeded; leaderboard score pending. Version 2 Quick Save was not submitted.
 
 M25 — R13 Kaggle submission accepted at 13:53:52 +07, Version 1,
 scriptVersionId381139872. Public run successful; leaderboard pending.
+
+
+## R12 M33 — clean-source package and screened result, 11/12/2026
+
+M33 replaces M24's dirty-source provenance; the controller is unchanged.
+Source f157124, numerical_source_dirty=false, control hash
+e86356415cbacd3625037ce42e30d8f607d25d1b887725d235499852e0346eac.
+Five focused checks passed. Three8640-step pairs complete and audited:
+Fairbanks unchanged; Denver/Phoenix loss increased. VERIFIED_PARTIAL, no
+five-case mean; KEEP_R04_RESEARCH_ONLY. See R12_RESULTS.json. Notebook retained
+for reproduction, NOT_SUBMITTED; no new Kaggle score or gateway run claimed.

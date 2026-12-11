@@ -212,6 +212,16 @@ năm ca. Công thức chi phí đúng với các priors đã khai báo vẫn ch�
 thiện điều khiển khi mô hình và comfort penalty còn xấp xỉ.
 [Bằng chứng R17](../research/nmindui_20261209/R17_RESULTS.json).
 
+### R12: bổ sung tỷ lệ hồi lưu liên tục
+
+Nhóm bổ sung các tỷ lệ pha gió tại đó nhiệt độ gió trộn vừa bằng mức đặt
+gió cấp. Cách này tận dụng phương trình pha trộn thay vì tăng đều số mốc.
+Đối chứng đủ8640bước mỗi bên tại ba ca: Fairbanks không đổi; Denver và Phoenix
+tăng loss lần lượt8.9163e-7 và8.2533e-7. Các điểm mới thực sự được chọn, nhưng
+chưa đem lại lợi ích về tổng loss. Nhóm dừng thử nghiệm, giữ R04 và không nộp
+R12. Atlanta bị ngắt, Singapore chưa chạy, nên không tính mean năm ca.
+[Bằng chứng R12](../research/nmindui_20261209/R12_RESULTS.json).
+
 ## 6. Thảo luận và giới hạn
 
 Phép trim R04 có bằng chứng đáp ứng protocol đã đặt. Một số bản tiếp theo

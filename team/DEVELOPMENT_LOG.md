@@ -611,3 +611,21 @@ User asked to stop after this iteration. Latest readable Kaggle observation
 showed R15/R13 Notebook Running; the final UI check was blocked by Mac locking.
 Two submissions sent, zero new scored outcomes confirmed. No final selection
 change. Process inspection confirmed no local benchmark worker or queued restart remained.
+
+
+## 11/12/2026 — resumed research: R12 full-length screening
+
+User resumed whole-system improvement and authorized milestone push. Reused
+existing R12 without algorithm changes; five focused checks passed in0.65s.
+M33 repackages committed clean sources at f157124; its control hash equals M24.
+R04/R12 run r12-full-20261211-01 completed six8640-step arms. Fairbanks is
+identical. Denver delta loss+8.916274897205999e-7; Phoenix+8.253330103494185e-7.
+Selected new mixing plans2439/2568 respectively, without total-loss gain.
+Stopped after the three paired cases with SIGINT; Atlanta interrupted and
+Singapore NOT RUN. Audited all six completed arms against frozen source,
+inputs, receipts, diagnostics, runtime and official reward components.
+VERIFIED_PARTIAL, no full-suite mean; KEEP_R04_RESEARCH_ONLY. R12_RESULTS.json
+retains the result; original receipts stay local. No R12 competition submission.
+Kaggle UI rechecked R13/R15 still Notebook Running and3submissions remaining.
+Import of a new R12 draft did not complete; no remote controller run is claimed.
+Next proposed test is a model-consistent heating preheat ramp, isolated on R04.

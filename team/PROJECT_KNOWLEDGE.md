@@ -417,3 +417,15 @@ R12 source/package QUICK review passed, but M24 records dirty build provenance;
 if resumed, build a fresh notebook from a clean committed source before a new
 run. It has no simulator gain. R17 M31 is historical before two reviewed fixes;
 use M32 only for the corrected experiment. No automatic restart is scheduled.
+
+
+## Resumed — 11/12/2026: R12 screened, no promotion
+
+User resumed development and milestone push, superseding the previous pause.
+R12/M33 uses clean committed source, unchanged control bytes from historical
+M24. Three full-length pairs were audited: Fairbanks identical, Denver/Phoenix
+loss increased. Trial stopped, six arms VERIFIED_PARTIAL, no five-case mean.
+See research/nmindui_20261209/R12_RESULTS.json. R04 stays retained. R13/R15
+Kaggle submissions still Notebook Running at this UI check;3remaining today.
+R12 was not submitted. Next: model-consistent heating preheat targets on R04,
+with the existing start schedule and occupied control kept for isolation.

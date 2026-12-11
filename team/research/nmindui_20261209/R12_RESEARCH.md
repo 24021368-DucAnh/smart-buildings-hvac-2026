@@ -62,3 +62,16 @@ Package M24 and queue paired R04/R12 after R11. Five fixed cases,8640steps per
 arm, one worker/thread, existing provenance/time budget and unchanged gates.
 Report activation and physical comfort/cost/carbon separately. No holdout.
 Kaggle NOT RUN at packaging.
+
+
+## Resumed screening result — 11/12/2026
+
+M33 reuses the unchanged R12 algorithm from clean committed source f157124.
+Five focused checks passed in0.65s. Six full-length arms completed and were
+audited: Fairbanks unchanged; Denver delta loss+8.916274897205999e-7 and
+Phoenix+8.253330103494185e-7. Both changed cases exceed the1e-7 loss gate,
+despite2439/2568selected new mixing plans. Stopped before completing Atlanta;
+Singapore not run. No five-case mean, no global-inferiority claim, no submission.
+The analytic mixing identity holds, but additional choices under the approximate
+objective did not improve the measured total loss on these three cases.
+See R12_RESULTS.json for metrics, provenance and the six-arm audit.
