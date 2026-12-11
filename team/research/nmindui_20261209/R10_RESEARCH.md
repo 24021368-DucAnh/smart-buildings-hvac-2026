@@ -53,3 +53,20 @@ Do not use R08 or a short smoke as evidence of R10 effectiveness.
 
 Team 3 implementation and analysis assisted by Codex. Human hours unknown.
 Simulator and Kaggle execution: NOT RUN at packaging.
+
+
+## Full paired outcome — r10-full-20261211-01
+
+Completed all10arms x8640steps at `3c08827017d81a00fd515ea88ad5baba689ac33b` in
+3261.98s wall. Report SHA-256
+`9cadcef3b736e42c123076f2358a4fb049df5f1f0b047b76e83eb6d589096351`. Independently recomputed mean loss:
+R04 `0.011317080817151976`, R10 `0.011295171106114898`, reduction `0.193599%`.
+Mean weighted comfort delta is `-9.1132231796429122e-06` (lower is better),
+but Fairbanks comfort increases by1.751682660819636e-5. Atlanta and Singapore
+total loss increase. Original per-case loss and comfort gates therefore fail:
+**KEEP_R04**. All other gates pass. See R10_RESULTS.json for each case.
+
+This supports an aggregate development improvement, not a general comfort
+guarantee or a Kaggle gain. This agent has not submitted M22. Browser scoring
+is blocked by the locked Mac; the current whole-team submission state is not
+assumed. R13 recovery is now running, with R14 lookahead prioritized next.

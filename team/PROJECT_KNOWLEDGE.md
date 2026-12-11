@@ -318,3 +318,14 @@ margin guard, R11 pump/boiler economic reset, R12 continuous economizer mixing
 points, R13 recovery after R09's observed empty day. Their implementation
 checks are logged; runtime is running/queued, not evidence of control gain.
 Do not add their estimated benefits or combine their results implicitly.
+
+
+### Full R10 update and active queue
+
+R10's full five-case result reduces mean loss0.193599% and improves
+mean comfort, but fails per-case comfort/loss gates. KEEP_R04.
+[R10 evidence](research/nmindui_20261209/R10_RESULTS.json).
+R13 is running; R14 M28 (local branch codex/r14-two-step-pulse) is queued next,
+then R11/R12 if time allows. All use one worker and the existing protocol.
+R14's predicted pulse/coast gain is not a measured result. Kaggle remains
+blocked by the locked Mac; do not infer a new leaderboard score.

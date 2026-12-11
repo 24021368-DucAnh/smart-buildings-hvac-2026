@@ -461,3 +461,19 @@ by fast-forward; their policy classes remain opt-in. R10 is running in its
 frozen worktree; R11–R13 are queued sequentially. No change to main/default
 controller, official evaluator/reward/simulator, or frozen holdout. Next: push
 the research branch and attempt exploratory R09 Kaggle scoring within quota.
+
+
+## 2026-12-11 — full R10 result and trial priority
+
+Verified10/10paired full arms at3c08827; recomputed mean reduction
+0.193599%, with mean weighted comfort delta-9.11322318e-06.
+Fairbanks comfort and Atlanta/Singapore loss fail original per-case gates,
+so KEEP_R04. R10_RESULTS.json preserves source/report hashes and case metrics.
+This agent has not submitted M22; Kaggle UI is blocked by the locked Mac.
+
+Stopped only the three unstarted waiting launchers, then their unstarted
+coordinator; no simulator was interrupted. Current queue is running R13, then
+R14, R11, R12, with one worker and05:04UTC total sprint deadline. R14 is on
+local branch codex/r14-two-step-pulse atbc8f06a with M28: per-room backward
+coast-feasibility intervals plus shared-pump-aware two-step comparison. Its
+software checks passed; it has no measured control gain. No default change.

@@ -1,5 +1,12 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Thử nghiệm 11/12:** R09 giảm mean DEV-SMALL **0,2211%**; R10 giảm
+**0,1936%**. Cả hai còn lỗi gate từng ca, nên **giữ R04**.
+[Kết quả R09](research/nmindui_20261209/R09_RESULTS.json) ·
+[Kết quả R10](research/nmindui_20261209/R10_RESULTS.json). Đây chưa phải điểm
+Kaggle. R13 đang chạy; R14 hai bước chờ chạy ở nhánh nghiên cứu riêng.
+
+
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 
 **Hồ sơ học phần B:** [lộ trình 11 chương, 19 module, 20 file test và phạm vi nguồn](report/B_LEARNING_INDEX.md).

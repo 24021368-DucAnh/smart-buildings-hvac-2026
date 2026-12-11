@@ -221,3 +221,10 @@ Simulator/Kaggle NOT RUN. R09 gains do not establish R13 effectiveness.
 R09 completed10/10paired arms at a5c374b; mean loss improves0.2210816%.
 Original comfort and per-case total-loss gates fail, so KEEP_R04. M21 control
 source is unchanged. Exploratory Kaggle scoring is next; no Kaggle gain yet.
+
+
+### M22 local full outcome
+
+R10 completes10/10arms x8640steps; mean loss reduction0.193599%.
+Mean comfort improves, but original per-case loss/comfort gates fail. KEEP_R04.
+M22 control source is unchanged. No Kaggle submission by this agent.
