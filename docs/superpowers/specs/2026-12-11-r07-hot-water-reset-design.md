@@ -1,6 +1,6 @@
 # R07 proposal: demand-based hot-water boost reset
 
-Status: **SELECTED_DIRECTION / NOT_IMPLEMENTED / NOT_RUN**. User asked for evidence-based R07 selection after Fairbanks 2016 and a notebook decision today. R04 stays the immutable baseline. This document makes the candidate concrete; it is not an approved gain/release or a claim of global novelty.
+Status update: **IMPLEMENTED_CANDIDATE / RUNTIME_TESTS_NOT_RUN / BENCHMARK_NOT_RUN**. User asked for evidence-based R07 selection after Fairbanks 2016 and a notebook decision today. R04 stays the immutable baseline. This is not an approved gain/release or a claim of global novelty. The earlier SELECTED_DIRECTION state is retained in the development log.
 
 ## Evidence and alternatives
 
@@ -26,6 +26,8 @@ T07 = min(T04, T_candidate)
 This inverts the inherited current-step pump formula. When required temperature is within bounds and future coil/supply demands are held fixed, it provides nominal pressure ≤9, leaving headroom below the model's maximum20. If clipping at350 prevents that bound, do not claim feasibility: retain the unlowered R04 target. T07 never exceeds T04, never lowers an active target below332, and does not change the current pump/valve command.
 
 Only replace the encoded water-setpoint channel, respecting participant-facing action normalization and bounds. No water slot, no heating, disabled flag, nonfinite/incomplete capture, or unavailable target decoding means unchanged R04 action. Idle behavior, release logic, grid, observer and learning constants remain inherited. Diagnostics record lowered targets, bounds, predicted feasibility, fallback and activation; no silent exceptions counted as success.
+
+Implementation review refinement: require explicit complete normalization, one water slot disjoint from all other actuator roles, and every zone captured once. Verify the effective native float32 request using the public normalizer's arithmetic order; normalized-only changes do not count as activation. Native temperature rounding allowance1e-4K is separate from the unchanged loss/comfort gates. Requested coil is already capped by original dispatch, before later delivered-heat clipping; no claim about unbounded thermal need. Unsupported/coarse mappings retain R04.
 
 ## Contracts and validation before release
 

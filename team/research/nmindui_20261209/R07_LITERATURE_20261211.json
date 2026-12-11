@@ -1,0 +1,37 @@
+{
+  "schema": "r07-literature-check-v1",
+  "date": "2026-12-11",
+  "provider": "SciSpace search + extract_data",
+  "scope": "Abstract/search excerpts and tool-generated methods/limitations extraction; not independent full-PDF review.",
+  "sources": [
+    {
+      "id": "supply-temperature-control-concepts-in-heat-pump-heating-1vfsalc2z8",
+      "title": "Supply temperature control concepts in heat pump heating systems",
+      "url": "https://scispace.com/papers/supply-temperature-control-concepts-in-heat-pump-heating-1vfsalc2z8?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "data-driven-predictive-control-for-a-hydronic-building-ofse4i4wilnq",
+      "title": "Data-Driven Predictive Control for a Hydronic Building Heating System: A Practical Framework and Field Results",
+      "url": "https://scispace.com/papers/data-driven-predictive-control-for-a-hydronic-building-ofse4i4wilnq?utm_source=chatgpt&utm_medium=tool"
+    },
+    {
+      "id": "efficient-water-supply-in-hvac-systems-3dmirribfo",
+      "title": "Efficient Water Supply in HVAC Systems",
+      "url": "https://scispace.com/papers/efficient-water-supply-in-hvac-systems-3dmirribfo?utm_source=chatgpt&utm_medium=tool"
+    }
+  ],
+  "findings": [
+    "Demand-based hydronic supply-temperature adjustment is established prior art; no global novelty claim.",
+    "Heat-pump temperature-efficiency results do not directly transfer to this gas-boiler simulator.",
+    "Extracted sources do not validate nominal pressure9, the source-specific inversion, pump savings, recovery guarantee or R07 score improvement.",
+    "Treat total electricity, gas/carbon and comfort as joint empirical checks."
+  ],
+  "excluded": [
+    {
+      "id": "hydronic-water-reset-for-heating-5degf-supply-cut-vs-fixed-k85vw725nqv5",
+      "reason": "Search entry describes a mirrored technical note/blog; not used as scholarly support."
+    }
+  ],
+  "local_formula_basis": "Frozen nmindui_original.py current-step coil/pump formula, not a claim derived from these papers.",
+  "status": "MECHANISM_CONTEXT_ONLY"
+}

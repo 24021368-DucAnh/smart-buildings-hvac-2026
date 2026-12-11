@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R07 đã implementation, chưa runtime:** [unit/smoke/Kaggle và notebook competition](R07_KAGGLE_GUIDE.md). Candidate chỉ reset water target; R04 giữ baseline. [Cơ sở SciSpace và giới hạn](report/R07_RESEARCH_AND_METHOD.md). Review tĩnh độc lập đã thực hiện; unit/benchmark/Kaggle NOT RUN. Các nhãn R07 NOT_IMPLEMENTED phía dưới là lịch sử trước mốc này.
+
 **Fairbanks 2016 đã phân tích:** [kết quả shadow và hướng R07](report/R06_SHADOW_DIAGNOSIS_RESULTS.md). Exact R04 2016 bước; cả 156 đề xuất tăng fan/tổng coil và dùng giảm miss để bù proxy, R06 chặn hết; 61 pump tăng, 3 threshold crossing. Hướng chọn: demand-based hot-water boost reset, **NOT IMPLEMENTED/NOT RUN**. R04 giữ baseline và notebook dự phòng; không chạy thêm shadow trước khi làm candidate này.
 
 **Preflight shadow đã kiểm receipt:** Fairbanks 288 bước khớp exact R04, mismatch/error 0; 52 rank evaluations, chưa có strict improvement hoặc changed proposal. [Bằng chứng](research/nmindui_20261209/R06_SHADOW_PREFLIGHT_20261211.json). Bước chẩn đoán kế tiếp thu gọn Fairbanks 2016, trần 900 giây; chưa chọn R07. Unit sau fixture fix chưa được báo. Các nhãn preflight NOT RUN bên dưới là lịch sử.

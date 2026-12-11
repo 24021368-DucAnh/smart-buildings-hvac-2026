@@ -340,3 +340,9 @@ Fairbanks288 user-run DIAGNOSTIC_COMPLETE; receipt/hash/source/input consistency
 Fairbanks2016: exact R04 action2016,mismatch/error0,receipt/source/input/ZIP đã kiểm. 156 proposals tại126timesteps: fan và tổngcoil tăng, chiller khôngđổi, tổngmiss giảm. R06 chặn hết,61 tăngpump,3 crossing9; không chỉ bỏguard hoặc lowerfan dưới sàn200. Report: team/report/R06_SHADOW_DIAGNOSIS_RESULTS.md; portable evidence: research/nmindui_20261209/R06_SHADOW_DIAGNOSIS_20261211.json.
 
 R07 hướng được chọn là demand-based hot-water boost reset theo requested coil toàn building, giữ R04 AHU/VAV decision. Spec docs/superpowers/specs/2026-12-11-r07-hot-water-reset-design.md. Status SELECTED_DIRECTION/NOT_IMPLEMENTED/NOT_RUN, không claim gain. 43saveddecisions/40timesteps water>=347 vàpump<=9 chỉ gợi ý headroom, không chứng minh boost dư. Không chạy thêm shadow trước candidate; R04 baseline/notebookfallback giữ nguyên, user yêu cầu chốt notebook hôm nay.
+
+## 11/12 — R07 implementation, runtime pending
+
+New water_reset.py là R04 subclass: target reset theo requested coil toàn building với Pnominal9, factor1.03, bounds332..350; chỉ hạ target của R04. Kiểm complete zone coverage, explicit normalization/role, effective native float32 và activation thật. Histories current delivered heat không đổi. Future action/comfort/pump energy có thể khác, cần đối chứng đầy đủ.
+
+Evaluator/run_nmindui_r07, raw auditor, CPU comparison builder và R07 milestone builder mới; frozen R04/R06 untouched. Unit definitions gồm nonlinear quantization, metadata/roles/zone failures, identity/reset/history, runner/audit/package checks. All runtime NOT RUN. SciSpace chỉ mechanism context, có prior art, không guaranteed saving/novelty. Guide team/R07_KAGGLE_GUIDE.md; R04 fallback nếu full evidence không đủ hôm nay.
