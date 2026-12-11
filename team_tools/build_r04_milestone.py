@@ -250,8 +250,22 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
+    elif policy == "r23":
+        selected_policy = "Team3ExpectedRegretPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r22-horizon", "economic_horizon.py", (
+                "from .policy import Team3HeatBalancePolicy",
+                "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+            ),
+        ), (
+            "r23-regret", "expected_regret.py", (
+                "from .economic_horizon import Team3EconomicHorizonPolicy",
+                "from .policy import Team3HeatBalancePolicy",
+            ),
+        ))
+        default_milestone = "R23_M43_20261212"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15 or r22")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22 or r23")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -593,6 +607,30 @@ sources, formulae and evaluation. New NumPy planner is AI-assisted; nmindui
 V2 remains Apache-2.0. Human hours unknown. No gain is claimed by packaging.
 Attach competition data, select CPU and disable Internet.
 """
+    if policy == "r23":
+        manifest["attribution"]["r23"] = "Team 3 expected normalized-regret MPC with analytic Gaussian shortfall, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R23"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds ordered executable cells.
+R23 searches continuous 60-minute AHU profiles and explicit ON/OFF modes,
+evaluating expected per-person
+shortfall and normalized energy/carbon with public configuration priors.
+Gaussian shortfall uses analytic truncated-normal moments, not quadrature.
+Current aggregate occupancy is held across the horizon; room shares come
+from past inferred departures. Independence and Gaussian noise are assumptions;
+error scale is an uncalibrated proxy from capped absolute innovations.
+All future losses share one conversion coefficient. Gas month, holidays,
+nondefault normalization and water-tank transients remain unknown. This is
+reward-informed optimization, not the exact hidden reward or a comfort proof.
+R04 remains reference; no gain follows from packaging. Source/AI attribution
+is in R23_RESEARCH.md. SciPy is required alongside NumPy. Attach competition
+data, select CPU and disable Internet. Human hours unknown.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -624,7 +662,7 @@ Attach competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

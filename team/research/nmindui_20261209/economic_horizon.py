@@ -55,7 +55,7 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         return (temp+gain*(plan['coil']+plan['conductance']*plan['supply']+tie*mass+load))/(
             1.+gain*(plan['conductance']+tie))
 
-    def _energy(self, plan, back, outside, water, other):
+    def _energy(self, plan, back, outside, water, other, step=0):
         air = plan['conductance'].sum(axis=1)
         pressure = np.maximum(self.PRESSURE_FLOOR,
                               plan['pressure']*plan['damper'].max(axis=1)**2)
@@ -77,7 +77,7 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         return np.maximum(low-temp, 0.)+np.maximum(temp-high, 0.)
 
     def _stage(self, group, temp, mass, load, low, high, outside, water,
-               max_flow, previous_flow, controls, other):
+               max_flow, previous_flow, controls, other, step=0):
         p = self.PRESSURE_FLOOR*np.exp(math.log(self.DESIGN_PRESSURE/self.PRESSURE_FLOOR)*controls[:, 0])
         s, r = 285.+20.*controls[:, 1], self.RECIRCULATION_CAP*controls[:, 2]
         eligible = (low >= self.comfort[0]) & (high <= self.comfort[1])
@@ -112,12 +112,16 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         plan = {'run': np.ones(len(p), dtype=int), 'pressure': p, 'setpoint': s, 'recirc': r,
                 'damper': np.clip(conductance/np.maximum(full, 1e-9), self.DAMPER_FLOOR, 1.),
                 'conductance': conductance, 'supply': np.broadcast_to(supply, temp.shape), 'coil': coil}
-        after = self._predict(group, temp, mass, load, plan)
-        floating = (temp+gain*pull)/(1.+gain*tie)
-        energy = self._energy(plan, back, outside, water, other)
-        on = energy+self.COMFORT_W_PER_K*self._gap(after, lo, hi).sum(axis=1)
-        off = self.COMFORT_W_PER_K*self._gap(floating, lo, hi).sum(axis=1)
-        run = on < off
+        if controls.shape[1] > 4:
+            # Explicit mode is scored over the whole trajectory by the MPC.
+            run = controls[:, 4] >= .5
+        else:
+            after = self._predict(group, temp, mass, load, plan)
+            floating = (temp+gain*pull)/(1.+gain*tie)
+            energy = self._energy(plan, back, outside, water, other, step=step)
+            on = energy+self._comfort_cost(group, after, lo, hi, step)
+            off = self._comfort_cost(group, floating, lo, hi, step)
+            run = on < off
         for key in ('conductance', 'coil'):
             plan[key] = np.where(run[:, None], plan[key], 0.)
         plan['supply'] = np.where(run[:, None], plan['supply'], outside)
@@ -139,15 +143,15 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         first = first_temp = None
         for step in range(self.HORIZON):
             plan = self._stage(group, state, slab, load, low, high, outside, water,
-                               max_flow, flow, profiles[:, step], other)
+                               max_flow, flow, profiles[:, step], other, step=step)
             if step == 0 and first_override is not None:
                 plan = {key: np.array([value]) for key, value in first_override.items() if key != 'miss'}
                 if not (np.any(plan['coil'] > 1.) or other[2]):
                     plan['coil'] = np.zeros_like(plan['coil'])
             back = (flow*state).sum(axis=1)/np.maximum(flow.sum(axis=1), 1e-9)
-            costs += self._energy(plan, back, outside, water, other)
+            costs += self._energy(plan, back, outside, water, other, step=step)
             state = self._predict(group, state, slab, load, plan)
-            costs += self.COMFORT_W_PER_K*self._gap(state, low, high).sum(axis=1)
+            costs += self._comfort_cost(group, state, low, high, step)
             slab += self.MASS_RATE*(state-slab)
             moving = plan['conductance']/self.AIR_WK
             flow = np.where(np.any(moving > 0., axis=1)[:, None], np.maximum(moving, 1e-3), flow)
@@ -179,15 +183,30 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         # C_air/dt=1/gain and C_mass/dt=coupling/MASS_RATE in this model.
         return ((air+slab)*fuel*eligible).sum(axis=1)
 
+    def _comfort_cost(self, group, state, low, high, step):
+        return self.COMFORT_W_PER_K*self._gap(state, low, high).sum(axis=1)
+
+    def _base_plan(self, *args):
+        return Team3HeatBalancePolicy._dispatch(self, *args)
+
+    def _seed_controls(self, base):
+        return np.array([math.log(max(base['pressure'], self.PRESSURE_FLOOR)/self.PRESSURE_FLOOR)
+                         /math.log(self.DESIGN_PRESSURE/self.PRESSURE_FLOOR),
+                         (base['setpoint']-285.)/20., base['recirc']/self.RECIRCULATION_CAP, 0.])
+
+    def _sample_controls(self, mean, std):
+        upper = np.ones(mean.shape[-1])
+        upper[3] = .5
+        return np.clip(self.horizon_rng.normal(mean, std, (self.SAMPLES, *mean.shape)), 0., upper)
+
     def _dispatch(self, group, temp, low, high, load, mass, outside, water, max_flow, engaged):
         args = (group, temp, low, high, load, mass, outside, water, max_flow, engaged)
         if not self.horizon_enabled or not self.horizon_active or not engaged:
             return super()._dispatch(*args)
-        base = Team3HeatBalancePolicy._dispatch(self, *args)
-        seed = np.array([math.log(max(base['pressure'], self.PRESSURE_FLOOR)/self.PRESSURE_FLOOR)
-                         /math.log(self.DESIGN_PRESSURE/self.PRESSURE_FLOOR),
-                         (base['setpoint']-285.)/20., base['recirc']/self.RECIRCULATION_CAP, 0.])
-        profile = np.broadcast_to(seed, (self.HORIZON, 4)).copy()
+        base = self._base_plan(*args)
+        seed = self._seed_controls(base)
+        dimensions = len(seed)
+        profile = np.broadcast_to(seed, (self.HORIZON, dimensions)).copy()
         inputs = (group, temp, low, high, load, mass, outside, water, max_flow)
         reference = self._rollout(*inputs, profile[None], first_override=base)
         if reference[0][0] <= 0.:
@@ -195,14 +214,15 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
         self.horizon_evaluations += 1
         key = tuple(int(z) for z in group)
         previous = self.horizon_warm.get(key, profile)
+        if previous.shape != profile.shape:
+            previous = profile
         shifted = np.concatenate((previous[1:], previous[-1:]), axis=0)
         blocks = self.HORIZON//self.BLOCK
-        mean = shifted.reshape(blocks, self.BLOCK, 4).mean(axis=1)
+        mean = shifted.reshape(blocks, self.BLOCK, dimensions).mean(axis=1)
         std = np.full_like(mean, .25)
         best_cost, selected, best_profile = reference[0][0], base, profile
         for _ in range(self.ITERATIONS):
-            samples = np.clip(self.horizon_rng.normal(mean, std, (self.SAMPLES, blocks, 4)),
-                              0., np.array([1., 1., 1., .5]))
+            samples = self._sample_controls(mean, std)
             candidates = np.repeat(samples, self.BLOCK, axis=1)
             candidates[0], candidates[1] = profile, shifted
             result = self._rollout(*inputs, candidates)
@@ -217,7 +237,7 @@ class Team3EconomicHorizonPolicy(Team3FlowPreservingPressurePolicy):
             elite_indices = elite_indices[np.isfinite(score[elite_indices])]
             if not len(elite_indices):
                 break
-            elite = candidates[elite_indices].reshape(-1, blocks, self.BLOCK, 4).mean(axis=2)
+            elite = candidates[elite_indices].reshape(-1, blocks, self.BLOCK, dimensions).mean(axis=2)
             mean = .25*mean+.75*elite.mean(axis=0)
             std = np.maximum(.025, .25*std+.75*elite.std(axis=0))
         self.horizon_warm[key] = best_profile
