@@ -299,3 +299,31 @@ nằm trong [giải thích thuật toán](report/A_ALGORITHM_EXPLANATION.md).
 Thay đổi chỉ bố cục/tài liệu, có AI hỗ trợ, không tạo gain mới. Kiểm byte,
 code cells và liên kết đạt; runtime NOT RUN. Chi tiết phạm vi và giới hạn ở
 [nhật ký phát triển](DEVELOPMENT_LOG.md). Chưa commit/push/merge.
+
+
+## Active energy/carbon goal — 11/12/2026
+
+User now requests autonomous development until a better competition score,
+prioritizing energy/carbon while protecting comfort; this replaces the earlier
+documentation-only scope and authorizes necessary focused tests and bounded
+simulations for this goal. Keep holdout closed and existing submissions intact.
+Start on cleaned R04 at1a898e0, branch feature/hydraulic-energy-trim.
+
+Hypothesis: R04's 3% pump-pressure reserve can be removed by increasing valve
+openings while preserving each coil flow. New hydraulic_trim.py is AI-assisted;
+R04/nmindui source attribution and simulator remain unchanged. Zero header
+resistance is the public default, not an inferred hidden per-building value.
+Encoding error is checked on emitted float32 actions before applying changes.
+
+Reuse evaluate_thermoshift.py from the previous local PressureTrim work, changing
+only the candidate registry, diagnostics and dirty-source disclosure. Archive
+source/input hashes and receipts, reject guards, no overwrite, one worker/thread.
+Initial gate: Fairbanks2016 steps, then full paired5cases×8640 only if promising.
+A full candidate must reduce mean loss/cost/carbon; no per-case total loss increase
+above1e-7; comfort increase at most1e-6 weighted loss in each case. These strict
+research gates are retained before measurement; not competition rules. Verify
+actual Kaggle score below0.00952 before marking the goal achieved.
+
+Hydraulic pilot passed2016steps: loss-0.0149971654%, comfort/cost/carbon all
+decreased. Full10-arm DEV sweep RUNNING in artifacts/hydraulic-full-01;
+no new leaderboard score. See DEVELOPMENT_LOG for exact metrics and limits.

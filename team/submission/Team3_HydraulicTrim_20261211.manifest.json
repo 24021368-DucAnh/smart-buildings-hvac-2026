@@ -1,0 +1,57 @@
+{
+  "status": "PREPARED_FULL_VALIDATION_PENDING",
+  "selected_policy": "Team3HydraulicTrimPolicy",
+  "notebook": "Team3_HydraulicTrim_20261211.ipynb",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_import": null
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "source_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_import": "from .nmindui_original import HeatBalanceDispatchPolicy"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "source_sha256": "6b858d8a70a7d8b1da6e547e1c987d66c36f9910c9f5a47e2477270c8cc63f55",
+      "embedded_sha256": "8d2f4141290d4e8ba7adaea3fdb25585f329b2f6c284a214a7b06aaf3f4d544a",
+      "removed_import": "from .policy import Team3HeatBalancePolicy"
+    },
+    {
+      "path": "team/research/nmindui_20261209/hydraulic_trim.py",
+      "source_sha256": "ffff66956b3b659e586dfecbb3a3100294c9c47a9b02c120d6727a9b7f8e385f",
+      "embedded_sha256": "0ad3831380a4054128d509400b1b26efc75f36e8a1660fbd70f690e9b374ceed",
+      "removed_import": "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+    }
+  ],
+  "control_sha256": "a43c51035176d4b7457ea2e4d4668070753c56090e6155cb18fe1172b5620f6b",
+  "control_sha256_scope": "Ordered code cell texts serialized as UTF-8 JSON, ensure_ascii=False, indent=2, final LF.",
+  "template_sha256": "8f716e73e64f8cde6c3f82390cd1109d78433b8fb1248a53dc3b023a67d29350",
+  "source_git_base": "1a898e02efc2795b8c068085b8713735e7611038",
+  "numerical_source_dirty": true,
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN"
+  },
+  "hydraulic_attribution": "Team 3, AI-assisted; new pump flow-preserving postprocessor",
+  "packaging_action_pairs": 864,
+  "packaging_guards": 0,
+  "full_dev_status": "RUNNING",
+  "kaggle_score": null,
+  "builder_sha256": "243a62612cda64980889939a9189594275761a0bb19ee6db2acd5dad9e1b3268",
+  "notebook_sha256": "022a936100b8938ed718f27eee322ec7df63db5448f65cfe402c63f2422fc5e3"
+}

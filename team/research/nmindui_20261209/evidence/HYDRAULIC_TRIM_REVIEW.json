@@ -1,0 +1,99 @@
+{
+  "status": "VERIFIED_PAIRED_PILOT",
+  "steps_per_arm": 2016,
+  "scenario": "building_train_1/fairbanks_1",
+  "baseline": {
+    "loss": 0.0382276533884203,
+    "comfort": 1.3726191766528201e-05,
+    "cost": 0.010787163784142548,
+    "carbon": 0.0274267633716446
+  },
+  "candidate": {
+    "loss": 0.038221920324022426,
+    "comfort": 1.3724011807339377e-05,
+    "cost": 0.010782572856304984,
+    "carbon": 0.027425623440028593
+  },
+  "delta": {
+    "loss": -5.7330643978767415e-06,
+    "comfort": -2.17995918882439e-09,
+    "cost": -4.590927837564221e-06,
+    "carbon": -1.139931616007256e-06
+  },
+  "relative_loss_reduction_percent": 0.014997165375610964,
+  "diagnostics": {
+    "occupancy_departures_seen": 266,
+    "occupancy_departures_credited": 102,
+    "occupancy_released_zone_steps": 536,
+    "occupancy_ahu_on_steps": 2904,
+    "occupancy_ahu_off_steps": 5160,
+    "occupancy_shortfall_k": 50255.26633012271,
+    "occupancy_signature": 1.1481968844250359,
+    "occupancy_capacity": 2,
+    "occupancy_day_disabled": 0.0,
+    "occupancy_lead_scale": 1.49520384,
+    "on_plans": 2904,
+    "eligible_plans": 772,
+    "trimmed_plans": 772,
+    "modeled_fan_Wh_before": 274674.8442695414,
+    "modeled_fan_Wh_after": 260845.83010351408,
+    "max_flow_relative_error": 5.224989894098034e-16,
+    "pump_trim_steps": 660,
+    "pump_trim_quantization_skips": 36,
+    "pump_flow_max_relative_error": 1.8688155135816273e-06,
+    "pump_hydraulic_Wh_saved": 1730.4547141744752
+  },
+  "source_hashes_equal": true,
+  "runtime": {
+    "r04": {
+      "cpu_s": 100.5,
+      "wall_s": 104.82842100000016
+    },
+    "hydraulic_trim": {
+      "cpu_s": 100.671875,
+      "wall_s": 103.95275670000046
+    }
+  },
+  "kaggle_score": null,
+  "pass": true,
+  "scope": "Paired Fairbanks 2016-step pilot only; full five-case sweep running, no leaderboard claim.",
+  "pilot_summary_sha256": "d519177b38a5c5effaf0c390c0cec4e477705c4ec83f2bd9d4238a818fc0a583",
+  "sources": {
+    "team/research/nmindui_20261209/hydraulic_trim.py": "ffff66956b3b659e586dfecbb3a3100294c9c47a9b02c120d6727a9b7f8e385f",
+    "tests/test_hydraulic_trim.py": "cd1ec3da046737d2490b56e5665470827180eed9ece9f8838f3ee89590198d81",
+    "team_tools/evaluate_thermoshift.py": "874dc628835d1df7603b06831c208ece63a4f6b38eee67a9ddaea67801d7cff0"
+  },
+  "full_status": "RUNNING",
+  "decision": "RESEARCH_ONLY_PENDING_FULL_VALIDATION",
+  "predeclared_full_gates": {
+    "max_case_loss_delta": 1e-07,
+    "max_case_weighted_comfort_delta": 1e-06,
+    "mean_loss_cost_carbon_must_reduce": true
+  },
+  "attribution": {
+    "inherited": "nmindui V2 Apache-2.0 via Team 3 R01/R04; see PROVENANCE.json",
+    "new": "Hydraulic postprocessor, tests and packaging AI-assisted",
+    "human_hours": null
+  },
+  "limits": [
+    "Zero-header-resistance model only; flow check is float32 emitted actions.",
+    "Modeled hydraulic Wh excludes pump efficiency; not metered electrical savings.",
+    "Raw receipts and CSVs remain local; hashes below bind the measured pilot."
+  ],
+  "pilot_receipts": [
+    {
+      "policy": "hydraulic_trim",
+      "status": "VERIFIED_DIAGNOSTIC",
+      "steps": 2016,
+      "run_sha256": "fdc154cac814844a58f10ab08d8209829adf29ed571534afa83444126e000408",
+      "csv_sha256": "a4c79bddc3a67bef39cbcdb56814dcc1bab6db937da8fc188d16b6921736089b"
+    },
+    {
+      "policy": "r04",
+      "status": "VERIFIED_DIAGNOSTIC",
+      "steps": 2016,
+      "run_sha256": "078e2283b4e6e50b6357a9c1dcca2990d5ed4be949025a70b5554ce14bf45593",
+      "csv_sha256": "adcd338a9abfe45b176f64766c635fcc2059af16e86cc3c11329ce3914a7c86b"
+    }
+  ]
+}

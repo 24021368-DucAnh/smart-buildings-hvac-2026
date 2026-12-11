@@ -212,3 +212,78 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Kiểm byte/cell/link kế thừa kết quả VERIFIED của đợt dọn; runtime tests và
   benchmark NOT RUN. Không có thay đổi điểm được đo. AI hỗ trợ dọn tài liệu
   như đã ghi ở trên. Next: nhóm review nhánh trước khi quyết định merge.
+
+
+## 2026-12-11 — Hydraulic trim development on cleaned R04
+
+- User goal: improve the actual competition score below the observed0.00952,
+  focusing on energy/carbon without sacrificing comfort. Isolated branch
+  feature/hydraulic-energy-trim at1a898e0; no main/default/holdout change.
+- Added hydraulic_trim.py and test_hydraulic_trim.py; reused the earlier local
+  evaluate_thermoshift.py with R04/candidate registry, full diagnostics and dirty
+  source disclosure. Details and gates recorded in PROJECT_KNOWLEDGE before runs.
+- Focused unit checks:35passed in2.69s. Compared float32 emitted water commands
+  using public HotWaterSystem/WaterPump/Vav classes, including different Kv and
+  saturated coils,1/3/12zones and alternative action normalization. Air commands,
+  water target, discrete modes and observer record unchanged on same-input replay.
+  Disabled/missing-pump/OFF/reset contracts pass. This is not a score result.
+- Bounded sequential Fairbanks2016-step R04/candidate pilot started with exact
+  source/input archives and one thread. R04 completed2016steps, loss
+  0.0382276533884203, comfort0.000013726191766528201, wall104.828s, CPU100.5s.
+  Candidate result pending at this entry; no gain claimed before reconciliation.
+- Mathematical scope: zero header resistance (public default); pressure reduction
+  preserves each valve flow to2e-6 relative after float32 normalization. Hydraulic
+  energy counter omits efficiency, not claimed as metered electrical savings.
+  Long-term thermal trajectories still require paired evaluation.
+- New code/tool adaptation AI-assisted; inherited nmindui/R04 attribution unchanged.
+  No new notebook/submission/commit/push. Next: audit pair, then full DEV if it passes.
+
+
+### Hydraulic pilot reconciled; full DEV started
+
+- Pilot VERIFIED_PAIRED_PILOT: both2016-step CSVs recomputed; same source/input
+  hashes before/after, finite rewards, no guarded fallback. R04 loss
+  0.0382276533884203 -> candidate0.038221920324022426 (-0.0149971654%).
+  Weighted deltas: comfort-2.1799591888e-9, cost-4.5909278376e-6,
+  carbon-1.1399316160e-6.660pump trims;36quantization skips. Candidate
+  wall103.953s/CPU100.672s. This passes the predefined pilot gate only.
+- Full DEV pair sweep started under artifacts/hydraulic-full-01 with frozen
+  local source archives, one worker/thread,1200s/arm and7200s batch ceiling.
+  It stops on case loss delta>1e-7 or weighted comfort delta>1e-6; ten arms
+  are required for a full mean. Runner now also hashes its three imported
+  provenance helpers. Source is uncommitted and explicitly reported as dirty;
+  archived byte hashes identify the actual implementation, not HEAD alone.
+- Full result RUNNING, new Kaggle score NOT RUN. No claim the goal is achieved.
+
+## Recheck GitHub and notebook scores — 11/12/2026
+
+- Requested read-only check completed: successful origin fetch found no newer remote tips than the preceding check. Main remains1725eb3; newest branch codex/independent-occupancy-observer remainsb300f9f (22:57:45+07). No merge/push/source changes.
+- Kaggle submissions UI rechecked live: R01 V2=0.00953; PressureTrim, R04 M01/M04, R05 M05/M06, R13 M25 and R15 M29=0.00952, all Succeeded. R18 M34/R20 M36 remain Notebook Running. Values are displayed precision only; no newly confirmed improvement below0.00952.
+- Read b300f9f:team/HANDOFF_M39_M41.md: M39 observer reduces pilot loss but fails Atlanta comfort gate; M40 does not beat its parent; M41 has zero action changes. These are2016-step pilots, not full DEV or Kaggle results. Keep R04 as reference.
+- Validation was remote refs, published handoff and live Kaggle UI; no new runtime test or submission. Existing hydraulic full run50387 continues unchanged (first R04 arm4320/8640 at observation); full gain remains unverified. Goal remains active. Next: finish paired full validation and recheck pending Kaggle scores. Notion synchronization unavailable in this session.
+
+### Hydraulic candidate packaging while full evaluation runs — 11/12/2026
+
+- Full paired session50387 confirmed live by polling; first Fairbanks R04 arm completed8640 steps at loss0.042348683991637395, matching the recorded R04 reference. Driver audited its CSV and source/input pins and started the hydraulic candidate arm. Remaining pairs and full mean are still pending; no leaderboard gain established.
+- Prepared one local candidate notebook under ignored artifacts/hydraulic-release-01, not published to team/submission. Existing template R04 M13 inherited source ASTs match current nmindui/R01/R04 after explicit import removal; bootstrap/server protocol/license preserved. Only hydraulic class added and selected. All code cells compile;864 seeded same-observation action pairs across1/3/12 zones match source bit-for-bit, no guards; reset and diagnostics match. No simulator or candidate numerical source edited during the full run.
+- Package status PREPARED_FULL_VALIDATION_PENDING. Notebook SHA256022a936100b8938ed718f27eee322ec7df63db5448f65cfe402c63f2422fc5e3; control SHA256a43c51035176d4b7457ea2e4d4668070753c56090e6155cb18fe1172b5620f6b. Packaging checks prove source equivalence, not score. No upload/submit/commit/push.
+- Investigated a separate fixed-supply-temperature economizer postprocessor: public AHU fan/chiller equations permit reducing recirculation while mixed air stays above the fixed cooling setpoint, but a conservative return/outdoor interval screen on1200 synthetic dispatch states found884 ON plans,233 cooling plateaus and0 eligible changes. This is not closed-loop evidence; do not implement or advertise a gain from it. Existing R12 expanded-grid idea was separately rejected in prior research and is not being repeated.
+- Next: finish current full paired evaluation, audit each case and aggregate gates; publish/submit only a supported candidate and verify actual Kaggle result. Goal remains active. This turn made progress through a tested, source-bound candidate package; the prior turn included a verified wait on50387 and the requested external score check.
+
+### Resumed goal and Git checkpoint authorized — 11/12/2026
+
+- User resumed autonomous development and authorized pushing work/logs to a
+  separate branch for continuation. Branch feature/hydraulic-energy-trim;
+  author and committer Benn326 (configured user), no Codex coauthor. No main merge.
+- Added one pending HydraulicTrim notebook+manifest, portable pilot summary
+  HYDRAULIC_TRIM_REVIEW.json, and continuation instructions in the existing
+  HANDOFF_20261210.md. Raw data/logs and internal machine paths are excluded.
+- Focused release check rerun:35 passed in1.99s. Notebook packaging864 paired
+  actions and code compile already verified. No numerical edit during live sweep.
+- Full sweep session50387 confirmed live. Fairbanks R04 completed; candidate
+  underway. Full five-case result and new Kaggle score still pending.
+- R20 published evidence read: energy/carbon and loss all5cases decrease;
+  Fairbanks comfort+0.787% (delta5.62776e-6). This passes the earlier5% delegated
+  tolerance but fails R20's stricter1e-6 historical gate, which is retained.
+  A future combined trial must declare a new protocol before measurement;
+  no combined implementation or gain claimed. Goal remains active.
