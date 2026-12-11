@@ -477,3 +477,18 @@ R14, R11, R12, with one worker and05:04UTC total sprint deadline. R14 is on
 local branch codex/r14-two-step-pulse atbc8f06a with M28: per-room backward
 coast-feasibility intervals plus shared-pump-aware two-step comparison. Its
 software checks passed; it has no measured control gain. No default change.
+
+
+## 2026-12-11 — MPC source check and report explanation
+
+Added a student-facing section to C_REPORT_DRAFT.md with source-bound R09/R10
+results, the R13/R14 research questions and the limits of a ten-minute horizon.
+Verified Drgona2020 DOI via Crossref/OpenAlex and read the relevant open
+preprint sections on economic cost, horizon and model uncertainty. No paper
+saving percentage is transferred to our controller. A direct calculation with
+the public official energy models and Fairbanks nominal powers gave
+electricity/gas marginal-loss ratios1.922151 and2.340730 at the two stated
+example times. These are calculations, not measured controller gains or runtime
+features. The observation clock does not provide month. Numerical sources,
+notebooks and running benchmarks are unchanged. R14 branch was pushed at
+bc8f06a; fresh focused checks14passed,1skipped. Kaggle remains NOT_SUBMITTED.

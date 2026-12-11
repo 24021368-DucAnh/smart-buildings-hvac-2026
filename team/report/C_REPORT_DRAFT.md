@@ -94,7 +94,61 @@ nguyên nhân duy nhất từ bảng aggregate. Giữ R04, không promote R05.
 Summary dùng audit được copy từ ZIP user gửi, không independently downloaded;
 raw receipt/source/input bindings vẫn được verifier kiểm. Không là leaderboard.
 
-## 5. Thảo luận và giới hạn
+## 5. Các thử nghiệm tiếp theo trong ngày 11/12
+
+R09 thử xác nhận ngày vắng người sớm hơn dựa trên những lần đến đã quan sát.
+R10 thử điều chỉnh biên dự phòng theo sai số dự báo, nhưng giữ biên R04 trong
+một giờ đầu. Cả hai đều chạy đủ năm cặp DEV-SMALL, mỗi policy 8640 bước.
+
+| Phương án | Mean loss R04 trong cùng trial | Mean loss candidate | Mức giảm loss | Quyết định theo gate đã khóa |
+| --- | ---: | ---: | ---: | --- |
+| R09 | 0.0113170808172 | 0.0112920608290 | 0.2211% | Giữ R04: comfort Fairbanks và loss Atlanta vượt ngưỡng |
+| R10 | 0.0113170808172 | 0.0112951711061 | 0.1936% | Giữ R04: comfort Fairbanks, loss Atlanta/Singapore vượt ngưỡng |
+
+Nguồn: [R09_RESULTS.json](../research/nmindui_20261209/R09_RESULTS.json) và
+[R10_RESULTS.json](../research/nmindui_20261209/R10_RESULTS.json). Đây là kết quả
+mô phỏng phát triển, chưa phải điểm Kaggle. Mean tốt hơn chưa đủ để kết luận
+mọi khí hậu đều tốt hơn. Hai trial này cũng không chứng minh tác dụng khi ghép
+R09 với R10.
+
+R13 và R14 đặt hai câu hỏi tiếp theo. R13 kiểm tra phục hồi nhiệt sau một ngày
+đã xác nhận vắng người sớm. R14 kiểm tra liệu cấp nhiệt trước cho từng phòng
+có giúp AHU nghỉ ở bước sau mà tổng chi phí thấp hơn không. Cả hai đang chờ
+kết quả đầy đủ tại thời điểm bổ sung mục này; không ghi mức cải thiện dự kiến
+vào bảng kết quả.
+
+Với R14, mô hình hiện có dự báo nhiệt độ sau hành động đầu tiên, rồi dự báo
+thêm một bước khi AHU tắt. Thuật toán tính ngược khoảng nhiệt độ cần đạt cho
+từng phòng ở bước đầu. Nếu không có khoảng khả thi, bỏ phương án đó. Nếu có,
+so tổng chi phí dự báo của hai bước với hai hành động R04 dự báo, đồng thời
+kiểm tra nhiệt độ cả hai bước. Khi chạy thật, policy tính lại ở mỗi bước;
+không ép tắt AHU khi dữ liệu mới cho thấy không phù hợp.
+
+Đây là tìm kiếm hai bước trong 10 phút, chưa phải MPC tối ưu trên cả buổi
+hoặc cả ngày. Công thức còn giữ tải và thời tiết không đổi, chưa mô tả đầy đủ
+năng lượng nạp bồn nước. Tổng quan của Drgoňa và cộng sự (2020), các mục 2.2.7,
+2.2.8 và 7, cho thấy cần xét thời gian dự báo, trạng thái tích nhiệt và sai số
+mô hình. Bài này giúp xác định giới hạn phương pháp; không cung cấp mức gain
+có thể chuyển thẳng sang cuộc thi.
+
+Một khác biệt khác nằm ở hàm mục tiêu. R04 dùng tỷ lệ điện/gas cố định 1.9.
+Reward chính thức cộng riêng chi phí và phát thải sau chuẩn hóa. Hệ số tương
+đối vì vậy có thể đổi theo giờ và tháng. Kiểm tra công thức bằng mô hình giá
+công khai và định mức Fairbanks cho tỷ lệ khoảng 1.9222 lúc 06:00 ngày
+03/01/2023 và 2.3407 lúc 14:00 ngày 05/07/2023. Đây chỉ là hai phép tính đối
+chiếu. Observation hiện chỉ có giờ và thứ, chưa cho biết tháng; chưa thể gọi
+một controller dùng giá tháng suy đoán là tối ưu đúng reward.
+
+Nguồn đọc thêm:
+
+- Drgoňa et al. (2020), *All you need to know about model predictive control
+  for buildings*, https://doi.org/10.1016/j.arcontrol.2020.09.001.
+- Chen et al. (2026), §4, https://arxiv.org/html/2611.33946v1. Mức 28% trong
+  bài dùng phép chấm lại với trọng số comfort 0.006, khác trọng số 0.6 của
+  cuộc thi; không dùng con số này làm mục tiêu gain dự kiến của nhóm.
+- [Source R14 M28 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/bc8f06a02a9e0ecdd63a17f8ebccc4a61b589d71/team/research/nmindui_20261209).
+
+## 6. Thảo luận và giới hạn
 
 Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
 pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
@@ -106,7 +160,7 @@ art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát h�
 Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
-## 6. Nguồn và công cụ hỗ trợ
+## 7. Nguồn và công cụ hỗ trợ
 
 Starter kit chính thức và nmindui V2 được giữ attribution Apache-2.0; source,
 revision và hash tại [PROVENANCE.json](../research/nmindui_20261209/PROVENANCE.json).

@@ -329,3 +329,15 @@ R13 is running; R14 M28 (local branch codex/r14-two-step-pulse) is queued next,
 then R11/R12 if time allows. All use one worker and the existing protocol.
 R14's predicted pulse/coast gain is not a measured result. Kaggle remains
 blocked by the locked Mac; do not infer a new leaderboard score.
+
+
+### MPC interpretation and learning notes
+
+The R14 experiment has a two-step/ten-minute restricted search, not a long-
+horizon optimal MPC. Read the new section5 of report/C_REPORT_DRAFT.md for the
+R09/R10 decisions and the distinction between proxy and official reward.
+Drgona2020 DOI10.1016/j.arcontrol.2020.09.001 was verified against Crossref;
+relevant open-preprint sections were read. Forecast horizon, stored thermal
+state and uncertainty remain material limitations. Current observation clock
+has hour/day-of-week, not month: a monthly tariff inferred without a date is
+an approximation. No new control gain is established by this documentation.
