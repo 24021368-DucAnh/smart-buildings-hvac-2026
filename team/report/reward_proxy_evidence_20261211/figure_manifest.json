@@ -1,0 +1,9 @@
+{
+  "schema": "reward-proxy-figure-v1",
+  "input_json_sha256": "292d86fdac3463705c0b6ac640499e8580103453838b538d48d3fccbf3e3ff58",
+  "files_sha256": {
+    "fuel_budget_and_proxy.png": "ea3036cd782344774521dc65b9dbb9bf001d34d6773af268b80b5b4283a6bac0",
+    "plot_recipe.py": "627c947b352158509b52d8c082522b67d03322579bb306cd7a49a3a39387c794"
+  },
+  "visual_review": "Inspected; all five cases, explicit percentage vs marginal-ratio units, zero/1.9 references and unobstructed legend labels."
+}

@@ -373,3 +373,18 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Usercho phépagenttựchạynecessarylocalruntimekhibạnchưachạy, vàfutureKaggleuploads; AGENTSghi cậpnhậtghiđèmanual-onlyscopecũ. Userchọnupload/runfullKagglelượtnày,agentchưakhởilocalfull,khôngduplicate. Researchuploadkhôngtựđồngnghĩacompetitionsubmission/release. Usermuốngomlệnhvàgiảmroutineupdates.
 - Agentchạyruntimeunitofflinetrướcnaychưađượcchạy:49passed/3.93s,JUnit0failure/error,sourcecf27318,3suiteR08report/windows+R07reportcompatibility. Log/JUnitgiữlocal,portableR08_OFFLINE_UNIT_20261211.jsonghiSHA/counters. Khôngchạybenchmark/simulator hoặcsubmitmới. Controller/sourceZIP/M18unchanged.
 - R08_USER_VALIDATION_20261211.jsonvànavigation/guide/Notion/logupdated;nextuserCPU MODEfull5pairs8640,tảisummary/ZIPđểaudit. R04baseline;goal0.00938unachieved,khôngnới gates.
+
+## 2026-12-11 — A: objective equations và giới hạn đòn bẩy
+
+- User báo full R04/R08 Kaggle đang chạy; giữ controller/source ZIP/M18, không full local trùng. Phần A đối chiếu proxy1.9 với marginal official reward, phân biệt requested coil/gas burn/storage và CSV timestamp là RewardInfo start qua UTC source, không trừ300s. Không sửa reward/evaluator hoặc đọc GIN tại inference.
+- R04 cũ cho fuel budget điện20.9670%,gas77.6234%,comfort1.4096% của mean weighted loss, không là kWh shares. Conditional3%pump-slack bound0.61069%DEV giả định toàn điện là pump và giữ flow/gas/comfort; không áp lên R08 đổi water/trajectory. No Kaggle forecast hoặc guarantee0.00938. OBJECTIVE_ALIGNMENT_20261211.md ghi công thức, giới hạn và đóng góp.
+
+## 2026-12-11 — B: offline proxy diagnostic và dữ liệu thật
+
+- New analyse_reward_proxy.py và tests viết trước: RED import missing, GREEN19; zero-energy-ratio export bug được định nghĩa test RED rồi fix n/a, GREEN20. Independent static review nêu integration/privacy/hash coverage gap; thêm synthetic5case ZIP, profile dispatch, model/GIN/member/policy/weight/gap mutations và seeded private fields. Re-review clean; final30passed/9.59s,14deprecation warnings. Không simulator/controller benchmark.
+- CLI chạy trên R04 trong old VERIFIED R07 ZIP, pin receipt/CSV/summary/GIN/model sources và đối chiếu carbon/normalized loss. Final fresh export02 residual max2.78855e-11, marginal electricity/gas ratio1.81335..2.34598. Chưa đủ cơ sở chỉ đổi1.9 hoặc sweep comfort weight. Public derived JSON/CSV/MD, recipe/PNG và manifests; raw ZIP/logs/JUnit/first-draft figure giữ local. Legend overlap đã sửa và mở kiểm lại.
+
+## 2026-12-11 — C: một trang bàn giao gọn và Notion
+
+- New CURRENT_STATUS.md gom trạng thái/source/package/fallback và việc A/B/C; README/Bindex/knowledge trỏ vào, giữ lịch sử cũ. Local START_HERE.md giúp tránh trôi lệnh. Cùng Notion18.12 main+method/code/tests đã lưu, không đổi sharing. R08 full là USER_REPORTED_RUNNING, chưa có job receipt để live-verify hoặc suy ETA.
+- R08 source pins/CPU ZIP/M18 hash giữ nguyên; không candidate/prediction notebook mới. Source/AI/test/data evidence ở OBJECTIVE_ALIGNMENT_CHECKS_20261211.json, human hours unknown. Next chờ full summary/ZIP, audit/gates/per-case analysis trước integrate; R04 baseline, goal0.00938 unachieved. Push feature branch, không merge main/holdout/submit tự động.

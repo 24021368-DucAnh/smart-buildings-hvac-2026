@@ -1,0 +1,8 @@
+{
+  "schema": "reward-proxy-export-v1",
+  "files_sha256": {
+    "PROXY_ALIGNMENT.json": "292d86fdac3463705c0b6ac640499e8580103453838b538d48d3fccbf3e3ff58",
+    "PROXY_ALIGNMENT.md": "9d68360da0cf81a680fc556ed76620c9a9a57f6efeb9fc7f8c12fc9d287c400c",
+    "proxy_regimes.csv": "a9bd2e007bbdbbf3b01daf629df44b78a177ca0f5e523e7570ab0f1a402e0ddd"
+  }
+}

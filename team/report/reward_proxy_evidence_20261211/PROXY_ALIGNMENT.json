@@ -1,0 +1,3139 @@
+{
+  "schema": "reward-proxy-analysis-v1",
+  "status": "OFFLINE_ACCOUNTING",
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline_loss": 0.042348683991637395,
+      "comfort_loss": 0.000715091240128787,
+      "electric_loss": 0.001418392008688518,
+      "gas_loss": 0.04021520076840474,
+      "reconciliation_residual": 2.7885548037343e-11,
+      "gin_lf_sha256": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318",
+      "ratio_min": 1.8133474184298843,
+      "ratio_median": 1.8484431611950245,
+      "ratio_max": 2.1016508538621537,
+      "fixed_proxy": 1.9,
+      "regimes": [
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 1.8156499613830515,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 1.8133474184298843,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 1.813826305662747,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 1.8135672314487352,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 1.8145472160829237,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 1.8156489199944563,
+          "steps": 120
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 1.824231350463861,
+          "steps": 131
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 1.8484431611950245,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 1.8759624188419775,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 1.8867915452231077,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 1.8901671022638802,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 1.8923713701754354,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 1.8969264011501008,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 1.901679856965357,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 1.9055853950222381,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 1.9089302956867789,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 1.8940084583206633,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 1.86573354178266,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 1.846178098956187,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 1.8398653086154257,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 1.8357049342984368,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 1.829824779932614,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 1.8245657600159195,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 1.8202143040017762,
+          "steps": 132
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 1.8156499613830515,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 1.8133474184298843,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 1.813826305662747,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 1.8135672314487352,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 1.8145472160829237,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 1.8156489199944563,
+          "steps": 240
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 1.9221508207420406,
+          "steps": 229
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 1.9474587126257548,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 1.9762313551278121,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 1.9875559121286772,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 1.9910861555414223,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 1.9933915004662646,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.088591425410311,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.0937625036630796,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.0980115235931627,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.1016508538621537,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.0854173567530485,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.0546698203054663,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.0334140672489274,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 1.8398653086154257,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 1.8357049342984368,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 1.829824779932614,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 1.8245657600159195,
+          "steps": 228
+        },
+        {
+          "month": 1,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 1.8202143040017762,
+          "steps": 228
+        }
+      ]
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "baseline_loss": 0.0036570099643347055,
+      "comfort_loss": 7.296073305298812e-05,
+      "electric_loss": 0.0003981331956546424,
+      "gas_loss": 0.003185916033969274,
+      "reconciliation_residual": 2.6801967763223633e-12,
+      "gin_lf_sha256": "c459507ecbe9ad5d348ec208e6c959bd95a3033a53a3c973407a891b855adce9",
+      "ratio_min": 1.8170201429423682,
+      "ratio_median": 1.9445477849387374,
+      "ratio_max": 2.208708486328879,
+      "fixed_proxy": 1.9,
+      "regimes": [
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 1.9191704465272492,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 1.9167577599379582,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 1.917259550110238,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 1.9169880852644714,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 1.9180149432030058,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 1.9191693553095912,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 1.9281628604916698,
+          "steps": 107
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 1.9535388444134882,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 1.9823893674240622,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 1.9937447133395099,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 1.9972845704063054,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 1.999596197341119,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.004373255873385,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.0093586618705923,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.0134549666601,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.016963387062634,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.0013130556111878,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 1.9716646588883264,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 1.9511645900712407,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 1.9445477849387374,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 1.9401872997293295,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 1.9340246485522934,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 1.928513304213735,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 1.9239533048093955,
+          "steps": 108
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 1.9191704465272492,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 1.9167577599379582,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 1.917259550110238,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 1.9169880852644714,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 1.9180149432030058,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 1.9191693553095912,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.025816980696769,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.052311874613123,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.0824424234300807,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.0943038874192044,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.098001785927855,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.100416686850812,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.1950435418515526,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.200454173292373,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.2049002376248414,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.208708486328879,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.1917225690110023,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.1595573254887266,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.1373272010689135,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 1.9445477849387374,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 1.9401872997293295,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 1.9340246485522934,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 1.928513304213735,
+          "steps": 204
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 1.9239533048093955,
+          "steps": 204
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 1.8193265536645262,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 1.8170201429423682,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 1.8174998344333404,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 1.8172403251110962,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 1.8182219557390749,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 1.819325510526165,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 1.8279223755484582,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 1.852175060009024,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 1.8797410484490769,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 1.890588643693992,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 1.8939699668941574,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 1.8961780025207942,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 1.9007408252428162,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 1.905502420728731,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 1.9094146530058869,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 1.9127652915995883,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 1.897817890119321,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 1.8694947676254947,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 1.849906164401857,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 1.8435827007628411,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 1.839415300698881,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 1.833525227686138,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 1.8282573481076185,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 1.8238985694032848,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 1.8193265536645262,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 1.8170201429423682,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 1.8174998344333404,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 1.8172403251110962,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 1.8182219557390749,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 1.819325510526165,
+          "steps": 36
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 1.9258455016198766,
+          "steps": 25
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 1.9511952283641638,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 1.9800157194116836,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 1.991359192566331,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 1.9948953424271407,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 1.997204546898699,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.0923959592672383,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.0975755054434515,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.101831490426993,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.1054767913947594,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.0892166975650404,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.0584190392781863,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.0371288317411866,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 1.8435827007628411,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 1.839415300698881,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 1.833525227686138,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 1.8282573481076185,
+          "steps": 24
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 1.8238985694032848,
+          "steps": 24
+        }
+      ]
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "baseline_loss": 0.0011926619459696095,
+      "comfort_loss": 1.565086031373792e-06,
+      "electric_loss": 0.000680457625196699,
+      "gas_loss": 0.0005106392358753954,
+      "reconciliation_residual": -6.420081480329465e-14,
+      "gin_lf_sha256": "494c124b48a0261a5a468adae014c5ad20222a88527cff13fc4e257a79de07a3",
+      "ratio_min": 1.8170201429423687,
+      "ratio_median": 1.9248994032146358,
+      "ratio_max": 2.208708486328879,
+      "fixed_proxy": 1.9,
+      "regimes": [
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 1.919170446527249,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 1.9167577599379584,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 1.9172595501102383,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 1.9169880852644714,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 1.9180149432030054,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 1.9191693553095912,
+          "steps": 36
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 1.9281628604916694,
+          "steps": 47
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 1.9535388444134882,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 1.9823893674240616,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 1.9937447133395094,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 1.997284570406305,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 1.999596197341118,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.0043732558733844,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.009358661870592,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.0134549666600994,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.0169633870626336,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.0013130556111878,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 1.9716646588883258,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 1.9511645900712409,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 1.9445477849387371,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 1.9401872997293292,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 1.9340246485522934,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 1.9285133042137348,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 1.9239533048093957,
+          "steps": 48
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 1.919170446527249,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 1.9167577599379584,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 1.9172595501102383,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 1.9169880852644714,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 1.9180149432030054,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 1.9191693553095912,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.025816980696769,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.052311874613123,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.0824424234300807,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.0943038874192044,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.098001785927855,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.1004166868508114,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.195043541851552,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.200454173292373,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.2049002376248414,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.208708486328879,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.1917225690110023,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.1595573254887257,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.1373272010689135,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 1.9445477849387371,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 1.9401872997293292,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 1.9340246485522934,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 1.9285133042137348,
+          "steps": 96
+        },
+        {
+          "month": 11,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 1.9239533048093957,
+          "steps": 96
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 1.8193265536645264,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 1.8170201429423687,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 1.817499834433341,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 1.8172403251110967,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 1.8182219557390746,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 1.8193255105261652,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 1.8279223755484586,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 1.8521750600090243,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 1.8797410484490773,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 1.8905886436939918,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 1.8939699668941576,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 1.8961780025207944,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 1.9007408252428166,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 1.9055024207287308,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 1.909414653005887,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 1.9127652915995883,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 1.8978178901193212,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 1.8694947676254947,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 1.8499061644018577,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 1.8435827007628411,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 1.8394153006988812,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 1.8335252276861382,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 1.828257348107619,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 1.8238985694032852,
+          "steps": 72
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 1.8193265536645264,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 1.8170201429423687,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 1.817499834433341,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 1.8172403251110967,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 1.8182219557390746,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 1.8193255105261652,
+          "steps": 156
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 1.925845501619876,
+          "steps": 145
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 1.9511952283641638,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 1.9800157194116834,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 1.9913591925663308,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 1.9948953424271405,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 1.9972045468986985,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.092395959267238,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.097575505443451,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.1018314904269926,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.1054767913947594,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.0892166975650404,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.0584190392781854,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.0371288317411866,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 1.8435827007628411,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 1.8394153006988812,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 1.8335252276861382,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 1.828257348107619,
+          "steps": 144
+        },
+        {
+          "month": 12,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 1.8238985694032852,
+          "steps": 144
+        }
+      ]
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "baseline_loss": 0.004022550132179379,
+      "comfort_loss": 2.476297015922866e-06,
+      "electric_loss": 0.004012560166605258,
+      "gas_loss": 7.513673455028891e-06,
+      "reconciliation_residual": 1.0642060149779198e-12,
+      "gin_lf_sha256": "c6c3b6ecda0765c8fa13ef9478ed6ec542e0ea724b321d7f21d973fbfcfa1eac",
+      "ratio_min": 2.0239030131495035,
+      "ratio_median": 2.0814849933233917,
+      "ratio_max": 2.345981921882299,
+      "fixed_proxy": 1.9,
+      "regimes": [
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 2.0538848437215202,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 2.051324972846175,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 2.051857367559342,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 2.0515693454338724,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 2.0526588393741254,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 2.0538836859161527,
+          "steps": 24
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 2.06342656359777,
+          "steps": 35
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 2.0903588598617446,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 2.1209899303981046,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 2.133049338988793,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 2.1368090526965378,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 2.1392643486553946,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.144338545665747,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.1496343965379747,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.1539860464391434,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.1577133561285127,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.141087960012938,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 2.1096019477626315,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 2.0878386033615426,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 2.0808153287072435,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 2.0761873202435623,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 2.0696470415249677,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 2.063798437645251,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 2.058959721899362,
+          "steps": 36
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 2.0538848437215202,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 2.051324972846175,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 2.051857367559342,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 2.0515693454338724,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 2.0526588393741254,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 2.0538836859161527,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.159601051865895,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.187668248635585,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.2195983429387076,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.23217158797034,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.236091777197092,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.23865194386387,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.331520543508329,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.3372462377607115,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.3419514774963215,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.345981921882299,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.3280063743722,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.293977211625869,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.2704666016459023,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 2.0808153287072435,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 2.0761873202435623,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 2.0696470415249677,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 2.063798437645251,
+          "steps": 108
+        },
+        {
+          "month": 8,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 2.058959721899362,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 2.026432537267273,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 2.0239030131495035,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 2.0244290978037562,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 2.024144489469285,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 2.025221069037986,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 2.0264313931912277,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 2.0358609949811477,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 2.0624723490595334,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 2.0927361564044835,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 2.1046503188404215,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 2.1083646740501005,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 2.1107903290439096,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.115803220424999,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.121035017800841,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.125333980928614,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.129016124609179,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.112591915366322,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 2.0814849933233917,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 2.0599822038278757,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 2.053042755844302,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 2.0484699165932234,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 2.0420075097640544,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 2.0362284501152215,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 2.03144720445978,
+          "steps": 84
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 2.026432537267273,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 2.0239030131495035,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 2.0244290978037562,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 2.024144489469285,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 2.025221069037986,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 2.0264313931912277,
+          "steps": 144
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.1324403237491687,
+          "steps": 133
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.160184625012193,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.1917450771348794,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.204172093018593,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.208046611891211,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.210576932547269,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.3038948873155225,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.3095560860837145,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.314208268989376,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.3181932254649573,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.3004202655266184,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.266772599176636,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.2435240205695623,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 2.053042755844302,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 2.0484699165932234,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 2.0420075097640544,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 2.0362284501152215,
+          "steps": 132
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 2.03144720445978,
+          "steps": 132
+        }
+      ]
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "baseline_loss": 0.005367123455487499,
+      "comfort_loss": 5.567487337145849e-06,
+      "electric_loss": 0.005355271547700834,
+      "gas_loss": 6.2844169343766876e-06,
+      "reconciliation_residual": 1.2284322864486441e-12,
+      "gin_lf_sha256": "5c1e8b08bb3da92194c1dda038898ccbd5c2a203b3d4206c7cb81dcbd7a2fd99",
+      "ratio_min": 2.0007172371060267,
+      "ratio_median": 2.0624723490595334,
+      "ratio_max": 2.3181932254649573,
+      "fixed_proxy": 1.9,
+      "regimes": [
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 2.026432537267273,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 2.0239030131495035,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 2.0244290978037562,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 2.024144489469285,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 2.025221069037986,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 2.0264313931912277,
+          "steps": 96
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 2.0358609949811477,
+          "steps": 107
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 2.0624723490595334,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 2.0927361564044835,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 2.1046503188404215,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 2.1083646740501005,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 2.1107903290439096,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.115803220424999,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.121035017800841,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.125333980928614,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.129016124609179,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.112591915366322,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 2.0814849933233917,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 2.0599822038278757,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 2.053042755844302,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 2.0484699165932234,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 2.0420075097640544,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 2.0362284501152215,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 2.03144720445978,
+          "steps": 108
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 2.026432537267273,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 2.0239030131495035,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 2.0244290978037562,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 2.024144489469285,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 2.025221069037986,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 2.0264313931912277,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.1324403237491687,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.160184625012193,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.1917450771348794,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.204172093018593,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.208046611891211,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.210576932547269,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.3038948873155225,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.3095560860837145,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.314208268989376,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.3181932254649573,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.3004202655266184,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.266772599176636,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.2435240205695623,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 2.053042755844302,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 2.0484699165932234,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 2.0420075097640544,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 2.0362284501152215,
+          "steps": 228
+        },
+        {
+          "month": 9,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 2.03144720445978,
+          "steps": 228
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 0,
+          "ratio": 2.003221243734527,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 1,
+          "ratio": 2.0007172371060267,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 2,
+          "ratio": 2.001238015841106,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 3,
+          "ratio": 2.0009562780489647,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 4,
+          "ratio": 2.0020219983713816,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 5,
+          "ratio": 2.0032201112029187,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 6,
+          "ratio": 2.012554465454238,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 7,
+          "ratio": 2.038895974261053,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 8,
+          "ratio": 2.0688510217514042,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 9,
+          "ratio": 2.0806430843651476,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 10,
+          "ratio": 2.084319310452578,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 11,
+          "ratio": 2.086720049024876,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 12,
+          "ratio": 2.0916814071178447,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 13,
+          "ratio": 2.0968593623539875,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 14,
+          "ratio": 2.1011140387529745,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 15,
+          "ratio": 2.104758217953214,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 16,
+          "ratio": 2.0885031210758487,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 17,
+          "ratio": 2.0577148795583264,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 18,
+          "ratio": 2.036431145209299,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 19,
+          "ratio": 2.029562176062653,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 20,
+          "ratio": 2.025035722319857,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 21,
+          "ratio": 2.018638790398401,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 22,
+          "ratio": 2.0129182050299526,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": false,
+          "utc_hour": 23,
+          "ratio": 2.008185282379707,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 0,
+          "ratio": 2.003221243734527,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 1,
+          "ratio": 2.0007172371060267,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 2,
+          "ratio": 2.001238015841106,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 3,
+          "ratio": 2.0009562780489647,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 4,
+          "ratio": 2.0020219983713816,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 5,
+          "ratio": 2.0032201112029187,
+          "steps": 24
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 6,
+          "ratio": 2.1094349498347147,
+          "steps": 13
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 7,
+          "ratio": 2.1369072256346495,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 8,
+          "ratio": 2.1681563017791143,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 9,
+          "ratio": 2.180460147663309,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 10,
+          "ratio": 2.1842961990957668,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 11,
+          "ratio": 2.1868013811887415,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 12,
+          "ratio": 2.2804631967712563,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 13,
+          "ratio": 2.286069978041879,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 14,
+          "ratio": 2.290677395460507,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 15,
+          "ratio": 2.294623973087923,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 16,
+          "ratio": 2.2770219432018015,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 17,
+          "ratio": 2.2436961851420905,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 18,
+          "ratio": 2.2206687300801744,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 19,
+          "ratio": 2.029562176062653,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 20,
+          "ratio": 2.025035722319857,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 21,
+          "ratio": 2.018638790398401,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 22,
+          "ratio": 2.0129182050299526,
+          "steps": 12
+        },
+        {
+          "month": 10,
+          "workday": true,
+          "utc_hour": 23,
+          "ratio": 2.008185282379707,
+          "steps": 12
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "mean_loss": 0.011317605897921718,
+    "electric_loss": 0.0023729629087691903,
+    "gas_loss": 0.008785110825727764,
+    "electric_share": 0.20967004242522208,
+    "gas_share": 0.7762340290839247,
+    "pump_slack_optimistic_total_relative_bound": 0.006106894439569573,
+    "illustrative_dev_fraction": 0.014705882352941176,
+    "electric_fraction_needed_for_dev_illustration": 0.0701382142286062,
+    "gas_fraction_needed_for_dev_illustration": 0.018945165764371826,
+    "limitation": "Conditional DEV accounting, not a Kaggle score forecast. Pump bound optimistically treats all electricity as pump and keeps gas/comfort fixed."
+  },
+  "source": {
+    "input_audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+    "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+    "model_source_sha256_lf": {
+      "smart_buildings/smart_control/reward/electricity_energy_cost.py": "16dcc3e50f36842b4b99710e10b2567f31d9ec114c700ea55af15a09ce8a5788",
+      "smart_buildings/smart_control/reward/natural_gas_energy_cost.py": "070ff5cd4aaf8d230e0e1ba2a2c061f5fb0ce606c3f1a62d0e63ac1051d5a9ae",
+      "smart_buildings/smart_control/reward/setpoint_energy_carbon_regret.py": "0758a00c838b58778f7845f1cd8ed7f0ba389699426151f40cb43861a4ea6b1e",
+      "smart_buildings/smart_control/utils/constants.py": "26d70ee172b428cbe6eebd8afa462942b108d88851b25743bd94e0e36f563a75",
+      "smart_buildings/smart_control/utils/conversion_utils.py": "613345e205169c2c3795011aec5377e43bcf2f9477d77ec9d9945289268a2121",
+      "smart_buildings/smart_control/utils/scenario_generator.py": "28ccf62c5bb4f96d63d7325a354d438107feeecc3ddda12924998231bed6e200",
+      "smart_buildings/smart_control/simulator/simulator_flexible_floor_plan.py": "379a620b693d38b633d884ede2ade49af2d43205f70417b26bf25826129fe80b"
+    },
+    "analysis_source_sha256_lf": "8e8a19f82676e800975061b45c66dc9f845254f25aff1feeb6b59b1bd994aa35",
+    "baseline": "team3_flow_pressure_r04",
+    "timestamp_rule": "CSV timestamp is RewardInfo start; use official protobuf UTC conversion, no minus300s."
+  },
+  "limits": [
+    "Offline frozen-training accounting only; GIN never used by inference.",
+    "Fuel power inferred from default model tariffs, not a separate electricity/pump measurement.",
+    "Requested coil is not instantaneous gas burn: storage/loss and future demand matter.",
+    "No candidate rollout, causal intervention, holdout or leaderboard prediction."
+  ]
+}

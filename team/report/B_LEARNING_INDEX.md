@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## Đọc trạng thái và objective hiện tại
+
+[CURRENT_STATUS](../CURRENT_STATUS.md) là điểm vào gọn. [Cost proxy, reward và fuel budget](OBJECTIVE_ALIGNMENT_20261211.md) có công thức, dữ liệu thật, code/tests và giới hạn;30tests PASS, không benchmark mới. Cùng Notion18.12 lưu full code và handoff.
+
 ## Đọc full R08 khi kết quả về
 
 [Playbook A/B/C và code reporter/windows](C_R08_RESULTS_PLAYBOOK.md). Raised-step/target-increase contracts khác R07; exact gates/raw hashes và occupied-window accounting giữ nguyên. New runtime NOT RUN; M18 không đổi.

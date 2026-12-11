@@ -1,0 +1,34 @@
+{
+  "schema": "objective-alignment-validation-v1",
+  "date": "2026-12-11",
+  "status": "PASSED_OFFLINE",
+  "tests": 30,
+  "failures": 0,
+  "errors": 0,
+  "pytest_wall_s": 9.59,
+  "warnings": 14,
+  "test_scope": "tests/test_analyse_reward_proxy.py; official reward equivalence and synthetic ZIP integration/tamper/UTC/boundary/freshness/privacy.",
+  "red": "Observed missing module import failure before implementation; observed TypeError on undefined zero-weight ratio export before fix.",
+  "review": "Independent STATIC review; provenance integration/privacy/hash coverage gaps addressed and re-reviewed, no remaining blocker.",
+  "base_commit_at_tests": "0f18fb453efaf7643ebb79eb8110b3fb45ec7b9b",
+  "tested_source_sha256_lf": {
+    "team_tools/analyse_reward_proxy.py": "8e8a19f82676e800975061b45c66dc9f845254f25aff1feeb6b59b1bd994aa35",
+    "tests/test_analyse_reward_proxy.py": "ead0e02d0fb336b7ccb794592ee02483f0390aaca7c8de7cb2fd5260184f6ad3"
+  },
+  "junit_sha256": "54e77a6aad0867971a0d69d5e6b07ac96d75e52c64a4c61eb0347ed22ab5837e",
+  "log_sha256": "d1ed2b0e57b1a1fe4048b45ae540a3e41a972679dbbc7a0c9396e324b0996097",
+  "runtime_versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "holidays": "0.95",
+    "protobuf": "5.29.5"
+  },
+  "actual_data_export": "team/report/reward_proxy_evidence_20261211/PROXY_ALIGNMENT.json",
+  "max_abs_fuel_reconciliation_residual": 2.7885548037343e-11,
+  "limitations": [
+    "No controller/simulator rollout or new score.",
+    "R08 full is user-reported running, not live-polled; original inputs/code/packages remain frozen."
+  ],
+  "AI_assistance": "Codex implementation, tests, math, analysis, figures and docs",
+  "human_hours": null
+}
