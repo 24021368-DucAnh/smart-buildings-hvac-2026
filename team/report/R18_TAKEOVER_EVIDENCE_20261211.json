@@ -1,0 +1,219 @@
+{
+  "schema": "r18-takeover-evidence-v1",
+  "source_sha": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+  "baseline": "R04",
+  "goal": 0.00938,
+  "goal_status": "UNACHIEVED",
+  "software_checks": {
+    "status": "PASSED",
+    "tests": 92,
+    "subtests": 44,
+    "wall_s": 69.48,
+    "junit_sha256": "89188a58da1c01ebe3881152ecf3e6fefc2ef93f94e35878ea214919e1a0e04b",
+    "scope": "7 focused files; no generated data from original workspace"
+  },
+  "source_sha256": {
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/occupancy_rearm.py": "1b9cb60cf57cbd8e7f3f83de09c797295754a94d6c2fb15a357987bcba7dfc60",
+    "team_tools/run_r18_pilot.py": "595d6148330cde5da87d31f2dde018ba10f7f55c0f477162e2f10bf08cde84d1",
+    "team_tools/audit_r18_pilot.py": "5acf1b0f65e6c028b892d5fff78420f94f1073a56e5eb73f35af77369db72dc0"
+  },
+  "notebooks": {
+    "r04": {
+      "notebook_sha256": "b2e09b8bedd78a0a0589a7e96639d999d2a59e58a7b6ec44eb87b23bc43db252",
+      "control_sha256": "00b5286ab45d75d1660f14bde9698920aca121fccaacfcbfa770d5002cd7e687",
+      "prediction_changed": false
+    },
+    "r18": {
+      "notebook_sha256": "7003aea980bc86d1acb1cd3ae32017723d5c255f07942421e874ea9f39b02f23",
+      "control_sha256": "0215a614964caff1e0d8317ff170f6891de3233245ff0680f800d161086f4797",
+      "prediction_changed": false
+    }
+  },
+  "upstream_recheck": {
+    "nmindui_version": 2,
+    "controller_chars": 30489,
+    "controller_exact_match": true,
+    "controller_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "official_head": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "tracker_byte_identical_to_official": true
+  },
+  "pilot01": {
+    "status": "PILOT_FAILED",
+    "scope": "INFRASTRUCTURE_FAILURE_BEFORE_SIMULATION",
+    "completed_arms": 0,
+    "simulated_steps": 0,
+    "wall_s": 2.664878890999944,
+    "root_cause": "ModuleNotFoundError: seaborn during evaluator import; child receipt absent",
+    "summary_sha256": "3c4f225788f721558e9426cf856fe830ddfdee91afecdca6087d25e5869088e8",
+    "source_input_pins_sha256": "0aba6267d7a1fa0f09cf2c21b5b2e5e923fea63523752576e46fe09b34b4777d",
+    "evaluator_log_sha256": "4461f582d17ad4f3009734c4a9097b96e8fd3863dad3ebdebebeba4000a9d1ec",
+    "postrun_auditor": "REJECTED_COMPLETE_PILOT_REQUIRED_EXIT_1",
+    "retry_executed": false,
+    "control_effect": null
+  },
+  "followup_evaluator_import": "PASSED_AFTER_DEPENDENCY_COMPLETION",
+  "static_review": {
+    "status": "NO_MATERIAL_BLOCKING_DEFECT_FOUND",
+    "scope": "Independent AI static review; not an independent reproduction"
+  },
+  "r18_full": "NOT_RUN",
+  "r18_gateway": "NOT_RUN",
+  "r18_leaderboard": "NOT_RUN",
+  "m29_remote_source_binding": "UNVERIFIED_PUBLIC_PULL_HTTP_403_NO_RETRY",
+  "notion_update": "BLOCKED_OBJECT_NOT_FOUND_FOR_BOTH_SUPPLIED_HANDOFF_AND_ROOT",
+  "ai_assistance": "Codex research, execution, analysis and documentation; inherited R18 implementation unchanged",
+  "human_hours": null,
+  "recorded_at_utc": "2026-12-11T13:27:11.486600+00:00",
+  "report_sha256": "92304b821019adf5725ebf06e0b2094d2635d233ad61ed0229c047191ea5830d",
+  "pilot02": {
+    "status": "PILOT_COMPLETE",
+    "integrity_status": "INTEGRITY_VERIFIED_PILOT_ONLY",
+    "decision": "STOP_R18_PILOT_REGRESSION_OR_NO_GAIN",
+    "source_sha": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+    "steps_per_arm": 2016,
+    "wall_s": 231.97019650000016,
+    "accounting": {
+      "steps": 2016,
+      "baseline": {
+        "reward_sum": -77.06694923105533,
+        "loss_contribution": 0.0382276533884203,
+        "mean_loss_within_window": 0.0382276533884203,
+        "weighted_comfort_loss_contribution": 1.3726191766528201e-05,
+        "weighted_cost_loss_contribution": 0.010787163784142548,
+        "weighted_carbon_loss_contribution": 0.0274267633716446,
+        "electricity_energy_cost": 62.51207451708615,
+        "natural_gas_energy_cost": 697.2867506492184,
+        "total_carbon_emitted": 4139.371851504315,
+        "total_energy_cost": 759.7988251663046
+      },
+      "candidate": {
+        "reward_sum": -77.06694923105533,
+        "loss_contribution": 0.0382276533884203,
+        "mean_loss_within_window": 0.0382276533884203,
+        "weighted_comfort_loss_contribution": 1.3726191766528201e-05,
+        "weighted_cost_loss_contribution": 0.010787163784142548,
+        "weighted_carbon_loss_contribution": 0.0274267633716446,
+        "electricity_energy_cost": 62.51207451708615,
+        "natural_gas_energy_cost": 697.2867506492184,
+        "total_carbon_emitted": 4139.371851504315,
+        "total_energy_cost": 759.7988251663046
+      },
+      "delta_loss_contribution": 0.0,
+      "delta_weighted_loss_contributions": {
+        "comfort": 0.0,
+        "cost": 0.0,
+        "carbon": 0.0
+      }
+    },
+    "relative_loss_reduction": 0.0,
+    "activation": false,
+    "pilot_gates": {
+      "relative_gain_at_least_0p1pct": false,
+      "total_loss_regression": true,
+      "comfort_regression": true,
+      "target_activation": false
+    },
+    "inventory_verification": {
+      "expected_source_sha": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+      "source_files": 195,
+      "original_inputs": 5,
+      "staged_inputs": 5,
+      "current_file_exemptions": [
+        "team_tools/audit_r18_pilot.py",
+        "tests/test_r18_occupancy_rearm.py"
+      ],
+      "exemption_reason": "Postrun auditor and strengthened tests may differ; their run-start pins still match the complete expected Git commit. Numerical code must match."
+    },
+    "arms": [
+      {
+        "role": "baseline",
+        "policy": "team3_flow_pressure_r04",
+        "summary_sha256": "a55d0b3ca09a93d8108d0b856b391831292f72d123885f2faeb15bd0b44b5fdc",
+        "reward_csv_sha256": "a0a91d93f6f40cde5ef417ceb4c13565d310e4718f3209771996acef8c2a3eed",
+        "receipt_sha256": "6fc8ffc45e6b385b453348645f5d5b537068176a9f564321028049df5e83fdb7",
+        "wall_s": 113.383166974,
+        "process_cpu_s": 113.160449474,
+        "diagnostics": {
+          "occupancy_departures_seen": 266,
+          "occupancy_departures_credited": 102,
+          "occupancy_released_zone_steps": 536,
+          "occupancy_ahu_on_steps": 2904,
+          "occupancy_ahu_off_steps": 5160,
+          "occupancy_shortfall_k": 50255.27023846027,
+          "occupancy_signature": 1.148843114472556,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 1.49520384,
+          "on_plans": 2904,
+          "eligible_plans": 772,
+          "trimmed_plans": 772,
+          "modeled_fan_Wh_before": 274674.8292847775,
+          "modeled_fan_Wh_after": 260845.87725510128,
+          "max_flow_relative_error": 4.999434873489349e-16
+        }
+      },
+      {
+        "role": "candidate",
+        "policy": "team3_occupancy_rearm_r18",
+        "summary_sha256": "7681e23542d35b785faf34ac1abfeac4dc67c94b7b07ca7d0795831bc49ca5b3",
+        "reward_csv_sha256": "a0a91d93f6f40cde5ef417ceb4c13565d310e4718f3209771996acef8c2a3eed",
+        "receipt_sha256": "ae063ac16b637b1d6de861987192ef11fef923b40f090f8033df90a7a78fe3e2",
+        "wall_s": 111.9493770590002,
+        "process_cpu_s": 111.822143373,
+        "diagnostics": {
+          "occupancy_departures_seen": 266,
+          "occupancy_departures_credited": 102,
+          "occupancy_released_zone_steps": 536,
+          "occupancy_ahu_on_steps": 2904,
+          "occupancy_ahu_off_steps": 5160,
+          "occupancy_shortfall_k": 50255.27023846027,
+          "occupancy_signature": 1.148843114472556,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 1.49520384,
+          "on_plans": 2904,
+          "eligible_plans": 772,
+          "trimmed_plans": 772,
+          "modeled_fan_Wh_before": 274674.8292847775,
+          "modeled_fan_Wh_after": 260845.87725510128,
+          "max_flow_relative_error": 4.999434873489349e-16,
+          "r18_flag_enabled": 1,
+          "r18_zone_count": 39,
+          "r18_decisions": 2016,
+          "r18_rearm_events": 0,
+          "r18_discarded_departures": 0,
+          "r18_released_zone_steps": 0
+        }
+      }
+    ],
+    "summary_sha256": "ae8807529583e5b1be3ef972e882e18ac954eafd6fa8d9f81b6ab84edee333bc",
+    "source_input_pins_sha256": "9e80acde645da84ecd9c6e307f54cddcb7cf44adfcc1474cfba4edbfe64fe88f",
+    "audit_sha256": "d43873a5b104c001a8605d6c7c2aeca362b21aefbd922713752d5eca9ff0cf6b",
+    "reward_csvs_byte_identical": true,
+    "guards": [
+      0,
+      0
+    ],
+    "user_authorized_one_new_launch_after_environment_failure": true,
+    "further_retries": 0
+  },
+  "structural_reachability": {
+    "status": "R18_EVENT_UNREACHABLE_FOR_PINNED_CANONICAL_FIVE_DEV_CASES_UNDER_ZERO_GUARD_CONTRACT",
+    "reason": "Ordered disjoint arrival/departure windows; forced empty night; inherited two-zero reset before next arrivals",
+    "occupancy_hours": [
+      6,
+      12,
+      13,
+      19
+    ],
+    "step_seconds": 300,
+    "time_zone": "US/Pacific",
+    "independent_static_review": "EARLIER_PILOT_RECOMMENDATION_WITHDRAWN_AFTER_OCCUPANCY_PATH_REVIEW",
+    "gateway_scope": "UNKNOWN_DEPLOYED_SOURCE_NOT_PROVEN"
+  },
+  "next_design_status": "BLOCKED_ON_ABSENT_PARTICIPANT_OCCUPANCY_METADATA_AND_UNSPECIFIED_SHARED_RECOVERY_CAPACITY",
+  "r18_disposition": "STOP_CANONICAL_DEV_NO_ATLANTA_NO_FULL_NO_PROMOTION"
+}

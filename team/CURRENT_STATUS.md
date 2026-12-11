@@ -1,5 +1,7 @@
 # Trạng thái hiện tại — đọc trang này trước
 
+**Tiếp quản11/12 — R18 STOP:** [nguồn/cơ chế/kết quả](report/HVAC_TAKEOVER_RESEARCH_20261211.md), [evidence](report/R18_TAKEOVER_EVIDENCE_20261211.json). Pilot02 Fairbanks2016 haiarm đã audit195source/5original/5staged: lossR04=R18=0.0382276533884203,gain0%,rearm0,additionalrelease0,guards0,wall231.97s. Official occupancywindows không sinh return sau departure trước overnightreset; independentreview xác nhận. Không Atlanta/full/promote. Pilot01 lỗi môi trường được giữ lịch sử; user cho phép đúng một lượt mới.92tests/44subtests PASS; numericalsource/notebooks không đổi. Nextdepth/recoverydesign BLOCKED do metadata không có occupancywindows và sharedcapacity chưa đủ; chưa có controller cải thiện mới. Notion kết nối nhưng cả handoff/root URLs báoobject_not_found; chờ quyền đúngtrang, không tạo root khác.
+
 Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.
 
 ## Bàn giao hiện tại: R18 chưa chạy, nghiên cứu đã ghi lại
