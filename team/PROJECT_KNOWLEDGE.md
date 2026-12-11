@@ -447,3 +447,21 @@ R19 full-length screening rejected after Fairbanks pair: loss+1.2873%,
 weightedcomfort-41.8243%; cost/carbon increases larger. Two arms audited, no
 five-case mean or R19 submission. R20 earned margin is the next isolated
 experiment on the teammate-update worktree, not a combination with R19.
+
+
+## R20/M36 — competition submission accepted, 11/12/2026
+
+Direct UI verified Version1/scriptVersionId381305035 accepted and Notebook
+Running; observed at20:51:06+07. First new submission by this agent in the
+resumed round. Public gateway completed8641steps on building_train_1/atlanta_2,
+reward-23.123235781717085; this is not the leaderboard score. Imported immutable
+M36 artifact, source/control metadata match; remote code-cell hashing NOT RUN.
+Editor displayed Internet OFF but version JSON preview said enabled; ordinary
+competition Submit Prediction accepted the version. Keep this discrepancy in
+evidence, do not infer runtime networking from JSON alone.
+Fairbanks full pair reduced loss0.0740867% but comfort gate failed; five-case
+local comparison still running. Exploratory only, R04 retained, final selection
+unchanged0/2. R20_KAGGLE_STATUS.json holds receipt and public URL. Another R18
+entry by teammate was visible; its source has not been bound to our R18 pilot.
+No R19 submission. Finish R20 and screen R21, at most one additional submission
+then stop; if R21 fails, stop at this one rather than filling quota.
