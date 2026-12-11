@@ -1,0 +1,65 @@
+{
+  "schema": "calendar-prestart-budget-v1",
+  "status": "AUDIT_BOUND_DESCRIPTIVE_ONLY",
+  "source_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "morning_start_hour": 6,
+      "gas_loss_mean": 0.04021520076840476,
+      "calendar_prestart3h_gas_contribution": 0.009642132000851684,
+      "window_share_of_gas_pct": 23.976336849291737,
+      "calendar_window_steps": 792,
+      "csv_sha256": "6f05ab4cd5ed15f779c36ee08a59aad9d2e9100f553745689a058fdfb4d5ff21",
+      "gin_canonical_sha256": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318"
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "morning_start_hour": 6,
+      "gas_loss_mean": 0.0031859160339692745,
+      "calendar_prestart3h_gas_contribution": 0.0008811710196333176,
+      "window_share_of_gas_pct": 27.658325274049442,
+      "calendar_window_steps": 792,
+      "csv_sha256": "86817bba27b46f1e86d676b6085b9342bb68f1df136d5beaea513f42a6b5b9ea",
+      "gin_canonical_sha256": "c459507ecbe9ad5d348ec208e6c959bd95a3033a53a3c973407a891b855adce9"
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "morning_start_hour": 6,
+      "gas_loss_mean": 0.0005106392358753967,
+      "calendar_prestart3h_gas_contribution": 0.00013314319580010823,
+      "window_share_of_gas_pct": 26.073827948582682,
+      "calendar_window_steps": 792,
+      "csv_sha256": "e45efa2ece0c6e0692acf9ea270c043f0dee3c4a5bceb85a15bf72b068c2becc",
+      "gin_canonical_sha256": "494c124b48a0261a5a468adae014c5ad20222a88527cff13fc4e257a79de07a3"
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "morning_start_hour": 6,
+      "gas_loss_mean": 7.513673455028836e-06,
+      "calendar_prestart3h_gas_contribution": 2.2723422805567457e-06,
+      "window_share_of_gas_pct": 30.242760670360077,
+      "calendar_window_steps": 792,
+      "csv_sha256": "09113aa75a6c1ef5e3820672b8a4b4d6991bd17c766e7c05c18bc98d7e2e5f92",
+      "gin_canonical_sha256": "c6c3b6ecda0765c8fa13ef9478ed6ec542e0ea724b321d7f21d973fbfcfa1eac"
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "morning_start_hour": 6,
+      "gas_loss_mean": 6.284416934376695e-06,
+      "calendar_prestart3h_gas_contribution": 7.024076440428267e-07,
+      "window_share_of_gas_pct": 11.17697395601734,
+      "calendar_window_steps": 792,
+      "csv_sha256": "bc27f54b7903b6baaf55adfc794b722dbec307eb28943d232aa36686e0a37dbc",
+      "gin_canonical_sha256": "5c1e8b08bb3da92194c1dda038898ccbd5c2a203b3d4206c7cb81dcbd7a2fd99"
+    }
+  ],
+  "mean_calendar_window_gas_contribution": 0.002131884193241942,
+  "mean_baseline_loss": 0.011317605897921718,
+  "calendar_window_gas_share_of_total_loss_pct": 18.83688310469819,
+  "limits": [
+    "Weekday3h CSV-clock window before configured comfort start, not observed preheat decisions or avoidable waste.",
+    "No holiday exclusion. No inference or scenario-specific controller feature added.",
+    "Does not predict leaderboard gain."
+  ]
+}

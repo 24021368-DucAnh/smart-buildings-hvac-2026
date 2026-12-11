@@ -4,6 +4,8 @@ Cập nhật11/12/2026, giờ Việt Nam. **Mục tiêu0.00938 chưa đạt.** R
 
 ## Bây giờ bạn cần làm gì?
 
+**Đã thử hai controller độc lập:** [R09/R10 kết quả](report/R09_R10_RESULTS_20261211.md). Hai paired pilot Fairbanks2016 kém R04 lần lượt0.75482%/0.79763%, đã audit và dừng; không mở full hoặc promote. 56focused tests pass. M19/M20 lưu trong `submission/rejected`, không là bản khuyên nộp. M18/R08 vẫn chờ full; R04 fallback. Không có gain mới hoặc bằng chứng0.00938.
+
 **Không cần chạy thêm lệnh trong lúc Kaggle full đang chạy.** Khi xong, tải `r08-summary.json` và `r08-results.zip`, gửi đường dẫn hoặc file. Mình kiểm receipt/source và kết quả từng ca trước khi xét thay R04.
 
 | Thành phần | Trạng thái / chỗ đọc |

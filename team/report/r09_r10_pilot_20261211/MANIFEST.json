@@ -1,0 +1,11 @@
+{
+  "schema": "r09-r10-pilot-export-v1",
+  "files_sha256": {
+    "CHECKS.json": "9de6c1dcab1499ec9c5b8fee32700a8d3ebbdb645a62b0ed560244514e897c4b",
+    "PRESTART_BUDGET.json": "a6e8737b9c0b3bfdb8797ab409174a1f89b26aa5981c64b380524d86348abea5",
+    "R09_AUDIT.json": "1f972e21769dbd05ad6a12d6e98a0bf9e409eca30ea353fffe525dfdbcf9e0a7",
+    "R09_CHILD_BINDINGS.json": "d99a0d31bf6c3e434208a0656bc024f61dad61226f37cf4844fedb3c88e635d9",
+    "R10_AUDIT.json": "7585546b69a69a1c23490a0eb76d316fc695a6345f849d473e4614513755bee7",
+    "R10_CHILD_BINDINGS.json": "23f72f929558ed7d52dfa99e99eb9e13a4f437cf311635927c2b0c05dcb9ca1d"
+  }
+}

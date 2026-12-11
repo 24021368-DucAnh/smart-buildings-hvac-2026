@@ -1,0 +1,17 @@
+{
+  "status": "VERIFIED_POSTRUN",
+  "bindings": [
+    {
+      "policy": "team3_flow_pressure_r04",
+      "receipt_sha256": "4f3df4c7b7b1564819ef1d973a925ecf8b9405c2ef659bb595a9aebc51f182ea",
+      "summary_copy_matches_hashed_receipt": true
+    },
+    {
+      "policy": "team3_mass_prestart_r10",
+      "receipt_sha256": "f2d0649981aa431d1110b53e51e9c3353220e6cbca2fb045d2b5b85fdaf43cff",
+      "summary_copy_matches_hashed_receipt": true
+    }
+  ],
+  "checker_canonical_sha256": "c0635911a8218bf72f4c38d3b46133c70657e14f25ceb31cc0557fc44d3e1b2c",
+  "pilot_wall_s": 191.2029999999795
+}

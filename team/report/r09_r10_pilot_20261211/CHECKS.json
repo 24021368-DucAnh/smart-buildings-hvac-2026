@@ -1,0 +1,57 @@
+{
+  "status": "PASSED_FOCUSED_CHECKS",
+  "tests": 56,
+  "wall_s": 1.2,
+  "warnings": 0,
+  "test_scope": [
+    "test_r10_mass_prestart",
+    "test_r10_packaging",
+    "test_audit_r10_pilot",
+    "test_r09_zonal_prestart",
+    "test_r09_packaging",
+    "test_audit_r09_pilot",
+    "test_nmindui_pressure_trim"
+  ],
+  "tested_source_sha256_lf": {
+    "team/research/nmindui_20261209/zonal_prestart.py": "9082cf259e03e4c05385ccfacc28d058566469bd6db02378cbf5f8c15c37db3f",
+    "team/research/nmindui_20261209/mass_prestart.py": "6c054d6424d4ff113458c6bf25d67ba633d282f71865d490d34cee74f8a92b67",
+    "team_tools/audit_r10_pilot.py": "c0635911a8218bf72f4c38d3b46133c70657e14f25ceb31cc0557fc44d3e1b2c",
+    "team_tools/build_r09_milestone.py": "95282b3134e3cbbc8c1e9c4f7bf65fc62e3fbbb6a7356f2e8306407ee200e8a8",
+    "team_tools/build_r10_milestone.py": "a337960b38164c0729ddb7ffbc3f14536331d698db03eb2cc7e7bb94fc223375"
+  },
+  "junit_sha256": "3e95564f3adb2714c21cb55031788282d3709e8bb96f7dbcec0f4714855e92b5",
+  "log_sha256": "1f29a6bf45ac85c2c88a7f039c2e429d0d5f3f5fce164c678a38d4d7063c2fa8",
+  "review": "Fresh-context STATIC review; source pin/summary/child-binding issues fixed using read-only postrun reconciliation; no runtime by reviewer.",
+  "full_cpu_builder": "Complete build_r10_cpu executed successfully including guide; notebook not run.",
+  "score_effect": "No improved controller; both pilots rejected.",
+  "AI_assistance": "Codex code/tests/research/analysis/packaging/docs; AI technical reviewer",
+  "human_hours": null,
+  "fresh_checkout": {
+    "source_sha": "d2bcdbf151aecf843d24790d411bcd475579d1ff",
+    "tests_passed": 56,
+    "wall_s": 1.78,
+    "no_generated_inputs_needed": true,
+    "log_sha256": "99f170925053b3b32ccf2ea9d650cdb3be25a0cbc656a611c0967953816d1cea"
+  },
+  "archived_notebooks": [
+    {
+      "notebook": "Team3_R09_M19_20261211.ipynb",
+      "status": "RESEARCH_ONLY_PILOT_REJECTED",
+      "control_sha256": "c981bf9cfafc54846661a65b5e3eebdac52bbf820366efabc7a4f439bfd6f00e",
+      "notebook_sha256": "d4a8c05094bc4a94e32227f539bfbd3f217d8af025b227d60499c05c26bb54eb",
+      "pilot_source_matches_embedded_canonical_sources": true
+    },
+    {
+      "notebook": "Team3_R10_M20_20261211.ipynb",
+      "status": "RESEARCH_ONLY_PILOT_REJECTED",
+      "control_sha256": "92dc8ce94058bafb3e930016e8fc64e60d1d5dac2f19fcf923ab12a9e9948286",
+      "notebook_sha256": "7f289a4bc28d83b79af87345baa8e7c7b488672ee6efd98582cc8ba1f3af51fd",
+      "pilot_source_matches_embedded_canonical_sources": true
+    }
+  ],
+  "frozen_r08": {
+    "source_zip_sha256": "1c3ccfd635e7ed7d1cd4886910bba9f99ac54acda765b7ee49ad6dbbe969ab06",
+    "m18_notebook_file_sha256": "b4b457dccf4dad5d301d930cb620144e8cdd09d423be65869d12c36765fd44d5",
+    "controller_source_pins_match": true
+  }
+}

@@ -369,3 +369,7 @@ New report_r08_results/analyse_r08_windows và synthetic tests: exactR08 schema/
 ## 11/12 — Independent plant microbenchmark đã chạy
 
 User yêu cầu làm nghiên cứu/mô phỏng độc lập trong lúc Kaggle R08 chạy. `report/INDEPENDENT_PLANT_RESEARCH_20261211.md` và `team_tools/plant_microbench.py` dùng official components trên tải nhân tạo, không building rollout. Source02 commit7884591:16ca/0.579s,49unit tests pass/9.25s; source01 superseded do reset-state mismatch đã fix bằng RED→GREEN. Same heat và terminal350K; greedy steady-state water target chỉ tốt hơn0.07264%equivalent energy ở tải cao liên tục, kém ở hai profile thay đổi. Không quy thành score. Nghiên cứu horizon gas+pump+storage là hướng tiếp, chưa controller/MPC mới; R04/R08/controller/CPU/M18 giữ nguyên.
+
+## 11/12 — R09/R10 substantive prestart pilots rejected
+
+User asked more independent algorithm work. R09 per-zone air lead and R10 observer-EMA-mass veto are isolated R04 subclasses, no R08 changes. Source-bound Fairbanks2016paired pilots worsen loss0.75482%/0.79763%, zero guard/target errors, activation77/78steps. Pre-occupation gas reductions are offset later; no mass-causality claim. Both STOP, no full runs/promote.56focused tests and clean-checkout replay pass; M19/M20 stored as RESEARCH_ONLY_PILOT_REJECTED. report/R09_R10_RESULTS_20261211.md records methods, exact deltas, caveats and next decision. R04 fallback; R08 full pending;0.00938 unachieved.
