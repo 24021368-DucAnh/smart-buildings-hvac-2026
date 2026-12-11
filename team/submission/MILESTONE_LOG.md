@@ -283,3 +283,13 @@ Five focused checks passed. Three8640-step pairs complete and audited:
 Fairbanks unchanged; Denver/Phoenix loss increased. VERIFIED_PARTIAL, no
 five-case mean; KEEP_R04_RESEARCH_ONLY. See R12_RESULTS.json. Notebook retained
 for reproduction, NOT_SUBMITTED; no new Kaggle score or gateway run claimed.
+
+
+## R19 M35 — model-based heating preheat, 11/12/2026
+
+Source 25bc1d6388e3dcef135ba4682395bff5d21ed1f3 committed and clean; source review PASS.
+Control SHA256 7f3c10f3785d77f4d5fda706e615bfcf26c972fcf623a6c67675090e883a596c.
+Package notebook/source hashes and executable AST checked. Software checks
+18passed/1optional schema skip after renaming, no control gain established.
+Model/targets/runner are separate from teammate R18 occupancy rearm M34.
+Gateway, simulator, competition submission and leaderboard NOT RUN.
