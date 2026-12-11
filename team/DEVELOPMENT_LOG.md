@@ -645,3 +645,16 @@ separately for an R18 Fairbanks2016 pilot; inherited R04 numerical sources
 match this branch. Kaggle UI now verifies R13/M25 version381139872 and
 R15/M29 version381130148 both Succeeded, displayed Public0.00952. No rounded
 leaderboard improvement established. Codex assisted new code/tests/docs.
+
+
+## R19 result — 11/12/2026
+
+Fairbanks completed8640steps per arm at8019809. Audit verified both receipts,
+source/input/runtime/diagnostics/reward bindings. Loss increases1.2873257485%;
+weighted comfort decreases41.8243152%. Weighted cost delta+0.0002887554049165
+and carbon+0.0005554321956340 exceed comfort saved0.0002990559697072.
+Model preheat changes556steps, no model skips. Stopped with SIGINT, keeping
+partial receipts; no five-case mean or R19 competition submission. M35's public
+gateway version had been started while comparison ran; it is not a submission.
+REJECT_R19_FAIRBANKS_LOSS_REGRESSION, keep R04. See R19_RESULTS.json. Better
+terminal tracking without a fuel objective did not improve total loss here.

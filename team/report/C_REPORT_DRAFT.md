@@ -222,6 +222,16 @@ chưa đem lại lợi ích về tổng loss. Nhóm dừng thử nghiệm, giữ
 R12. Atlanta bị ngắt, Singapore chưa chạy, nên không tính mean năm ca.
 [Bằng chứng R12](../research/nmindui_20261209/R12_RESULTS.json).
 
+### R19: dự báo khối nhiệt để tính ramp sưởi
+
+Nhóm thử dùng mô hình không khí và khối nhiệt đang học để tính lượng nhiệt
+không đổi cần cấp trước ca làm, rồi lấy bước đầu làm mục tiêu điều khiển.
+Trên cặp Fairbanks đủ8640bước mỗi bên, phần phạt comfort giảm41.82% nhưng
+tổng loss tăng1.2873%. Phần tăng cost/carbon lớn hơn comfort tiết kiệm được.
+Nhóm dừng R19, không tính mean năm ca và không nộp competition. Kết quả cho
+thấy bám mục tiêu nhiệt tốt hơn chưa đồng nghĩa tối ưu hàm chấm.
+[Bằng chứng R19](../research/nmindui_20261209/R19_RESULTS.json).
+
 ## 6. Thảo luận và giới hạn
 
 Phép trim R04 có bằng chứng đáp ứng protocol đã đặt. Một số bản tiếp theo

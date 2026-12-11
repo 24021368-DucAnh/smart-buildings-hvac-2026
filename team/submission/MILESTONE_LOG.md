@@ -293,3 +293,8 @@ Package notebook/source hashes and executable AST checked. Software checks
 18passed/1optional schema skip after renaming, no control gain established.
 Model/targets/runner are separate from teammate R18 occupancy rearm M34.
 Gateway, simulator, competition submission and leaderboard NOT RUN.
+
+
+M35 result update: R19 Fairbanks pair audited, loss+1.2873%, comfort improves
+but cost/carbon dominate. REJECT, no competition submission. Historical M35
+bytes retained; gateway-only version running at last observation.

@@ -441,3 +441,9 @@ It is being evaluated separately. Local model-derived preheat is renamed R19
 to avoid collision; source review PASS, latest focused18passed/1schema skip,
 no simulator or score yet. User requested one or two further submissions then
 stop for review; do not start another open-ended sprint.
+
+
+R19 full-length screening rejected after Fairbanks pair: loss+1.2873%,
+weightedcomfort-41.8243%; cost/carbon increases larger. Two arms audited, no
+five-case mean or R19 submission. R20 earned margin is the next isolated
+experiment on the teammate-update worktree, not a combination with R19.

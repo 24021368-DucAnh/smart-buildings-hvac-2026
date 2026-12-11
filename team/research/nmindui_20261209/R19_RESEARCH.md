@@ -91,3 +91,16 @@ nhận hai observer calls, horizon 3 xuống 2, đúng mass_now và tải ngoài
 không guarded step. Ba bước dự phòng là heuristic kế thừa, chưa được đo lại.
 u là net HVAC heat, không phải riêng coil power. Package và rollout cần
 source committed sạch; chưa có bằng chứng gain điều khiển hoặc Kaggle.
+
+
+## R19 result — 11/12/2026
+
+Fairbanks completed8640steps per arm at8019809. Audit verified both receipts,
+source/input/runtime/diagnostics/reward bindings. Loss increases1.2873257485%;
+weighted comfort decreases41.8243152%. Weighted cost delta+0.0002887554049165
+and carbon+0.0005554321956340 exceed comfort saved0.0002990559697072.
+Model preheat changes556steps, no model skips. Stopped with SIGINT, keeping
+partial receipts; no five-case mean or R19 competition submission. M35's public
+gateway version had been started while comparison ran; it is not a submission.
+REJECT_R19_FAIRBANKS_LOSS_REGRESSION, keep R04. See R19_RESULTS.json. Better
+terminal tracking without a fuel objective did not improve total loss here.
