@@ -149,7 +149,8 @@ nhiệt độ và dữ liệu mà mô hình học được. Cần chạy bản g
 hai mức gain trong bảng. R15/M29 đã chạy đủ năm ca và giảm mean loss 0.4100%.
 Đây là mean tốt nhất trong năm bản thử mới của sprint, nhưng Phoenix và
 Atlanta vẫn tăng loss so với R04. Vì vậy bản ghép chưa qua gate cũ; nhóm ưu
-tiên đưa M29 đi chấm Kaggle để kiểm tra thêm, chưa ghi nhận điểm leaderboard.
+tiên đưa M29 đi chấm Kaggle để kiểm tra thêm. Version 1 đã được nhận lúc
+13:24 ngày 11/12; điểm leaderboard đang chờ.
 [Bằng chứng R15](../research/nmindui_20261209/R15_RESULTS.json).
 [Source và notebook R15 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef).
 
@@ -180,16 +181,41 @@ Nguồn đọc thêm:
   cuộc thi; không dùng con số này làm mục tiêu gain dự kiến của nhóm.
 - [Source R14 M28 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/bc8f06a02a9e0ecdd63a17f8ebccc4a61b589d71/team/research/nmindui_20261209).
 
+### R16: giảm điện bơm bằng cách tăng nhiệt độ nước
+
+R16 bổ sung cho R15 một phép chọn nhiệt độ nước. Khi nước nóng hơn, cùng một
+lượng nhiệt cấp cho coil có thể cần ít lưu lượng và áp suất bơm hơn. Ngược lại,
+bình nước mất thêm nhiệt ra ngoài. Nhóm thử tối thiểu hóa tổng điện bơm quy đổi
+và tổn thất nhiệt của bình, trong khoảng nhiệt độ cho phép. Mô hình này chưa
+xét đầy đủ năng lượng làm nóng bình và nhu cầu ở các bước sau.
+
+Đối chứng đã hoàn thành ở Fairbanks và Denver, mỗi bên đủ 8640 bước. Fairbanks
+giảm loss khoảng 0.0441%; chi phí giảm nhưng carbon tăng. Denver tăng loss
+khoảng 0.0440%, dù phần phạt comfort giảm. Do Denver vượt ngưỡng tăng loss đã
+đặt trước, nhóm dừng R16 để dành thời gian cho hướng khác. Không tính mean năm
+ca từ hai ca này. Bốn lượt hoàn tất đã được kiểm nguồn, reward và artifact;
+CSV reward của đối chứng R15 khớp từng byte với lần chạy R15 trước đó.
+[Bằng chứng R16](../research/nmindui_20261209/R16_RESULTS.json).
+
+### R17: chọn tỷ lệ điện/gas theo giờ
+
+Từ khác biệt của hàm mục tiêu ở trên, R17 thử thay hệ số 1.9 bằng tỷ lệ giữa
+chi phí biên của điện và gas sau khi cộng hai thành phần cost và carbon.
+Chỉ sử dụng giờ và thứ quan sát được; giá gas lấy trung bình năm vì chưa biết
+tháng. Ngày lễ giữa tuần vẫn là một giới hạn. Giữ nguyên mô hình dự báo, band
+comfort và grid để tách tác động của thay đổi này. Công thức và tích hợp đã
+qua kiểm tra phần mềm; đối chứng điều khiển đang chạy, chưa có kết luận gain.
+
 ## 6. Thảo luận và giới hạn
 
-Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
-pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
-reward hiện chỉ hỗ trợ R04 trên DEV-SMALL. Nếu R05 không qua gate, vẫn ghi rõ
-giả thuyết, thay đổi, protocol và kết quả âm; giữ R04. Nếu qua gate, chỉ kết
-luận trên suite đã đánh giá và chuyển review. Không tự tuyên bố state of the
-art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát hóa chưa đo.
+Phép trim R04 có bằng chứng đáp ứng protocol đã đặt. Một số bản tiếp theo
+giảm mean loss nhưng vẫn làm một vài ca xấu hơn, nên nhóm giữ R04 làm mốc.
+R16 cho thấy một thay đổi có thể giảm chi phí mà tăng carbon; cần đọc từng
+thành phần thay vì chỉ nhìn một tổng số. Kết quả âm được giữ để giải thích
+vì sao không chọn phương pháp đó. Chưa đủ bằng chứng để tuyên bố tối ưu
+đầy đủ, cải thiện leaderboard hay tổng quát hóa sang building chưa thấy.
 
-Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
+Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng hoặc human release signoff. Các lượt Kaggle mới đang chờ điểm. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
 ## 7. Nguồn và công cụ hỗ trợ

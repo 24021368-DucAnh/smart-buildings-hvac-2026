@@ -564,3 +564,18 @@ Version 1, scriptVersionId 381139872, is Running. This is not a submission yet.
 Purpose: compare recovery-only R13 with recovery/pulse R15 on Kaggle; no gain
 is inferred before scoring. Next: wait for submission.parquet and submit
 through the competition page, within remaining quota.
+
+
+## 11/12/2026 — R16 stopped on a declared gate; R17 started
+
+R16 completed four 8640-step arms: Fairbanks delta loss -1.8606976649002127e-5;
+Denver +1.5641880050107707e-6 exceeds the unchanged 1e-7 per-case gate.
+Sent SIGINT to the identified driver; parent report finalized INTERRUPTED,
+validated arms preserved. One later unfinished arm is not evidence of an
+outcome. Audited all four receipts/runtime/source/input/artifact/reward bindings;
+R15 baseline reward CSVs are byte-identical with the prior R15 full run in
+both completed climates. Stored R16_RESULTS.json as VERIFIED_PARTIAL, no
+full-suite mean; reject this R16 version under the original gate.
+R17 started at bb452186; one simulator worker/thread. Source
+remains frozen. Report draft section 5 explains the negative R16 result and
+R17 hypothesis; section 6 separates mean gains from promotion. No Kaggle gain.
