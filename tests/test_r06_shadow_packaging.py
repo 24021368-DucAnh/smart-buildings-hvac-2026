@@ -30,3 +30,14 @@ def test_packaged_regression_dependencies_and_inherited_notices_are_present():
             'team/research/nmindui_20261209/PROVENANCE.json',
             'team/research/nmindui_20261209/LICENSE',
             'team/research/nmindui_20261209/NOTICE'} <= set(EXTRA)
+
+
+def test_namespace_initializers_are_optional_archive_paths(tmp_path):
+    from unittest.mock import patch
+    from team_tools.build_r06_shadow_package import source_paths
+    with patch('team_tools.build_r06_shadow_package.ROOT', tmp_path):
+        paths = source_paths()
+    assert 'team/__init__.py' not in paths
+    assert 'team/research/__init__.py' not in paths
+    assert 'team_tools/__init__.py' not in paths
+    assert set(EXTRA) <= set(paths)

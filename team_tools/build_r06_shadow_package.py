@@ -119,16 +119,25 @@ if failure:
             'metadata': {'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'}}}
 
 
+def source_paths():
+    # Namespace-package initializers are optional in this repository. Git archive
+    # rejects a literal pathspec that has no tracked match, even when imports work.
+    optional = {'team/__init__.py', 'team/research/__init__.py', 'team_tools/__init__.py'}
+    return tuple(name for name in ('LICENSE', 'NOTICE', *inherited.SOURCE_PATHS, *EXTRA)
+                 if name not in optional or (ROOT/name).is_file())
+
+
 def build(output):
     output = Path(output).resolve()
-    paths = ('LICENSE', 'NOTICE', *inherited.SOURCE_PATHS, *EXTRA)
+    paths = source_paths()
     dirty = inherited.git(ROOT, 'status', '--porcelain', '--untracked-files=all', '--', *paths)
     if dirty:
         raise ValueError('commit/clean source paths before packaging')
     source_sha = inherited.git(ROOT, 'rev-parse', 'HEAD').strip()
     output.mkdir(parents=True, exist_ok=False)
     source = output/SOURCE_NAME
-    subprocess.run(['git', 'archive', '--format=zip', f'--output={source}', source_sha, '--', *paths],
+    subprocess.run(['git', '-c', 'core.autocrlf=false', '-c', 'core.eol=lf',
+                    'archive', '--format=zip', f'--output={source}', source_sha, '--', *paths],
                    cwd=ROOT, check=True)
     policy_hashes = inherited.inspect_archive(source)
     frozen = json.loads((ROOT/'team/research/nmindui_20261209/R06_WITNESS_POLICY_PINS.json').read_text())
