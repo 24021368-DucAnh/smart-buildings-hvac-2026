@@ -591,3 +591,10 @@ pump threshold. Corrected before any simulator run: reference uses delivered
 heat after cutoff, as the candidate stage does. Regression includes0.5/1/1.5W
 and another heat user. No R04/official code changed; old temporary package is
 not a competition version and will be replaced by a clean source-bound build.
+
+
+R22/M42 source/package review PASS, pushed atf25deb1. Smoke288 finished and
+2/2arms passed source/input/runtime/receipt/reward audit, zero guards. Both
+288-step arms had0occupied steps and0horizon evaluations; no gain claimed.
+Proceed to the frozen8640suite with Fairbanks as early screen,1200s/arm and
+7200s total; stop on failed per-case gates and keep partial artifacts.

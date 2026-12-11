@@ -142,3 +142,21 @@ This increases the first screen's coverage/cost without changing any gate.
 Final independent source/package review PASS for the corrected8a1d940policy
 and original288/8640runner; six cutoff regressions also passed in reviewer
 checks. No remaining runtime delta. Review does not establish control gain.
+
+
+## Smoke and prospective full launch
+
+Smoke288 completed on sourcef25deb13087bfaef0300696c4920e1d740aff857. Two arms
+re-audited, zero guards, wall40.386588s. Both arms had ZERO occupied steps;
+horizon_evaluations/selected=0. This checks runner wiring only, not live MPC
+or a gain. See R22_SMOKE_RESULTS.json.
+
+Next run r22-full-20261212-01 uses the existing ten-arm fixed roster,8640steps
+per arm, one worker/thread,1200s per arm and7200s total. First completed
+Fairbanks pair is the screening gate; stop it if decisive loss/comfort
+regression or first-pair runtime exceeds3000s. If Fairbanks qualifies, let the
+same frozen batch continue, avoiding a duplicate baseline/candidate rerun.
+Inspect each following pair and preserve partial results on stop. All original
+gates remain unchanged; no mean until exactly ten complete verified arms.
+This full budget is declared before full measurement, using synthetic planner
+runtime and smoke overhead; it is not a retrospective threshold change.
