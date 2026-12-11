@@ -1,0 +1,33 @@
+{
+  "schema": "r06-shadow-package-v1",
+  "status": "NOT_RUN",
+  "source_sha": "db80e5eca1097678456d449bd4fcd7e237dc04c6",
+  "source_zip": "r06-shadow-source.zip.bin",
+  "source_zip_sha256": "24b7097dd56029138190b046b72e1a900c0df3133dba4c4206f71bbc5c9ebd2b",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8"
+  },
+  "setup_helper_canonical_lf_sha256": "851db08f7ee80a4737189135a62dd40fb42403079a2bfc731d4a07c064f953ac",
+  "attribution": {
+    "starter_kit": "https://github.com/smart-buildings-2026/starter-kit",
+    "starter_kit_revision": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "nmindui": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "license": "Apache-2.0",
+    "AI_assistance": "Codex assisted shadow tooling/tests/docs/packaging",
+    "human_hours": null
+  },
+  "purpose": "diagnosis only; unchanged R04 actions; no gain or leaderboard notebook",
+  "delivery_zip_sha256": "10cb852d15ad53975a0e90a618a996296f0657c66a625ad7efb125f68e63bbd2",
+  "notebook_sha256": "5fb9761aa9bec7b1d999a3f0d0ef924adffb2487688c94e2e216c7298a104c92",
+  "change": "Only ON-branch test fixture OFF cost and evidence/docs changed; three production tool files and all policy bytes identical to previous package.",
+  "unit_before_fix": "USER_REPORTED:31passed/1failed,2.67s",
+  "unit_after_fix": "NOT RUN",
+  "preflight": "NOT RUN",
+  "static_checks": "Archive hashes, unchanged tool/policy bytes, patched fixture source and notebook AST checked. No policy import or test execution."
+}
