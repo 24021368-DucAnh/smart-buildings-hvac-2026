@@ -1,5 +1,7 @@
 # Ứng viên witness: R06 giảm proxy nhưng pump pressure tăng
 
+**Cập nhật 11/12/2026:** user đã chạy verifier và receipt xác nhận `FOUND_DISPATCHER_LEVEL` (reference row 2 → selected row 44, đủ 360 row, component guard qua, pump formula 8.96697 → 9.03929). [Bằng chứng và diễn giải](R06_AFTER_WITNESS.md). Phần NOT RUN bên dưới là lịch sử trước lượt user chạy; unit suite witness vẫn NOT RUN. Phạm vi vẫn là dispatcher inputs nhân tạo, không phải episode/boost/score đã kiểm chứng. Controller giữ nguyên.
+
 11/12/2026. Status: ANALYTIC_CANDIDATE_NOT_SOURCE_EXECUTED. Đã dựng state và tính đại số;chưa chạy actualverifier/test bởi agent. Không benchmark/simulator/training/inference mới. Controller/payload c5cdc33 giữ nguyên.
 
 ## Điều đã có và điều chưa có

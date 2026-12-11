@@ -2,7 +2,7 @@
 
 **R06 đã chốt:** [VERIFIED/KEEP_R04 — no-op trên5case](research/nmindui_20261209/R06_RESULTS.md). MeanR04=R06,accepted0/101855;1953proposals bịloại. Các nhãn đangchạy/chờkếtquả phía dưới là lịch sử. Controller không đổi.
 
-**Ứng viên pump witness:** [state đại số và verifier user chạy](report/R06_PLANT_WITNESS_CANDIDATE.md). Chưa chạy actualsourceverification;không claim đã tìmwitness thật. Pumpformula8.96697→9.03929 làanalyticcandidate,không rollout/score.
+**Witness đã được user xác nhận:** `FOUND_DISPATCHER_LEVEL`, guard qua nhưng pump command theo công thức tăng 8.96697 → 9.03929 trên state nhân tạo. [Giải thích và bước tiếp theo](report/R06_AFTER_WITNESS.md). Chưa chứng minh real-episode reachability, boost thực hoặc thay đổi score.
 
 **11/12:** user gửi R01=0.00953,R04/R05=0.00952 hiển thị; [phạm vi bằng chứng](report/LEADERBOARD_STATUS_20261211.md). Webreader chưa xác thực uploadedcode/score. [Ghi chú proof plant](report/R06_PLANT_MONOTONICITY_NOTE.md) thu hẹp researchquestion;không đổi controller.
 

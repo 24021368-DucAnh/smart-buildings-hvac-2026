@@ -259,3 +259,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Chạy offlineauditor/reporter hiệncó trên export đã có,không chạybenchmark/tests/controllerinference mới. Xuất report vàmở2PNG kiểmlabels/zeroaxes/5case. Portableevidence+R06_RESULTS.md đãsoạn;rawlogs/data/ZIP giữlocal. Driver10038.29s,setup+run10112.24s,không làpersonhours.
 - Sửa hướng dẫn PowerShell mới:định nghĩa$py vàSet-Location checkout trướcmodulecall. Error$py usergửi xảyra trướcverifier,chưa cówitnessresult;actualwitness verifier vẫn NOT RUN. Không biến analyticcandidate thành observedcounterexample.
 - CậpnhậtNotion/history vàpush,không đổicontroller/auditor/gates/payload hoặc phát hànhnotebook mới. Next:user chạywitness nếumuốnkiểm lýthuyết;nghiêncứu performance tiếp cần phânrãrejectedtradeoff trước khi thêmconstraintR06.
+
+## 2026-12-11 — User xác nhận dispatcher witness, giữ R04
+
+- User chạy CLI verifier thành công, FOUND_DISPATCHER_LEVEL. Agent đọc receipt/grid đã có, không chạy lại. Source pins 5 module khớp, đủ 360 row, reference index 2 bind plan R04, selected index 44 qua guard; post-trim proxy 68114.2354 → 64345.8561 nhưng pump formula 8.9669676 → 9.0392879, vượt ngưỡng 9.
+- Lưu R06_WITNESS_VERIFIED_20261211.json gồm hai row, runtime, source pins và hash raw receipt/full grid giữ local. R06_AFTER_WITNESS.md giải thích coil giảm nhưng lift giảm nhanh hơn, phân biệt constructed dispatcher case với Kaggle no-op; chưa có real-episode reachability, actual boost hoặc score regression. Unit witness suite vẫn NOT RUN; CLI thành công không thay thế suite.
+- Cập nhật README, candidate note, Notion và project knowledge; controller/payload/gates/tool code không đổi. Không tạo notebook hoặc chạy benchmark, tests, inference mới bởi agent. R04 vẫn baseline; R06 full gain 0, accepted 0.
+- Đề xuất tiếp theo: shadow diagnostics giữ nguyên action R04 để phân rã lý do loại và downstream pump proxy; cần user chạy sau khi có công cụ. Đây là đề xuất chẩn đoán, chưa triển khai hoặc phê duyệt R07. Không thêm guard chặt hơn rồi kỳ vọng chữa activation bằng 0.

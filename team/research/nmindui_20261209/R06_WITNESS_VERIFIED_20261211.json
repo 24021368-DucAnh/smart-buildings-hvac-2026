@@ -1,0 +1,141 @@
+{
+  "schema": "r06-witness-portable-evidence-v1",
+  "date": "2026-12-11",
+  "execution": "USER_EXECUTED; existing receipt and grid statically inspected by Codex; no rerun",
+  "status": "FOUND_DISPATCHER_LEVEL",
+  "scope": "SYNTHETIC_DISPATCHER_INPUTS_NOT_EPISODE_REACHABILITY",
+  "source": {
+    "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+    "canonical_lf_sha256": {
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+      "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.0.2",
+    "numpy_matches_kaggle_pin": true
+  },
+  "input_receipt_sha256": "2792a34433753609a5e909ed23237e9ebc2858e3cae978c20b0649a40b0bdcbb",
+  "input_grid_sha256": "ad9e32762983a77f8d3b76e2ea9d0b3aa274e0cc5cdde1c80fd0333988c11a0e",
+  "verifier_canonical_lf_sha256": "ce1285bf6a9c1d0e8781caef1b1c50a26eb6c5238b8d4441a49c11a98ace4316",
+  "native_grid_rows": 360,
+  "reference_row": {
+    "index": 2,
+    "p": 200.0,
+    "s": 285.0,
+    "r": 0.25,
+    "post_pressure": 200.0,
+    "native_cost": 68114.23542080847,
+    "post_cost": 68114.23542080847,
+    "post_fan": 27086.439695162357,
+    "chiller": 0.0,
+    "coil": [
+      16650.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "miss": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "selected_by_r06": false,
+    "native_reference": true
+  },
+  "selected_row": {
+    "index": 44,
+    "p": 260.0,
+    "s": 286.5,
+    "r": 0.7,
+    "post_pressure": 233.27999999999994,
+    "native_cost": 69865.11233123534,
+    "post_cost": 64345.85605038487,
+    "post_fan": 25361.095674377455,
+    "chiller": 0.0,
+    "coil": [
+      16159.774269067711,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "miss": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "selected_by_r06": true,
+    "native_reference": false
+  },
+  "baseline_plant": {
+    "pressure": 8.96696758570342,
+    "max_want": 2.9505582137161084,
+    "pump_on": true,
+    "boost_threshold_crossed": false
+  },
+  "candidate_plant": {
+    "pressure": 9.039287876819683,
+    "max_want": 2.9624327245353186,
+    "pump_on": true,
+    "boost_threshold_crossed": true
+  },
+  "guard_all_components_nonincreasing": true,
+  "inputs_unchanged": true,
+  "native_reference_matches_r04_plan": true,
+  "diagnostics": {
+    "rank_changed": 1,
+    "off_to_on": 0,
+    "r06_accepted": 1,
+    "r06_unrestricted_changes": 1,
+    "r06_rejected_proposals": 0,
+    "r06_off_kept": 0,
+    "r06_eligible_alternatives": 18,
+    "r06_max_fan_increase": 0,
+    "r06_max_chiller_increase": 0,
+    "r06_max_zone_coil_increase": 0,
+    "r06_max_zone_miss_increase": 0
+  },
+  "state_injection": "__new__ fields for _dispatch; constructor/_targets/_observe/get_action/history NOT replayed",
+  "plant_validation": "Exact source formula transcription; full _decide/physical plant NOT executed",
+  "boost_condition": "Pressure crosses 9 only. Actual boost_until update requires water_slot; metadata/_decide not replayed.",
+  "limitations": [
+    "Not a real scenario or whole-controller reachable history.",
+    "No simulator, score, energy/carbon savings or episode safety claim.",
+    "Exact float guard/argmin outcome applies to recorded runtime."
+  ],
+  "interpretation": "Counterexample to component-guard implying nonincreasing composed pump command at synthetic dispatcher inputs; not a real episode, meter regression, gain, boost execution or leaderboard result."
+}

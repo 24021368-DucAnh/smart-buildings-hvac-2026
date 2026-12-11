@@ -314,3 +314,9 @@ R06_PLANT_WITNESS_CANDIDATE.md dựng11zonecase bằngcùng thermal equations v�
 Runr06-e9ffdd3c8111,snapshot4ccc84418870e41a5487ef7db84c0288e961083e,sourcec5cdc33:VERIFIED/KEEP_R04. MeanR04=R06=0.011317605413919627,từngcase/component/meterdelta0. 101855evaluations,1953unrestrictedchanges/rejections,accepted0,weakeligible438255,tínhlặp. Gain/rankactivationfalse. Không thêmguard hoặc promoteR06;không dùnganalyticpumpcandidate chưaverified đểquylỗi cho realno-optrial. Report/portableaudit trong research/nmindui_20261209/R06_RESULTS.md vàr06_verified_20261211.
 
 Pastedsummary khácbyte vớiZIPnhưng parsedJSONbằngnhau. Audit01 INCONCLUSIVE giữlocal;02 dùngexactZIPsummary vàVERIFIED,same-archiveequality khôngdownload/replicationđộc lập. Giữnguyênauditor/controller/payload. ReporterPNG đãxemzerodeltas. Driver10038.29s,setup+run10112.24s,không person-hours.
+
+## 11/12 — Witness đã user-run, khác kết quả full R06
+
+FOUND_DISPATCHER_LEVEL đã được kiểm từ receipt/grid do user chạy: reference 2 → winner 44, guard qua, pump command theo công thức 8.96697 → 9.03929. Coil giảm không đủ bảo đảm pump không tăng khi water−supply cũng giảm. Scope là injected dispatcher inputs, không phải real episode hoặc physical plant/boost execution. Xem report/R06_AFTER_WITNESS.md và research/nmindui_20261209/R06_WITNESS_VERIFIED_20261211.json. Các ghi chú witness NOT RUN phía trước là lịch sử; unit suite witness vẫn NOT RUN.
+
+R06 Kaggle vẫn KEEP_R04: accepted 0, mean bằng R04. Đề xuất nghiên cứu tiếp là shadow rejection/composition diagnostics trước candidate mới, chưa triển khai R07 hoặc thay guard. Không thể phục dựng per-proposal arrays từ counter tổng hợp hiện có.
