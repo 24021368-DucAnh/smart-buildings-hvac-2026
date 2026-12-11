@@ -17,7 +17,7 @@ parser.add_argument('--case', choices=['fairbanks','atlanta'], default='fairbank
 parser.add_argument('--child', choices=['r04','consensus'])
 args = parser.parse_args()
 out = args.output.resolve()
-case = {'fairbanks':'building_train_1/fairbanks_1','atlanta':'building_train_2/atlanta_6'}[args.case]
+case = {'fairbanks':'building_train_1/fairbanks_1','atlanta':'building_train_5/atlanta_6'}[args.case]
 
 def child():
     from smart_buildings import evaluate
