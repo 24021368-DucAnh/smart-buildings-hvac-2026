@@ -1,0 +1,21 @@
+{
+  "notebook": "TEAM3_M40_OCCUPANCY_OBSERVER.ipynb",
+  "milestone": "TEAM3_M40_OCCUPANCY_OBSERVER",
+  "planner": "neither",
+  "sensor": "observer",
+  "numerical_source": "1331c181fc212b0f6daa773f2e6182c9560eea24",
+  "new_module": {
+    "path": "team/research/nmindui_20261209/independent_observer.py",
+    "original_sha256": "258e2f154327f8fe6259c335e10ad6b59814410d90ffbde8a8edc10736b47856",
+    "canonical_original_sha256": "258e2f154327f8fe6259c335e10ad6b59814410d90ffbde8a8edc10736b47856",
+    "embedded_sha256": "4b28253ce2e76f0dfbe833d0b8b7f1cd662df99aacb13f5737154faf36d5ce51",
+    "removed_imports": [
+      "from .v10_split import split_policy"
+    ]
+  },
+  "parent_control_sha256": "fb7cdb12c40911763ad3584b31a3702227f4e436a8ddf81d1c40f50a5ecff1db",
+  "notebook_sha256": "a10549e18178a0ee75e9dd8512d1cb1f717a8974d6d3aee12a1a287efe61e829",
+  "control_sha256": "ebe5de6acf0e79638433f18de8f5b8dbee157a7c3e998121ad5a88f8d0d8fdef",
+  "kaggle_score": null,
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED"
+}

@@ -1,0 +1,21 @@
+{
+  "notebook": "TEAM3_M40_DISPATCH_OBSERVER.ipynb",
+  "milestone": "TEAM3_M40_DISPATCH_OBSERVER",
+  "planner": "observer",
+  "sensor": "neither",
+  "numerical_source": "1331c181fc212b0f6daa773f2e6182c9560eea24",
+  "new_module": {
+    "path": "team/research/nmindui_20261209/independent_observer.py",
+    "original_sha256": "258e2f154327f8fe6259c335e10ad6b59814410d90ffbde8a8edc10736b47856",
+    "canonical_original_sha256": "258e2f154327f8fe6259c335e10ad6b59814410d90ffbde8a8edc10736b47856",
+    "embedded_sha256": "4b28253ce2e76f0dfbe833d0b8b7f1cd662df99aacb13f5737154faf36d5ce51",
+    "removed_imports": [
+      "from .v10_split import split_policy"
+    ]
+  },
+  "parent_control_sha256": "fb7cdb12c40911763ad3584b31a3702227f4e436a8ddf81d1c40f50a5ecff1db",
+  "notebook_sha256": "77b4ade3ec82f7f442e125f9d849c975cd639388cc7516844324d1a684802694",
+  "control_sha256": "0f65a0c007a2c6fe38ffec7405d2d7d2b1dfd559b099c98be99513a23c266669",
+  "kaggle_score": null,
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED"
+}
