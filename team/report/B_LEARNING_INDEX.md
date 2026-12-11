@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## Đọc full R08 khi kết quả về
+
+[Playbook A/B/C và code reporter/windows](C_R08_RESULTS_PLAYBOOK.md). Raised-step/target-increase contracts khác R07; exact gates/raw hashes và occupied-window accounting giữ nguyên. New runtime NOT RUN; M18 không đổi.
+
 ## R08: code và đối chứng tiếp theo
 
 [Cơ chế/A-B-C](R08_METHOD_AND_ABLATION.md) · [Unit/smoke/Kaggle/M18](../R08_KAGGLE_GUIDE.md) · [Delivery receipt](../research/nmindui_20261209/R08_DELIVERY_20261211.json). Chưa runtime/gain, R04 baseline. R07 full negative đã lưu để giải thích lý do đổi hướng.

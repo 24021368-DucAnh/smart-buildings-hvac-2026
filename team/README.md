@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R08 offline results tooling:** [unit/audit/report/windows cho A/B/C](report/C_R08_RESULTS_PLAYBOOK.md) đã chuẩn bị, newunit NOT RUN. Controller/CPU/M18 giữ nguyên, chưa có full R08; không tạo notebook prediction mới cho mốc này.
+
 **R08 candidate đã chuẩn bị, runtime NOT RUN:** [unit/smoke/full và M18](R08_KAGGLE_GUIDE.md), [cơ chế/đóng góp A/B/C](report/R08_METHOD_AND_ABLATION.md). R08 chỉ nâng water target sớm theo requested coils khi target cũ dự báo thiếu lift; không giảm boost350, không đổi R04 AHU/VAV cùng state. Independent static review đã xử lý Important test gap. Chưa có gain/score; R04 vẫn baseline.
 
 **R07 full đã chốt VERIFIED / KEEP_R04:** mean loss tăng0.0458462%, Fairbanks/Denver fail per-case loss gate; reset2016steps, contract không lỗi. [Phân tích từng ca và gas/điện/windows](research/nmindui_20261209/R07_RESULTS.md). Không promote R07, chưa có điểm leaderboardR07/0.00938. Offline audit/report chạy trên export thật, unit mới reporter/windows vẫn NOT RUN; controller/CPU/M17 giữ nguyên. Các nhãn đang full phía dưới là lịch sử.

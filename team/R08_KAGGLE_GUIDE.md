@@ -49,3 +49,6 @@ Thay placeholders, dùng output mới. Auditor pin source/inputs/raw receipts v�
 Mốc đề xuất: không mở full mới sau17:30; freeze23:00 và chốt trước23:59 ngày11/12 giờ Việt Nam. Nếu không đủ evidence hoặc R08 thua thì dùng R04. Không nới gate hoặc claim0.00938 từ DEV.
 
 Đọc [phương pháp và đóng góp A/B/C](report/R08_METHOD_AND_ABLATION.md). Source/AI/license được ghi trong manifests/NOTICE; human hours unknown.
+
+
+Công cụ offline sau khi full về: [unit/audit/report/windows và quyết định A/B/C](report/C_R08_RESULTS_PLAYBOOK.md). Các module này ở checkout mới, không yêu cầu rebuild source ZIP/M18 đã giao; unit của tools vẫn NOT RUN.

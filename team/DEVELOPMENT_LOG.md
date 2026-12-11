@@ -359,3 +359,10 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - ĐãcopygóiCPU/competition/manualcommandtext vàothưmụcmốcD-drive local; publicM18+manifest vàportableR08_DELIVERY receipt cho team. Newunit/smoke/full/Kagglegateway vẫnNOTRUN, khôngsubmit/merge. Next:userchạyunit→smoke→fullnếuhợplệvàcònbudget; chỉintegratekhi đủbằngchứng.
 
 - CùngNotionBtree đãthêm18.11R08method/guide và8trangfullsource/tests, cậpnhậtcurrentnavigation giữlịchsửR07negative. Public M18/manifest vàdeliveryreceipt sẽpush branchcùngdocs; no merge/main, no test/benchmark/upload.
+
+## 2026-12-11 — R08 A/B/C offline audit/report/window handoff
+
+- Tronglúcchờuserunit/smokeR08, thêmreport_r08_results.py/analyse_r08_windows.py vàhai testfiles(testsviếttrước). FullVERIFIED/R08policy/sourcepin/exactgates/valid_boost/raisedstep/targetincrease, whitelistportablemetrics; ZIP/summary/CSVhashes,300s/occupancy/weights vàreward/components/metersreconciliation,full-denominatorpartitions. KhôngfallbackfakeR07ranking hoặcgọiJSONtựtạođượcauthenticate.
+- IndependentSTATICreview khôngCritical/Important:counterdirection/inactivefixture/helperfinally/restoration vàcrossR08→R07testchecked. AgentAST4file,canonicalhash vàR08sourceZIP/M18freezechecked. Newunit NOTRUN; chưaactualR08full/export, khôngsimulator/benchmark/gateway/submit. Fixtureskhônglàcompetitionevidence.
+- A/B/Cplaybook táchcomfort/causal-limit, evaluation/meters, release/rollback/source/version. CùngNotion18.11.9 và4trangfullsource/tests đãlưu,guide/Bindex/knowledge/navigationupdated. Source/AIassistanceCodex,humanhoursunknown. Khôngpredictionnotebookmới,M18bytesunchanged,R04baseline,goal0.00938unachieved.
+- Next:userunit/smokecontroller đãgiao; cófull thìrawaudit→report→windows vàteamreview trướcintegrate. Không thêmcandidatekháctronglúcchờ. Pushfeaturebranch,khôngmerge main khiunitsmớichưachạy.

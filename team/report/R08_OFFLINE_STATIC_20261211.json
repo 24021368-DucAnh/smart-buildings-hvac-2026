@@ -1,0 +1,23 @@
+{
+  "schema": "r08-offline-static-v1",
+  "date": "2026-12-11",
+  "status": "STATIC_CHECKED_RUNTIME_NOT_RUN",
+  "base_commit": "0522293b3787a6466b10c89e35beacba3afaae62",
+  "offline_source_sha256_lf": {
+    "team_tools/report_r08_results.py": "c369471426648ea4c5919c0ad4d4b119577d0fbe588d94a356a496a4aff42abc",
+    "team_tools/analyse_r08_windows.py": "31e3ea28f65ee5f960e41e55967d18daa0117b5de32a92eadf74fe97eb371fc0",
+    "tests/test_report_r08_results.py": "202e0fb92867fb3292ad0de4fa3180f2848e48b3fea16c11ce283cb1699c82bb",
+    "tests/test_analyse_r08_windows.py": "20f2eee73892d9592e6ae1ce821c3ea472454230e36754306fbd92bdebfb559f"
+  },
+  "review": "Independent STATIC: no Important/Critical; actual producer/fixture/counter/direction/global restoration checked.",
+  "unit": "NOT_RUN",
+  "actual_full_results": "NOT_RECEIVED",
+  "goal_score": "NOT_ACHIEVED",
+  "frozen_source_snapshot": "cd6a58192063ea37c51413bad3d5133d1ca5859d",
+  "frozen_source_zip_sha256": "1c3ccfd635e7ed7d1cd4886910bba9f99ac54acda765b7ee49ad6dbbe969ab06",
+  "frozen_M18_sha256": "b4b457dccf4dad5d301d930cb620144e8cdd09d423be65869d12c36765fd44d5",
+  "limits": [
+    "No simulator/runtime tests/benchmark or new prediction notebook.",
+    "No synthetic result exported as actual R08 evidence."
+  ]
+}

@@ -356,3 +356,8 @@ Evaluator/run_nmindui_r07, raw auditor, CPU comparison builder và R07 milestone
 ## 11/12 — R07 unit và smoke hợp lệ để chuyển full
 
 USER_REPORTED unit57passed/0.99s. Smoke Fairbanks288actualreceipts checked:2verified arms, water reset5/13heating steps,error0; code/tests bằng frozen CPUpackage5188e8f. Source unitrunSHA chưa độc lập ghi lại. Tất cảrewardrow occupancy0, không suy comfort/gain trên episodeoccupied. Full/Kaggle NOT RUN. Giữ nguyên candidate/CPU/M17, chạy MODE=full; không cần thêm local benchmark/shadow trước. R04 baseline/releasefallback giữ nguyên.
+
+
+## 11/12 — R08 offline results prepared
+
+New report_r08_results/analyse_r08_windows và synthetic tests: exactR08 schema/policy/sourcepins/gates/valid_boost, raised/increase diagnostics; rawZIP/summary/CSV pins và temporalaccounting. Independentstaticreview khôngImportant/Critical;4AST vàsourceZIP/M18freezechecked. Newunit NOT RUN, actualR08full chưa nhận; không simulator/prediction change. Playbook team/report/C_R08_RESULTS_PLAYBOOK.md, cùngNotion18.11.9 cófullcode/tests. R04 baseline, target0.00938unachieved.
