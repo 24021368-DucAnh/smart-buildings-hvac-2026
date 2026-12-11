@@ -37,3 +37,12 @@ feedback can alter R15's subsequent AHU plans and learning. Separate parent
 results are not evidence for the combined controller. Source attribution and
 Apache-2.0 provenance are inherited; integration, tests and packaging are
 AI-assisted. Human hours unknown. Simulator and Kaggle NOT RUN at design.
+
+
+## Kết quả đã audit
+
+VERIFIED_PARTIAL: bốn arm, hai khí hậu, mỗi arm 8640 bước. Fairbanks giảm
+loss 1.8606976649002127e-5 nhưng carbon tăng; Denver tăng loss
+1.5641880050107707e-6, vượt gate 1e-7. Dừng sớm và loại bản R16 này.
+Không có mean đủ năm ca; xem R16_RESULTS.json. Review source/package PASS
+không thay thế kết quả điều khiển. Kaggle NOT_SUBMITTED.

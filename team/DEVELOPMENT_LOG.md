@@ -551,3 +551,10 @@ recovery/pulse lifecycle and embedded/local equality were exercised.
 Simulator and Kaggle for R16 NOT RUN; no gain claim. Next: freeze M30 and run
 paired R15/R16 DEV-SMALL, 5 cases × 8640 steps per arm, one worker/thread.
 Integration/checks/packaging AI-assisted; human hours unknown.
+
+
+## 11/12/2026 — R16 research outcome
+
+Portable R16_RESULTS.json stores the audited partial outcome and original
+gate failure. Raw receipts remain immutable at the recorded benchmark source.
+No full mean, promotion or Kaggle gain. User requested stopping for review.
