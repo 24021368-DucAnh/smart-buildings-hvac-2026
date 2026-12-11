@@ -33,12 +33,24 @@ plan's post-trim fan pressure:
     J_base = kappa(R04_now) + kappa(R04_next_after_predicted_first_action)
     J_pulse = kappa(pulse_now) + 0            [AHU OFF in the second prediction]
 
-A pulse proposes a1K higher heating target for ordinary comfort rooms. Released
-rooms keep their own targets. The pulse may be selected only when both its
-predicted temperatures are inside the original operational bands and
-J_pulse+1e-7<J_base. The OFF prediction also reserves another inherited
-MARGIN_SIGMA*noise buffer. This buffer is a conservative heuristic, not a
-calibrated two-step coverage guarantee. The initial R04 plan must be feasible.
+The final M28 proposal computes first-step bounds backward from a comfortable
+second-step OFF state. Write the passive prediction as T2=alpha*T1+b, where
+
+    alpha = (1+g*c*beta)/(1+g*c) > 0
+    b = g*(d+c*(1-beta)*M)/(1+g*c)
+    I_first = [low,high] intersect
+              [(low+reserve-b)/alpha,(high-reserve-b)/alpha]
+    reserve = MARGIN_SIGMA*noise
+
+An empty interval rules out this coast without another planner query. Otherwise
+the existing planner proposes a first action that reaches the interval. Thus
+each room receives a target determined by its own learned response and load,
+rather than a blanket1K increase. Original released-room bands also remain
+bounds of both predictions. The selected action must pass the forward two-step
+check and lower J_pulse than J_base by more than1e-7. The reserve is a heuristic,
+not a calibrated two-step coverage guarantee. Baseline first-step feasibility
+is required. Compute the hypothetical second R04 plan only after the pulse is
+feasible. This avoids work that cannot affect the selected action.
 
 Only occupied service after the first scheduled hour and before the last ten
 minutes is eligible. Each real call replans; the second-step OFF action is not
@@ -90,7 +102,7 @@ no historical receipt is rebound to the new source.
   Describes temperature-driven on/off operation. R14 is not its field sequence
   and does not replace real ventilation or humidity protections.
 
-Next: M26 and paired R04/R14 through the existing five-case8640-step protocol,
+Next: M28 and paired R04/R14 through the existing five-case8640-step protocol,
 one worker/thread, actual activation and unchanged promotion gates. Run after
 R13 and before lower-priority plant trials within the sprint budget. No frozen
 holdout. Simulator/Kaggle status: NOT RUN at packaging.
@@ -120,3 +132,21 @@ comfort filter. It does not count a comfort-penalty reduction as an energy savin
 A new regression matches the marginal formula to the real public pump component
 and checks record immutability. Latest focused check:12passed,1skipped in0.76s.
 No rollout or Kaggle gain is established. R14 runtime will bind M27's source.
+
+
+## M28 — backward reachable room bands and pruning
+
+M26/M27 are retained as the earlier fixed-rise proposals, neither simulator-
+scored. M28 replaces the common1K rise with the inverse passive-model interval
+above, so rooms that can already coast do not receive unnecessary stored heat.
+An empty interval is a mathematical infeasibility condition under the frozen
+positive-coefficient model. It permits early rejection; candidate feasibility
+is still checked by the forward equations. Pulse selection remains conditional
+on a lower two-step fan/chiller/coil/marginal-pump energy proxy.
+
+Latest focused check:14passed,1skipped in0.79s. The additional tests cover empty-
+interval pruning without extra planner queries and inverse/forward endpoint
+agreement. The declared toy system still selects a feasible pulse. There is no
+claim that M28 actions equal M27: the per-room proposal is intentionally changed.
+R04 accounting extraction and its128-step frozen-source replay are unchanged.
+Actual runtime savings and control gain remain NOT RUN at packaging.

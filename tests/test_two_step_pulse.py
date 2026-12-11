@@ -157,3 +157,33 @@ def test_shared_pump_marginal_cost_includes_other_groups_without_mutating_record
     assert expected>0.
     np.testing.assert_array_equal(p.applied[-1][2],before)
     np.testing.assert_array_equal(p.applied[-1][1],supply)
+
+
+def test_impossible_coast_is_rejected_before_extra_planner_queries(monkeypatch):
+    p,args,_=_toy()
+    args[4]=np.full(3,-20000.)
+    calls=[]
+    def fixed(*call_args):
+        calls.append(1)
+        return {'run':1,'pressure':200.,'damper':np.full(3,.1),
+                'recirc':.7,'conductance':np.full(3,100.),'supply':np.full(3,290.),
+                'coil':np.full(3,25000.),'miss':0.}
+    monkeypatch.setattr(Team3HeatBalancePolicy,'_dispatch',fixed)
+    p._dispatch(*args)
+    assert len(calls)==1
+    assert p.pulse_pruned_plans==1
+    assert p.pulse_selected_plans==0
+
+
+def test_backward_interval_endpoints_match_forward_mass_and_air_prediction():
+    p,args,_=_toy()
+    group,_,low,high,load,mass=args[:6]
+    a,b=p._coast_interval(group,low,high,mass,load)
+    assert np.all(a<=b)
+    reserve=p.MARGIN_SIGMA*p.noise[group]
+    for first in (a,b):
+        second=p._coast_after_first(group,first,mass,load)
+        assert np.all(second>=low+reserve-1e-10)
+        assert np.all(second<=high-reserve+1e-10)
+    assert np.any(a>low)
+    assert np.any(a<low+1.)

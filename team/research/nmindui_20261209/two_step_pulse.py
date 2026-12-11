@@ -13,7 +13,6 @@ from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure
 
 class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
     name = "team3_two_step_pulse_r14"
-    PULSE_RISE_K = 1.0
 
     def __init__(self, building_meta_data, action_spec=None, *, pulse_enabled=True):
         self.pulse_enabled = bool(pulse_enabled)
@@ -24,6 +23,7 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         self.pulse_eligible = np.zeros(self.nz, dtype=bool)
         self.pulse_evaluations = 0
         self.pulse_selected_plans = 0
+        self.pulse_pruned_plans = 0
         self.pulse_predicted_saved_W_steps = 0.0
 
     def _targets(self, obs, estimate, hour, day):
@@ -31,14 +31,28 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         self.pulse_eligible = (
             bool(now and engaged and (hour-self.day_start) % 24. >= 1.
                  and (self.day_end-hour) % 24. > 2./12.)
-            & (low >= self.comfort[0]) & (high <= self.comfort[1])
-            & (low+self.PULSE_RISE_K <= high-.45))
+            & (low >= self.comfort[0]) & (high <= self.comfort[1]))
         return low, high, now, engaged
 
     def _predict(self, group, temperature, mass, load, plan):
         gain, tie = self.gain[group], self.coupling[group]
         conductance = plan['conductance']
         return (temperature+gain*(plan['coil']+conductance*plan['supply']+tie*mass+load))/(            1.+gain*(conductance+tie))
+
+    def _coast_after_first(self, group, first, mass_before, load):
+        mass_after=mass_before+self.MASS_RATE*(first-mass_before)
+        gain,tie=self.gain[group],self.coupling[group]
+        return (first+gain*(load+tie*mass_after))/(1.+gain*tie)
+
+    def _coast_interval(self, group, low, high, mass, load):
+        gain,tie=self.gain[group],self.coupling[group]
+        denominator=1.+gain*tie
+        slope=(1.+gain*tie*self.MASS_RATE)/denominator
+        offset=gain*(load+tie*(1.-self.MASS_RATE)*mass)/denominator
+        reserve=self.MARGIN_SIGMA*self.noise[group]
+        first_low=np.maximum(low,(low+reserve-offset)/slope)
+        first_high=np.minimum(high,(high-reserve-offset)/slope)
+        return first_low,first_high
 
     def _return_temperature(self, group, temperature):
         weights=self.last_flow[group]
@@ -103,21 +117,26 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
                 or float(base['coil'].sum())<=1. or base['miss']>1e-8):
             return self._trim_selected_plan(base,max_flow)
         self.pulse_evaluations+=1
+        reserve=self.MARGIN_SIGMA*self.noise[group]
+        first_low,first_high=self._coast_interval(group,low,high,mass,load)
+        # Invert the positive affine OFF model before any extra planner query.
+        if np.any(first_low>first_high+1e-8):
+            self.pulse_pruned_plans+=1
+            return self._trim_selected_plan(base,max_flow)
+        pulse=Team3HeatBalancePolicy._dispatch(
+            self,group,temp,first_low,first_high,load,mass,outside,water,max_flow,True)
+        first=self._predict(group,temp,mass,load,pulse)
+        second=self._coast_after_first(group,first,mass,load)
+        within=((first>=low-1e-8)&(first<=high+1e-8)
+                &(second>=low+reserve-1e-8)&(second<=high-reserve+1e-8)).all()
+        if not pulse['run'] or not within:
+            return self._trim_selected_plan(base,max_flow)
         after=self._predict(group,temp,mass,load,base)
         next_mass=mass+self.MASS_RATE*(after-mass)
         back=self._return_temperature(group,temp)
         base_cost=(self._power_proxy(group,base,back,outside,water)
                    +self._next_baseline_cost(group,after,next_mass,low,high,load,
                                             outside,water,max_flow,base))
-        raised=np.where(eligible,low+self.PULSE_RISE_K,low)
-        pulse=Team3HeatBalancePolicy._dispatch(
-            self,group,temp,raised,high,load,mass,outside,water,max_flow,True)
-        first=self._predict(group,temp,mass,load,pulse)
-        pulse_mass=mass+self.MASS_RATE*(first-mass)
-        second=(first+self.gain[group]*(load+self.coupling[group]*pulse_mass))/(            1.+self.gain[group]*self.coupling[group])
-        reserve=self.MARGIN_SIGMA*self.noise[group]
-        within=((first>=low-1e-8)&(first<=high+1e-8)
-                &(second>=low+reserve-1e-8)&(second<=high-reserve+1e-8)).all()
         pulse_cost=self._power_proxy(group,pulse,back,outside,water)
         if pulse['run'] and within and pulse_cost+1e-7<base_cost:
             self.pulse_selected_plans+=1
@@ -129,4 +148,5 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         return {**super().experiment_diagnostics(),
                 "pulse_evaluations":self.pulse_evaluations,
                 "pulse_selected_plans":self.pulse_selected_plans,
+                "pulse_pruned_plans":self.pulse_pruned_plans,
                 "pulse_predicted_saved_W_steps":self.pulse_predicted_saved_W_steps}
