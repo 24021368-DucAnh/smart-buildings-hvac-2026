@@ -268,3 +268,9 @@ total-loss gate. KEEP_R04 remains the promotion decision.
 hash remains 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
 Notebook/local/immutable remote bytes verified. Kaggle NOT_SUBMITTED;
 leaderboard score unknown. No result-only notebook copy was generated.
+
+
+M31 — R17 hourly energy tradeoff on R15. Source 2c53187961f2661495cd1fd1cb1c6a8327b94082.
+9 focused tests passed, 1 optional schema check skipped. Source/cells/compile
+and notebook hash verified. Control SHA-256 `a3b7b022a856328ab63529680da2b73a6e5decf58f559cf300b9e19558452303`.
+Simulator/Kaggle NOT RUN at packaging; no gain claim.
