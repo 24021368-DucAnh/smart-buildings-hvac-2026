@@ -645,3 +645,26 @@ and portable manifest to submission/experimental; control a6f58c8e…70d4b46.
 No closed-loop or Kaggle gain yet. Next is full Fairbanks paired screen with
 one worker/thread under declared budget; smoke288 Sunday has no occupied
 planning opportunity, so no repeated smoke is claimed as MPC validation.
+
+
+## 12/12/2026 — R23 closed at user review checkpoint
+
+R23 source/package c012510/c3916a8 was committed and pushed. Focused checks
+41passed/1optional skip; fresh checkout11passed; independent source/package
+review PASS. Paired simulator screen completed Fairbanks and Denver only,
+4arms×8640,2964occupied steps per arm, guards0. Offline source/input/receipt/
+runtime/reward audit VERIFIED_PARTIAL before any result commit. Relative loss
+changes -0.1938926%/-0.0371702%. Cost/carbon decrease in both; Denver weighted
+comfort rises0.2871131% (absolute2.0947126e-7), within declared bounds.
+No five-case mean or promotion. User requested finish-current-and-stop;
+Phoenix baseline was interrupted and its partial receipts preserved. No R23
+simulator process remains. Portable evidence: research/nmindui_20261209/R23_RESULTS.json.
+
+M43 gateway V1/script381420745 SUCCEEDED848.1s on a separate Atlanta gateway
+case; submitted02:03:38 Asia/Ho_Chi_Minh, observed Notebook Running, score
+unknown. R04 stays baseline, final selection0/2 unchanged. Kaggle result is
+not a DEV score. New source/tests/docs/package and analysis have Codex
+assistance; no human-hours estimate. No new candidate after the stop request.
+Next action requires user review; the research note holds unimplemented
+partial-heat and deadline-startup hypotheses with their required checks.
+R22's383c331 two-case result is copied unchanged for shared context.
