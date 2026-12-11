@@ -19,13 +19,13 @@ def make_policy(external_policy, arm):
     return independent_observer_policy(external_policy, *ROLES[arm])
 
 
-def run(out, source, reference, case, selected):
+def run(out, source, reference, case, selected, *, roles=ROLES, runner="team_tools.independent_observer_screen", activation="independent_sense_steps"):
     started=time.monotonic()
     out.mkdir(parents=True,exist_ok=False)
     previous_file=reference/('reconciliation.json' if case=='fairbanks' else 'receipt.json')
     previous=json.loads(previous_file.read_text())
     prior_pins=json.loads((reference/'pins.json').read_text())
-    arms=list(ROLES) if case=='fairbanks' else [selected]
+    arms=list(roles) if case=='fairbanks' else [selected]
     if previous['status'] not in ('RECONCILED_COMPLETE','COMPLETE') or not all(arms):
         raise ValueError('missing reference or candidate')
     receipt=dict(source=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
@@ -55,7 +55,7 @@ def run(out, source, reference, case, selected):
             directory=reference if arm not in arms else out
             if arm in arms:
                 with (out/(arm+'.log')).open('x') as log:
-                    subprocess.run([sys.executable,'-B','-m','team_tools.independent_observer_screen',str(out),str(source),str(reference),'--case',case,'--child',arm],
+                    subprocess.run([sys.executable,'-B','-m',runner,str(out),str(source),str(reference),'--case',case,'--child',arm],
                         env={**os.environ,**io.THREADS,'PYTHONHASHSEED':'0','MPLBACKEND':'Agg'},stdout=log,stderr=subprocess.STDOUT,
                         check=True,timeout=min(600,600*len(arms)-(time.monotonic()-started)))
             csv,=(directory/arm).rglob('reward_components.csv')
@@ -75,7 +75,7 @@ def run(out, source, reference, case, selected):
             base,c=metrics['neither'],metrics[arm]
             loss=c['loss']-base['loss'];comfort=c['weighted_comfort']-base['weighted_comfort'];gain=-100*loss/base['loss']
             passed=(loss<=1e-7 and comfort<=1e-6)
-            if case=='fairbanks':passed=passed and gain>=.1 and c['loss']<metrics['observer']['loss']-1e-7 and children[arm]['diagnostics']['independent_sense_steps']>0
+            if case=='fairbanks':passed=passed and gain>=.1 and c['loss']<metrics['observer']['loss']-1e-7 and children[arm]['diagnostics'][activation]>0
             gates[arm]=dict(passed=bool(passed),gain_percent=gain,delta_loss=loss,delta_comfort=comfort)
         receipt.update(status='COMPLETE',metrics=metrics,children=children,gates=gates)
     except BaseException as exc:
