@@ -186,3 +186,13 @@ Focused checks15passed,1skipped. Control SHA-256
 ebed692aca7a52bed0720e083c2f608c5f3c75a7175c71b989558c6e48c2ad21.
 Simulator/Kaggle NOT RUN. This is a new candidate, without measured gain.
 [Notebook](Team3_R10_M22_20261211.ipynb).
+
+
+## R11 M23 — pump/boiler economic water target
+
+Steady physical objective balances pump electricity and tank standing loss.
+Upward-only active reset, retaining R04's idle timeout. Focused checks13passed,
+1skipped. Control SHA-256
+baab02be566ac1ae396ae187013e484e4f3d44d33d0638bfb6187391fa5f715e.
+Simulator/Kaggle NOT RUN; model savings do not establish measured gain.
+[Notebook](Team3_R11_M23_20261211.ipynb).
