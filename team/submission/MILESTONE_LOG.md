@@ -274,3 +274,10 @@ M31 — R17 hourly energy tradeoff on R15. Source 2c53187961f2661495cd1fd1cb1c6a
 9 focused tests passed, 1 optional schema check skipped. Source/cells/compile
 and notebook hash verified. Control SHA-256 `a3b7b022a856328ab63529680da2b73a6e5decf58f559cf300b9e19558452303`.
 Simulator/Kaggle NOT RUN at packaging; no gain claim.
+
+
+M32 — R17 after independent review: float32 hour-boundary selection and
+missing-clock diagnostic extrema corrected. Source 730686b792a4bf7ff7d9d8c001aec06332626340.
+11 focused tests passed; 1 optional schema check skipped. Source/cells/compile
+and notebook SHA verified. Control SHA-256 `89f26427feb0c32c6a227c78190357b7341e6cb2216b0e77272aad78e174ef0c`.
+M31 is superseded for new runs. Simulator/Kaggle NOT RUN for this revision.
