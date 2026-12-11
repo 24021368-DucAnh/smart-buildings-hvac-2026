@@ -524,3 +524,17 @@ embedded source, executable-cell compilation, notebook/manifest hash and
 control hash169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
 No server/notebook execution, simulator gain or Kaggle score claimed.
 Next: freeze this package commit for the bounded full R04/R15 comparison.
+
+
+## 2026-12-11 — full R15 evidence and review checkpoint
+
+R15 completed all ten 8640-step arms at a8ccb8f before the sprint deadline;
+wall time 3276.01 s. The closeout audit verified 319 numerical pins, exact
+source/input/runtime/artifact bindings, CSV totals, and all five byte-identical
+R04 baselines against R13. M29 source/embedded/remote byte equality passed.
+Mean loss decreases 0.4099859570%; mean comfort improves. Phoenix and Atlanta
+fail the original total-loss gate, so KEEP_R04 remains the promotion verdict.
+R15 is the best aggregate development candidate in this sprint, with its own
+portable result. No numerical code or notebook changed in this closeout.
+Kaggle remains NOT_SUBMITTED. R11/R12 have no launch logs/reports; no new
+benchmark was started after 05:04 UTC.
