@@ -488,3 +488,19 @@ correctly rejected; corrected invocation used exact Git HEAD, with no rerun
 or rebinding of simulation evidence. Historical M34 remains unchanged.
 Next research model-preheat candidate is R19/M35 on a separate branch, avoiding
 collision with this R18. No R19 result is evidence for R18.
+
+
+## 11/12/2026 — R20 earned margin, source-reviewed candidate
+
+Read nmindui public Version2of2 and supervisory-layer discussion759041 directly:
+no new public nmindui revision; paper layer does not promise current best LB.
+Read CtrlX source blob9a0d26c7d022024140b61a247c73baafd241f7e6 and adapted the
+earned-margin mechanism to R04, preserving source attribution. New code gates
+relaxation on both seen/estimated temperatures, restores R04 immediately on
+violation, clears credit at startup/night, and preserves released-zone setback.
+No observer/grid/weight/water changes. Latest focused10passed/1optional schema
+skipped in0.86s; independent source review PASS, including phase/counters/wiring.
+Source earned_margin.py, tests, evaluator/runner and existing builder extension.
+No measured control gain, benchmark or R20 submission at source milestone.
+Next: clean package M36, bounded paired R04/R20 after R19 stops, then select
+only evidence-supported exploratory submissions. User stop after1–2new entries.

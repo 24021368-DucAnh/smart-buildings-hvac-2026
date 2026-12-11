@@ -111,6 +111,8 @@ def _upload_guide(milestone, notebook_name, policy):
             "Con số khoảng 0,121% là giảm mean loss DEV-SMALL của đối chứng R01/R04,\n"
             "audit artifact gốc PENDING. Điểm Kaggle để trống đến khi có kết quả chính thức."
         )
+    if policy == "r20":
+        evidence = "R20 là earned margin mới; kết quả R04 hoặc CtrlX không chứng minh gain R20."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -137,8 +139,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         selected_policy = "Team3PostTrimRankingPolicy"
         policy_sources = R05_POLICY_SOURCES
         default_milestone = DEFAULT_R05_MILESTONE
+    elif policy == "r20":
+        selected_policy = "Team3EarnedMarginPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r20-margin", "earned_margin.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R20_M36_20261211"
     else:
-        raise ValueError("policy must be r04 or r05")
+        raise ValueError("policy must be r04, r05 or r20")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -289,6 +298,26 @@ inspect the official inference server log before any manual submission.
 The four embedded controller sources are bound to the hashes in
 notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 """
+    if policy == "r20":
+        manifest["attribution"]["r20"] = "Earned-margin idea from MorS1337 CtrlX; Team3 observed/estimated gating and daily reset, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R20"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+R20 adapts CtrlX's earned-margin idea to nmindui/R04. After the first scheduled
+hour, zones gain up to 0.04 K of relaxation while observed and estimated air
+remain inside the original comfort band. Violations remove credit faster;
+night/startup clears credit, and released zones keep R04's targets. Relaxed
+occupied targets keep at least 0.02 K inside the original comfort band. This is not a
+comfort guarantee or measured gain. Source: MorS1337/sb26-stop-heating,
+policies/ctrl_x.py, Apache-2.0; see R20_RESEARCH.md for the adaptation.
+Inherited nmindui V2 is Apache-2.0. Codex assisted implementation and tests.
+Control SHA256 `{control_hash}`. Human hours unknown. CPU, Internet OFF;
+attach official competition data. Simulator and leaderboard status remain separate.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -320,7 +349,7 @@ notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r20"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
