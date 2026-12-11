@@ -1,0 +1,42 @@
+{
+  "schema": "r06-shadow-preflight-evidence-v1",
+  "date": "2026-12-11",
+  "execution": "USER_EXECUTED; existing outputs statically inspected by Codex; no rerun",
+  "status": "PREFLIGHT_RECEIPT_CHECKED",
+  "diagnostic_status": "DIAGNOSTIC_COMPLETE",
+  "summary_sha256": "66208ac1f1654d84deefbc946b4980e99ce227f26f7fdeb632d848748c83ab5b",
+  "results_zip_sha256": "8edad14a96c8fa52b35478d55da3e2110cbedb5a4dcb32fc3708b44445961cea",
+  "case_receipt_sha256": "8981452c49b513cff880ced9a9805a8655e8beb27f4ca60fc6a011b4a6f56193",
+  "source_input_pins_sha256": "4d6b9bfc45f93cb76c18da734d1301f74057a9a0957b3f5108515a8af7438885",
+  "run_git_head": "2f4feaa5281e8811d2b0fc3a2a445860c01b6977",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.0.2",
+    "threads": 1,
+    "workers": 1,
+    "retries": 0
+  },
+  "case": "building_train_1/fairbanks_1",
+  "steps": 288,
+  "exact_action_checks": 288,
+  "identity_mismatches": 0,
+  "error_count": 0,
+  "counts": {
+    "dispatch_without_grid": 1100,
+    "complete_steps": 288,
+    "rank_evaluations": 52,
+    "native_off": 0,
+    "unrestricted_changes": 0,
+    "r06_changes": 0,
+    "weak_eligible_extra_rows": 875,
+    "strict_improving_rows": 0,
+    "strict_eligible_rows": 0
+  },
+  "samples_saved": 0,
+  "total_wall_s": 25.59399999998277,
+  "child_process_cpu_s": 17.234375,
+  "checks": "Summary/child receipt/ZIP byte consistency and recorded source/original-input/staged-input hashes matched current files.",
+  "interpretation": "Workflow/action identity confirmed for these 288 observations only. No strict improving rows or changed proposals observed; rejection/pump effects not identified.",
+  "unit_after_fix": "NOT REPORTED; do not infer suite pass from preflight.",
+  "next": "If corrected unit suite passed, run Fairbanks 2016 steps, 900s per-case and total cap, new output id. Diagnostic only; no R07 or gain claim."
+}

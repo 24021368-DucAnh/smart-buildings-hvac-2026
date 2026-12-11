@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Preflight shadow đã kiểm receipt:** Fairbanks 288 bước khớp exact R04, mismatch/error 0; 52 rank evaluations, chưa có strict improvement hoặc changed proposal. [Bằng chứng](research/nmindui_20261209/R06_SHADOW_PREFLIGHT_20261211.json). Bước chẩn đoán kế tiếp thu gọn Fairbanks 2016, trần 900 giây; chưa chọn R07. Unit sau fixture fix chưa được báo. Các nhãn preflight NOT RUN bên dưới là lịch sử.
+
 **Shadow unit cập nhật 11/12:** user báo 31 passed/1 failed do OFF cost của large-coil fixture quá thấp. Đã sửa đúng fixture, giữ production tool/controller; unit sau sửa và preflight vẫn NOT RUN. [Bằng chứng lỗi và sửa](research/nmindui_20261209/R06_SHADOW_USER_UNIT_20261211.json).
 
 **Công cụ shadow R06 đã đóng mã, runtime NOT RUN:** [hướng dẫn unit/preflight/Kaggle CPU](R06_SHADOW_GUIDE.md). R04 là action authority, có so khớp exact với R04 tham chiếu; probe chỉ chẩn đoán rejection và pump composition cùng state. Chưa phải R07 hoặc bằng chứng tăng điểm. Không nộp leaderboard cho mốc tooling này.

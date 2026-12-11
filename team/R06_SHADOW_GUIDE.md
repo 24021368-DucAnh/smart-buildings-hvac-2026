@@ -1,5 +1,13 @@
 # Chạy shadow R06, giữ nguyên action R04
 
+**Preflight đã về:** Fairbanks 288 user-run, receipt/hash đã kiểm; exact action checks 288, mismatch/error 0. Chỉ 52 lượt xếp hạng và chưa có changed proposal/strict improvement, nên chưa đủ chọn R07. Để chốt notebook hôm nay, nếu unit sau sửa đã pass, ưu tiên một ca Fairbanks 2016 trước khi cân nhắc năm ca:
+
+```powershell
+& $py -B -m team_tools.run_r06_shadow --case fairbanks --steps 2016 --timeout-seconds 900 --max-wall-seconds 900 --output artifacts/r06-shadow-fairbanks-2016-01
+```
+
+900 giây là budget, không phải ETA. Dùng setup interpreter ở phần dưới trong cửa sổ mới. Lượt này vẫn chỉ là chẩn đoán; không dùng reward ngắn để claim gain. Output mới, không ghi đè preflight. Các dòng preflight NOT RUN phía dưới là trạng thái lịch sử lúc giao ban đầu; unit sau fixture fix chưa được báo.
+
 **Cập nhật 11/12:** user báo 31 passed/1 failed ở large-coil pump fixture. Đã đặt OFF cost riêng của ca đó từ 1500 lên 20000 để test nhánh ON; controller/tool không đổi. Unit sau sửa và preflight NOT RUN. Dùng gói snapshot mới hoặc checkout đã có fix; giữ kết quả/gói cũ để truy vết.
 
 Trạng thái giao ban đầu: **IMPLEMENTED, RUNTIME TESTS NOT RUN**. Không phải R07, notebook leaderboard hay bằng chứng tăng điểm. User chạy runtime; Codex viết công cụ/test, kiểm tĩnh, đóng gói và hỗ trợ phân tích.

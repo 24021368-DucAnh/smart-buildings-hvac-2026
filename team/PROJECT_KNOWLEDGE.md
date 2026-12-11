@@ -330,3 +330,7 @@ Static review và đóng gói không xác nhận actual-episode identity, runtim
 ## 11/12 — Shadow unit lần đầu FAILED do fixture, chưa preflight
 
 USER_REPORTED:31passed/1failed,2.67s. Test composition dùng largecoil nhưng defaultOFF1500 nên baseline=None đúng theo proxy. Test riêng đã đặtOFF20000 để chạm nhánhON vàgiữ mọiassertion cơ chế. Productiontool/controller khôngđổi; post-fix tests/preflight vẫn NOT RUN. Xem research/nmindui_20261209/R06_SHADOW_USER_UNIT_20261211.json. Không quy lỗi fixture thành R06 regression hoặc gain.
+
+## 11/12 — Shadow preflight288 đã kiểm receipt
+
+Fairbanks288 user-run DIAGNOSTIC_COMPLETE; receipt/hash/source/input consistency đã kiểm tĩnh. ActionR04 exact288,mismatch/error0;52rankeval,1100dispatch withoutgrid,strictimprovement0,changedproposal0,samples0. Chưa biết lýdo loại vì chưa cóproposalđổi; không chọnR07 từpreflight này. Nextthu gọnFairbanks2016/trần900s để giữhạnchốtnotebookhômnay. Unit saufixturefix chưa được báo,không suyPASS từpreflight. Xem research/nmindui_20261209/R06_SHADOW_PREFLIGHT_20261211.json.

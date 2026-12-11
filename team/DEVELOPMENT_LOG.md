@@ -287,3 +287,9 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Kiểm tĩnh AST, frozen hashes và tính lại scalar fixture; không import controller, chạy test/benchmark/inference. Post-fix unit vàpreflight NOT RUN. Đóng gói snapshot mới để shipped regression fixture đồng bộ, giữ nguyên gói cũ. Notion/log được cập nhật vàpush; next:user chạy lại3file unit rồi preflight288 nếupass. Mục tiêu notebook hôm nay giữ nguyên, chưa chọnR07 từ một lỗi testfixture.
 
 - Repackage03 từ db80e5eca1097678456d449bd4fcd7e237dc04c6, sourceZIPsha24b7097dd56029138190b046b72e1a900c0df3133dba4c4206f71bbc5c9ebd2b. Ba production tool files và toàn bộ policy bytes bằng gói trước; fixture OFF20000 có trong archive. Notebook AST/hash OK; không chạy lại unit/preflight. Gói local version02 đã giao, receipt portable mới giữ lineage; gói version01 không ghi đè.
+
+## 2026-12-11 — User preflight Fairbanks288 DIAGNOSTIC_COMPLETE
+
+- Đọc actual shadow-summary/child receipt/ZIP/source-input pins do user chạy; kiểm byte/hash consistency và source/original-input/staged-input hashes hiện tại. 288 exact action checks,0 mismatch,0 error,288 complete steps. Totalwall25.594s,childCPU17.234375s; không suy person-hours hoặc ETA linear.
+- 1152 AHU dispatch gồm1100early/non-grid và52rank evaluations. Unrestricted/R06changes0,strict-improvingrows0,weak-extra875,tínhlặp,samples0. Không có rejectedproposal để giải thích, không suy guard an toàn/pump khôngtăng hoặcR07gain. Portable R06_SHADOW_PREFLIGHT_20261211.json; rawlogs/ZIP giữlocal.
+- Để chốt notebook trong hôm nay, nextdiagnosis thu gọn Fairbanks2016 ởoutputfresh, trần900s thay vì5ca ngay. Đây là targeted diagnostic,không đủgain/generality. Unit saufixturefix chưa được user báo; không tự đổi sangPASS. Controller/R04 baseline giữ nguyên,không thực thi runtime mới bởiagent. Cập nhậtNotion/log/push.
