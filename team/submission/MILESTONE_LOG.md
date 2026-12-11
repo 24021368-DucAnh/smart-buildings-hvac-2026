@@ -205,3 +205,12 @@ Combined focused checks18passed,1skipped. Control SHA-256
 e86356415cbacd3625037ce42e30d8f607d25d1b887725d235499852e0346eac.
 Simulator/Kaggle NOT RUN. No measured gain; separate from R10/R11.
 [Notebook](Team3_R12_M24_20261211.ipynb).
+
+
+## R13 M25 — recovery after an observed empty day
+
+Combines R09 with a model-derived preheat ceiling after early empty-day
+confirmation. Focused checks22passed,1skipped. Control SHA-256
+046c1ad10dd67165df603ddccee3f333d24d478c548d1e138dcfb2b4fd2e5cd6.
+Simulator/Kaggle NOT RUN. R09 gains do not establish R13 effectiveness.
+[Notebook](Team3_R13_M25_20261211.ipynb).

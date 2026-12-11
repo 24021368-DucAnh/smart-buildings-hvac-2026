@@ -434,3 +434,14 @@ all grid state is restored on exception. No change to observer, water or bands.
 R12_RESEARCH.md records the derivation, LBNL G36 reference and physical limits.
 Actual combined focused check18passed,1skipped in1.02s. Simulator/Kaggle NOT RUN;
 no measured gain. A separate paired R04/R12 run follows R11.
+
+
+## 2026-12-11 — R13 empty-day recovery hypothesis
+
+The completed R09 Fairbanks pair saves0.208% total loss but adds weighted
+comfort loss;98.6% of that episode comfort difference occurs on17January.
+R13 tests a longer allowed preheat ceiling after an observed early-confirmed
+empty day, derived from the inherited mass time constant. The usual gap-based
+lead request still applies. Source/limits and corrected interpretation of
+Chen2026's28% re-scoring result are in R13_RESEARCH.md. Actual focused
+checks22passed,1skipped in0.81s. Simulator/Kaggle NOT RUN; no measured R13 gain.
