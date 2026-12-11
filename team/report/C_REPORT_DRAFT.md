@@ -106,6 +106,7 @@ một giờ đầu. Cả hai đều chạy đủ năm cặp DEV-SMALL, mỗi pol
 | R10 | 0.0113170808172 | 0.0112951711061 | 0.1936% | Giữ R04: comfort Fairbanks, loss Atlanta/Singapore vượt ngưỡng |
 | R13 | 0.0113170808172 | 0.0112826183449 | 0.3045% | Giữ R04: loss Atlanta vượt ngưỡng; mọi gate comfort đạt |
 | R14 | 0.0113170808172 | 0.0113052082406 | 0.1049% | Giữ R04: loss Phoenix vượt ngưỡng; mọi gate comfort đạt |
+| R15 | 0.0113170808172 | 0.0112706823751 | 0.4100% | Giữ R04 theo gate cũ: loss Phoenix/Atlanta vượt ngưỡng; mọi gate comfort đạt |
 
 Nguồn: [R09_RESULTS.json](../research/nmindui_20261209/R09_RESULTS.json) và
 [R10_RESULTS.json](../research/nmindui_20261209/R10_RESULTS.json). Đây là kết quả
@@ -145,15 +146,29 @@ comfort. Vì vậy không gọi kết quả này là tiết kiệm năng lượn
 R15 ghép phần phục hồi của R13 với phần quyết định trong giờ sử dụng của R14.
 Dù hai cơ chế tác động trực tiếp ở các thời điểm khác nhau, chúng vẫn làm đổi
 nhiệt độ và dữ liệu mà mô hình học được. Cần chạy bản ghép riêng; không cộng
-hai mức gain trong bảng. R15/M29 đang được đối chứng, chưa có kết luận hiệu quả.
+hai mức gain trong bảng. R15/M29 đã chạy đủ năm ca và giảm mean loss 0.4100%.
+Đây là mean tốt nhất trong năm bản thử mới của sprint, nhưng Phoenix và
+Atlanta vẫn tăng loss so với R04. Vì vậy bản ghép chưa qua gate cũ; nhóm ưu
+tiên đưa M29 đi chấm Kaggle để kiểm tra thêm, chưa ghi nhận điểm leaderboard.
+[Bằng chứng R15](../research/nmindui_20261209/R15_RESULTS.json).
 [Source và notebook R15 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef).
+
+![Tradeoff giữa các thành phần loss so với R04](../research/nmindui_20261209/SPRINT_TRADEOFF_20261211.png)
+
+Mỗi điểm là trung bình đủ năm ca. Trục ngang là chênh lệch phần phạt chi phí
+và carbon; trục dọc là chênh lệch phần phạt comfort. Hai phần đã nhân trọng số
+chính thức; giá trị âm là ít phạt hơn. Đây không phải đồ thị kWh hay nhiệt độ.
+R13 giảm phần phạt năng lượng nhỉnh hơn R15, còn R15 cải thiện comfort nhiều
+hơn. Khi cộng các thành phần theo reward chính thức, R15 có mean loss thấp
+nhất trong các bản được vẽ. Đồ thị chưa chứng minh lợi ích trên holdout hoặc
+Kaggle.
 
 Một khác biệt khác nằm ở hàm mục tiêu. R04 dùng tỷ lệ điện/gas cố định 1.9.
 Reward chính thức cộng riêng chi phí và phát thải sau chuẩn hóa. Hệ số tương
 đối vì vậy có thể đổi theo giờ và tháng. Kiểm tra công thức bằng mô hình giá
 công khai và định mức Fairbanks cho tỷ lệ khoảng 1.9222 lúc 06:00 ngày
 03/01/2023 và 2.3407 lúc 14:00 ngày 05/07/2023. Đây chỉ là hai phép tính đối
-chiếu. Observation hiện chỉ có giờ và thứ, chưa cho biết tháng; chưa thể gọi
+chiếu. Đồng hồ trong observation hiện chỉ có giờ và thứ, chưa cho biết tháng; chưa thể gọi
 một controller dùng giá tháng suy đoán là tối ưu đúng reward.
 
 Nguồn đọc thêm:

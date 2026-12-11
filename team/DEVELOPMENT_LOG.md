@@ -522,3 +522,21 @@ and pushed at a8ccb8f. Parent controllers are unchanged. Reprioritized only
 unstarted trials; R14 completed without interruption. R15 is now running
 paired full five-case comparison, one worker, fixed05:04UTC sprint deadline.
 R11/R12 follow only within budget. Combined gain and Kaggle remain NOT VERIFIED.
+
+
+## 2026-12-11 — R15 full result, report and review figure
+
+Saved R15_RESULTS.json after re-auditing all ten full arms, 319 numerical
+pins, exact producer/artifact/runtime bindings, CSV totals and full means.
+All five baseline reward CSVs match the R13 trial byte for byte. M29 source,
+embedded cells, compilation and immutable remote bytes verified. Mean loss
+reduces 0.4099859570%; every comfort gate passes, Phoenix/Atlanta loss gates
+fail. KEEP_R04 is preserved; M29 is the priority exploratory Kaggle candidate.
+
+Updated the report's section 5, README, knowledge and milestone history.
+Generated one tradeoff figure from the five verified result JSONs; checked
+common baselines and component arithmetic, then opened the image and fixed
+an overlapping heading. Final figure SHA-256: cbf59bc398f6ef530c9617a67dbc26a0acbb32c836f5f611f05a15aa2da475f9.
+Axes are weighted loss components, not kWh/K. Numerical code and notebook
+unchanged; no new simulator run in this closeout. R11/R12 have no queued-run
+launch logs/reports. No new Kaggle submission or score is claimed.

@@ -1,13 +1,13 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
-**Thử nghiệm mới nhất 11/12:** R13 giảm mean DEV-SMALL **0,3045%** và
-cải thiện comfort trung bình. Atlanta tăng loss nhỏ, vượt gate đã khóa nên
-**giữ R04** làm bản dự phòng. [Kết quả R13](research/nmindui_20261209/R13_RESULTS.json).
-R09 giảm 0,2211%, R10 giảm 0,1936%; cả hai cũng chưa qua mọi gate.
-R14 giảm mean 0,1049%, chủ yếu nhờ comfort Denver; Phoenix tăng loss nên
-chưa qua gate. [Kết quả R14](research/nmindui_20261209/R14_RESULTS.json).
-R15/M29 ghép R13/R14 đang đối chứng trên [nhánh riêng](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r15-recovered-pulse).
-Các số này chưa phải điểm Kaggle.
+**Bản thử mới tốt nhất trên DEV-SMALL: R15/M29, mean loss giảm 0,4100%.**
+Tất cả gate comfort đạt; loss Phoenix và Atlanta vượt gate cũ nên quyết định
+promotion vẫn **KEEP_R04**. M29 là candidate ưu tiên chấm Kaggle, chưa có điểm
+leaderboard mới. [Kết quả R15](research/nmindui_20261209/R15_RESULTS.json) ·
+[Bảng và biểu đồ tradeoff](report/C_REPORT_DRAFT.md) ·
+[Notebook/source R15](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r15-recovered-pulse).
+R13 giảm mean 0,3045%; R14 giảm 0,1049%. Không cộng các gain riêng để suy gain
+của bản ghép.
 
 
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.

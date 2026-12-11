@@ -252,3 +252,14 @@ remote byte equality verified;12focused checks passed,1optional schema skip.
 Control hash169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
 Paired full run is active; individual gains are not evidence for this bundle.
 Kaggle NOT_SUBMITTED.
+
+
+M29 — full R15 outcome VERIFIED_FULL at a8ccb8f, ten arms × 8640 steps.
+Mean loss reduction 0.4099859570%; best aggregate mean in this sprint's five
+completed new comparisons. All comfort gates pass; Phoenix/Atlanta total-loss
+gates fail. KEEP_R04 remains the old promotion verdict.
+[Evidence](../research/nmindui_20261209/R15_RESULTS.json). Notebook M29 and
+control hash 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6
+are unchanged; immutable remote notebook bytes match local.
+Kaggle NOT_SUBMITTED by this agent, leaderboard score unknown. No extra
+notebook was created for this results-only update.

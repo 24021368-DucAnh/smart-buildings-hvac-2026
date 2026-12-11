@@ -371,3 +371,27 @@ ablation parity verified; full source/input preflight passed. R15 is RUNNING,
 not measured gain. Prioritized after the uninterrupted R14 trial and before
 R11/R12, retaining one worker and05:04UTC deadline. R15 remote notebook bytes
 match local. Kaggle NOT_SUBMITTED while the Mac remains locked.
+
+
+### Verified full R15 checkpoint
+
+R15 completed ten 8640-step arms at a8ccb8f, before the original sprint
+deadline. A source-bound re-audit verified 319 numerical pins, all exact
+input/runtime/artifact bindings, finite reward totals and means. The five
+R04 baseline reward CSVs match the R13 trial byte for byte. M29's local,
+embedded and immutable remote notebook bytes match.
+
+Mean R04 = 0.011317080817151976; R15 = 0.011270682375057125, a 0.4099859570%
+reduction. Mean weighted comfort delta is -1.5064362101e-5. There are 113
+selected pulses and 12 recovery preheat steps. All comfort and feature gates
+pass; Phoenix and Atlanta fail the original total-loss gate, so KEEP_R04
+remains the promotion verdict. R15 is the priority exploratory Kaggle
+candidate among this sprint's completed development trials, not a verified
+leaderboard improvement. See research/nmindui_20261209/R15_RESULTS.json.
+
+The report's tradeoff figure uses mean delta weighted cost + carbon on x and
+mean delta weighted comfort on y; all five comparisons have matching baseline
+metrics. It does not mix physical energy, temperature or public Kaggle scores.
+R11/R12 have no launch logs/reports for their queued full runs. Current named
+benchmark drivers were absent at closeout. Kaggle remains NOT_SUBMITTED by
+this sprint agent while browser access is blocked.
