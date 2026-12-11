@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Fairbanks 2016 đã phân tích:** [kết quả shadow và hướng R07](report/R06_SHADOW_DIAGNOSIS_RESULTS.md). Exact R04 2016 bước; cả 156 đề xuất tăng fan/tổng coil và dùng giảm miss để bù proxy, R06 chặn hết; 61 pump tăng, 3 threshold crossing. Hướng chọn: demand-based hot-water boost reset, **NOT IMPLEMENTED/NOT RUN**. R04 giữ baseline và notebook dự phòng; không chạy thêm shadow trước khi làm candidate này.
+
 **Preflight shadow đã kiểm receipt:** Fairbanks 288 bước khớp exact R04, mismatch/error 0; 52 rank evaluations, chưa có strict improvement hoặc changed proposal. [Bằng chứng](research/nmindui_20261209/R06_SHADOW_PREFLIGHT_20261211.json). Bước chẩn đoán kế tiếp thu gọn Fairbanks 2016, trần 900 giây; chưa chọn R07. Unit sau fixture fix chưa được báo. Các nhãn preflight NOT RUN bên dưới là lịch sử.
 
 **Shadow unit cập nhật 11/12:** user báo 31 passed/1 failed do OFF cost của large-coil fixture quá thấp. Đã sửa đúng fixture, giữ production tool/controller; unit sau sửa và preflight vẫn NOT RUN. [Bằng chứng lỗi và sửa](research/nmindui_20261209/R06_SHADOW_USER_UNIT_20261211.json).

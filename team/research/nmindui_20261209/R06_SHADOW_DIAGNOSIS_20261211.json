@@ -1,0 +1,107 @@
+{
+  "schema": "r06-shadow-diagnosis-evidence-v1",
+  "date": "2026-12-11",
+  "status": "DIAGNOSIS_RECEIPT_CHECKED",
+  "execution": "USER_EXECUTED; Codex inspected existing files and recalculated saved-row metrics using stdlib only; no new inference/test/simulator run.",
+  "run_git_head": "8ad31225205d798b09c5661fb9e2fff1210f0c01",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.0.2",
+    "threads": 1,
+    "workers": 1,
+    "retries": 0
+  },
+  "case": "building_train_1/fairbanks_1",
+  "steps": 2016,
+  "exact_action_checks": 2016,
+  "identity_mismatches": 0,
+  "error_count": 0,
+  "counts": {
+    "dispatch_without_grid": 5160,
+    "complete_steps": 2016,
+    "rank_evaluations": 2904,
+    "native_off": 0,
+    "unrestricted_changes": 156,
+    "r06_changes": 0,
+    "weak_eligible_extra_rows": 27535,
+    "strict_improving_rows": 4490,
+    "strict_eligible_rows": 0,
+    "unrestricted_rejected": 156,
+    "unrestricted_global_pump_increase": 61,
+    "unrestricted_new_threshold_over_9": 3
+  },
+  "unrestricted_rejection_reasons_overlapping": {
+    "fan": 156,
+    "zone_coil": 156,
+    "zone_miss": 8
+  },
+  "unrestricted_rejection_combinations": {
+    "fan+zone_coil": 148,
+    "fan+zone_coil+zone_miss": 8
+  },
+  "samples_saved": 156,
+  "samples_dropped": 0,
+  "unique_steps_with_saved_proposals": 126,
+  "derived_counts_over_156_informative_decisions": {
+    "pump_increases": 61,
+    "new_threshold_over_9": 3,
+    "no_zone_miss_increase": 148,
+    "high_water_low_pressure_samples": 43,
+    "comfort_and_global_pump_filter_pass": 89,
+    "filter_pass_clipped_pressure20": 12
+  },
+  "unique_high_water_low_pressure_saved_steps": 40,
+  "delta_statistics": {
+    "fan_delta": {
+      "min": 3.4435700402329985,
+      "median": 50.16383557304721,
+      "max": 1130.111452626597
+    },
+    "coil_sum_delta": {
+      "min": 10.962176826767973,
+      "median": 485.1684066443995,
+      "max": 11866.580266681383
+    },
+    "miss_sum_delta": {
+      "min": -0.47328278020881953,
+      "median": -0.0318381600536668,
+      "max": -0.0009591389055003674
+    },
+    "chiller_delta": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "pump_delta": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 2.5754751394036273
+    },
+    "cost_delta": {
+      "min": -1364.4854802822092,
+      "median": -364.6267693799687,
+      "max": -8.071133367163668
+    },
+    "comfort_break_even_weight": {
+      "min": 8566.95888438775,
+      "median": 19389.80150692138,
+      "max": 29609.7652665259
+    }
+  },
+  "summary_sha256": "2805b8a7d4b0f56aa2759b153e34f4960b4f99c7722f74a1d27f82586e2fa9c1",
+  "results_zip_sha256": "76f7c4b89186dad843bf1e520b000c38267a6759fc2d1850ec3e7965518b5454",
+  "case_receipt_sha256": "99094178b18a9d4fcf21e07734acf477d6c37ab2643e9fb58ae32a7bf9e98c57",
+  "samples_sha256": "54e92d140048e75d10140934da2674c2d4fe2fe82de80c3f4a4f69b73f1e6ee1",
+  "source_input_pins_sha256": "12824264b3cdcd69a7607470018f1ebd7cb49c566ef8d5f3a2f1b6e92af4a57b",
+  "wall_s": 94.75,
+  "child_cpu_s": 90.828125,
+  "interpretation": "All 156 unrestricted proposals increase fan and total coil with chiller unchanged. Proxy improvement is bought by reduced predicted target-band miss, not energy saving. This explains rejection but does not prove official reward tradeoff is wrong.",
+  "r07_selection": "Demand-based hot-water BOOST reset derived from R04 coil/supply demand. Proposed, NOT IMPLEMENTED; R04 baseline unchanged.",
+  "limitations": [
+    "One train/dev climate, 7 days, R04 trajectory; not gain/generalization evidence.",
+    "Saved decisions can repeat a timestep; counts are not timestep frequencies.",
+    "Only top-K/reference/winner rows saved, not all 4490 strict-improving grid rows.",
+    "High water/low pressure is a research lead, not verified unnecessary boost or saving.",
+    "Post-fix unit outcome still not supplied; do not infer suite pass from diagnosis."
+  ]
+}

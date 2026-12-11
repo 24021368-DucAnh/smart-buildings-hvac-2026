@@ -334,3 +334,9 @@ USER_REPORTED:31passed/1failed,2.67s. Test composition dùng largecoil nhưng de
 ## 11/12 — Shadow preflight288 đã kiểm receipt
 
 Fairbanks288 user-run DIAGNOSTIC_COMPLETE; receipt/hash/source/input consistency đã kiểm tĩnh. ActionR04 exact288,mismatch/error0;52rankeval,1100dispatch withoutgrid,strictimprovement0,changedproposal0,samples0. Chưa biết lýdo loại vì chưa cóproposalđổi; không chọnR07 từpreflight này. Nextthu gọnFairbanks2016/trần900s để giữhạnchốtnotebookhômnay. Unit saufixturefix chưa được báo,không suyPASS từpreflight. Xem research/nmindui_20261209/R06_SHADOW_PREFLIGHT_20261211.json.
+
+## 11/12 — Đã chọn hướng R07 sau shadow2016
+
+Fairbanks2016: exact R04 action2016,mismatch/error0,receipt/source/input/ZIP đã kiểm. 156 proposals tại126timesteps: fan và tổngcoil tăng, chiller khôngđổi, tổngmiss giảm. R06 chặn hết,61 tăngpump,3 crossing9; không chỉ bỏguard hoặc lowerfan dưới sàn200. Report: team/report/R06_SHADOW_DIAGNOSIS_RESULTS.md; portable evidence: research/nmindui_20261209/R06_SHADOW_DIAGNOSIS_20261211.json.
+
+R07 hướng được chọn là demand-based hot-water boost reset theo requested coil toàn building, giữ R04 AHU/VAV decision. Spec docs/superpowers/specs/2026-12-11-r07-hot-water-reset-design.md. Status SELECTED_DIRECTION/NOT_IMPLEMENTED/NOT_RUN, không claim gain. 43saveddecisions/40timesteps water>=347 vàpump<=9 chỉ gợi ý headroom, không chứng minh boost dư. Không chạy thêm shadow trước candidate; R04 baseline/notebookfallback giữ nguyên, user yêu cầu chốt notebook hôm nay.
