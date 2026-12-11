@@ -553,3 +553,14 @@ the editor showed Internet off; no setting bypass was used. Version 2 was a
 Quick Save with unchanged control/no output and was not submitted.
 Leaderboard score pending; final selection remains 0/2. Next: monitor the
 accepted submission and append actual result. No new algorithm gain claim.
+
+
+## 11/12/2026 — R13 M25 public Kaggle run started
+
+Verified M25 source/embedded cells/hash and compiled all code cells at 7650b0e.
+Pushed that research branch and verified its remote SHA. Imported the immutable
+M25 into a separate Kaggle notebook; CPU/Internet off/competition data confirmed.
+Version 1, scriptVersionId 381139872, is Running. This is not a submission yet.
+Purpose: compare recovery-only R13 with recovery/pulse R15 on Kaggle; no gain
+is inferred before scoring. Next: wait for submission.parquet and submit
+through the competition page, within remaining quota.
