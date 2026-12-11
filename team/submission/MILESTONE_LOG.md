@@ -263,3 +263,8 @@ control hash 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6
 are unchanged; immutable remote notebook bytes match local.
 Kaggle NOT_SUBMITTED by this agent, leaderboard score unknown. No extra
 notebook was created for this results-only update.
+
+
+M29 — Kaggle submission accepted at 13:24:07 +07 on 11/12/2026;
+Version 1, scriptVersionId 381130148, status Notebook Running. Public run
+succeeded; leaderboard score pending. Version 2 Quick Save was not submitted.

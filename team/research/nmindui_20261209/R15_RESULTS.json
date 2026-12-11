@@ -670,5 +670,22 @@
   "kaggle_status": "NOT_SUBMITTED",
   "kaggle_score": null,
   "kaggle_scope": "This sprint agent has not submitted M29; current team UI is unverified while browser access is blocked.",
-  "limit": "Best measured aggregate mean among R09/R10/R13/R14/R15 development trials; original Phoenix and Atlanta total-loss gates fail. No automatic promotion, unseen-scenario claim or Kaggle gain."
+  "limit": "Best measured aggregate mean among R09/R10/R13/R14/R15 development trials; original Phoenix and Atlanta total-loss gates fail. No automatic promotion, unseen-scenario claim or Kaggle gain.",
+  "kaggle": {
+    "status": "NOTEBOOK_RUNNING",
+    "score": null,
+    "submitted_at": "2026-12-11T13:24:07+07:00",
+    "notebook_version": 1,
+    "script_version_id": 381130148,
+    "notebook_url": "https://www.kaggle.com/code/dxngcm/team3-r15-recoveredpulse-m29?scriptVersionId=381130148",
+    "control_sha256": "169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6",
+    "evidence": "Authenticated Kaggle submission details and submission list observed through native UI; exact submission ID unavailable. Final-selection checkboxes unchanged (0/2).",
+    "public_notebook_run": {
+      "status": "SUCCEEDED",
+      "runtime_seconds_display": 867.7,
+      "total_reward": -23.299549913372175,
+      "is_leaderboard_score": false
+    },
+    "submission_route": "Competition Submissions > Submit Prediction > Version 1 > submission.parquet. Editor submit showed Internet error despite Internet off; no setting bypass was used. Version 2 Quick Save has no output and was not submitted."
+  }
 }

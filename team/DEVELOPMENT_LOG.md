@@ -540,3 +540,16 @@ an overlapping heading. Final figure SHA-256: cbf59bc398f6ef530c9617a67dbc26a0ac
 Axes are weighted loss components, not kWh/K. Numerical code and notebook
 unchanged; no new simulator run in this closeout. R11/R12 have no queued-run
 launch logs/reports. No new Kaggle submission or score is claimed.
+
+
+## 11/12/2026 13:24 +07 — R15 M29 submitted to Kaggle
+
+Authenticated UI confirmed Notebook Running for Version 1, scriptVersionId
+381130148. Source/control matches M29. Public notebook run succeeded in
+867.7 s with reward -23.299549913372175; that is not a leaderboard score.
+Submitted through Competition > Submit Prediction selecting Version 1 and
+submission.parquet. Editor submit incorrectly reported Internet access while
+the editor showed Internet off; no setting bypass was used. Version 2 was a
+Quick Save with unchanged control/no output and was not submitted.
+Leaderboard score pending; final selection remains 0/2. Next: monitor the
+accepted submission and append actual result. No new algorithm gain claim.
