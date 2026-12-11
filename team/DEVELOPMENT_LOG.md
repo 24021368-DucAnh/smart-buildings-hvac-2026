@@ -414,3 +414,13 @@ Changed forecast_margin.py, added startup_margin.py and evaluator/runner,
 extended the existing milestone builder and added three focused regressions.
 Actual check:15passed,1skipped in0.95s. No new dependency. Simulator/Kaggle NOT RUN;
 no demonstrated score gain. Queue a fixed five-case paired run after R09.
+
+
+## 2026-12-11 — R11 pump/boiler economic reset
+
+Added an upward-only water target chosen from published pump and tank-loss
+equations, plus evaluator/runner, focused tests and milestone builder support.
+The surrogate explicitly omits tank charging and future demand; real rollout
+will decide effectiveness. Reuses R04 actions and its existing idle timeout.
+Actual checks13passed,1skipped in0.91s; simulator/Kaggle NOT RUN. No measured gain.
+Source, equations, assumptions and queued validation are in R11_RESEARCH.md.

@@ -119,6 +119,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R09 là candidate mới. Ước tính từ log không thay kết quả simulator hoặc Kaggle."
     if policy == "r10":
         evidence = "R10 là candidate mới. Kết quả R08 không thay kết quả đối chứng R04/R10."
+    if policy == "r11":
+        evidence = "R11 là candidate mới; surrogate không phải tiết kiệm đo được."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -176,8 +178,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .forecast_margin import Team3ForecastMarginPolicy",
         ))
         default_milestone = "R10_M22_20261211"
+    elif policy == "r11":
+        selected_policy = "Team3EconomicWaterPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r11-water", "economic_water.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R11_M23_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09 or r10")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10 or r11")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -407,6 +416,23 @@ Human hours unknown. Local and Kaggle results require separate receipts.
 
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r11":
+        manifest["attribution"]["r11"] = "Team 3 steady pump/boiler surrogate, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R11"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R11 minimizes a steady pump/boiler-loss surrogate and may raise the active
+water target, retaining R04's idle timeout. Tank charging and future demand
+are omitted from the surrogate; its savings are not measured energy gains.
+Inherited nmindui V2 is Apache-2.0. Codex assisted analysis and implementation.
+Human hours unknown. Full local and Kaggle results remain separate evidence.
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -438,7 +464,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
