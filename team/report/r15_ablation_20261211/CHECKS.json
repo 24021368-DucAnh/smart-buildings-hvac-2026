@@ -36,5 +36,19 @@
   "new_benchmark": "NOT_RUN",
   "new_prediction_code": false,
   "human_hours": null,
-  "AI_assistance": "Codex analysis/tooling/tests/docs and separate static AI review"
+  "AI_assistance": "Codex analysis/tooling/tests/docs and separate static AI review",
+  "clean_checkout": {
+    "source_sha": "9e33781",
+    "pytest_result": "18 passed in0.14s",
+    "junit_counts": {
+      "tests": "18",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.062"
+    },
+    "junit_sha256": "62129b7e54b19ff518e8aea9525f5249cb57854cc1c8c3ffdf3c94814fae7d82",
+    "actual_export_byte_identical": true,
+    "scope": "Fresh local clone; no generated original-workspace data copied. Fixed Git report/source objects read from existing repository history."
+  }
 }
