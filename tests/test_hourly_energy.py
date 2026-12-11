@@ -110,3 +110,41 @@ def test_embedded_local_equality_and_runner_registration(tmp_path):
         assert runner.core.CANDIDATE == local.name
         assert runner.core.HELPER == "team.evaluate_nmindui_r17"
     assert runner.core.BASELINE == previous
+
+
+def test_real_float32_clock_selects_current_hour_at_boundaries():
+    from smart_buildings.smart_control.utils import conversion_utils, regression_building_utils
+    meta, obs = _clock_layout()
+    policy = Team3HourlyEnergyPolicy(meta)
+    for day in range(7):
+        for hour in range(24):
+            for offset in (-5, 0, 5):
+                date = pd.Timestamp("2023-01-02") + pd.Timedelta(days=day,hours=hour,minutes=offset)
+                for label, interval in (("hod",conversion_utils.TimeIntervalEnum.HOUR_OF_DAY),
+                                        ("dow",conversion_utils.TimeIntervalEnum.DAY_OF_WEEK)):
+                    phase=conversion_utils.get_radian_time(date,interval)
+                    for key,value in regression_building_utils.expand_time_features(1,phase,label).items():
+                        obs[policy.col[f"{key[0]}_{key[1]}"]] = np.float32(value)
+                decoded_hour, decoded_day = policy._clock(obs)
+                assert gas_equivalent_electric_weight(decoded_hour,decoded_day) == pytest.approx(
+                    gas_equivalent_electric_weight(float(date.hour),date.dayofweek),rel=1e-12)
+    assert gas_equivalent_electric_weight(16.9999,0) == gas_equivalent_electric_weight(16.,0)
+    assert gas_equivalent_electric_weight(17.0001,0) == gas_equivalent_electric_weight(17.,0)
+
+
+def test_missing_clock_diagnostics_pass_the_actual_runner_validator(tmp_path,monkeypatch):
+    from types import SimpleNamespace
+    from team_tools import run_nmindui_r17 as runner
+    from team import evaluate_nmindui as diagnostics
+    meta, obs, _ = _layout([[1,2,3]])
+    policy = Team3HourlyEnergyPolicy(meta)
+    policy.get_action(obs)
+    from team import evaluate_nmindui_r17 as producer
+    monkeypatch.setattr(diagnostics,"_instances",[policy])
+    target=tmp_path/"diagnostics.json"
+    producer._write_diagnostics(target)
+    payload=json.loads(target.read_text())
+    with runner.configured_core():
+        runner.core._diagnostics(payload,SimpleNamespace(policy=policy.name,steps=1),{})
+    assert policy.ELECTRIC_WEIGHT == 1.9
+    assert policy.hourly_energy_changed_steps == 0

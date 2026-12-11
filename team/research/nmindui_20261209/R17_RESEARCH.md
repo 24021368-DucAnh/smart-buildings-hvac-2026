@@ -38,3 +38,18 @@ hệ số khi lỗi; notebook/local equality. Sau đó đối chứng R15/R17 tr
 DEV-SMALL, 8640 bước mỗi arm, một worker/thread, cùng gate cũ. Không holdout.
 Implementation/package AI-assisted, kế thừa nmindui Apache-2.0. Human hours
 unknown. Simulator/Kaggle NOT RUN ở bản thiết kế.
+
+
+## Sửa sau review độc lập
+
+M31 dùng int(hour) nên clock float32 có thể chọn nhầm giờ trước đúng tại
+biên. Bản sửa chỉ ghép các giá trị cách giờ nguyên không quá 1e-6 giờ
+(3.6 ms) vào giờ đó, có modulo 24; các bước trước biên 5 phút vẫn giữ
+giờ trước. Không round mọi thời điểm sang giờ gần nhất.
+
+Khi chưa có mẫu clock, diagnostics bỏ hai extrema chưa tồn tại thay vì
+ghi None; counter activation vẫn bằng 0. Không nới validator. Hai regression
+đi qua public time-feature producer + float32 và producer diagnostics thật
+đã tái hiện cả hai lỗi trước sửa. M31 giữ làm snapshot lịch sử; M32 mới là
+gói sửa. Lượt r17-full-20261211-01 đã dừng INTERRUPTED trước khi sửa source;
+không lấy nó làm bằng chứng cho revision mới.

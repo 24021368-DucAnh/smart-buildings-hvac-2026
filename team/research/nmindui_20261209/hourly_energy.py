@@ -31,7 +31,9 @@ def gas_equivalent_electric_weight(hour, day):
     if (not math.isfinite(hour) or not 0.0 <= hour < 24.0
             or type(day) is not int or not 0 <= day <= 6):
         raise ValueError("hour/day must be finite and inside the weekly clock")
-    slot = int(hour)
+    # Float32 time features can decode a few microseconds before an exact hour.
+    nearest = round(hour)
+    slot = nearest % 24 if abs(hour-nearest) <= 1e-6 else int(hour)
     price = .16 if day >= 5 or slot < 6 or slot >= 19 else (.18 if slot < 12 else .20)
     carbon = CARBON_BY_HOUR[slot] / 1000.0
     cost_scale = 80000.0 * price + 205000.0 * GAS_PRICE_PER_KWH
@@ -71,7 +73,9 @@ class Team3HourlyEnergyPolicy(Team3RecoveredPulsePolicy):
             self.ELECTRIC_WEIGHT = previous
 
     def experiment_diagnostics(self):
-        return {**super().experiment_diagnostics(),
-                "hourly_energy_changed_steps": self.hourly_energy_changed_steps,
-                "hourly_energy_min_weight": self.hourly_energy_min_weight,
-                "hourly_energy_max_weight": self.hourly_energy_max_weight}
+        counters = {**super().experiment_diagnostics(),
+                    "hourly_energy_changed_steps": self.hourly_energy_changed_steps}
+        if self.hourly_energy_min_weight is not None:
+            counters.update(hourly_energy_min_weight=self.hourly_energy_min_weight,
+                            hourly_energy_max_weight=self.hourly_energy_max_weight)
+        return counters

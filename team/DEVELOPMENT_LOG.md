@@ -554,3 +554,17 @@ and embedded/local equality checked. Initial test exposed a January holiday
 fixture assumption; corrected test dates and documented the calendar limit.
 R17 simulator/Kaggle NOT RUN. No gain claim. Freeze M31 before paired R15/R17.
 Code and research documentation AI-assisted; human hours unknown.
+
+
+## 11/12/2026 — R17 reviewer corrections, M32
+
+Independent reviewer passed R16 source/packaging and found two Medium R17
+issues: float32 clock flooring at hour boundaries and nullable extrema in
+missing-clock diagnostics. Both were reproduced through real producers.
+Stopped r17-full-20261211-01 with SIGINT before source edits; driver finalized
+INTERRUPTED. Preserve that run separately from the corrected revision.
+Fixed only boundary snapping within 1e-6 h and conditional extrema emission;
+kept strict runner validation. Focused suite: 11 passed, 1 optional schema
+check skipped, 14 dependency warnings in 3.21 s. Clock regression covers
+7 weekdays × 24 hours × boundary/adjacent five-minute steps. New M32 required;
+M31 remains the historical snapshot. Control gain and Kaggle NOT RUN for fix.

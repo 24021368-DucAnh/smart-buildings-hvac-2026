@@ -247,7 +247,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "r17-hourly-energy", "hourly_energy.py",
                 "from .recovered_pulse import Team3RecoveredPulsePolicy",
             ))
-            default_milestone = "R17_M31_20261211"
+            default_milestone = "R17_M32_20261211"
     else:
         raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15 or r17")
     if milestone is None:
