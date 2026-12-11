@@ -95,5 +95,52 @@
       "run_sha256": "078e2283b4e6e50b6357a9c1dcca2990d5ed4be949025a70b5554ce14bf45593",
       "csv_sha256": "adcd338a9abfe45b176f64766c635fcc2059af16e86cc3c11329ce3914a7c86b"
     }
-  ]
+  ],
+  "full_partial": {
+    "status": "RUNNING",
+    "completed_arms": [
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "policy": "r04",
+        "result_dir": "01-fairbanks_1-r04",
+        "cpu_s": 400.875,
+        "wall_s": 412.42500949999885,
+        "run_sha256": "1657cf610631192cf5765b18b3cfc03440ab7d7d6ad2a00ade9ce542d4addd7a",
+        "metrics": {
+          "loss": 0.042348683991637395,
+          "comfort": 0.000715091240128787,
+          "cost": 0.011950193635535403,
+          "carbon": 0.02968339911367231
+        }
+      },
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "policy": "hydraulic_trim",
+        "result_dir": "01-fairbanks_1-hydraulic_trim",
+        "cpu_s": 430.078125,
+        "wall_s": 442.50405800000044,
+        "run_sha256": "ac8a3df88ab12d4ff7d38d73ecd43375b8f3a2871629306d4b7923bb2989c1ea",
+        "metrics": {
+          "loss": 0.042343035079653014,
+          "comfort": 0.0007150900567349556,
+          "cost": 0.011945666026541504,
+          "carbon": 0.02968227898789
+        }
+      }
+    ],
+    "verified_pairs": [
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "delta": {
+          "loss": -5.648911984380833e-06,
+          "comfort": -1.18339383138686e-09,
+          "cost": -4.52760899389941e-06,
+          "carbon": -1.120125782311937e-06
+        },
+        "passed": true
+      }
+    ],
+    "scope": "Completed pairs only; not full five-case mean",
+    "batch_receipt_sha256_at_observation": "671449c4f2444cf30a6d78afc85d654d146e9c11c911db0d76eddc742fb0d1a5"
+  }
 }

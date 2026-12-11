@@ -287,3 +287,13 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
   tolerance but fails R20's stricter1e-6 historical gate, which is retained.
   A future combined trial must declare a new protocol before measurement;
   no combined implementation or gain claimed. Goal remains active.
+
+### Remote checkpoint verified
+
+- Push succeeded to origin/feature/hydraulic-energy-trim at a582aa250b658cc682fbc5f99b0274245aa2229d; ls-remote confirmed the exact remote hash. Author and committer Benn326, no coauthor. Main unchanged.
+- Clean tracked-file export of that commit (without ignored artifacts) passes the focused35 tests in1.96s. This is a clean-export check, not an independent reviewer or network clone. Notebook/source/control hashes and both pilot receipt references also verified. All numerical files stayed frozen throughout the live full sweep.
+
+### Hydraulic full Fairbanks pair verified; remaining cases running
+
+- Both Fairbanks arms completed8640 steps. CSV metrics independently recomputed against run receipts, exact receipt hashes and zero guards previously checked by the driver. R04 loss0.042348683991637395 -> hydraulic0.042343035079653014 (-0.01333904965%). Weighted deltas: comfort-1.1833938314e-9, cost-4.5276089939e-6, carbon-1.1201257823e-6. Both case gates PASS. Candidate CPU430.078125s, wall442.504058s.
+- Portable HYDRAULIC_TRIM_REVIEW.json now includes completed full-arm receipts and verified first-pair deltas. Only1/5 pairs complete; full mean and Kaggle gain remain unverified. Live driver50387 started Denver R04; frozen source stays unchanged. Continue polling exact handle and audit remaining cases. No R20/hydraulic combination implemented yet.
