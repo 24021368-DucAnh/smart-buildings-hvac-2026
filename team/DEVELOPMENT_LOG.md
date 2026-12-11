@@ -634,3 +634,14 @@ R22 stopped after two pairs with small gains/carbon increases; its separate
 383c331 result commit was pushed. Next: source-bound M43, package review,
 then R23 full Fairbanks screen under the prospectively declared gates.
 New code/tests/docs have Codex assistance; human hours remain unknown.
+
+
+### 12/12/2026 — M43 package verification
+
+Built R23 M43 from clean c012510 and independently verified all five source
+payloads, seven compiled cells, source/manifest hashes and R23 adapter selection.
+Fresh checkout focused checks: 11 passed/11 deselected in 1.73s. Added notebook
+and portable manifest to submission/experimental; control a6f58c8e…70d4b46.
+No closed-loop or Kaggle gain yet. Next is full Fairbanks paired screen with
+one worker/thread under declared budget; smoke288 Sunday has no occupied
+planning opportunity, so no repeated smoke is claimed as MPC validation.

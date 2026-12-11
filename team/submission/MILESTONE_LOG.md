@@ -282,3 +282,16 @@ Planning microbenchmark10–16ms/AHU on synthetic1/12/60zone observations;
 not a measured simulator gain. Same official bootstrap/input contract.
 Smoke288, full-length Fairbanks first pair and Kaggle NOT RUN at packaging.
 Reuses the existing runner; no new partial-horizon framework or dependency.
+
+
+## R23 M43 — 12/12/2026
+
+Source c012510, clean numerical tree; independent source/package review PASS.
+Notebook: experimental/Team3_R23_M43_20261212.ipynb.
+Control SHA-256 a6f58c8ec654ef5c9e2d05d1bc48fffffd0db63bdb0ba2d2fe65ca97070d4b46.
+Notebook SHA-256 d644445bc8f51fca82321dab52daa0a3265c57d83b3af9f63d5eb7edab71eb55.
+Five controller payloads match source/AST; seven code cells compile; R01
+bootstrap preserved, adapter selects Team3ExpectedRegretPolicy. Fresh checkout:
+11 focused checks passed in 1.73s without generated data. No gain from packaging.
+Closed-loop DEV-SMALL, gateway and Kaggle: NOT RUN at package checkpoint.
+New source/tests/package/docs have Codex assistance; human hours unknown.
