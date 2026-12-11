@@ -320,3 +320,9 @@ Pastedsummary khácbyte vớiZIPnhưng parsedJSONbằngnhau. Audit01 INCONCLUSIV
 FOUND_DISPATCHER_LEVEL đã được kiểm từ receipt/grid do user chạy: reference 2 → winner 44, guard qua, pump command theo công thức 8.96697 → 9.03929. Coil giảm không đủ bảo đảm pump không tăng khi water−supply cũng giảm. Scope là injected dispatcher inputs, không phải real episode hoặc physical plant/boost execution. Xem report/R06_AFTER_WITNESS.md và research/nmindui_20261209/R06_WITNESS_VERIFIED_20261211.json. Các ghi chú witness NOT RUN phía trước là lịch sử; unit suite witness vẫn NOT RUN.
 
 R06 Kaggle vẫn KEEP_R04: accepted 0, mean bằng R04. Đề xuất nghiên cứu tiếp là shadow rejection/composition diagnostics trước candidate mới, chưa triển khai R07 hoặc thay guard. Không thể phục dựng per-proposal arrays từ counter tổng hợp hiện có.
+
+## 11/12 — Shadow R06 đã implementation, chưa runtime
+
+User đã giao triển khai observation-only shadow. Code mới trong team_tools/{r06_shadow,run_r06_shadow,build_r06_shadow_package}.py, hướng dẫn team/R06_SHADOW_GUIDE.md. R04 gốc vẫn tạo action, probe chỉ đọc bản sao; wrapper có exact action comparison với R04 tham chiếu trên cùng obs. Reason overlap/cost OFF/strict grid rows được tách, pump composition giữ toàn bộ AHU khác tại R04. Có started/failure/timeout receipts và bounded first-N samples; aggregation vẫn full.
+
+Static review và đóng gói không xác nhận actual-episode identity, runtime hoặc gain; tất cả tests/preflight/Kaggle mới NOT RUN. Không thay frozen controller/payload và không phát hành leaderboard notebook cho tooling-only milestone. R04 vẫn baseline; R07 chưa triển khai. Next: user chạy unit suite, preflight 288 và chỉ sau đó diagnosis tối đa2016 bước; không dùng short-run reward làm đối chứng gain.
