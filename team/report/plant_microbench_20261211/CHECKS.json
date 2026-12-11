@@ -1,0 +1,48 @@
+{
+  "schema": "plant-microbench-checks-v1",
+  "status": "COMPLETED_SYNTHETIC_NOT_CONTROL_GAIN",
+  "date": "2026-12-11",
+  "source_commit": "78845914b8e9cb99a8fbb76a54a7e310608d638d",
+  "result_file_sha256": "48b22167c2ae011a12debe3edf902ac7b88f9dce2512e95a10eaa4058de204bc",
+  "test_files": [
+    "tests/test_plant_microbench.py",
+    "tests/test_analyse_reward_proxy.py"
+  ],
+  "tests_passed": 49,
+  "warnings": 14,
+  "test_wall_s": 9.25,
+  "unit_junit_sha256": "643cec6ae02474aa38084074bb9a1c1ddaf7b6319533e5a5c31af377894087f6",
+  "unit_log_sha256": "eb8f3eafd31f08ec90bc9f0d6c3193bb94b6628902a309cce81a2ac2fd06ed45",
+  "tested_files_sha256_lf": {
+    "team_tools/plant_microbench.py": "42acc7c30f35ef2f37f32d204ea8de0d2d4336e91d3fed399871295299236bbd",
+    "tests/test_plant_microbench.py": "d42ff866baf448f843d3b852fa350024bc945a2ccbbb56d97bd2d72e310931ab",
+    "team_tools/analyse_reward_proxy.py": "8e8a19f82676e800975061b45c66dc9f845254f25aff1feeb6b59b1bd994aa35",
+    "tests/test_analyse_reward_proxy.py": "ead0e02d0fb336b7ccb794592ee02483f0390aaca7c8de7cb2fd5260184f6ad3"
+  },
+  "dynamic_runs": 16,
+  "all_equal_terminal_and_heat": true,
+  "max_energy_residual_j": 6.103515625e-05,
+  "review": "Fresh-context STATIC review; baseline idle-reset Important fixed after reproducing RED then49test GREEN. No second review execution implied.",
+  "superseded_run": "Source-01 completed numerically but its water scheduler reset did not match frozen baseline during initial idle. Preserved locally, excluded from delivered comparisons.",
+  "deferred_minor": "No isolated scheduling test exactly at pressure9bar; checks on both sides and initial-idle regression exist.",
+  "unchanged_control": "No controller, runner, auditor, official simulator/reward, CPU ZIP or M18 edits in this delivery.",
+  "limits": [
+    "Synthetic exogenous heat only; no new building benchmark or Kaggle score.",
+    "Threshold04 is the water schedule applied to constructed loads, not a real R04 rollout.",
+    "Static optimum unchanged across tested weight endpoints within each tested load."
+  ],
+  "AI_assistance": "Codex code/tests/experiment/analysis/report; fresh AI technical review.",
+  "human_hours": null,
+  "runtime_versions": {
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "gin-config": "0.5.0"
+  },
+  "fresh_checkout": {
+    "source_commit": "78845914b8e9cb99a8fbb76a54a7e310608d638d",
+    "no_generated_data_required": true,
+    "result_byte_identical": true,
+    "wall_s": 0.6570000000065193,
+    "process_cpu_s": 0.640625
+  }
+}

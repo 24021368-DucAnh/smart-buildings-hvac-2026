@@ -2,6 +2,8 @@
 
 **Đọc trước: [CURRENT_STATUS](CURRENT_STATUS.md).** Một trang gom baseline, candidate, gói đang chạy và bước tiếp theo; các mục bên dưới giữ lịch sử. R08 full Kaggle đang chạy theo user, controller/M18 giữ nguyên.
 
+**Có mô phỏng độc lập trong lúc chờ:** [plant/gas/pump/storage research](report/INDEPENDENT_PLANT_RESEARCH_20261211.md) đã chạy16 ca nhân tạo,49 tests pass. Không benchmark building trùng, không controller mới hoặc claim tăng điểm.
+
 **R08 unit/smoke mới:** user báo59passed/1.80s; actual smoke288 haiarmđãkiểmreceipt/source/input. Khônglỗi,raised0/13heating,occupancy0toànbộ: INSUFFICIENT_OPPORTUNITY,khôngphảigain. [Evidence](research/nmindui_20261209/R08_USER_VALIDATION_20261211.json). Agentđãchạysuiteofflinemới49passedtheoquyềnmới; userchọnKagglefull,khôngchạytrùnglocal.
 
 **R08 offline results tooling:** [unit/audit/report/windows cho A/B/C](report/C_R08_RESULTS_PLAYBOOK.md) đã chuẩn bị, newunit NOT RUN. Controller/CPU/M18 giữ nguyên, chưa có full R08; không tạo notebook prediction mới cho mốc này.

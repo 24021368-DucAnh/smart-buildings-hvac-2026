@@ -1,0 +1,8 @@
+{
+  "status": "COMPLETED_SYNTHETIC",
+  "python": "3.12.16",
+  "scope": "PLANT_ONLY",
+  "results_sha256": "48b22167c2ae011a12debe3edf902ac7b88f9dce2512e95a10eaa4058de204bc",
+  "wall_s": 0.5790000000270084,
+  "process_cpu_s": 0.546875
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Optimal Control of District Heating Systems using Dynamic Simulation and Mixed Integer Linear Programming",
+  "authors": [
+    "Loic Giraud",
+    "Massinissa Merabet",
+    "Roland Baviere",
+    "Mathieu Vallee"
+  ],
+  "year": 2017,
+  "doi": "10.3384/ECP17132141",
+  "scispace_url": "https://scispace.com/papers/optimal-control-of-district-heating-systems-using-dynamic-3vhld4msu1",
+  "primary_url": "https://ep.liu.se/en/conference-article.aspx?Article_No=14&issue=132&series=ecp",
+  "access": "Abstract and metadata via SciSpace fetch and primary conference abstract; not a full-text review.",
+  "relevance": "Joint optimization of supply temperature, differential pressure, heat losses and thermal storage over a receding horizon.",
+  "limits": "Different district-heating network, not this competition or proof of transferable savings; no paper percentage used as a target."
+}

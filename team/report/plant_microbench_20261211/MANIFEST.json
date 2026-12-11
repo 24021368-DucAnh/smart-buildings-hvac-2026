@@ -1,0 +1,15 @@
+{
+  "schema": "synthetic-plant-evidence-v1",
+  "files_sha256": {
+    "CHECKS.json": "caf03ba2fd92dd0567bd4f7c000522a4eb5da3ad214ab2d66c66911d867363af",
+    "COMPARISONS.json": "a4cd0cb1e7b0d75c892b77d73c1c386073698da58fb4f1edd9274d5fc31a4e3c",
+    "LITERATURE.json": "9ebe33c92c7f8b345007ec3adfaf08395ea31f8017b92bff3fdd772d2d0050ad",
+    "PLANT_RESULTS.json": "48b22167c2ae011a12debe3edf902ac7b88f9dce2512e95a10eaa4058de204bc",
+    "plant_tradeoff.png": "e952684d22a9932ae9e3297d8f5db97283e3680b22509f1b4bcd736ebfc0abea",
+    "plot_recipe.py": "df2459cef32ea11363b5bd8b7a4ba1b68cffd8ad20c0f9d73b3297881bd9b75c",
+    "README.md": "f5020beaa112f5c89fd20821d4c772bab90c0d53987ecd5c70c583b5eb37e857",
+    "RUN_RECEIPT.json": "1a3a8d3c63e0170e8f5e6b3ea37a13a0ec6b94667f68a9ff7b758511a23a9bb5"
+  },
+  "visual_review": "Final figure inspected; all4profiles, signs/units readable, annotation overlap corrected.",
+  "limitations": "Synthetic equivalent energy only; no building/Kaggle result."
+}

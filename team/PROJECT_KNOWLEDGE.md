@@ -365,3 +365,7 @@ USER_REPORTED unit57passed/0.99s. Smoke Fairbanks288actualreceipts checked:2veri
 ## 11/12 — R08 offline results prepared
 
 New report_r08_results/analyse_r08_windows và synthetic tests: exactR08 schema/policy/sourcepins/gates/valid_boost, raised/increase diagnostics; rawZIP/summary/CSV pins và temporalaccounting. Independentstaticreview khôngImportant/Critical;4AST vàsourceZIP/M18freezechecked. Newunit NOT RUN, actualR08full chưa nhận; không simulator/prediction change. Playbook team/report/C_R08_RESULTS_PLAYBOOK.md, cùngNotion18.11.9 cófullcode/tests. R04 baseline, target0.00938unachieved.
+
+## 11/12 — Independent plant microbenchmark đã chạy
+
+User yêu cầu làm nghiên cứu/mô phỏng độc lập trong lúc Kaggle R08 chạy. `report/INDEPENDENT_PLANT_RESEARCH_20261211.md` và `team_tools/plant_microbench.py` dùng official components trên tải nhân tạo, không building rollout. Source02 commit7884591:16ca/0.579s,49unit tests pass/9.25s; source01 superseded do reset-state mismatch đã fix bằng RED→GREEN. Same heat và terminal350K; greedy steady-state water target chỉ tốt hơn0.07264%equivalent energy ở tải cao liên tục, kém ở hai profile thay đổi. Không quy thành score. Nghiên cứu horizon gas+pump+storage là hướng tiếp, chưa controller/MPC mới; R04/R08/controller/CPU/M18 giữ nguyên.

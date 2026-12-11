@@ -1,0 +1,130 @@
+[
+  {
+    "profile": "idle",
+    "strategy": "threshold04",
+    "gas_kwh": 40.86812957546049,
+    "pump_kwh": 0.0,
+    "equivalent_reduction_pct": 0.0,
+    "comparable": true
+  },
+  {
+    "profile": "idle",
+    "strategy": "constant332",
+    "gas_kwh": 41.279452629286034,
+    "pump_kwh": 0.0,
+    "equivalent_reduction_pct": -1.0064641031982053,
+    "comparable": true
+  },
+  {
+    "profile": "idle",
+    "strategy": "constant350",
+    "gas_kwh": 43.97981368427639,
+    "pump_kwh": 0.0,
+    "equivalent_reduction_pct": -7.613962618647263,
+    "comparable": true
+  },
+  {
+    "profile": "idle",
+    "strategy": "steady_frontier",
+    "gas_kwh": 40.86812957546049,
+    "pump_kwh": 0.0,
+    "equivalent_reduction_pct": 0.0,
+    "comparable": true
+  },
+  {
+    "profile": "steady_high",
+    "strategy": "threshold04",
+    "gas_kwh": 3115.6427363088665,
+    "pump_kwh": 8.711270808138105,
+    "equivalent_reduction_pct": 0.0,
+    "comparable": true
+  },
+  {
+    "profile": "steady_high",
+    "strategy": "constant332",
+    "gas_kwh": 3113.279452629301,
+    "pump_kwh": 22.916599825364468,
+    "equivalent_reduction_pct": -0.7862488807255247,
+    "comparable": true
+  },
+  {
+    "profile": "steady_high",
+    "strategy": "constant350",
+    "gas_kwh": 3115.979813684293,
+    "pump_kwh": 7.336313106116732,
+    "equivalent_reduction_pct": 0.07264371711444963,
+    "comparable": true
+  },
+  {
+    "profile": "steady_high",
+    "strategy": "steady_frontier",
+    "gas_kwh": 3115.979813684293,
+    "pump_kwh": 7.336313106116732,
+    "equivalent_reduction_pct": 0.07264371711444963,
+    "comparable": true
+  },
+  {
+    "profile": "workday",
+    "strategy": "threshold04",
+    "gas_kwh": 553.2041161994716,
+    "pump_kwh": 0.9563743325095637,
+    "equivalent_reduction_pct": 0.0,
+    "comparable": true
+  },
+  {
+    "profile": "workday",
+    "strategy": "constant332",
+    "gas_kwh": 553.2794526292889,
+    "pump_kwh": 0.9548583260568596,
+    "equivalent_reduction_pct": -0.013054638989658114,
+    "comparable": true
+  },
+  {
+    "profile": "workday",
+    "strategy": "constant350",
+    "gas_kwh": 555.9798136842711,
+    "pump_kwh": 0.29834972933782816,
+    "equivalent_reduction_pct": -0.2748454767817203,
+    "comparable": true
+  },
+  {
+    "profile": "workday",
+    "strategy": "steady_frontier",
+    "gas_kwh": 554.2917241789756,
+    "pump_kwh": 0.4628911869315422,
+    "equivalent_reduction_pct": -0.027024192137643656,
+    "comparable": true
+  },
+  {
+    "profile": "mixed_load",
+    "strategy": "threshold04",
+    "gas_kwh": 809.8838934325541,
+    "pump_kwh": 1.8682446446328214,
+    "equivalent_reduction_pct": 0.0,
+    "comparable": true
+  },
+  {
+    "profile": "mixed_load",
+    "strategy": "constant332",
+    "gas_kwh": 809.2794526292813,
+    "pump_kwh": 4.29686246725586,
+    "equivalent_reduction_pct": -0.4929638098902052,
+    "comparable": true
+  },
+  {
+    "profile": "mixed_load",
+    "strategy": "constant350",
+    "gas_kwh": 811.9798136842704,
+    "pump_kwh": 1.342573782020218,
+    "equivalent_reduction_pct": -0.134878331686088,
+    "comparable": true
+  },
+  {
+    "profile": "mixed_load",
+    "strategy": "steady_frontier",
+    "gas_kwh": 810.4473347579042,
+    "pump_kwh": 1.638035224848073,
+    "equivalent_reduction_pct": -0.015495233320474049,
+    "comparable": true
+  }
+]

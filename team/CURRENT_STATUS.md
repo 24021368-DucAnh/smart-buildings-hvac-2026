@@ -24,6 +24,8 @@ Cập nhật11/12/2026, giờ Việt Nam. **Mục tiêu0.00938 chưa đạt.** R
 
 ## A/B/C tiếp tục thế nào?
 
+**Nghiên cứu độc lập mới đã chạy:** [plant microbenchmark](report/INDEPENDENT_PLANT_RESEARCH_20261211.md),16 ca nhân tạo trong 0,579 giây,49 tests pass. Greedy water target chỉ tốt hơn 0.07264% năng lượng quy đổi ở tải cao liên tục, kém ở hai tải thay đổi; không là reward/score hoặc cơ sở promote. Mọi ca cấp đủ heat và cùng terminal 350 K. Controller/CPU/M18 vẫn giữ nguyên. Hướng tiếp để nghiên cứu là tính gas+pump+storage theo thời gian, không sửa ngưỡng mù.
+
 | Vai | Đã có trong lúc chờ | Khi full về |
 |---|---|---|
 | A: zone/air | Invariants, target-vs-currentwater, giới hạn capacity/storage và fuel budget | Đọc comfort/occupied windows, kiểm nguyên nhân regression; không suy guarantee từ công thức |
