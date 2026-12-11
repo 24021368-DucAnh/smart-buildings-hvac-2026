@@ -1,0 +1,36 @@
+{
+  "schema": "r08-research-basis-v1",
+  "status": "STATIC_MECHANISM_NOT_PERFORMANCE",
+  "witness": {
+    "coil_W": 16000.0,
+    "supply_K": 294.0,
+    "current_water_K": 350.0,
+    "baseline_target_K": 332.0,
+    "current_pressure": 5.346949261760212,
+    "pressure_at_baseline_target": 11.612211139113594,
+    "required_target_K": 337.163813142338
+  },
+  "source": "Frozen R04 pressure formula and public pump/water dynamics; R07 verified full negative result.",
+  "limits": [
+    "Witness is constructed algebra, not an observed R04 event.",
+    "No runtime tests or simulations run; no score prediction.",
+    "Recirculation capped0.7; no inference GIN/simulator internal access."
+  ],
+  "thermal_recon": {
+    "scenario": "building_train_1/fairbanks_1",
+    "policy": "team3_flow_pressure_r04",
+    "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+    "timeseries_member": "raw/r07-e776979058bc-001/results/building_train_1/fairbanks_1/team3_flow_pressure_r04/timeseries.csv",
+    "timeseries_sha256": "df103851d135921e56e6233ecbb079b2578e800d3f144a790dcc272d16ff624d",
+    "config_gin_lf_sha256": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318",
+    "comfort_band_K": [
+      294.0,
+      297.0
+    ],
+    "zone_steps_global_occupancy_positive": 115596,
+    "median_nearest_K": 294.08837647771753,
+    "fraction_below_low": 0.04422298349423855,
+    "fraction_0_to_0p5_above_low": 0.8144918509290979,
+    "limitations": "Unweighted zone temperatures at global occupancy>0, not occupied-zone reward. Local GIN used only for offline interpretation, never inference."
+  }
+}
