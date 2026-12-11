@@ -1,0 +1,87 @@
+{
+  "milestone": "R08_M18_20261211",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R08_M18_20261211.ipynb",
+  "selected_policy": "Team3AnticipatoryBoostPolicy",
+  "control_sha256": "bd7457a62b6112c8b1b0bb898fdc2bc8351bae013603b10db6d91ccf012c602a",
+  "control_sha256_scope": "Ordered executable cell texts as canonical JSON using inherited builder serializer",
+  "source_git_head": "cd6a58192063ea37c51413bad3d5133d1ca5859d",
+  "numerical_source_dirty": false,
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "6b858d8a70a7d8b1da6e547e1c987d66c36f9910c9f5a47e2477270c8cc63f55",
+      "canonical_original_sha256": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "embedded_sha256": "8d2f4141290d4e8ba7adaea3fdb25585f329b2f6c284a214a7b06aaf3f4d544a",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/anticipatory_boost.py",
+      "original_sha256": "708d722569f2f9100a8984091b3582f29db1471faae198b11ccb2c8689f25640",
+      "canonical_original_sha256": "5ebf6087861f8a5b99293ca3752f648b984d76abac7d79eed980db0c0f8432dd",
+      "embedded_sha256": "5ddb395f12389eecc2697acea3d9f7fe55c5e44d2e88504cc001ecbc14398308",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r08-water-reset"
+    }
+  ],
+  "builder_sha256": "418ce7c1eb74f91dd8d963be2e32f20a308b673e53c63b0fb979272ea40972c5",
+  "upstream": {
+    "date": "2026-12-09",
+    "upstream_author": "nmindui",
+    "upstream_title": "SmartBuildingbynmindui",
+    "upstream_url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "upstream_selected_version": 2,
+    "upstream_license_observed": "Apache-2.0",
+    "upstream_source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "upstream_notebook_sha256": "a8d4edde013a51a12ba17f6fb2817981785cd0c8726e2d8275e5a9ef9fdc2e54",
+    "upstream_public_score_observed_on_page": 0.00953,
+    "team_score": null,
+    "target_loss": 0.00936,
+    "r01_change": "Subclass reset clears last_action; normal control logic inherited unchanged",
+    "r02_research_change": "Adapt the frozen Team3 HeatTrim V1 persistent_shortfall recurrence to native target bands",
+    "r02_recurrence_source_sha256": "c6731ab650301b819deb168ddc1ba4e079487c64feec14a532c6d63530abb27e",
+    "ai_assistance": "Codex assisted source review, adaptation, tests, tooling, local pilot evaluation and packaging",
+    "authorship_scope": "Do not attribute upstream controller or inherited HeatTrim recurrence as a new algorithm invented by Team 3 or Codex",
+    "human_hours": "UNKNOWN",
+    "human_or_team_release_signoff": "NOT_INFERRED_FROM_TECHNICAL_TESTS",
+    "git_status": "Portable publication based on main e5363a08fa76b47f1304bf28cb1f0701864051b6; see Git history for published commit",
+    "policy_inference_network_access": false,
+    "r02_recurrence_source": "Team 3 frozen HeatTrim V1 / hvac_heat_trim.py",
+    "publication_scope": "Controller source, exact R01 notebook, synthetic tests, sanitized small evidence; no datasets/raw logs/model binaries"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R08"
+  },
+  "kaggle_score": null,
+  "attribution": {
+    "R04": "Inherited nmindui plus Team3 wrapper and all-zone trim",
+    "R08": "Anticipatory upward water target based on current requested coils and target pressure",
+    "AI_assistance": "Codex implementation/tests/research/tooling/docs",
+    "human_hours": null
+  },
+  "notebook_sha256": "b4b457dccf4dad5d301d930cb620144e8cdd09d423be65869d12c36765fd44d5"
+}

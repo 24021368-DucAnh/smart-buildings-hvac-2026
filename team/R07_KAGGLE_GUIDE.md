@@ -1,5 +1,7 @@
 # R07: unit, smoke và đối chứng với R04
 
+**Full R07 đã audit VERIFIED / KEEP_R04:** loss tăng0.0458462%, khôngpromote. [Kết quả](research/nmindui_20261209/R07_RESULTS.md). R08candidate mới có [guide riêng](R08_KAGGLE_GUIDE.md), runtimeNOTRUN; R04 vẫn baseline. Các nhãn fullchưa chạy dưới đây là lịch sử.
+
 **Cập nhật 11/12:** user báo unit57passed trong0.99s. Smoke Fairbanks288 hai arm đã SUCCEEDED_SMOKE, receipt/source/input bindings đã kiểm; R07 lowered5/13heatingsteps, error0. Mọi reward row occupancy0 nên không suy occupied comfort/gain. Code và gói CPU đã giao giữ nguyên, chuyển MODE=full; các nhãn unit/smoke NOT RUN dưới đây là lịch sử giao ban đầu. Full/Kaggle chưa chạy.
 
 **IMPLEMENTED / TESTS AND EXPERIMENTS NOT RUN.** R04 giữ baseline. R07 chỉ giảm water target theo requested coil toàn building, không đổi AHU/VAV/current pump action tại cùng state. Trajectory tương lai có thể đổi; không có gain hoặc bảo đảm comfort/energy.

@@ -5,5 +5,7 @@ team/submission/Team3_R04_M*.ipynb text eol=lf
 team/submission/Team3_R04_M*.manifest.json text eol=lf
 team/submission/Team3_R05_M*.ipynb text eol=lf
 team/submission/Team3_R05_M*.manifest.json text eol=lf
+team/submission/Team3_R08_M*.ipynb text eol=lf
+team/submission/Team3_R08_M*.manifest.json text eol=lf
 # Preserve raw export/audit hashes across Windows and Linux checkouts.
 team/research/nmindui_20261209/r07_verified_20261211/** -text whitespace=cr-at-eol

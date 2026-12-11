@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## R08: code và đối chứng tiếp theo
+
+[Cơ chế/A-B-C](R08_METHOD_AND_ABLATION.md) · [Unit/smoke/Kaggle/M18](../R08_KAGGLE_GUIDE.md) · [Delivery receipt](../research/nmindui_20261209/R08_DELIVERY_20261211.json). Chưa runtime/gain, R04 baseline. R07 full negative đã lưu để giải thích lý do đổi hướng.
+
 ## R07 full đã có: hiểu vì sao bị loại
 
 [Report từng ca](../research/nmindui_20261209/R07_RESULTS.md) · [Portable audit/figures/windows](../research/nmindui_20261209/r07_verified_20261211/README.md). VERIFIED10arms, KEEP_R04, mean loss tăng0.0458462%. Đọc cost/electricity tradeoff và phạm vi pump attribution trước khi chọn hướng tiếp. Offline tools chạy export thật, unit mới vẫn NOT RUN. Các nhãn đang chạy bên dưới giữ lịch sử.

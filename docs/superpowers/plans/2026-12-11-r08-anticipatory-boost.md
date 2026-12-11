@@ -30,7 +30,7 @@
 Files: tests/test_r08_anticipatory_boost.py, team/research/nmindui_20261209/anticipatory_boost.py.
 Produces required_boost_target and Team3AnticipatoryBoostPolicy with r08 flag/decision/heating/raised/infeasible/idle/missing/capture/metadata/bound counters and target_increase_sum/max, max_target_reduction, max_predicted_pressure_excess floats.
 
-- [ ] Write formula witness, direction, inactive/infeasible/badinput, flag-off, current action/history, globalcapture, metadata/alias and nativefloat tests first.
+- [x] Write formula witness, direction, inactive/infeasible/badinput, flag-off, current action/history, globalcapture, metadata/alias and nativefloat tests first.
 - [ ] User RED/GREEN remains NOT RUN; implement matching contract, static AST/source review.
 
 ### Task 2: B harness
@@ -38,18 +38,20 @@ Produces required_boost_target and Team3AnticipatoryBoostPolicy with r08 flag/de
 Files: tests/test_r08_packaging.py, team/evaluate_nmindui_r08.py, team_tools/run_nmindui_r08.py, team_tools/audit_r08_results.py.
 Consumes Task1 exact name/counters; produces R04/R08 policy pair, valid_boost(d,steps), GATE_KEYS with anticipatory_boost_contract and r08_contract_review_precondition source/test refs.
 
-- [ ] Write contract/profile/activation/source-review tests before new modules.
-- [ ] Adapt R07 scaffolding in new files; no original evaluator/runner/auditor edits.
+- [x] Write contract/profile/activation/source-review tests before new modules.
+- [x] Adapt R07 scaffolding in new files; no original evaluator/runner/auditor edits.
 
 ### Task 3: C packages and delivery
 
 Files: team_tools/build_kaggle_r08_cpu.py, team_tools/build_r08_milestone.py, team/R08_KAGGLE_GUIDE.md, portable method/evidence/log/Notion updates.
 Consumes Task1/2 modules; source r08-source.zip.bin, notebook kaggle-r08-cpu.ipynb, standalone Team3_R08_M18_20261211.ipynb. New package helpers source-bound to R08 and exact original budgets.
 
-- [ ] Define packaging/profile/notebook contract tests; implement builders, inspect generated AST/static dependencies.
-- [ ] Independent whole-change static review, fix material issues with test definitions; new runtime NOT RUN.
+- [x] Define packaging/profile/notebook contract tests; implement builders, inspect generated AST/static dependencies.
+- [x] Independent whole-change static review, fix material issues with test definitions; new runtime NOT RUN.
 - [ ] Commit source, package fresh outputs, verify hashes/fresh extraction and prior freeze, copy manual delivery, update Notion/log and push feature branch. No merge main.
 
 ## Rulings
 
 User explicitly opted into autonomous work and out of repeated questions earlier; proceed on scoped candidate, no new approval ritual. Manual-run agreement overrides skill commands that execute new tests/simulator; runtime test steps remain incomplete/NOT RUN until user supplies output. This is not completion of goal or proof candidate improves score.
+
+Implementation/package static checks finished with sourcecd6a581; new runtime steps remain NOT RUN, not claimed complete. Notion/log/manual delivery prepared; push closes this delivery milestone, not the score goal.

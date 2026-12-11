@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**11/12 — R08 implementation/runtime NOT RUN:** anticipatory_boost.py dự báo pressure tại target R04 để chỉ nâng target332..350 khi cần; không mang R07 vào action, không hạ baseline350. [Method](report/R08_METHOD_AND_ABLATION.md), [guide](R08_KAGGLE_GUIDE.md). Unit/smoke/full/gateway NOT RUN; source snapshotcd6a581, M18 làcandidateunverified. R04 baseline, originalgates/roster/sourcepins giữ nguyên; goal0.00938 active/unachieved.
+
 **11/12 — R07 full VERIFIED / KEEP_R04:** meanR04=0.011317605897921718,R07=0.011322794589075884 (+0.0458462%). Reset2016steps, watercontract/comfortgate qua; gain/per-case loss gate fail. Gas savings0.8688201 < electricitycost increase10.0749421 trên5ca; chưa tách pump meter. Xem [R07_RESULTS](research/nmindui_20261209/R07_RESULTS.md). Original pastedJSON bằng semantics, auditor dùng summarymember nguyênbyte trongZIP; ghi rõ same-archive limitation. Offline export/crosscheck đã chạy, newunits NOT RUN; giữ R04, không claim goal/leaderboard gain.
 
 **11/12 — R07 full USER_REPORTED_RUNNING:** user xác nhận cutoff notebook trước23:59. Đề xuất freeze23:00/no new full sau17:30, tối đa một candidate tiếp nếu có cơ chế và đủ budget. [Roadmap](ROADMAP_00938_20261211.md); target0.00938 cần khoảng1.47% từ displayed0.00952 USER_REPORTED, không là DEV→LB forecast. Reporter/window tools mới IMPLEMENTED/runtime NOT RUN; independent static review và freeze source/package hashes đã kiểm. R04 baseline, controller/runner/auditor/CPU/M17 unchanged; no benchmark/test/submission mới bởi agent.

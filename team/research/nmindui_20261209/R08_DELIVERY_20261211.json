@@ -1,0 +1,36 @@
+{
+  "schema": "r08-delivery-evidence-v1",
+  "date": "2026-12-11",
+  "status": "PREPARED_RUNTIME_NOT_RUN",
+  "source_sha": "cd6a58192063ea37c51413bad3d5133d1ca5859d",
+  "source_zip_sha256": "1c3ccfd635e7ed7d1cd4886910bba9f99ac54acda765b7ee49ad6dbbe969ab06",
+  "cpu_notebook_sha256": "f090c018f40e0af4eed1e69abf353c1c216288b253738598a56f0cc038860ef2",
+  "competition_notebook_sha256": "b4b457dccf4dad5d301d930cb620144e8cdd09d423be65869d12c36765fd44d5",
+  "competition_control_sha256": "bd7457a62b6112c8b1b0bb898fdc2bc8351bae013603b10db6d91ccf012c602a",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/anticipatory_boost.py": "5ebf6087861f8a5b99293ca3752f648b984d76abac7d79eed980db0c0f8432dd",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+    "team/research/nmindui_20261209/water_reset.py": "9c42802450f219c257e43141b0668da39a0f8b66bc59c21a37e1af6b160fed07"
+  },
+  "r08_source_sha256": {
+    "team_tools/run_nmindui_r08.py": "ca22691a1e3bf11617c85ea990287613dfac7b077981e078c7111bb657eb942b",
+    "team/evaluate_nmindui_r08.py": "80247130dba43e5a2f40cc26e1c06dc25c3ee6b541c0be77ab0bd34425078ed2",
+    "team/research/nmindui_20261209/anticipatory_boost.py": "5ebf6087861f8a5b99293ca3752f648b984d76abac7d79eed980db0c0f8432dd"
+  },
+  "checks": "Static archive pins/notices, fresh-extracted relevant source/test ASTs, CPU helper JSON literals/provenance, competition AST/import/controlhash and frozen R07 packages. No source inference/test execution.",
+  "review": "Independent STATIC; activating whole-step test gap fixed; no remaining Important/Critical findings.",
+  "unit": "NOT_RUN",
+  "smoke": "NOT_RUN",
+  "full_comparison": "NOT_RUN",
+  "Kaggle_server": "NOT_RUN",
+  "Kaggle_score": null,
+  "baseline": "R04 retained; R08 must prove improvement on original full gates.",
+  "AI_assistance": "Codex implementation/tests/research/tooling/docs",
+  "human_hours": null
+}
