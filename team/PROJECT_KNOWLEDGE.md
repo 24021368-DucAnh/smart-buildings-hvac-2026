@@ -343,3 +343,14 @@ chưa phải cải thiện điều khiển. Reviewer đang kiểm độc lập t
 Không có điểm R22; lần đọc UI mới nhất R20 vẫn Notebook Running, R04/R13/R15
 hiển thị 0.00952. Bước tiếp: review source, package sạch, smoke và pilot có
 đối chứng. Nguồn và code mới có Codex hỗ trợ; giờ công cá nhân chưa biết.
+
+
+## 12/12/2026 — R22 screened, prioritize objective alignment
+
+R22 full run a6a0310 stopped after two paired cases, four arms re-audited with
+8640rows and2964occupied steps each. Fairbanks loss reduces0.053033%, Denver
+0.013126%; comfort improves in both. Carbon increases in both; Fairbanks cost
+also increases. No five-case mean, no failed-case-gate claim and no global
+inferiority proof. Prioritize R23's expected normalized-regret formulation.
+Source/package unchanged; R22_RESULTS.json and report keep partial scope.
+Wall2162.881691s, partial Phoenix receipt retained. No R22 Kaggle submission.

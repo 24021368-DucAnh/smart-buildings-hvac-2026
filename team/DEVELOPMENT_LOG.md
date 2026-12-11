@@ -598,3 +598,14 @@ R22/M42 source/package review PASS, pushed atf25deb1. Smoke288 finished and
 288-step arms had0occupied steps and0horizon evaluations; no gain claimed.
 Proceed to the frozen8640suite with Fairbanks as early screen,1200s/arm and
 7200s total; stop on failed per-case gates and keep partial artifacts.
+
+
+## 12/12/2026 — R22 screened, prioritize objective alignment
+
+R22 full run a6a0310 stopped after two paired cases, four arms re-audited with
+8640rows and2964occupied steps each. Fairbanks loss reduces0.053033%, Denver
+0.013126%; comfort improves in both. Carbon increases in both; Fairbanks cost
+also increases. No five-case mean, no failed-case-gate claim and no global
+inferiority proof. Prioritize R23's expected normalized-regret formulation.
+Source/package unchanged; R22_RESULTS.json and report keep partial scope.
+Wall2162.881691s, partial Phoenix receipt retained. No R22 Kaggle submission.

@@ -160,3 +160,19 @@ Inspect each following pair and preserve partial results on stop. All original
 gates remain unchanged; no mean until exactly ten complete verified arms.
 This full budget is declared before full measurement, using synthetic planner
 runtime and smoke overhead; it is not a retrospective threshold change.
+
+
+## Completed screen and resource-priority stop
+
+Four completed arms re-audited on a6a0310,8640steps/arm,2964occupied steps/arm.
+Fairbanks loss-0.053033%, weighted comfort-3.8646948e-5, cost+7.1666194e-6,
+carbon+9.0228866e-6. Denver loss-0.013126%, weighted comfort-2.9910555e-7,
+cost-1.1321658e-6, carbon+9.5126097e-7. Both completed cases pass original
+per-case loss/comfort constraints; no five-case mean exists.
+
+Stopped after these two pairs to prioritize R23's normalized objective, since
+observed loss gains are small and carbon rises in both cases. This is a
+resource allocation decision, not an original gate failure or a proof against
+MPC. Phoenix baseline was interrupted; remaining cases NOT RUN. Raw partial
+receipts preserved. Total wall2162.881691s, CPU measured separately per arm.
+R22/M42 is not submitted to Kaggle; no score claim. R04 retained.

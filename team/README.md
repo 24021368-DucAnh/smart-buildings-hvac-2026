@@ -1,5 +1,10 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12 — R22 MPC:** đã kiểm hai cặp đủ 8640 bước, loss giảm 0,0530% ở
+Fairbanks và 0,0131% ở Denver. Carbon tăng nhẹ ở cả hai; dừng để ưu tiên
+hàm mục tiêu R23 theo scorer. Chưa có mean năm ca hoặc điểm Kaggle R22.
+[Kết quả và giới hạn](research/nmindui_20261209/R22_RESULTS.json).
+
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 
 **Hồ sơ học phần B:** [lộ trình 11 chương, 19 module, 20 file test và phạm vi nguồn](report/B_LEARNING_INDEX.md).

@@ -94,7 +94,32 @@ nguyên nhân duy nhất từ bảng aggregate. Giữ R04, không promote R05.
 Summary dùng audit được copy từ ZIP user gửi, không independently downloaded;
 raw receipt/source/input bindings vẫn được verifier kiểm. Không là leaderboard.
 
-## 5. Thảo luận và giới hạn
+## 5. MPC tối ưu chuỗi vận hành — R22
+
+R22 dùng mô hình từng phòng để dự báo 12 bước, tương đương 60 phút. Bộ tìm
+kiếm CEM thử các chuỗi áp suất, nhiệt độ gió cấp, hồi lưu và mức dự phòng
+trong dải nhiệt. Mỗi chuỗi gồm ba khối 20 phút. Controller chỉ thực hiện lệnh
+đầu rồi tính lại khi có quan sát mới. Mô hình và suy luận occupancy được giữ
+như R04; các lần dự báo thử không cập nhật learner thật.
+
+Hàm mục tiêu cộng chi phí gió, làm lạnh, reheat, bơm và thiếu comfort qua
+cả quãng. Phần tích nhiệt còn thiếu so với reference được tính thêm vào cuối
+quãng. Đây là chi phí mô hình, chưa phải reward chính thức hay số năng lượng
+đo được. Cách làm tham khảo tổng quan MPC của Drgoňa và cộng sự (2020),
+DOI 10.1016/j.arcontrol.2020.09.001, và CEM trong code PETS của Chua.
+
+| Ca, mỗi policy 8640 bước | Thay đổi loss | Thay đổi phạt comfort | Thay đổi phạt cost | Thay đổi phạt carbon |
+| --- | ---: | ---: | ---: | ---: |
+| Fairbanks | −0,0530% | −3,86e-5 | +7,17e-6 | +9,02e-6 |
+| Denver | −0,0131% | −2,99e-7 | −1,13e-6 | +9,51e-7 |
+
+Bốn lượt đã được kiểm lại source, đầu vào và reward. Mỗi lượt có 2964 bước
+có người. Hai ca đều giảm loss và comfort penalty, nhưng carbon tăng. Nhóm
+dừng để ưu tiên kiểm lại cách biểu diễn mục tiêu tối ưu, chưa kết luận R22
+kém ở mọi khí hậu. Không có mean năm ca và chưa nộp R22 lên Kaggle.
+[Bằng chứng R22](../research/nmindui_20261209/R22_RESULTS.json).
+
+## 6. Thảo luận và giới hạn
 
 Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
 pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
@@ -106,7 +131,7 @@ art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát h�
 Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
-## 6. Nguồn và công cụ hỗ trợ
+## 7. Nguồn và công cụ hỗ trợ
 
 Starter kit chính thức và nmindui V2 được giữ attribution Apache-2.0; source,
 revision và hash tại [PROVENANCE.json](../research/nmindui_20261209/PROVENANCE.json).

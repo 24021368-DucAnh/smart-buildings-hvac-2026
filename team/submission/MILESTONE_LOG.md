@@ -282,3 +282,14 @@ Planning microbenchmark10–16ms/AHU on synthetic1/12/60zone observations;
 not a measured simulator gain. Same official bootstrap/input contract.
 Smoke288, full-length Fairbanks first pair and Kaggle NOT RUN at packaging.
 Reuses the existing runner; no new partial-horizon framework or dependency.
+
+
+## 12/12/2026 — R22 screened, prioritize objective alignment
+
+R22 full run a6a0310 stopped after two paired cases, four arms re-audited with
+8640rows and2964occupied steps each. Fairbanks loss reduces0.053033%, Denver
+0.013126%; comfort improves in both. Carbon increases in both; Fairbanks cost
+also increases. No five-case mean, no failed-case-gate claim and no global
+inferiority proof. Prioritize R23's expected normalized-regret formulation.
+Source/package unchanged; R22_RESULTS.json and report keep partial scope.
+Wall2162.881691s, partial Phoenix receipt retained. No R22 Kaggle submission.
