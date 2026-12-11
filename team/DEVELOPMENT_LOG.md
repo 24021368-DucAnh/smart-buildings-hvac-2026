@@ -445,3 +445,19 @@ empty day, derived from the inherited mass time constant. The usual gap-based
 lead request still applies. Source/limits and corrected interpretation of
 Chen2026's28% re-scoring result are in R13_RESEARCH.md. Actual focused
 checks22passed,1skipped in0.81s. Simulator/Kaggle NOT RUN; no measured R13 gain.
+
+
+## 2026-12-11 — R09 full outcome, research improvement with failed gates
+
+Verified full five-case comparison at a5c374b:10arms x8640steps,
+wall3394.52s. Independently recomputed mean loss from the
+five rows: R040.011317080817151976, R090.011292060828992428, reduction0.221082%.
+Atlanta total loss and Fairbanks comfort exceed the original per-case gates;
+decision KEEP_R04. R09_RESULTS.json preserves portable metrics and raw-report
+hash. Do not equate this with a Kaggle gain.
+
+Brought verified implementation commits R10–R13 into this research checkout
+by fast-forward; their policy classes remain opt-in. R10 is running in its
+frozen worktree; R11–R13 are queued sequentially. No change to main/default
+controller, official evaluator/reward/simulator, or frozen holdout. Next: push
+the research branch and attempt exploratory R09 Kaggle scoring within quota.

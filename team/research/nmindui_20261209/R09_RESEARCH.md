@@ -96,3 +96,22 @@ The five development configurations all declare06:00–12:00 arrivals; inference
 does not read these configuration files or hidden occupancy states. The live
 features remain observed count, clock and past arrival history. Transfer to
 a different window requires fresh evidence.
+
+
+## Full paired result — 11/12/2026
+
+`r09-full-20261211-01` completed all10arms,8640steps each, at source
+`a5c374bb50f78cd1f3a4d8ead6c99acc50092463` in3394.52s wall.
+Report SHA-256 `8a0f330549d4db023b97c60644b3b7b177c92207a713c0823b779ea799e7207d`.
+Recomputed mean: R04 `0.011317080817151976`, R09 `0.011292060828992428`, reduction `0.221082%`.
+
+Fairbanks, Denver and Phoenix improve total loss; Atlanta increases by
+8.559078230104683e-7 and Singapore is identical. Fairbanks weighted comfort
+increases by2.2849736861492854e-5. Thus the original per-case total-loss and
+comfort gates fail: decision **KEEP_R04**. All other gates pass. These are
+local development results, not a Kaggle score. The full portable case metrics
+and diagnostics are in R09_RESULTS.json.
+
+The mean improvement justifies an exploratory Kaggle comparison under the
+user's score-optimization request, with the comfort tradeoff disclosed. This
+does not override the original promotion gates or silently replace R04.
