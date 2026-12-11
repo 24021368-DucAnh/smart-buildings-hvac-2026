@@ -75,9 +75,9 @@ Predictions never update the real observer/occupancy/applied history.
 - [x] Focused tests: closed-form heat balance, OFF/limits, terminal/uncertainty
   guards, no learner mutation, deterministic reset, disabled parity, embedded
   equality and wiring. Measure synthetic planning wall/CPU before simulator.
-- [ ] Independent source/package review via the authorized reviewer chat.
+- [x] Independent source/package review via the authorized reviewer chat.
 - [ ] Commit clean source, package a new notebook, then one-worker smoke288 and
-  Fairbanks2016 screen with fresh IDs and1200s/arm, wall3000s. Stop if guards,
+  Fairbanks8640 first-pair screen with fresh IDs and1200s/arm, wall3000s. Stop if guards,
   decisive loss regression or prohibitive runtime. A short pilot is not a score.
 - [ ] If promising, same-source paired five-case8640 protocol. Original gates:
   mean gain>=0.1%, per-case total delta<=1e-7, comfort delta<=1e-6, activation,
@@ -130,3 +130,15 @@ focused run passed45tests with1optional schema skip in1.22s. Cases cover0.5W,
 exactly1W and1.5W with/without another pump user.
 The first temporary M42 build is superseded before publication; rebuild from
 the corrected clean source.
+
+
+Before rollout, inspected the existing runner's producer/verifier contract:
+its public CLI supports288/8640 and recognizes only those horizons. Reuse
+that tested path: smoke288 followed by a full-length Fairbanks8640pair. Do
+not add a partial-horizon runner framework just for this experiment. A brief
+CLI-only prototype was removed before use; no simulator was launched with it.
+This increases the first screen's coverage/cost without changing any gate.
+
+Final independent source/package review PASS for the corrected8a1d940policy
+and original288/8640runner; six cutoff regressions also passed in reviewer
+checks. No remaining runtime delta. Review does not establish control gain.
