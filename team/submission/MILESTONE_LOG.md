@@ -214,3 +214,10 @@ confirmation. Focused checks22passed,1skipped. Control SHA-256
 046c1ad10dd67165df603ddccee3f333d24d478c548d1e138dcfb2b4fd2e5cd6.
 Simulator/Kaggle NOT RUN. R09 gains do not establish R13 effectiveness.
 [Notebook](Team3_R13_M25_20261211.ipynb).
+
+
+### M21 local full outcome
+
+R09 completed10/10paired arms at a5c374b; mean loss improves0.2210816%.
+Original comfort and per-case total-loss gates fail, so KEEP_R04. M21 control
+source is unchanged. Exploratory Kaggle scoring is next; no Kaggle gain yet.

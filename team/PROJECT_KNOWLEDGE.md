@@ -299,3 +299,22 @@ nằm trong [giải thích thuật toán](report/A_ALGORITHM_EXPLANATION.md).
 Thay đổi chỉ bố cục/tài liệu, có AI hỗ trợ, không tạo gain mới. Kiểm byte,
 code cells và liên kết đạt; runtime NOT RUN. Chi tiết phạm vi và giới hạn ở
 [nhật ký phát triển](DEVELOPMENT_LOG.md). Chưa commit/push/merge.
+
+
+## 11/12/2026 — autonomous research sprint status
+
+The user authorized whole-system implementation, bounded runtime experiments,
+Kaggle upload/submission, milestone commits and pushing improvements. Earlier
+manual-only notes do not block these actions in this sprint.
+
+R04 remains the default. R09's completed paired DEV-SMALL mean improves by
+0.2210816%, but fails per-case loss/comfort gates; see
+[portable result](research/nmindui_20261209/R09_RESULTS.json). Kaggle R09 is
+NOT_SUBMITTED at this entry; current verified UI baseline is rounded0.00952.
+No unrounded leaderboard value or source-hash binding is inferred.
+
+Separate candidates have notebooks M22–M25 and research notes: R10 startup
+margin guard, R11 pump/boiler economic reset, R12 continuous economizer mixing
+points, R13 recovery after R09's observed empty day. Their implementation
+checks are logged; runtime is running/queued, not evidence of control gain.
+Do not add their estimated benefits or combine their results implicitly.
