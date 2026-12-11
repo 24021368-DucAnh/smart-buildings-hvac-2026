@@ -258,3 +258,13 @@ control hash equality verified on committed numerical sourceb0974cd.
 Control SHA-256 `169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6`.
 Full DEV-SMALL and Kaggle NOT RUN at packaging; no combined gain claim.
 R04 remains the selected baseline.
+
+
+M29 — full R15 result VERIFIED_FULL at a8ccb8f, ten arms × 8640 steps.
+Mean loss reduction 0.4099859570%, best among this sprint's completed new
+comparisons. All comfort gates pass; Phoenix and Atlanta fail the original
+total-loss gate. KEEP_R04 remains the promotion decision.
+[Portable result](../research/nmindui_20261209/R15_RESULTS.json). M29 control
+hash remains 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
+Notebook/local/immutable remote bytes verified. Kaggle NOT_SUBMITTED;
+leaderboard score unknown. No result-only notebook copy was generated.

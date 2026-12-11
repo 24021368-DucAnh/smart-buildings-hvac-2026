@@ -40,3 +40,34 @@ mechanisms also activate within one instance. Parent controller files match
 bc8f06a byte-for-byte. Evaluator CLI help/import completed successfully.
 R13 full evidence is at
 https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/233661abe78972f20bc6cf981d906519252ce8c2/team/research/nmindui_20261209/R13_RESULTS.json .
+
+
+## Full result — 11/12/2026
+
+VERIFIED_FULL, run r15-full-20261211-01 at a8ccb8f. All ten arms completed
+8640 steps; one worker, wall time 3276.01 s. The last arm finished at
+04:28:16 UTC, before the 05:04 UTC sprint deadline. The source-bound audit
+verified 319 numerical pins, exact inputs and runtime, all ten artifact
+bindings, finite reward CSVs, and full-suite arithmetic. No guarded fallback.
+The R04 reward CSVs match the R13 trial byte for byte in all five cases.
+
+Mean loss: R04 = 0.011317080817151976; R15 = 0.011270682375057125.
+Relative reduction: 0.4099859570%. Mean weighted comfort delta:
+-1.5064362101e-5. The controller selected 113 pulses and used 12 recovery
+preheat steps. Both feature-activation gates and every comfort gate pass.
+Phoenix loss increases by 2.4348653424e-6 and Atlanta by 8.5590782301e-7,
+so the original per-case total-loss gate fails. Its verdict remains KEEP_R04.
+
+R15 has the lowest aggregate mean among the completed R09/R10/R13/R14/R15
+development comparisons. It is the priority candidate for an exploratory
+Kaggle score, not an automatically promoted or Kaggle-verified controller.
+Summed measured energy cost across the five scenario episodes decreases
+17.0404658893, and carbon decreases 88.7756962571 in the official exported
+units. These are scenario totals, not a forecast annual saving.
+
+M29 remains unchanged. Current source, embedded cells, compilation, control
+hash, notebook hash and the immutable GitHub bytes were rechecked.
+R15_RESULTS.json contains the portable metrics and artifact hashes. Kaggle
+is NOT_SUBMITTED by this sprint agent; no new leaderboard result is claimed.
+The queued R11/R12 runs have no launch logs or reports and were not restarted
+after the deadline. Further runtime work requires a new time window.
