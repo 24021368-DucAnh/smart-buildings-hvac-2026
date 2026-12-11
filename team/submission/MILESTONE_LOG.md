@@ -268,3 +268,17 @@ total-loss gate. KEEP_R04 remains the promotion decision.
 hash remains 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
 Notebook/local/immutable remote bytes verified. Kaggle NOT_SUBMITTED;
 leaderboard score unknown. No result-only notebook copy was generated.
+
+
+## R22/M42 — economic horizon, 12/12/2026
+
+Clean controller source8a1d94018fbe93c565a978610ae9e78720d9fa21; pre-simulator
+reference cutoff corrected, original temporary build never published/submitted.
+Control SHA256ad310446e88eb5f030bf323f4f490ab608ffe26eb839a293e86bd849b599b199.
+Notebook SHA2564c40000966772e22fcfaa5784012280b08dc23e07796fa2a15469e1044a52686.
+Sources/AST/hashes checked, focused45passed/1optional schema skip in1.27s,
+clean-checkout7passed0.82s. Independent source/package review PASS; reviewer independently verified the six cutoff regressions.
+Planning microbenchmark10–16ms/AHU on synthetic1/12/60zone observations;
+not a measured simulator gain. Same official bootstrap/input contract.
+Smoke288, full-length Fairbanks first pair and Kaggle NOT RUN at packaging.
+Reuses the existing runner; no new partial-horizon framework or dependency.
