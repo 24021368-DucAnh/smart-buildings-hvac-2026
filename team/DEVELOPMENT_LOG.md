@@ -538,3 +538,11 @@ R15 is the best aggregate development candidate in this sprint, with its own
 portable result. No numerical code or notebook changed in this closeout.
 Kaggle remains NOT_SUBMITTED. R11/R12 have no launch logs/reports; no new
 benchmark was started after 05:04 UTC.
+
+## 2026-12-11 — M29 realized-pulse study; directional-buffer pilot freeze
+
+AI-assisted work, human person-hours unknown. Uploaded M29 executable control SHA169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6 matches local prepared source; stored Atlanta output is not five-case or remote-authenticated proof. No old R15 raw ZIP is required or expected.
+
+Denver2016 observation-only diagnostic at sourcec5fc7fc7d54d3afcdcf9efc73e3487030725635c completed in224.293s wall (child221.539s/221.380s CPU):2016bit-exact parent actions,0guards/errors;10pulse events,8nextOFF and2nextON. Eight actualOFF events yield80zone coast errors: mean actual-minus-prediction -0.030465K, min-0.188255K/max0.077584K. Small, selected sample; no new controller gain established. Action-exact replay has0conservative vacancy-onlyAHU-coast opportunities, so that proposed override is not implemented. Signed-innovation replay is a mechanism probe, not causal gain.
+
+Next isolated module extends R04 only: directional signed learner-innovation EWMA versus symmetric half-noise and unchanged R04. Older R08/R10 already explored signed issued-forecast quantiles; new contribution is this uncertainty-signal question and its ablation, not invention of asymmetric buffers. Design/implementation plan predeclare48valid transitions,1hstartup retention, unchanged parentmodel/classifier/plant, zero-guard source-bound Fairbanks2016×3/600sarm1800stotal/no retries. Independent module review found no blocker;71focused software checks passed2.10s. Pilot NOT RUN at this freeze, no score claim. Current user autonomous-runtime authorization supersedes historical manual-run restriction for this bounded task. No holdout/submit/merge.

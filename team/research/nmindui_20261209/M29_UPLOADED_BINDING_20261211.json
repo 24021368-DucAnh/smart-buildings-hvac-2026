@@ -1,0 +1,29 @@
+{
+  "status": "USER_SUPPLIED_EXECUTABLE_EXACT_MATCH",
+  "control_sha256": "169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6",
+  "uploaded_file_sha256": "44c317447d05ca9548e75a7eb87eba15139e679d0231e532c43c12750f49f2cb",
+  "local_prepared_notebook_sha256": "5d1978761b2b845c8cd105c03e66da6f636485f8b1611148999ccc1da662ebd8",
+  "ordered_code_cells_equal": true,
+  "code_cells": 9,
+  "saved_execution_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stored_output_scope": "one gateway run of building_train_1/atlanta_2,8641 steps; not five-case comparison or scored leaderboard proof",
+  "stored_atlanta_total_reward": -23.299549913372175,
+  "raw_r15_full_audit": "UNAVAILABLE_NOT_REQUESTED_AGAIN",
+  "limitations": [
+    "Notebook export supplied by user; remote provenance/version binding is not cryptographically authenticated",
+    "Language metadata and stored output do not establish current deployed simulator SHA",
+    "All past full R15 aggregates remain report-level evidence without old raw arms"
+  ],
+  "AI_assistance": "Codex-assisted source binding and analysis",
+  "human_hours": null
+}
