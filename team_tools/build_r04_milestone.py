@@ -127,6 +127,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R13 là candidate mới; kết quả R09 không chứng minh gain R13."
     if policy == "r19":
         evidence = "R19 thay ramp sưởi trước ca làm; kết quả local và Kaggle chưa có."
+    if policy == "r21":
+        evidence = "R21 là ablation lower-only; kết quả R19 không chứng minh gain R21."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -215,6 +217,13 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R19_M35_20261211"
+    elif policy == "r21":
+        selected_policy = "Team3ConservativePreheatPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r21-preheat", "model_preheat.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R21_M37_20261211"
     else:
         raise ValueError("unknown experimental policy")
     if milestone is None:
@@ -515,6 +524,24 @@ Inherited nmindui V2 is Apache-2.0; Codex assisted derivation and implementation
 Human hours unknown. Software checks do not establish control or Kaggle gain.
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r21":
+        manifest["attribution"]["r21"] = "Team3 lower-only ablation of the model-derived preheat ramp, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R21"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+R21 retains only lower heating-preheat targets from the R19 thermal horizon
+model. Higher requests keep R04's target. The same-state low target cannot
+increase; this does not guarantee lower episode energy or unchanged comfort.
+R19's Fairbanks loss increased despite better comfort, so its gains cannot be
+claimed for R21. Observer, start rule, occupied/cooling control and plant limits
+remain inherited. Inherited nmindui V2 is Apache-2.0; Codex assisted new work.
+Control SHA256 `{control_hash}`. Human hours unknown. CPU, Internet OFF;
+attach official competition data. Software checks are not a leaderboard score.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -546,7 +573,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r19"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r19", "r21"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

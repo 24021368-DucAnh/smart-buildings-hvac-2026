@@ -74,6 +74,7 @@ class Team3ModelPreheatPolicy(Team3FlowPreservingPressurePolicy):
             self.preheat_model_skips += 1
             return low, high, now, engaged
         requested = np.clip(requested, self.comfort[0]-self.SETBACK_COLD, comfort_low)
+        requested = self._limit_preheat(requested, low)
         result = np.where(heating, requested, low)
         changed = np.abs(result-low) > 1e-9
         if np.any(changed):
@@ -82,9 +83,21 @@ class Team3ModelPreheatPolicy(Team3FlowPreservingPressurePolicy):
             self.preheat_raised_zone_steps += int(np.sum(result > low+1e-9))
         return result, high, now, engaged
 
+    def _limit_preheat(self, requested, original):
+        return requested
+
     def experiment_diagnostics(self):
         return {**super().experiment_diagnostics(),
                 'preheat_model_steps': self.preheat_model_steps,
                 'preheat_lowered_zone_steps': self.preheat_lowered_zone_steps,
                 'preheat_raised_zone_steps': self.preheat_raised_zone_steps,
                 'preheat_model_skips': self.preheat_model_skips}
+
+
+class Team3ConservativePreheatPolicy(Team3ModelPreheatPolicy):
+    """R21 ablation: retain R04 whenever the model requests a higher target."""
+
+    name = 'team3_conservative_preheat_r21'
+
+    def _limit_preheat(self, requested, original):
+        return np.minimum(requested, original)

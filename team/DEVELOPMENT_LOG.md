@@ -658,3 +658,16 @@ partial receipts; no five-case mean or R19 competition submission. M35's public
 gateway version had been started while comparison ran; it is not a submission.
 REJECT_R19_FAIRBANKS_LOSS_REGRESSION, keep R04. See R19_RESULTS.json. Better
 terminal tracking without a fuel objective did not improve total loss here.
+
+
+## 11/12/2026 — R21 lower-only preheat ablation
+
+R19's raised/lowered diagnostics motivated separating the two directions,
+without attributing all loss regression to one branch. Reused model_preheat.py
+with an identity hook for R19 and a min(requested,R04) override for R21; new
+evaluator/runner and builder M37 entry. Same-state target cannot increase,
+but total energy and morning recovery remain unproven. Cold mass can need
+more net watts while allowing lower first-step air; not a warm-mass detector.
+Latest R19/R21+builder20passed/1optional schema skip,14dependency warnings
+in3.28s. Fixtures corrected to exercise actual engaged/lowering conditions.
+Review pending, simulator/Kaggle NOT RUN. No changes to frozen R20 worktree.

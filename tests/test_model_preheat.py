@@ -143,3 +143,36 @@ def test_evaluator_registration_and_scoped_runner_source_pins():
         assert 'team_tools/run_nmindui_r19.py' in core.EXTRA_SOURCE
         assert "runpy.run_module('team.evaluate_nmindui_r19'" in core.BOOTSTRAP
     assert (core.BASELINE,core.CANDIDATE,core.HELPER,core.EXTRA_SOURCE)==original
+
+
+def test_r21_never_raises_heating_targets_and_keeps_occupied_targets():
+    from team.research.nmindui_20261209.model_preheat import Team3ConservativePreheatPolicy
+    meta,obs,_=_layout([[1,2,3]])
+    a,b=Team3FlowPreservingPressurePolicy(meta),Team3ConservativePreheatPolicy(meta)
+    obs[b.now_col]=0.;b.mass=np.array([280.,280.,295.])
+    temperature=np.array([286.,292.,295.])
+    x,y=a._targets(obs,temperature,5.,0),b._targets(obs,temperature,5.,0)
+    assert np.all(y[0]<=x[0]) and np.any(y[0]<x[0])
+    assert b.preheat_raised_zone_steps==0 and b.preheat_lowered_zone_steps>0
+    np.testing.assert_array_equal(x[1],y[1])
+    obs[b.now_col]=1.
+    x,y=a._targets(obs,temperature,6.2,0),b._targets(obs,temperature,6.2,0)
+    for left,right in zip(x,y):np.testing.assert_array_equal(left,right)
+
+
+def test_r21_embedded_actions_match_lower_only_local_policy(tmp_path):
+    from team.research.nmindui_20261209.model_preheat import Team3ConservativePreheatPolicy
+    m=builder.build(tmp_path/'package',policy='r21')
+    n=json.loads((tmp_path/'package'/m['notebook']).read_bytes());scope={}
+    for c in n['cells']:
+        if c['cell_type']=='code' and c['id'] not in ('bootstrap','official-server'):
+            exec(compile(''.join(c['source']),c['id'],'exec'),scope)
+    meta,obs,_=_layout([[1,2,3]])
+    a,b=Team3ConservativePreheatPolicy(meta),scope['Team3ConservativePreheatPolicy'](meta)
+    obs[a.now_col]=0.;obs[a.count_col]=0.;obs[a.temp_col]=292.
+    for p in (a,b):p.k=276;p.mass=np.full(3,280.);p.lead_scale=4.
+    for _ in range(8):
+        x,y=a.get_action(obs),b.get_action(obs)
+        for key in x:assert x[key].tobytes()==y[key].tobytes()
+    assert a.preheat_lowered_zone_steps>0 and a.preheat_raised_zone_steps==0
+    assert a.stats.get('guarded_steps',0)==0
