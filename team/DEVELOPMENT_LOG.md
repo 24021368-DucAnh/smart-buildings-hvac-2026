@@ -435,3 +435,31 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 
 
 - Final verification for reportedablation: cleanclone9e33781 gives18passed/0.14s and reproducesactual JSON/MD/exportmanifest byte-for-byte; no originalgenerateddata copied. Localactualtest18passed/0.13s. Same Notion dossier18.12.7 includes methods/source/tests; currentnavigation and historicalR09/R10 page now distinguish namespace/status. No newprediction, benchmark, score or mainmerge. Source9e33781 and finalreceipt/docs pushed on featurebranch after byte/hash/link checks; M29 remainsuserreportedawaitingscore.
+
+
+## 2026-12-11 — R18 implementation and external-research handoff
+
+- User reported M29 version381130148 displayed0.00952, no visible gain over R04;
+  remote executable binding still unverified. Goal0.00938 unachieved.
+- A: optional occupancy_rearm subclass clears entire stale departure ledger on
+  the same inherited delayed return transition, then rearms unchanged classifier;
+  preserves return targets, learner/model, reset and flag-off action identity.
+- B: bounded pilot/full runners and strict diagnostics; complete source/input/
+  receipt/CSV audit. 288step smoke cannot authorize2016progression. Atlanta is
+  regression-only after Fairbanks passes. No R18 simulations started.
+- C: M34/CPU builders, source-bound full auditor including strict7200budget
+  support, stderr-only structural/activation trace and stub-server failure parity.
+- Verification: root focused suite92passed/44subtests in76.59s, JUnit local;
+  A RED11missingmodule thenGREEN; B288progression and Cbudget mutants RED/GREEN.
+  Fresh static policy/branch reviews cleared final issues. Software checks do
+  not establish control gain or real gateway operation.
+- Research: public nminduiV2 controller exactstring30489chars matches local;
+  read elreyleon/Viet/Penguin/bugsaw sources and seven technical discussions,
+  SciSpace search/extract. Identified duplicate adaptiveemptyconfirm and
+  speculative low-score accounting paths, prioritized separate R18 hypothesis.
+  Phantom occupancy officialfix9567419 already present, not explanation proven
+  for local/LB gap. New thirdparty licenses/performance not assumed.
+- User requested package/push immediately; no new benchmark/full/submit/mainmerge.
+  Handoff lists owners, exact commands/gates, immutable history and unfinished
+  pilots/full/gateway/futureideas. New code/docs AI-assisted; humanhoursunknown.
+  Delivery/source/freshcheckout checks recorded separately after actual build.

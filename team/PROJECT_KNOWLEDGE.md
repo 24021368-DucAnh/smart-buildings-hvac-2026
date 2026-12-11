@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**11/12 — Bàn giao ngay theo user:** [R18 handoff](HANDOFF_R18_20261211.md), [nghiên cứu nguồn ngoài](report/EXTERNAL_RESEARCH_20261211.md). R18 tests92pass/44subtests; pilot/full/gateway NOT RUN. M29 user-reported0.00952, R04 baseline, goal0.00938 chưa đạt. Trạng thái chờ M29 bên dưới là lịch sử.
+
 **11/12 — Handoff A/B/C hiện tại:** [CURRENT_STATUS](CURRENT_STATUS.md) là điểm vào gọn. [Đối chiếu objective](report/OBJECTIVE_ALIGNMENT_20261211.md) dùng R04 đã audit, không benchmark mới: điện/gas chiếm20.9670%/77.6234% của mean weighted DEV loss; không là tỷ trọng kWh. Marginal ratio1.81335..2.34598 so với proxy1.9. Bound0.61069% chỉ cho same-flow3%pump slack với gas/comfort cố định, không áp R08 hoặc dự báo Kaggle.30tests PASS; R08 full USER_REPORTED_RUNNING, source ZIP/M18 unchanged, goal0.00938 chưa đạt. Các trạng thái cũ bên dưới giữ lịch sử.
 
 **11/12 — R08 unit59 USER_REPORTED, smoke checked:** 288Fairbanks R04/R08đềuSUCCEEDED_SMOKE,sourcecf27318,counters/errors0,raised0/13heating,alloccupancy0. ActualreportINSUFFICIENT_OPPORTUNITY. Offline49tests agent-run PASSED sauusercho phépnecessarylocalruntime; userchọnKagglefull vàcho phépKaggleuploadvềsau. No duplicatefull, giảmroutinechatupdates. R04baseline,sourceZIP/M18unchanged,full/gainNOTRUN.

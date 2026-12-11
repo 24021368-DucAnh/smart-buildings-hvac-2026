@@ -2,9 +2,24 @@
 
 Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.
 
-## M29 đang chờ chấm theo người dùng
+## Bàn giao hiện tại: R18 chưa chạy, nghiên cứu đã ghi lại
 
-Người dùng xác nhận R15/M29 đang chạy hoặc chờ chấm; chưa có version URL/score để kiểm độc lập. Giữ nguyên notebook. R08 user ZIP/summary vừa gửi khớp exact bản audit cũ, KEEP_R04. Không chạy lại benchmark.
+Người dùng yêu cầu đóng gói và push ngay. [HANDOFF R18](HANDOFF_R18_20261211.md)
+liệt kê source A/B/C, lệnh kiểm/pilot/audit và mọi phần NOT RUN.
+[Nghiên cứu notebook, discussion và SciSpace](report/EXTERNAL_RESEARCH_20261211.md)
+đã đối chiếu các hướng trùng/thất bại. Nmindui public V2 khớp controller đang kế thừa;
+không tìm thấy public controller mới hơn. Lỗi phantom occupants đã được upstream
+sửa trong source nhóm; chưa có cơ sở quy khoảng cách DEV/LB cho lỗi này.
+
+R18 source/tools hoàn tất và focused suite **92passed,44subtests,76.59s**;
+static review độc lập đã đóng các issues. **Pilot/full/gateway/score R18 NOT RUN**.
+Không mở benchmark mới lúc bàn giao. R04 vẫn baseline, goal0.00938 chưa đạt.
+M34 được xuất với nhãn thử nghiệm; delivery receipt ghi exact source/hash.
+Các mục bên dưới bảo lưu phân tích và thứ tự ưu tiên trước khi M29 có điểm.
+
+## M29 đã có điểm do người dùng cung cấp
+
+Người dùng cung cấp R15/M29 version381130148 (dxngcm/team3-r15-recoveredpulse-m29), displayed score0.00952. Chưa đối chiếu remote executable source; không có gain hiển thị so với R04. Giữ nguyên notebook. R08 user ZIP/summary vừa gửi khớp exact bản audit cũ, KEEP_R04. Không chạy lại benchmark.
 
 [Phân rã R13/R14/R15 mới](report/R15_ABLATION_DIAGNOSIS_20261211.md): Atlanta không chọn pulse, reported candidate CSV giống R13; Phoenix38pulse regressed, Denver75pulse cải thiện comfort nhưng weightedcost/carbon tăng. Chỉ xóa hai regression giữ nguyên mọi ca khác sẽ tăng DEVgain0.4100→0.4158%, chưa là đòn bẩy chính cho goal. Tool/nguồn/arithmetic được kiểm,18tests pass; chưa independentrawfullaudit hoặc score mới. Không tạo notebook mới vì prediction không đổi.
 
