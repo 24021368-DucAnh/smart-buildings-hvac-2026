@@ -131,6 +131,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R14 là candidate mới; tiết kiệm dự báo hai bước không phải gain đo được."
     if policy == "r15":
         evidence = "R15 ghép R13/R14; không cộng gain riêng thành kết quả của bản ghép."
+    if policy == "r16":
+        evidence = "R16 cần đối chứng riêng với R15; proxy plant không thay kết quả chấm."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -241,8 +243,36 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R15_M29_20261211"
+    elif policy == "r16":
+        selected_policy = "Team3RecoveredEconomicWaterPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r09-empty", "empty_confirm.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ), (
+            "r13-recovery", "empty_recovery.py",
+            "from .empty_confirm import Team3AdaptiveEmptyConfirmPolicy",
+        ), (
+            "r14-pulse", "two_step_pulse.py", (
+                "from .policy import Team3HeatBalancePolicy",
+                "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure",
+            ),
+        ), (
+            "r15-combined", "recovered_pulse.py", (
+                "from .empty_recovery import Team3EmptyRecoveryPolicy",
+                "from .two_step_pulse import Team3TwoStepPulsePolicy",
+            ),
+        ), (
+            "r11-water", "economic_water.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ), (
+            "r16-water-combined", "recovered_economic_water.py", (
+                "from .economic_water import Team3EconomicWaterPolicy",
+                "from .recovered_pulse import Team3RecoveredPulsePolicy",
+            ),
+        ))
+        default_milestone = "R16_M30_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14 or r15")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15 or r16")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -563,6 +593,24 @@ or a comfort certificate. The nmindui V2 base is Apache-2.0; Codex assisted
 composition, checks and packaging. Human hours unknown. Attach the official
 competition data, select CPU and disable Internet. Kaggle score unverified.
 """
+    if policy == "r16":
+        manifest["attribution"]["r16"] = "Team 3 R15 plus unchanged economic water reset, AI-assisted integration"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R15/R16"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R16 reuses R15 recovery/pulse planning and the existing economic water reset.
+The water layer changes its target after one full R15 decision. The steady
+pump/boiler proxy omits tank charging and future demand and uses public
+component priors. It has no established R16 gain. R15's measured improvement
+belongs to R15 versus R04, not this new comparison. The nmindui V2 base is
+Apache-2.0; Codex assisted integration, checks and packaging. Human hours
+unknown. Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -594,7 +642,7 @@ competition data, select CPU and disable Internet. Kaggle score unverified.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r16"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

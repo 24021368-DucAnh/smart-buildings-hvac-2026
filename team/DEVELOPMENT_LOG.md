@@ -538,3 +538,16 @@ R15 is the best aggregate development candidate in this sprint, with its own
 portable result. No numerical code or notebook changed in this closeout.
 Kaggle remains NOT_SUBMITTED. R11/R12 have no launch logs/reports; no new
 benchmark was started after 05:04 UTC.
+
+
+## 11/12/2026 — R16 economic water integration
+
+Purpose: measure incremental water-reset effects on R15 without changing parent
+control equations. Added recovered_economic_water.py, R16_RESEARCH.md, the R16
+evaluator/runner registration, builder branch and composition regressions.
+Focused verification: 9 passed, 1 optional schema check skipped in 1.06 s.
+Disabled-water identity, active water-only action scope, one observation update,
+recovery/pulse lifecycle and embedded/local equality were exercised.
+Simulator and Kaggle for R16 NOT RUN; no gain claim. Next: freeze M30 and run
+paired R15/R16 DEV-SMALL, 5 cases × 8640 steps per arm, one worker/thread.
+Integration/checks/packaging AI-assisted; human hours unknown.
