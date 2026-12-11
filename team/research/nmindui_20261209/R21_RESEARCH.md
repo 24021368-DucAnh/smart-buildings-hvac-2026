@@ -40,3 +40,9 @@ warnings trong3.28s. Fixtures cần đúng trạng thái preheat đã engaged v�
 nhiệt lạnh để kiểm nhánh hạ; fixture khối nhiệt ấm ban đầu không kích hoạt và
 đã được sửa, không sửa expected để che lỗi thuật toán. R19 tests vẫn đạt.
 Review source đang thực hiện; chưa có kết quả simulator hoặc Kaggle R21.
+
+
+Review source tĩnh độc lập PASS tại1315ccb: R19 chỉ thêm hook identity,
+R21 đúng min target ở cùng state; mask/high target/learner và wiring giữ đúng.
+Package M37 đã build clean-source, kiểm hashes và AST; reviewer chốt artifact
+riêng trước sử dụng. Không nâng R21 thành bản chính khi chưa có đối chứng.

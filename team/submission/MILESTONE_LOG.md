@@ -298,3 +298,12 @@ Gateway, simulator, competition submission and leaderboard NOT RUN.
 M35 result update: R19 Fairbanks pair audited, loss+1.2873%, comfort improves
 but cost/carbon dominate. REJECT, no competition submission. Historical M35
 bytes retained; gateway-only version running at last observation.
+
+
+## R21 M37 — lower-only preheat ablation, 11/12/2026
+
+Clean committed source 1315ccb7e22b5a7b4b403eba41310b061704fc27, source review PASS.
+Control SHA256 f1281d9b1ae758bc63701570cba1e1392bf0386292613e5fdc566a760b289397.
+Original source/notebook hashes and executable AST checked. R19/R21+builder
+20passed/1optional schema skip. M35 historical bytes unchanged. Same-state
+low target cannot increase; energy/comfort/score gains remain NOT RUN.
