@@ -568,3 +568,10 @@ kept strict runner validation. Focused suite: 11 passed, 1 optional schema
 check skipped, 14 dependency warnings in 3.21 s. Clock regression covers
 7 weekdays × 24 hours × boundary/adjacent five-minute steps. New M32 required;
 M31 remains the historical snapshot. Control gain and Kaggle NOT RUN for fix.
+
+
+## 11/12/2026 — R17 research outcome
+
+Portable R17_RESULTS.json stores the audited partial outcome and original
+gate failure. Raw receipts remain immutable at the recorded benchmark source.
+No full mean, promotion or Kaggle gain. User requested stopping for review.

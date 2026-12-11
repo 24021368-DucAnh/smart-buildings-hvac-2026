@@ -53,3 +53,13 @@ ghi None; counter activation vẫn bằng 0. Không nới validator. Hai regress
 đã tái hiện cả hai lỗi trước sửa. M31 giữ làm snapshot lịch sử; M32 mới là
 gói sửa. Lượt r17-full-20261211-01 đã dừng INTERRUPTED trước khi sửa source;
 không lấy nó làm bằng chứng cho revision mới.
+
+
+## Kết quả bản sửa M32
+
+Independent re-review PASS tại f52cdf2. Lượt -02 hoàn thành hai arm Fairbanks
+8640 bước mỗi arm; loss tăng 3.9798160792609005e-6, phạt comfort tăng
+2.167152504092937e-5 (3.085%). Cả loss/comfort gate đều trượt. Phần cost
+và carbon giảm không bù được comfort. Dừng sớm, loại bản R17 này; không
+tính mean năm ca. Xem R17_RESULTS.json. User yêu cầu dừng sau vòng hiện tại
+để review; không chạy candidate tiếp theo. Kaggle NOT_SUBMITTED.
