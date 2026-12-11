@@ -59,3 +59,27 @@ skipped trong 0.86 giây. Review source độc lập PASS: bounded credit, immed
 restore trên seen/estimate violation, margin floor, released-zone identity,
 startup/night/reset, hai observer calls cho hai quyết định, zero guard và
 runner đúng R04/R20. Source/package cần commit sạch; simulator/Kaggle NOT RUN.
+
+
+## Full result — 11/12/2026
+
+R04/R20 completed all five DEV-SMALL pairs at8640steps/arm, one worker.
+Source ff1530841289bea4e757cbc8d4de171cdb6e0296 stayed frozen. Independent
+re-audit checked10/10 source/input/runtime/receipt/reward bindings and row
+counts. Wall3451.226935s; occupied steps per arm: Fairbanks2964, Denver2964,
+Phoenix3117, Atlanta3121, Singapore3098. Measured CPU is retained per arm in
+R20_RESULTS.json, separate from wall time.
+
+Mean loss R04=0.011317080817151976, R20=0.01128647161910661, reduction0.270469%.
+Per-case loss changes: Fairbanks-0.074087%, Denver-2.017241%, Phoenix-1.129107%,
+Atlanta-0.388715%, Singapore-0.350274%. All total-loss gates pass, but
+Fairbanks weighted comfort increases5.6277638358e-6, beyond original1e-6.
+Mean weighted comfort/cost/carbon each decrease; this does not erase the
+Fairbanks failure. KEEP_R04_EXPLORATORY_R20, no threshold changed afterwards.
+
+M36 source/package reviews PASS, including32package checks. Kaggle accepted
+Version1/scriptVersionId381305035 after successful public gateway; score still
+pending at latest UI observation. Gateway reward is not an LB score. Existing
+R13/R15 were directly observed Succeeded/Public0.00952, matching rounded R04.
+R20_KAGGLE_STATUS.json records the Internet-UI/version-preview discrepancy
+and remote code-cell hashing NOT RUN. No final-selection change.

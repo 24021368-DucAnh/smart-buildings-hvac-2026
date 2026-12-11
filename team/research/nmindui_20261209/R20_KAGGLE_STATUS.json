@@ -1,0 +1,47 @@
+{
+  "status": "SUBMISSION_ACCEPTED_SCORE_PENDING",
+  "milestone": "R20_M36_20261211",
+  "source_sha": "b6c29522bde9577b26846a80be39ff7b91ae7466",
+  "benchmark_source_sha": "ff1530841289bea4e757cbc8d4de171cdb6e0296",
+  "control_sha256": "453cfefb09eba6953ae877b1f12979fc35c0b9030bb293f5d004e3a1d8195e21",
+  "version": 1,
+  "scriptVersionId": 381305035,
+  "notebook_url": "https://www.kaggle.com/code/dxngcm/team3-r20-earnedmargin-m36?scriptVersionId=381305035",
+  "output_file": "submission.parquet",
+  "observed_at": "2026-12-11T20:51:06+07:00",
+  "observed_status": "Notebook Running",
+  "public_score": null,
+  "description": "R20 M36 | b6c2952 | earned margins, measured+estimated guards | Fairbanks full pair loss -0.0741%, comfort gate not passed; five-case local running | exploratory, R04 retained",
+  "public_gateway": {
+    "completed": true,
+    "scenario": "building_train_1/atlanta_2",
+    "steps": 8641,
+    "total_reward": -23.123235781717085,
+    "simulation_log_wall_s": 755,
+    "last_export_log_s": 784.0,
+    "reward_is_leaderboard_score": false
+  },
+  "configuration_evidence": {
+    "accelerator_ui": "None",
+    "internet_editor_ui": "OFF",
+    "version_panel_preview_isInternetEnabled": true,
+    "note": "UI/preview metadata discrepancy observed. Competition accepted Version1 via its normal Submit Prediction flow. No remote code-cell hash audit performed."
+  },
+  "submission_scope": "Exploratory comparison; R04 retained. One Fairbanks full-length pair supports screening only; five-case local was still running.",
+  "new_submissions_by_this_agent_in_current_round": 1,
+  "other_observed_submission": {
+    "title": "Team 3 R18_M34_20261211",
+    "scriptVersionId": 381295113,
+    "status": "Notebook Running",
+    "source_bound_to_local_group_R18": "NOT_VERIFIED"
+  },
+  "final_selection": "UNCHANGED_0_OF_2",
+  "local_validation_update": {
+    "status": "VERIFIED_FULL",
+    "reference": "R20_RESULTS.json",
+    "relative_mean_loss_reduction": 0.002704690241230312,
+    "decision": "KEEP_R04_EXPLORATORY_R20",
+    "all_five_total_loss_improved": true,
+    "fairbanks_comfort_gate_passed": false
+  }
+}

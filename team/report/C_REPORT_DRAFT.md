@@ -94,19 +94,41 @@ nguyên nhân duy nhất từ bảng aggregate. Giữ R04, không promote R05.
 Summary dùng audit được copy từ ZIP user gửi, không independently downloaded;
 raw receipt/source/input bindings vẫn được verifier kiểm. Không là leaderboard.
 
-## 5. Thảo luận và giới hạn
+## 5. Thử giảm biên dự phòng theo trạng thái phòng — R20
 
-Đóng góp hiện có gồm phép trim có ràng buộc mọi zone, triển khai ranking khớp
-pressure sau trim và pipeline evidence có khả năng audit/tái lập. Bằng chứng
-reward hiện chỉ hỗ trợ R04 trên DEV-SMALL. Nếu R05 không qua gate, vẫn ghi rõ
-giả thuyết, thay đổi, protocol và kết quả âm; giữ R04. Nếu qua gate, chỉ kết
-luận trên suite đã đánh giá và chuyển review. Không tự tuyên bố state of the
-art, cải thiện leaderboard, tính mới nghiên cứu hoặc tổng quát hóa chưa đo.
+R20 thử giảm phần điều hòa dư khi phòng đã ổn định. Ý tưởng tham khảo từ cơ
+chế earned margin của [CtrlX](https://github.com/MorS1337/sb26-stop-heating/blob/main/policies/ctrl_x.py).
+Nhóm áp dụng trên R04 và thêm điều kiện: nhiệt độ đo và ước lượng đều trong
+dải comfort mới được nới mục tiêu. Mức nới tăng 0,0004 K mỗi bước, tối đa 0,04 K.
+Khi có vi phạm, phòng đó dùng lại mục tiêu R04 ngay. Phần nới đã tích lũy được xóa khi khởi
+động hoặc nghỉ đêm; các phòng đã chuyển setback giữ nguyên.
 
-Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, điểm Kaggle hoặc human release signoff. Không lấy mục tiêu loss trong
+Đối chứng gồm năm cặp khí hậu, mỗi policy 8640 bước. Mean loss giảm từ
+0,0113170808172 xuống 0,0112864716191, tương đương 0,2705%. Loss giảm ở cả năm
+ca: Fairbanks 0,0741%, Denver 2,0172%, Phoenix 1,1291%, Atlanta 0,3887% và
+Singapore 0,3503%. Tuy nhiên, phần phạt comfort Fairbanks tăng 5,63e-6, vượt
+ngưỡng 1e-6 đã đặt. Vì vậy nhóm chưa chọn R20 thay R04.
+
+Kết quả cho thấy nới mục tiêu có phản hồi là hướng đáng thử, nhưng việc mục
+tiêu còn nằm trong band không bảo đảm nhiệt độ thực luôn đạt comfort.
+Đây là kết quả trên bộ phát triển cố định, chưa chứng minh trên holdout.
+R20 đã nộp Kaggle và đang chờ điểm; R13/R15 đã được chấm 0,00952, cùng mức
+hiển thị của R04. [Bằng chứng R20](../research/nmindui_20261209/R20_RESULTS.json)
+ghi nguồn đóng băng, số bước có người và kiểm chứng đủ 10 lượt. Code và phân
+tích có Codex hỗ trợ; không nhận toàn bộ ý tưởng nguồn là đóng góp mới.
+
+## 6. Thảo luận và giới hạn
+
+R04 vẫn là bản được giữ theo tiêu chí đã đặt. R20 giảm loss ở cả năm ca,
+nhưng comfort Fairbanks tăng quá ngưỡng cho phép. Kết quả này cho thấy cần
+đọc cả tổng loss và từng thành phần, thay vì chỉ chọn phương án có mean thấp.
+Các thử nghiệm chưa đủ để kết luận tác dụng trên building chưa thấy hoặc
+khẳng định cải thiện leaderboard. Nhóm giữ kết quả âm để giải thích lựa chọn.
+
+Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng, kết quả Kaggle của R20 hoặc human release signoff. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
-## 6. Nguồn và công cụ hỗ trợ
+## 7. Nguồn và công cụ hỗ trợ
 
 Starter kit chính thức và nmindui V2 được giữ attribution Apache-2.0; source,
 revision và hash tại [PROVENANCE.json](../research/nmindui_20261209/PROVENANCE.json).

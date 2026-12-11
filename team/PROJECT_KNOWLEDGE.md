@@ -390,3 +390,19 @@ Remote codex/r15-recovered-pulse b791f870548798f07abed6174e7460bbc6446d1d report
 ## 11/12/2026 — source-bound reported R15 ablation, unchanged M29 scoring
 
 User says M29 running/awaiting score, no independently verified live handle or score. R08 submitted ZIP/pasted summary match previous raw audit; KEEP_R04. New offline R13/R14/R15 metadata/source comparison validates arithmetic, fivecases/tenartifacts/8640, reported baseline CSV identity, preserved parent modules and complete M29 seven-source manifest. pressure_trim bytes differ by helper extraction; narrowly inlined AST checked and disclosed, not general runtime-equivalence proof. Reported R13/R15 candidate CSVs identical Fairbanks/Atlanta/Singapore with pulse0. Denverpulse75 gives comfort benefit but weightedcost/carbon rise; Phoenixpulse38 worsens allthree. Cannot fix Atlanta solely by pulse guard. Removingonly observed positiveR15-R04deltas withothercasefixed adds0.00581559percentagepointsDEV (0.40998596→0.41580154%); not a feasible bound or LBforecast.18focused tests pass; no simulator/newprediction. See report/R15_ABLATION_DIAGNOSIS_20261211.md. Need actualM29version/score and rawR15bundle beforepromotion; goal unachieved.
+
+
+## 11/12/2026 — R20 full audit and exploratory submission
+
+Purpose: test earned occupied-margin relaxation on R04 with observed/estimated
+temperature guards, adapted from Apache-2.0 CtrlX mechanism8. Source/package
+reviews PASS; historical focused10passed/1optional schema skip, package32checks.
+No further controller changes. Full run source ff1530841289bea4e757cbc8d4de171cdb6e0296,
+10/10arms audited, fivecases8640steps, one worker, wall3451.226935s. Mean loss
+reduces0.270469%; all five total-loss deltas negative. Fairbanks comfort
++5.6277638358e-6 fails original1e-6 gate, so KEEP_R04_EXPLORATORY_R20.
+Portable evidence: research/nmindui_20261209/R20_RESULTS.json.
+Kaggle accepted M36 Version1/scriptVersionId381305035, score pending; receipt
+R20_KAGGLE_STATUS.json separates gateway from LB. One new submission this round.
+No holdout access, official-source edits or final selection. Next: finish
+separate R21 screening, at most one more submission, then stop for user review.

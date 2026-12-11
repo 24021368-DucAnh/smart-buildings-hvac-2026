@@ -1,5 +1,10 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**11/12 — R20/M36:** full DEV-SMALL đã audit10/10, mean loss giảm0,2705%;
+cả năm ca giảm loss nhưng comfort Fairbanks vượt gate, nên giữ R04.
+Kaggle đã nhận Version1, đang chờ điểm.
+[Kết quả R20](research/nmindui_20261209/R20_RESULTS.json).
+
 **11/12 — Bàn giao ngay theo user:** [R18 handoff](HANDOFF_R18_20261211.md), [nghiên cứu nguồn ngoài](report/EXTERNAL_RESEARCH_20261211.md). R18 tests92pass/44subtests; pilot/full/gateway NOT RUN. M29 user-reported0.00952, R04 baseline, goal0.00938 chưa đạt. Trạng thái chờ M29 bên dưới là lịch sử.
 
 **Đọc trước: [CURRENT_STATUS](CURRENT_STATUS.md).** M29 đang chạy/chờ chấm theo user; [phân rã pulse/recovery](report/R15_ABLATION_DIAGNOSIS_20261211.md) đã kiểm offline, không đổi prediction. Một trang gom baseline, candidate, gói đang chạy và bước tiếp theo; các mục bên dưới giữ lịch sử. R15/M29 từ nhánh đồng đội là ưu tiên thử competition sau khi kiểm source và59tests, nhưng full report vẫn KEEP_R04 vì2ca regression; chưa raw audit độc lập/score. R08 full đã audit KEEP_R04; R11 pilot giảm0.05181660% nhưng dưới gate0.1%, chưa full/score. [Kết quả và đóng góp A/B/C](report/R08_FULL_R11_PILOT_20261211.md). Các mục chờ full phía dưới lưu lịch sử.

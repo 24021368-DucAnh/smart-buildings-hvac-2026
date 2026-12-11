@@ -512,3 +512,19 @@ enforces latest_arrival < earliest_departure; Fairbanks uses6–12arrivals and
 return condition is not reachable under this model/config, and nightly zeros
 reset the inherited latch. This supports stopping rather than extending an
 inactive pilot. Do not extrapolate to other occupancy models or hidden sources.
+
+
+## 11/12/2026 — R20 full audit and exploratory submission
+
+Purpose: test earned occupied-margin relaxation on R04 with observed/estimated
+temperature guards, adapted from Apache-2.0 CtrlX mechanism8. Source/package
+reviews PASS; historical focused10passed/1optional schema skip, package32checks.
+No further controller changes. Full run source ff1530841289bea4e757cbc8d4de171cdb6e0296,
+10/10arms audited, fivecases8640steps, one worker, wall3451.226935s. Mean loss
+reduces0.270469%; all five total-loss deltas negative. Fairbanks comfort
++5.6277638358e-6 fails original1e-6 gate, so KEEP_R04_EXPLORATORY_R20.
+Portable evidence: research/nmindui_20261209/R20_RESULTS.json.
+Kaggle accepted M36 Version1/scriptVersionId381305035, score pending; receipt
+R20_KAGGLE_STATUS.json separates gateway from LB. One new submission this round.
+No holdout access, official-source edits or final selection. Next: finish
+separate R21 screening, at most one more submission, then stop for user review.
