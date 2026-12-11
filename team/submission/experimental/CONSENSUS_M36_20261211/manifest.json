@@ -1,0 +1,46 @@
+{
+  "selected_policy": "Team3DepartureConsensusPolicy",
+  "source_git_head": "3d15c4f242d879dca6ad073940086057d13df09f",
+  "control_sha256": "7387ce15c45d549d1f86d1c698e92d975a2bc5b824d1a1a99afcc5243eb417c1",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": []
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/departure_consensus.py",
+      "original_sha256": "6d6796ba72923cc6a712e38ec14abd7e71a46b87ba8a2cf5330d703d1a99e18c",
+      "canonical_original_sha256": "6d6796ba72923cc6a712e38ec14abd7e71a46b87ba8a2cf5330d703d1a99e18c",
+      "embedded_sha256": "cf6e5b2d72ff7fed9d01d1e3d064d94a4abfe91b672494023b1b8c2af37c69a5",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ]
+    }
+  ],
+  "research_decision": "STOP_COMFORT_GATE",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "kaggle_score": null,
+  "notebook": "Team3_Consensus_M36.ipynb",
+  "notebook_sha256": "fbd8c2cc4d029f5ecf20da15670ffcc6d813000eb925aea405f50d042ce17b0f"
+}

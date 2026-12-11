@@ -320,3 +320,7 @@ margin guard, R11 pump/boiler economic reset, R12 continuous economizer mixing
 points, R13 recovery after R09's observed empty day. Their implementation
 checks are logged; runtime is running/queued, not evidence of control gain.
 Do not add their estimated benefits or combine their results implicitly.
+
+### 11 Dec 2026 — latest independent research branch
+
+R04 remains the baseline. The R20 teammate branch is the strongest new full-roster research parent, with all five total losses improved and one failed comfort gate. The one-step passive reserve improved R20 comfort locally while missing R04 total-loss gates. Consensus occupancy and V10 transfer pilots also stopped. See team/report/R20_PASSIVE_RESERVE_20261211.md for the source-bound comparisons and the limits of the attribution.

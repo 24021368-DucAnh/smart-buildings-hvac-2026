@@ -1,0 +1,14 @@
+{
+  "upstream_url": "https://www.kaggle.com/code/elreyleon/alifeofavibecoder?scriptVersionId=379305987",
+  "upstream_cell_sha256": "e7b3e6b31713fa2a92ce1bad07d84d973219d634d61fffb4c060e9ac3ff8bbf5",
+  "trim_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+  "upstream_license": "Apache-2.0",
+  "source_git_head": "4fbe98aa507dfaa1594bfc12bdf51c7218a1bca4",
+  "research_decision": "STOP_COMFORT_GATE_AGAINST_R04",
+  "selected_policy": "Team3V10TrimPolicy",
+  "control_sha256": "aebab261a9aa2b802a214d11239f5ba22db020243f9a8b194b47328d60113aa9",
+  "notebook": "Team3_V10Trim_M37.ipynb",
+  "notebook_sha256": "64ded23026a77f5ae1ddb2f430cd5d13f53e976841a57506fdec9039170ab1ae",
+  "kaggle_score": null,
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED"
+}
