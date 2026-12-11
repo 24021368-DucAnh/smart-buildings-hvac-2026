@@ -579,3 +579,13 @@ full-suite mean; reject this R16 version under the original gate.
 R17 started at bb452186; one simulator worker/thread. Source
 remains frozen. Report draft section 5 explains the negative R16 result and
 R17 hypothesis; section 6 separates mean gains from promotion. No Kaggle gain.
+
+
+## 11/12/2026 13:53:52 +07 — R13 M25 submitted
+
+Version 1 scriptVersionId381139872 completed its public run successfully in
+772.2 s, reward -23.285940486395702 (not a leaderboard score). Submitted
+through the competition page selecting submission.parquet; UI confirmed
+Notebook Running at 13:53:52 +07. Description saved and verified separately.
+R15 remains Notebook Running at the latest observation. Two submissions sent;
+no new score yet, final-selection 0/2 unchanged. No algorithm change here.

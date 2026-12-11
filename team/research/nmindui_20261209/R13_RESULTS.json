@@ -661,12 +661,19 @@
     "limit": "Official weighted reward sums, not K or kWh. R09 and R13 are separate pinned development trials with byte-identical R04 reward CSVs; no statistical or holdout claim."
   },
   "kaggle": {
-    "status": "PUBLIC_NOTEBOOK_RUNNING_NOT_SUBMITTED",
+    "status": "NOTEBOOK_RUNNING",
     "score": null,
     "notebook_version": 1,
     "script_version_id": 381139872,
     "notebook_url": "https://www.kaggle.com/code/dxngcm/team3-r13-emptyrecovery-m25?scriptVersionId=381139872",
     "control_sha256": "046c1ad10dd67165df603ddccee3f333d24d478c548d1e138dcfb2b4fd2e5cd6",
-    "evidence": "Native Kaggle UI confirmed Version 1 Running; CPU, Internet off, competition data attached. Submit only the completed version with submission.parquet."
+    "evidence": "Authenticated submission details/list show R13 Version 1 Notebook Running; output submission.parquet selected; final-selection checkboxes unchanged (0/2). Description saved and verified.",
+    "submitted_at": "2026-12-11T13:53:52+07:00",
+    "public_notebook_run": {
+      "status": "SUCCEEDED",
+      "runtime_seconds_display": 772.2,
+      "total_reward": -23.285940486395702,
+      "is_leaderboard_score": false
+    }
   }
 }

@@ -268,3 +268,7 @@ notebook was created for this results-only update.
 M29 — Kaggle submission accepted at 13:24:07 +07 on 11/12/2026;
 Version 1, scriptVersionId 381130148, status Notebook Running. Public run
 succeeded; leaderboard score pending. Version 2 Quick Save was not submitted.
+
+
+M25 — R13 Kaggle submission accepted at 13:53:52 +07, Version 1,
+scriptVersionId381139872. Public run successful; leaderboard pending.
