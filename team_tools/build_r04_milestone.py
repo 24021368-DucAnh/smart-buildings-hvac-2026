@@ -121,6 +121,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R10 là candidate mới. Kết quả R08 không thay kết quả đối chứng R04/R10."
     if policy == "r11":
         evidence = "R11 là candidate mới; surrogate không phải tiết kiệm đo được."
+    if policy == "r12":
+        evidence = "R12 là candidate mới; điểm proxy không chứng minh gain closed loop."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -185,8 +187,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R11_M23_20261211"
+    elif policy == "r12":
+        selected_policy = "Team3EconomizerBreakpointPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r12-economizer", "economizer_breakpoint.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ))
+        default_milestone = "R12_M24_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10 or r11")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11 or r12")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -433,6 +442,23 @@ Inherited nmindui V2 is Apache-2.0. Codex assisted analysis and implementation.
 Human hours unknown. Full local and Kaggle results remain separate evidence.
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r12":
+        manifest["attribution"]["r12"] = "Team 3 mixed-air breakpoint candidates, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R12"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R12 adds continuous recirculation candidates where mixed air reaches an existing
+supply target. The original grid, thermal model, fan/chiller/reheat objective,
+ventilation limits and R04 pressure trim remain. This is not full continuous
+HVAC optimization or a gain guarantee. Inherited nmindui V2 is Apache-2.0.
+Codex assisted analysis and implementation. Human hours unknown.
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -464,7 +490,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
