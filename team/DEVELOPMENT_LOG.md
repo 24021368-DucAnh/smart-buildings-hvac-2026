@@ -461,3 +461,17 @@ by fast-forward; their policy classes remain opt-in. R10 is running in its
 frozen worktree; R11–R13 are queued sequentially. No change to main/default
 controller, official evaluator/reward/simulator, or frozen holdout. Next: push
 the research branch and attempt exploratory R09 Kaggle scoring within quota.
+
+
+## 2026-12-11 — R14 two-step pulse/coast research
+
+Added two-step finite-action planning using the inherited learned room heat
+model. Compares R04 now/next with a1K pulse and predicted OFF step, requiring
+comfort feasibility and lower fan/chiller/coil proxy cost. Does not force OFF
+next call or add learner updates. Pump/tank/future-load effects remain omitted.
+Extracted the existing trim/accounting helper into R04 and reused it in R05.
+AST statements and128-step frozen-source replay preserve R04 action/model/state
+on the tested traces;36R04/R05 tests passed. Final focused R14/notebook check
+11passed,1skipped in0.74s. M26 source hash and research assumptions are recorded.
+Simulator/Kaggle NOT RUN; no measured gain. Queue now prioritizes R13 thenR14
+after running R10, before R11/R12, all within05:04UTC and one worker/thread.

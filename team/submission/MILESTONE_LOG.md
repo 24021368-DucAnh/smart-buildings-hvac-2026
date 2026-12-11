@@ -221,3 +221,13 @@ Simulator/Kaggle NOT RUN. R09 gains do not establish R13 effectiveness.
 R09 completed10/10paired arms at a5c374b; mean loss improves0.2210816%.
 Original comfort and per-case total-loss gates fail, so KEEP_R04. M21 control
 source is unchanged. Exploratory Kaggle scoring is next; no Kaggle gain yet.
+
+
+## R14 M26 — two-step heat-then-coast comparison
+
+Compares two predicted R04 actions with a1K heating proposal and a predicted
+OFF step, retaining comfort buffers. Control SHA-256
+40ef12589a82d0a1152846e0659e435d9a75a9bbd867757cf8f01d7db27dc1aa.
+R04 accounting extraction passed frozen-source replay and36component checks;
+final R14/notebook checks11passed,1skipped. Simulator/Kaggle NOT RUN.
+[Notebook](Team3_R14_M26_20261211.ipynb).
