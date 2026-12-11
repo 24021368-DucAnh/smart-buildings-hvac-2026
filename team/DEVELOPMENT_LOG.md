@@ -589,3 +589,25 @@ through the competition page selecting submission.parquet; UI confirmed
 Notebook Running at 13:53:52 +07. Description saved and verified separately.
 R15 remains Notebook Running at the latest observation. Two submissions sent;
 no new score yet, final-selection 0/2 unchanged. No algorithm change here.
+
+
+## 11/12/2026 — close current iteration and pause for review
+
+R17 M32 independent re-review PASS; two regression probes passed independently
+and 38 packaging checks passed. Corrected run -02 at f52cdf2 completed exactly
+two Fairbanks arms. Delta loss +3.9798160792609005e-6 and weighted comfort
++2.167152504092937e-5 fail the unchanged gates. Cost/carbon deltas were negative
+but smaller in total than the comfort increase. Stopped with SIGINT, audited
+2/2 completed receipts, source/input/runtime/artifact bindings and reward
+arithmetic. R15 baseline CSV matched its previous full run byte for byte.
+R17_RESULTS.json is VERIFIED_PARTIAL, no full-suite mean and no submission.
+
+Source/package review R16 PASS is distinct from its rejected control result.
+R12 QUICK source/package review PASS, but dirty provenance in historical M24
+requires clean repackaging before future use; no R12 rollout was started.
+Report sections5/6 and project knowledge now reflect these results.
+
+User asked to stop after this iteration. Latest readable Kaggle observation
+showed R15/R13 Notebook Running; the final UI check was blocked by Mac locking.
+Two submissions sent, zero new scored outcomes confirmed. No final selection
+change. Process inspection confirmed no local benchmark worker or queued restart remained.

@@ -395,3 +395,25 @@ metrics. It does not mix physical energy, temperature or public Kaggle scores.
 R11/R12 have no launch logs/reports for their queued full runs. Current named
 benchmark drivers were absent at closeout. Kaggle remains NOT_SUBMITTED by
 this sprint agent while browser access is blocked.
+
+
+## 11/12/2026 — stopped after the current R17 iteration for user review
+
+User requested finishing the current iteration then stopping. No R12 or new
+candidate benchmark was launched. R17 corrected M32 source f52cdf2 was reviewed
+PASS, then failed loss/comfort gates in the first completed 8640-step pair
+(Fairbanks). R16 had already failed the Denver loss gate after two completed
+pairs. R16_RESULTS.json and R17_RESULTS.json are VERIFIED_PARTIAL, not full
+suite means. Both runs ended INTERRUPTED by deliberate early stopping; raw
+validated receipts remain preserved. Keep R04 under the original promotion
+rule; R15 remains the strongest new full-suite mean, not a promoted release.
+
+Kaggle accepted R15/M29 Version1 scriptVersionId381130148 at13:24:07+07 and
+R13/M25 Version1 scriptVersionId381139872 at13:53:52+07. At the latest readable
+UI observation both were Notebook Running. Final check was blocked by Mac
+locking; no newer score is claimed. Final-selection checkboxes stayed0/2.
+
+R12 source/package QUICK review passed, but M24 records dirty build provenance;
+if resumed, build a fresh notebook from a clean committed source before a new
+run. It has no simulator gain. R17 M31 is historical before two reviewed fixes;
+use M32 only for the corrected experiment. No automatic restart is scheduled.

@@ -204,7 +204,13 @@ chi phí biên của điện và gas sau khi cộng hai thành phần cost và c
 Chỉ sử dụng giờ và thứ quan sát được; giá gas lấy trung bình năm vì chưa biết
 tháng. Ngày lễ giữa tuần vẫn là một giới hạn. Giữ nguyên mô hình dự báo, band
 comfort và grid để tách tác động của thay đổi này. Công thức và tích hợp đã
-qua kiểm tra phần mềm; đối chứng điều khiển đang chạy, chưa có kết luận gain.
+qua kiểm tra phần mềm và review độc lập. Ở cặp Fairbanks đủ 8640 bước mỗi
+arm, bản sửa M32 tăng loss khoảng 0.0094% và tăng phần phạt comfort 3.085%.
+Phần phạt cost/carbon giảm nhưng không bù được comfort. Cả hai ngưỡng loss
+và comfort đều trượt nên nhóm dừng sớm, không chọn R17 và không tính mean
+năm ca. Công thức chi phí đúng với các priors đã khai báo vẫn chưa đủ để cải
+thiện điều khiển khi mô hình và comfort penalty còn xấp xỉ.
+[Bằng chứng R17](../research/nmindui_20261209/R17_RESULTS.json).
 
 ## 6. Thảo luận và giới hạn
 

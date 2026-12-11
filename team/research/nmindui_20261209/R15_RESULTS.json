@@ -686,6 +686,7 @@
       "total_reward": -23.299549913372175,
       "is_leaderboard_score": false
     },
-    "submission_route": "Competition Submissions > Submit Prediction > Version 1 > submission.parquet. Editor submit showed Internet error despite Internet off; no setting bypass was used. Version 2 Quick Save has no output and was not submitted."
+    "submission_route": "Competition Submissions > Submit Prediction > Version 1 > submission.parquet. Editor submit showed Internet error despite Internet off; no setting bypass was used. Version 2 Quick Save has no output and was not submitted.",
+    "latest_check": "Final refresh unavailable: Mac locked. Last verified submission state NOTEBOOK_RUNNING; no score confirmed."
   }
 }
