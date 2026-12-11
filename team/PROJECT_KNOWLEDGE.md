@@ -1,5 +1,7 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**11/12 — R08 unit59 USER_REPORTED, smoke checked:** 288Fairbanks R04/R08đềuSUCCEEDED_SMOKE,sourcecf27318,counters/errors0,raised0/13heating,alloccupancy0. ActualreportINSUFFICIENT_OPPORTUNITY. Offline49tests agent-run PASSED sauusercho phépnecessarylocalruntime; userchọnKagglefull vàcho phépKaggleuploadvềsau. No duplicatefull, giảmroutinechatupdates. R04baseline,sourceZIP/M18unchanged,full/gainNOTRUN.
+
 **11/12 — R08 implementation/runtime NOT RUN:** anticipatory_boost.py dự báo pressure tại target R04 để chỉ nâng target332..350 khi cần; không mang R07 vào action, không hạ baseline350. [Method](report/R08_METHOD_AND_ABLATION.md), [guide](R08_KAGGLE_GUIDE.md). Unit/smoke/full/gateway NOT RUN; source snapshotcd6a581, M18 làcandidateunverified. R04 baseline, originalgates/roster/sourcepins giữ nguyên; goal0.00938 active/unachieved.
 
 **11/12 — R07 full VERIFIED / KEEP_R04:** meanR04=0.011317605897921718,R07=0.011322794589075884 (+0.0458462%). Reset2016steps, watercontract/comfortgate qua; gain/per-case loss gate fail. Gas savings0.8688201 < electricitycost increase10.0749421 trên5ca; chưa tách pump meter. Xem [R07_RESULTS](research/nmindui_20261209/R07_RESULTS.md). Original pastedJSON bằng semantics, auditor dùng summarymember nguyênbyte trongZIP; ghi rõ same-archive limitation. Offline export/crosscheck đã chạy, newunits NOT RUN; giữ R04, không claim goal/leaderboard gain.

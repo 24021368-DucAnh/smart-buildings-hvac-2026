@@ -1,0 +1,51 @@
+{
+  "schema": "r08-user-validation-v1",
+  "date": "2026-12-11",
+  "controller_unit": {
+    "status": "USER_REPORTED_PASSED",
+    "passed": 59,
+    "wall_s": 1.8,
+    "tests": [
+      "tests/test_r08_anticipatory_boost.py",
+      "tests/test_r08_packaging.py",
+      "tests/test_nmindui_pressure_trim.py"
+    ],
+    "limitation": "No independent unit JUnit/exact run SHA supplied; current source/tests match immutable CPU package."
+  },
+  "smoke": {
+    "status": "INSUFFICIENT_OPPORTUNITY",
+    "driver_status": "SUCCEEDED_SMOKE",
+    "source_sha": "cf273188ec7da8b4c9176bc41754a201c95f1f9d",
+    "steps": 288,
+    "report_sha256": "32885cf0cdcda1a4f59422f69dadbaebc17402c7eb11f48fc1d2b9f378442909",
+    "driver_sha256": "07b6bf2462942e57bbf1e4c30f5779414f3893387352ca44120b648f5c25fb07",
+    "activation_observed": false,
+    "delta_loss": 0.0,
+    "r08_diagnostics": {
+      "r08_flag_enabled": 1,
+      "r08_decisions": 288,
+      "r08_heating_decisions": 13,
+      "r08_raised_steps": 0,
+      "r08_infeasible_steps": 0,
+      "r08_idle_steps": 275,
+      "r08_missing_water_steps": 0,
+      "r08_capture_errors": 0,
+      "r08_metadata_errors": 0,
+      "r08_bound_violations": 0,
+      "r08_target_increase_k_sum": 0,
+      "r08_max_target_increase_k": 0,
+      "r08_max_target_reduction_k": 0,
+      "r08_max_predicted_pressure_excess": 0
+    },
+    "occupancy_positive_steps": 0,
+    "checks": "Two real receipt/diagnostic/summary bindings and318existing numerical/input file pins per arm checked; source/tests match sourcecd6a581 CPU snapshot.",
+    "limits": [
+      "288steps/all occupancy0, no activation; insufficient opportunity, not gain/full no-op.",
+      "No new benchmark started by agent; user chooses Kaggle full."
+    ]
+  },
+  "next": "User runs original R04/R08 CPU MODE=full5pairs8640; R04 remains baseline.",
+  "goal_score": "NOT_ACHIEVED",
+  "AI_assistance": "Codex-assisted implementation, validation and packaging",
+  "human_hours": null
+}

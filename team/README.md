@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R08 unit/smoke mới:** user báo59passed/1.80s; actual smoke288 haiarmđãkiểmreceipt/source/input. Khônglỗi,raised0/13heating,occupancy0toànbộ: INSUFFICIENT_OPPORTUNITY,khôngphảigain. [Evidence](research/nmindui_20261209/R08_USER_VALIDATION_20261211.json). Agentđãchạysuiteofflinemới49passedtheoquyềnmới; userchọnKagglefull,khôngchạytrùnglocal.
+
 **R08 offline results tooling:** [unit/audit/report/windows cho A/B/C](report/C_R08_RESULTS_PLAYBOOK.md) đã chuẩn bị, newunit NOT RUN. Controller/CPU/M18 giữ nguyên, chưa có full R08; không tạo notebook prediction mới cho mốc này.
 
 **R08 candidate đã chuẩn bị, runtime NOT RUN:** [unit/smoke/full và M18](R08_KAGGLE_GUIDE.md), [cơ chế/đóng góp A/B/C](report/R08_METHOD_AND_ABLATION.md). R08 chỉ nâng water target sớm theo requested coils khi target cũ dự báo thiếu lift; không giảm boost350, không đổi R04 AHU/VAV cùng state. Independent static review đã xử lý Important test gap. Chưa có gain/score; R04 vẫn baseline.

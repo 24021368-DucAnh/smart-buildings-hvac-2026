@@ -1,0 +1,24 @@
+{
+  "schema": "r08-offline-user-authorization-unit-v1",
+  "date": "2026-12-11",
+  "status": "PASSED",
+  "execution": "AGENT_RUN_AFTER_EXPLICIT_USER_RUNTIME_AUTHORIZATION",
+  "source_sha": "cf273188ec7da8b4c9176bc41754a201c95f1f9d",
+  "passed": 49,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_time_s": 3.886,
+  "pytest_wall_s_reported": 3.93,
+  "tests": [
+    "tests/test_report_r08_results.py",
+    "tests/test_analyse_r08_windows.py",
+    "tests/test_report_r07_results.py"
+  ],
+  "junit_sha256": "91434637701c6f5d564d880ffbb805b62c99e35a5a7c3ef3a58161ef41abe62d",
+  "log_sha256": "9722074fcfc2e24a4099e3b2502ece5a8cd5607603703e40eb1fddd1aa823ac0",
+  "limits": [
+    "Unit/synthetic fixtures, not controller simulation or leaderboard score.",
+    "Raw log/JUnit retained locally; source/CPU/M18 unchanged."
+  ]
+}

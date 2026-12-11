@@ -1,5 +1,7 @@
 # R08 — Unit, smoke, Kaggle và notebook M18
 
+**Cập nhật11/12:** userbáocontrollerunit59passed/1.80s. Actualsmoke288đãkiểmreceipt/source/input,capture/metadata/bounds0,raised0/13heating,alloccupancy0; INSUFFICIENT_OPPORTUNITY. UserchọnchạyfullKaggle; dùngđúnggóiCPUđãgiao,khôngcầnrebuild,khônglocalfulltrùng. CácnhãnNOTRUNbên dướilàlịchsử; full/gateway/scorevẫnchưakiểm.
+
 **IMPLEMENTED / RUNTIME NOT RUN.** R04 vẫn baseline. R07 full đã VERIFIED nhưng kém0.0458462%, không promote. R08 là candidate riêng: tăng water target sớm khi current requested coils dự báo cần pressure>9 nếu nước nguội về target cũ. Không phải thuật toán tối ưu official reward hoặc bằng chứng đạt0.00938.
 
 ## 1. Unit do user chạy

@@ -63,3 +63,19 @@ Preserve LICENSE/NOTICE and official simulator/reward/evaluator code.
   code references and evidence/status, retaining dated history. Reuse the same
   private root (navigation in local ignored Notion manifests), do not create a
   duplicate root or change sharing without instruction.
+
+
+## User authorization update — 11/12/2026
+
+- User now permits the agent to run necessary local tests/experiments when the
+  user has not done so, with bounded original budgets and no duplicate runs.
+  This supersedes the 10/12 manual-only rule for that scope. Record exact source,
+  execution and results; do not infer a run from permission or intent.
+- User also permits future Kaggle uploads. For the current R08 full comparison,
+  the user chose to upload/run Kaggle themselves; do not launch a duplicate local
+  full run. Future research uploads/runs may use available authorized tools and
+  account access. Competition submission/release still needs its own explicit
+  instruction; do not infer it from permission to upload a research notebook.
+- User requested fewer chat updates because commands were getting buried.
+  Group actionable instructions in one message; report meaningful results,
+  failures or required action rather than routine polling narration.
