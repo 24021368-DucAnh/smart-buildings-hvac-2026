@@ -1,9 +1,16 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**11/12 — đã dừng để review:** R20/M36 giảm mean loss DEV-SMALL **0,2705%**,
+đã nộp Kaggle và còn chờ điểm. Comfort Fairbanks vượt gate nên giữ R04.
+R21 chỉ có tác động rất nhỏ trên cặp Fairbanks, dừng sàng lọc và không nộp.
+[Kết quả R20](research/nmindui_20261209/R20_RESULTS.json) ·
+[Kết quả R21](research/nmindui_20261209/R21_RESULTS.json) ·
+[Source/notebook R20 riêng](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r20-earned-margin).
+
 **Bản thử mới tốt nhất trên DEV-SMALL: R15/M29, mean loss giảm 0,4100%.**
 Tất cả gate comfort đạt; loss Phoenix và Atlanta vượt gate cũ nên quyết định
-promotion vẫn **KEEP_R04**. M29 là candidate ưu tiên chấm Kaggle, chưa có điểm
-leaderboard mới. [Kết quả R15](research/nmindui_20261209/R15_RESULTS.json) ·
+promotion vẫn **KEEP_R04**. R13/M25 và R15/M29 đã chấm xong, đều hiển thị 0,00952 như R04;
+chưa xác minh được mức tăng điểm leaderboard. [Kết quả R15](research/nmindui_20261209/R15_RESULTS.json) ·
 [Bảng và biểu đồ tradeoff](report/C_REPORT_DRAFT.md) ·
 [Notebook/source R15](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r15-recovered-pulse).
 R13 giảm mean 0,3045%; R14 giảm 0,1049%. Không cộng các gain riêng để suy gain

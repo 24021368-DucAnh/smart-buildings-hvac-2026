@@ -1,0 +1,177 @@
+{
+  "status": "VERIFIED_PARTIAL",
+  "benchmark_id": "r21-full-20261211-01",
+  "source_sha": "90d4d663c3c1d4e0667b2382d466a261a3c6aa85",
+  "driver_status": "INTERRUPTED",
+  "steps_per_arm": 8640,
+  "completed_arm_count": 2,
+  "workers": 1,
+  "runtime_wall_s": 703.0057497079833,
+  "mean_loss": null,
+  "relative_mean_loss_reduction": null,
+  "gates": null,
+  "rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline": {
+        "total_reward": -365.86988688803103,
+        "loss": 0.04234605172315174,
+        "weighted_comfort_loss": 0.0007150289686225935,
+        "weighted_cost_loss": 0.011949689997325347,
+        "weighted_carbon_loss": 0.029681332761567182,
+        "weighted_loss_totals": {
+          "comfort": 6.177850288899208,
+          "cost": 103.245321576891,
+          "carbon": 256.44671505994046
+        },
+        "raw_component_residual": 3.769963541344623e-08,
+        "measured": {
+          "electricity_energy_cost": 338.60611008293927,
+          "natural_gas_energy_cost": 3222.5078879775247,
+          "total_energy_cost": 3561.113998060464,
+          "total_carbon_emitted": 19157.587255804334
+        },
+        "experiment_id": "r21-full-20261211-01-001",
+        "runtime_wall_s": 315.602,
+        "process_cpu_s": 296.353249,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 424,
+          "occupancy_released_zone_steps": 2697,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "occupancy_shortfall_k": 316613.86144101206,
+          "occupancy_signature": 1.3099922935044415,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14760,
+          "eligible_plans": 2952,
+          "trimmed_plans": 2952,
+          "modeled_fan_Wh_before": 1567294.43859524,
+          "modeled_fan_Wh_after": 1478453.2301245362,
+          "max_flow_relative_error": 5.575500232929965e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -365.86987925080757,
+        "loss": 0.04234605083921384,
+        "weighted_comfort_loss": 0.0007150347014431999,
+        "weighted_cost_loss": 0.011949688587481905,
+        "weighted_carbon_loss": 0.029681327568561962,
+        "weighted_loss_totals": {
+          "comfort": 6.177899820469247,
+          "cost": 103.24530939584366,
+          "carbon": 256.44667019237534
+        },
+        "raw_component_residual": 1.57880663209653e-07,
+        "measured": {
+          "electricity_energy_cost": 338.6064538806677,
+          "natural_gas_energy_cost": 3222.5073193715652,
+          "total_energy_cost": 3561.113773252233,
+          "total_carbon_emitted": 19157.58406842407
+        },
+        "experiment_id": "r21-full-20261211-01-002",
+        "runtime_wall_s": 297.839,
+        "process_cpu_s": 288.085722,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 424,
+          "occupancy_released_zone_steps": 2697,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "occupancy_shortfall_k": 316613.88094277156,
+          "occupancy_signature": 1.31136736614869,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14760,
+          "eligible_plans": 2953,
+          "trimmed_plans": 2953,
+          "modeled_fan_Wh_before": 1567294.3265897345,
+          "modeled_fan_Wh_after": 1478455.1194505831,
+          "max_flow_relative_error": 5.34888504100777e-16,
+          "preheat_model_steps": 29,
+          "preheat_lowered_zone_steps": 37,
+          "preheat_raised_zone_steps": 0,
+          "preheat_model_skips": 0,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 88839.2071391514
+      },
+      "delta_loss": -8.839379020408877e-10,
+      "delta_weighted_comfort_loss": 5.732820606359386e-09,
+      "delta_weighted_cost_loss": -1.4098434416437433e-09,
+      "delta_weighted_carbon_loss": -5.193005220283098e-09
+    }
+  ],
+  "report_sha256": "56bbeb41e3463ba67e1d04ea99365f383e4586c76813080f11bc06ab550bd6c4",
+  "audit": {
+    "status": "VERIFIED_PARTIAL",
+    "source_input_runtime_receipt_reward_bindings": "VERIFIED",
+    "completed_arms": [
+      {
+        "id": "r21-full-20261211-01-001",
+        "scenario": "building_train_1/fairbanks_1",
+        "policy": "team3_flow_pressure_r04",
+        "steps": 8640,
+        "occupied_steps": 2964,
+        "loss": 0.04234605172315174,
+        "receipt_sha256": "14c86b14fe7be9c7b9888f21e388cf55c4b1ae8f917f20968ea345be99ee1da0",
+        "summary_sha256": "c2f3907272202740df4b87d1d264df6df4f788c5788e5bb91fed11b47a3e3a1a",
+        "diagnostics_sha256": "dc6c5a3cee7407a6fe684da9267f7873fc88bddcdacc27c0b80f5aef4326c19e",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "0695bf2ed6373e2d5337c7804696b1375d22e428c89958cec884b8234d620bc4"
+      },
+      {
+        "id": "r21-full-20261211-01-002",
+        "scenario": "building_train_1/fairbanks_1",
+        "policy": "team3_conservative_preheat_r21",
+        "steps": 8640,
+        "occupied_steps": 2964,
+        "loss": 0.04234605083921384,
+        "receipt_sha256": "675cdb07131a8949286a65c5f0115c7b0ef253fc8bf12c4ff4024d58dd63a696",
+        "summary_sha256": "baad1b726b43668f7229ded830e9fb53c1686b227588550e40a00d7acf707f87",
+        "diagnostics_sha256": "acea4815cbdfff5c4ec851b9a3b85d3e49e7c7f89c9cff4dc84134eb0f93e4af",
+        "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "measured_components_sha256": "1650f65b55afc9d5b499606125d338c1448efa97998ae9120b5bcd7f1b071bff"
+      }
+    ]
+  },
+  "decision": "STOP_R21_SCREEN_NEGLIGIBLE_FAIRBANKS_SIGNAL",
+  "scope": "One completed Fairbanks pair. Deliberate resource-screening stop, not a failed five-case gate or proof of global inferiority.",
+  "fairbanks_relative_loss_reduction_percent": 2.0874151569545613e-06,
+  "package": {
+    "milestone": "R21_M37_20261211",
+    "source_sha": "1315ccb7e22b5a7b4b403eba41310b061704fc27",
+    "control_sha256": "f1281d9b1ae758bc63701570cba1e1392bf0386292613e5fdc566a760b289397",
+    "notebook_sha256": "fd862feca160cf1ba55aafac565e708d896547c0eb95043c892cac889d032050",
+    "numerical_source_dirty": false
+  },
+  "software_checks": {
+    "focused": "20 passed, 1 optional schema skip in 3.28s at source milestone; unchanged source, not rerun for docs",
+    "clean_checkout": "2 parity/wiring tests passed in 0.52s at package milestone",
+    "source_review": "PASS",
+    "package_review": "PASS, 30 checks"
+  },
+  "kaggle": {
+    "status": "NOT_RUN_NOT_SUBMITTED",
+    "score": null
+  },
+  "limits": [
+    "R21 changed only 37 zone-decisions across 29 preheat decisions in this pair; recorded loss delta is -8.8393790204e-10.",
+    "Other climates were not evaluated; no five-case mean or statistical significance claim.",
+    "The stop uses resource-screening judgement, not a new formal threshold or altered promotion gate.",
+    "No claim that R21 is ineffective on every building."
+  ],
+  "incomplete_attempts": [
+    {
+      "id": "r21-full-20261211-01-003",
+      "scenario": "building_train_2/denver_8",
+      "policy": "team3_flow_pressure_r04",
+      "status": "INTERRUPTED"
+    }
+  ]
+}

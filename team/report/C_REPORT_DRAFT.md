@@ -150,7 +150,7 @@ hai mức gain trong bảng. R15/M29 đã chạy đủ năm ca và giảm mean l
 Đây là mean tốt nhất trong năm bản thử mới của sprint, nhưng Phoenix và
 Atlanta vẫn tăng loss so với R04. Vì vậy bản ghép chưa qua gate cũ; nhóm ưu
 tiên đưa M29 đi chấm Kaggle để kiểm tra thêm. Version 1 đã được nhận lúc
-13:24 ngày 11/12; điểm leaderboard đang chờ.
+13:24 ngày 11/12; sau đó được chấm xong và hiển thị 0,00952 như R04.
 [Bằng chứng R15](../research/nmindui_20261209/R15_RESULTS.json).
 [Source và notebook R15 đã khóa](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef).
 
@@ -232,6 +232,40 @@ Nhóm dừng R19, không tính mean năm ca và không nộp competition. Kết 
 thấy bám mục tiêu nhiệt tốt hơn chưa đồng nghĩa tối ưu hàm chấm.
 [Bằng chứng R19](../research/nmindui_20261209/R19_RESULTS.json).
 
+### R20: nới biên mục tiêu khi phòng đã ổn định
+
+R20 tham khảo cơ chế earned margin của [CtrlX](https://github.com/MorS1337/sb26-stop-heating/blob/main/policies/ctrl_x.py).
+Nhóm áp dụng trên R04, thêm điều kiện cả nhiệt độ đo và ước lượng đều trong
+dải comfort. Khi đạt điều kiện, mức nới tăng 0,0004 K mỗi bước, tối đa 0,04 K.
+Khi có vi phạm, phòng đó dùng lại mục tiêu R04 ngay. Phần nới đã tích lũy được
+xóa lúc khởi động hoặc nghỉ đêm; các phòng đã chuyển setback giữ nguyên.
+
+Đối chứng năm cặp, mỗi policy 8640 bước, cho mean loss R04 là 0,0113170808172
+và R20 là 0,0112864716191, giảm 0,2705%. Cả năm ca đều giảm loss: Fairbanks
+0,0741%, Denver 2,0172%, Phoenix 1,1291%, Atlanta 0,3887%, Singapore 0,3503%.
+Tuy nhiên phần phạt comfort Fairbanks tăng 5,63e-6, vượt ngưỡng 1e-6 đã đặt.
+Vì vậy nhóm chưa chọn R20 thay R04, dù đã đưa bản thử đi chấm Kaggle. Tại
+lần kiểm cuối, Kaggle vẫn đang chạy và chưa có điểm R20.
+[Bằng chứng R20](../research/nmindui_20261209/R20_RESULTS.json) đã được audit
+đủ 10 lượt. Source và notebook nằm ở [nhánh R20](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/codex/r20-earned-margin).
+Nhánh hiện tại chỉ đồng bộ bằng chứng; chưa ghép R20 với các bản preheat.
+
+### R19 và R21: kiểm tra mục tiêu làm ấm từ mô hình
+
+R19 tính mục tiêu làm ấm từ trạng thái không khí và khối nhiệt, thay cho ramp
+R04. Trong cặp Fairbanks, phạt comfort giảm 41,82% nhưng loss tổng tăng 1,2873%
+vì phần chi phí và carbon tăng nhiều hơn. Nhóm dừng R19 và không nộp Kaggle.
+R21 chỉ giữ các đề xuất hạ mục tiêu so với R04 để kiểm riêng nhánh này.
+
+Ở cặp Fairbanks, R21 chỉ hạ mục tiêu 37 lượt phòng trong 29 lần quyết định
+preheat. Loss giảm 8,84e-10, tương đương 0,0000021%; mức thay đổi quá nhỏ để
+ưu tiên lần nộp tiếp theo. Nhóm dừng sàng lọc R21 sau cặp đầu. Đây là quyết
+định phân bổ thời gian, chưa chứng minh R21 không có ích ở khí hậu khác.
+[R19](../research/nmindui_20261209/R19_RESULTS.json) và
+[R21](../research/nmindui_20261209/R21_RESULTS.json) giữ nguyên kết quả riêng;
+không có mean năm ca của hai bản này. Code, kiểm chứng và bản nháp có Codex
+hỗ trợ; nhóm cần tự đọc và giải thích lại trước khi dùng trong báo cáo cuối.
+
 ## 6. Thảo luận và giới hạn
 
 Phép trim R04 có bằng chứng đáp ứng protocol đã đặt. Một số bản tiếp theo
@@ -241,7 +275,7 @@ thành phần thay vì chỉ nhìn một tổng số. Kết quả âm được g
 vì sao không chọn phương pháp đó. Chưa đủ bằng chứng để tuyên bố tối ưu
 đầy đủ, cải thiện leaderboard hay tổng quát hóa sang building chưa thấy.
 
-Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng hoặc human release signoff. Các lượt Kaggle mới đang chờ điểm. Không lấy mục tiêu loss trong
+Chưa có holdout/multiple-seed evaluation, phân tích robustness rộng hoặc human release signoff. R13/R15 đã chấm 0,00952; R20 còn chờ điểm. Không lấy mục tiêu loss trong
 provenance làm kết quả nhóm đã đạt. Cần thêm bằng chứng nếu muốn mở rộng kết luận.
 
 ## 7. Nguồn và công cụ hỗ trợ

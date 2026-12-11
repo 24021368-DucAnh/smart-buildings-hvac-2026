@@ -689,3 +689,25 @@ unchanged0/2. R20_KAGGLE_STATUS.json holds receipt and public URL. Another R18
 entry by teammate was visible; its source has not been bound to our R18 pilot.
 No R19 submission. Finish R20 and screen R21, at most one additional submission
 then stop; if R21 fails, stop at this one rather than filling quota.
+
+
+## 11/12/2026 — round closed after R20 submission and R21 screening
+
+R20 source/notebook/results are pushed on codex/r20-earned-margin (9447cf5).
+This branch copies only its portable full results and submission receipt;
+R20 controller is not merged into R21. R20 full: ten arms verified, five fixed
+cases × 8640 steps, mean loss -0.270469%, all five total-loss deltas negative.
+Fairbanks comfort +5.6277638358e-6 fails original 1e-6; retain R04.
+R20 M36 Version1/scriptVersionId381305035 remains Notebook Running at final
+UI check around21:42+07; no new score, final selection unchanged0/2.
+
+R21 first Fairbanks pair source90d4d663c3c1d4e0667b2382d466a261a3c6aa85
+re-audited2/2arms: 8640steps, 2964occupied steps/arm. Loss delta-8.8393790204e-10
+(-0.0000020874%); 37lowered zone-decisions, raised0, 29preheat decisions.
+Stopped for negligible screening signal, not a formal gate failure or global
+inferiority proof. Wall703.005750s; third baseline interrupted, receipts kept.
+No five-case mean, gateway or submission R21. Source/package reviews PASS;
+historical focused20passed/1optional schema skip and clean2tests, not rerun
+for docs. Changed files: portable R20/R21 evidence, research/log/report/README.
+User stop condition met with one accepted new entry. No local simulator left
+running or automatic restart queued. Next action requires user review/resume.

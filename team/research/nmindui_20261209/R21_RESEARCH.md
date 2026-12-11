@@ -46,3 +46,25 @@ Review source tĩnh độc lập PASS tại1315ccb: R19 chỉ thêm hook identit
 R21 đúng min target ở cùng state; mask/high target/learner và wiring giữ đúng.
 Package M37 đã build clean-source, kiểm hashes và AST; reviewer chốt artifact
 riêng trước sử dụng. Không nâng R21 thành bản chính khi chưa có đối chứng.
+
+
+## Screening result and stop — 11/12/2026
+
+Source 90d4d663c3c1d4e0667b2382d466a261a3c6aa85 froze the same R21 numerical
+code reviewed at1315ccb. First Fairbanks pair completed8640steps/arm,
+2964occupied steps/arm; re-audit verified both source/input/runtime/reward
+bindings. R04 loss0.04234605172315174; R21 loss0.04234605083921384. Recorded
+reduction0.0000020874%, absolute delta-8.8393790204e-10; comfort delta+5.7328e-9.
+Only37zone-decisions were lowered across29preheat decisions, raised0.
+
+Stopped by SIGINT after this pair, wall703.005750s, while the next baseline
+was starting. This is resource screening for a negligible first-case signal,
+not a loss-gate failure, five-case mean or global inferiority claim. Other
+climates remain NOT RUN; partial third-arm receipt preserved. No gateway or
+competition submission R21. M37 kept unchanged for reproduction.
+
+R20 separately finished10/10arms: mean loss-0.270469%, all total-loss cases
+improve but Fairbanks comfort gate fails. Its accepted Kaggle Version1 is
+still Notebook Running at the final UI check. One new competition entry in
+this round, no second filler entry. Stop all local research workers and
+automatic restarts for user review; no new candidate queued.
