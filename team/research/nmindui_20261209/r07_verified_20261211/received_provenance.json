@@ -1,0 +1,10 @@
+{
+  "schema": "r07-received-provenance-v1",
+  "summary_origin": "Exact r07-summary.json member copied from supplied results ZIP; not a separate download.",
+  "pasted_json_semantically_equal": true,
+  "pasted_bytes_equal_to_archived_summary": false,
+  "pasted_sha256": "3ac7dfde781b1fa1c14ff7dfe889854f17fa037288d6884c9025ba78dcd1720d",
+  "archived_summary_sha256": "d36864a6dbbe3dfa6ac483c514f6f6053001afa6d1d80b5734075e0bb3e4c325",
+  "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "limitation": "Outer/inner summary byte comparison uses the same archive; independent original pasted JSON comparison is semantic only."
+}

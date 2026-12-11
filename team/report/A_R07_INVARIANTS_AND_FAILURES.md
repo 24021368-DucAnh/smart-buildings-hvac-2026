@@ -42,3 +42,8 @@ Smoke Fairbanks 288 bước có reset 5/13 heating steps; gas giảm, điện t�
 Nếu cần R08: viết một giả thuyết cụ thể dựa trên full evidence rồi mới thiết kế safeguard. Không bật R06/reranking trở lại, không giảm fan dưới sàn simulator và không nới gate để nhận candidate.
 
 Nguồn: [water reset](../research/nmindui_20261209/water_reset.py), [unit definitions](../../tests/test_r07_water_reset.py), [method](R07_RESEARCH_AND_METHOD.md), [smoke receipt](../research/nmindui_20261209/R07_USER_VALIDATION_20261211.json).
+
+
+## Cập nhật sau full 11/12
+
+R07 đã VERIFIED đủ10arms nhưng KEEP_R04: mean loss tăng0.0458462%, Fairbanks/Denver fail loss gate. Xem [phân tích đầy đủ](../research/nmindui_20261209/R07_RESULTS.md). Offline report/windows đã chạy trên export thật và có raw crosscheck độc lập; unit mới vẫn NOT RUN. Không promote R07 hoặc thay controller/notebook đã pin. Các nhãn đang chờ trong tài liệu giữ lại bối cảnh trước kết quả.

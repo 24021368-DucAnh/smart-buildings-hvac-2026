@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R07 full đã chốt VERIFIED / KEEP_R04:** mean loss tăng0.0458462%, Fairbanks/Denver fail per-case loss gate; reset2016steps, contract không lỗi. [Phân tích từng ca và gas/điện/windows](research/nmindui_20261209/R07_RESULTS.md). Không promote R07, chưa có điểm leaderboardR07/0.00938. Offline audit/report chạy trên export thật, unit mới reporter/windows vẫn NOT RUN; controller/CPU/M17 giữ nguyên. Các nhãn đang full phía dưới là lịch sử.
+
 **R07 đang full Kaggle (USER_REPORTED_RUNNING):** giữ nguyên controller và gói CPU/M17. [Lộ trình A/B/C hướng tới 0.00938](ROADMAP_00938_20261211.md) chốt trước 23:59 ngày11/12, đề xuất freeze23:00. [A invariants](report/A_R07_INVARIANTS_AND_FAILURES.md), [B accounting](report/B_R07_ACCOUNTING_METHOD.md), [C unit/audit/release](report/C_R07_RELEASE_PLAYBOOK.md). Công cụ offline mới IMPLEMENTED / unit NOT RUN; chưa có full gain hoặc điểm R07. Các nhãn full NOT RUN cũ bên dưới là lịch sử.
 
 **R07 unit/smoke đã về:** user báo 57 passed/0.99s; Fairbanks 288 hai arm SUCCEEDED_SMOKE đã kiểm receipt/source/input hashes. Water reset kích hoạt 5/13 bước heating, lỗi 0; cả 288 dòng reward có occupancy0 nên chưa kiểm occupied comfort. [Evidence](research/nmindui_20261209/R07_USER_VALIDATION_20261211.json). Giữ nguyên gói/code để chạy full Kaggle; chưa gain/release, R04 vẫn baseline. Các nhãn unit/smoke NOT RUN bên dưới là lịch sử; full/Kaggle vẫn NOT RUN.

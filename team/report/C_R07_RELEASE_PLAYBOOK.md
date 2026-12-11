@@ -71,3 +71,8 @@ Ghi đúng URL/version, control hash, timestamp và score thật sau khi Kaggle 
 C phụ trách liên kết plant reset với hành vi toàn hệ thống, kiểm gói CPU/competition tách biệt, release/rollback và source-version binding. Phần đóng góp phải có evidence thực, không tự ký thay người khác. Tool/docs và code có Codex hỗ trợ; human hours unknown nếu chưa có log.
 
 Đề xuất freeze 23:00, trước mốc user yêu cầu 23:59 ngày 11/12/2026 giờ Việt Nam. Không mở full mới sau 17:30; tối đa một candidate nữa nếu dữ liệu R07 chỉ ra cơ chế và còn đủ unit/smoke/full/audit/gateway budget. Xem [lộ trình A/B/C](../ROADMAP_00938_20261211.md).
+
+
+## Cập nhật sau full 11/12
+
+R07 đã VERIFIED đủ10arms nhưng KEEP_R04: mean loss tăng0.0458462%, Fairbanks/Denver fail loss gate. Xem [phân tích đầy đủ](../research/nmindui_20261209/R07_RESULTS.md). Offline report/windows đã chạy trên export thật và có raw crosscheck độc lập; unit mới vẫn NOT RUN. Không promote R07 hoặc thay controller/notebook đã pin. Các nhãn đang chờ trong tài liệu giữ lại bối cảnh trước kết quả.

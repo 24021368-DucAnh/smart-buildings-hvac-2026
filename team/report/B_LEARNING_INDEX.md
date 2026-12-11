@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## R07 full đã có: hiểu vì sao bị loại
+
+[Report từng ca](../research/nmindui_20261209/R07_RESULTS.md) · [Portable audit/figures/windows](../research/nmindui_20261209/r07_verified_20261211/README.md). VERIFIED10arms, KEEP_R04, mean loss tăng0.0458462%. Đọc cost/electricity tradeoff và phạm vi pump attribution trước khi chọn hướng tiếp. Offline tools chạy export thật, unit mới vẫn NOT RUN. Các nhãn đang chạy bên dưới giữ lịch sử.
+
 ## R07 đang full: A/B/C, code và hạn23:59
 
 [Lộ trình](../ROADMAP_00938_20261211.md) · [A invariants](A_R07_INVARIANTS_AND_FAILURES.md) · [B phương pháp đọc reward/windows và code](B_R07_ACCOUNTING_METHOD.md) · [C unit/audit/release commands](C_R07_RELEASE_PLAYBOOK.md). Công cụ mới runtime NOT RUN; source, ZIP và notebooks đóng băng. Full USER_REPORTED_RUNNING, chưa có gain R07. Các nhãn NOT RUN cũ bên dưới giữ lịch sử.

@@ -56,3 +56,8 @@ Raw normalized productivity regret có hướng âm; weighted comfort loss dùng
 - [Reporter tests](../../tests/test_report_r07_results.py) và [window tests](../../tests/test_analyse_r07_windows.py) chứa synthetic fixtures, kể cả fake ZIP đủ hình dạng; không phải evidence competition. Unit chưa chạy ở mốc này.
 
 [Lệnh chạy](C_R07_RELEASE_PLAYBOOK.md). [Lộ trình hôm nay](../ROADMAP_00938_20261211.md). Không phát hành prediction notebook mới cho thay đổi tooling/docs này.
+
+
+## Cập nhật sau full 11/12
+
+R07 đã VERIFIED đủ10arms nhưng KEEP_R04: mean loss tăng0.0458462%, Fairbanks/Denver fail loss gate. Xem [phân tích đầy đủ](../research/nmindui_20261209/R07_RESULTS.md). Offline report/windows đã chạy trên export thật và có raw crosscheck độc lập; unit mới vẫn NOT RUN. Không promote R07 hoặc thay controller/notebook đã pin. Các nhãn đang chờ trong tài liệu giữ lại bối cảnh trước kết quả.

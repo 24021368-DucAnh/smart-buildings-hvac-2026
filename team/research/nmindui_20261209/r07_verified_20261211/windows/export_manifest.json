@@ -1,0 +1,10 @@
+{
+  "schema": "r07-windows-export-v1",
+  "input_audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+  "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "files_sha256": {
+    "R07_WINDOWS.json": "fb7166433086569fc7c146286d8f7809e612b08bf5d060572798288cfc57f742",
+    "R07_WINDOWS.md": "052a0dcc07de37b93fb19881db4894c5ff390b2d5dd5be36740f1a97f82bbea8",
+    "windows.csv": "a777a54ecffbd671bbacb2cbb03fe141bf2c98fdc22e07909924f086bdcbefbd"
+  }
+}

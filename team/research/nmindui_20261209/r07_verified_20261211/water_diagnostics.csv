@@ -1,0 +1,6 @@
+scenario,r07_flag_enabled,r07_decisions,r07_heating_decisions,r07_lowered_steps,r07_infeasible_steps,r07_idle_steps,r07_missing_water_steps,r07_capture_errors,r07_metadata_errors,r07_bound_violations,r07_target_reduction_k_sum,r07_max_target_reduction_k,r07_max_target_increase_k,r07_max_predicted_pressure_excess
+building_train_1/fairbanks_1,1,8640,3690,1336,918,4950,0,0,0,0,16748.0458984375,18.0,0,0
+building_train_2/denver_8,1,8640,2608,644,117,6032,0,0,0,0,10331.59848022461,18.0,0,0
+building_train_4/phoenix_8,1,8640,1882,36,0,6758,0,0,0,0,644.2144470214844,18.0,0,0
+building_train_5/atlanta_6,1,8640,3,0,0,8637,0,0,0,0,0,0,0,0
+building_train_7/singapore_6,1,8640,0,0,0,8640,0,0,0,0,0,0,0,0

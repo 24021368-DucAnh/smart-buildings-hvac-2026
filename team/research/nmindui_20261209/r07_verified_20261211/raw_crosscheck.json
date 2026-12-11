@@ -1,0 +1,204 @@
+{
+  "schema": "r07-raw-csv-crosscheck-v1",
+  "status": "RECOMPUTED_FROM_RAW_CSV",
+  "method": "Independent stdlib CSV sums; no reporter/window-module imports. Weighted components from pinned summary weights; full denominator8640.",
+  "input_audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+  "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "groups": {
+        "total": {
+          "steps": 8640,
+          "delta": {
+            "loss": 2.5075971588094104e-05,
+            "comfort": -7.474591827755141e-07,
+            "cost": 2.4495855972821515e-05,
+            "carbon": 1.3276348585777864e-06,
+            "electricity_cost": 7.896265298128128,
+            "gas_cost": -0.5151097909547389
+          }
+        },
+        "occupied": {
+          "steps": 2964,
+          "delta": {
+            "loss": 4.9353860015824425e-06,
+            "comfort": -7.474591827755141e-07,
+            "cost": 1.7825819010830468e-05,
+            "carbon": -1.2142960560460742e-05,
+            "electricity_cost": 7.528732541948557,
+            "gas_cost": -1.9830054268240929
+          }
+        },
+        "unoccupied": {
+          "steps": 5676,
+          "delta": {
+            "loss": 2.014058558651513e-05,
+            "comfort": 0.0,
+            "cost": 6.670036961993649e-06,
+            "carbon": 1.3470595419035926e-05,
+            "electricity_cost": 0.36753275617957115,
+            "gas_cost": 1.467895635869354
+          }
+        }
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "groups": {
+        "total": {
+          "steps": 8640,
+          "delta": {
+            "loss": 1.0155818367147025e-06,
+            "comfort": 1.9585820744005714e-07,
+            "cost": 2.688240080412187e-06,
+            "carbon": -1.8685221729593075e-06,
+            "electricity_cost": 2.1323002874851227,
+            "gas_cost": -0.3431463757151505
+          }
+        },
+        "occupied": {
+          "steps": 2964,
+          "delta": {
+            "loss": 4.625118964651353e-06,
+            "comfort": 1.9585820744005714e-07,
+            "cost": 3.5567860403615346e-06,
+            "carbon": 8.724703999447598e-07,
+            "electricity_cost": 2.0563353840261698,
+            "gas_cost": 0.2571853806875879
+          }
+        },
+        "unoccupied": {
+          "steps": 5676,
+          "delta": {
+            "loss": -3.6095371279366503e-06,
+            "comfort": 0.0,
+            "cost": -8.685459599494559e-07,
+            "carbon": -2.740992572903959e-06,
+            "electricity_cost": 0.0759649034589529,
+            "gas_cost": -0.6003317564027384
+          }
+        }
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "groups": {
+        "total": {
+          "steps": 8640,
+          "delta": {
+            "loss": -1.480976539757796e-07,
+            "comfort": 2.419725875471284e-09,
+            "cost": 5.545589374430365e-09,
+            "carbon": -1.5606503708375397e-07,
+            "electricity_cost": 0.04637655429542065,
+            "gas_cost": -0.010563900519628078
+          }
+        },
+        "occupied": {
+          "steps": 3117,
+          "delta": {
+            "loss": 3.2926349612587107e-06,
+            "comfort": 2.419725875471284e-09,
+            "cost": 9.69040271162026e-07,
+            "carbon": 2.3211731254209073e-06,
+            "electricity_cost": 0.043265245854854584,
+            "gas_cost": 0.3896593343815766
+          }
+        },
+        "unoccupied": {
+          "steps": 5523,
+          "delta": {
+            "loss": -3.4407326152345716e-06,
+            "comfort": 0.0,
+            "cost": -9.634946817877108e-07,
+            "carbon": -2.4772381625047833e-06,
+            "electricity_cost": 0.003111308440566063,
+            "gas_cost": -0.4002232349012047
+          }
+        }
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "groups": {
+        "total": {
+          "steps": 8640,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        },
+        "occupied": {
+          "steps": 3121,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        },
+        "unoccupied": {
+          "steps": 5519,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        }
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "groups": {
+        "total": {
+          "steps": 8640,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        },
+        "occupied": {
+          "steps": 3098,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        },
+        "unoccupied": {
+          "steps": 5542,
+          "delta": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "electricity_cost": 0.0,
+            "gas_cost": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "mean_delta_loss": 5.188691154166605e-06,
+  "limits": [
+    "Descriptive time partition; no event causality or isolated pump meter.",
+    "No simulator execution, unit test run, holdout or leaderboard evidence."
+  ]
+}

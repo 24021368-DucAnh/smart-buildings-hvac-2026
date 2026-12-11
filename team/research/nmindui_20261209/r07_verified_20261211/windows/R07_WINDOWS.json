@@ -1,0 +1,528 @@
+{
+  "schema": "r07-window-analysis-v1",
+  "status": "AUDIT_BOUND_ACCOUNTING",
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 8640,
+      "occupied": {
+        "steps": 2964,
+        "baseline": {
+          "reward_sum": -272.52560068445746,
+          "loss_contribution": 0.031542314894034425,
+          "mean_loss_within_window": 0.0919452094077117,
+          "weighted_comfort_loss_contribution": 0.000715091240128787,
+          "weighted_cost_loss_contribution": 0.008714862847948637,
+          "weighted_carbon_loss_contribution": 0.02211236082654742,
+          "electricity_energy_cost": 259.1101379133761,
+          "natural_gas_energy_cost": 2411.5902659222484,
+          "total_carbon_emitted": 14338.12775041163,
+          "total_energy_cost": 2670.7004038356245
+        },
+        "candidate": {
+          "reward_sum": -272.5682424195111,
+          "loss_contribution": 0.03154725028003601,
+          "mean_loss_within_window": 0.09195959595799968,
+          "weighted_comfort_loss_contribution": 0.0007143437809460115,
+          "weighted_cost_loss_contribution": 0.008732688666959467,
+          "weighted_carbon_loss_contribution": 0.022100217865986958,
+          "electricity_energy_cost": 266.63887045532465,
+          "natural_gas_energy_cost": 2409.6072604954243,
+          "total_carbon_emitted": 14330.371999323368,
+          "total_energy_cost": 2676.246130950749
+        },
+        "delta_loss_contribution": 4.9353860015824425e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": -7.474591827755141e-07,
+          "cost": 1.7825819010830468e-05,
+          "carbon": -1.2142960560460742e-05
+        }
+      },
+      "unoccupied": {
+        "steps": 5676,
+        "baseline": {
+          "reward_sum": -93.36702900328964,
+          "loss_contribution": 0.010806369097602969,
+          "mean_loss_within_window": 0.01644944133250346,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.003235330787586766,
+          "weighted_carbon_loss_contribution": 0.007571038287124894,
+          "electricity_energy_cost": 79.48393807280809,
+          "natural_gas_energy_cost": 811.1523408474168,
+          "total_carbon_emitted": 4820.833993142936,
+          "total_energy_cost": 890.6362789202249
+        },
+        "candidate": {
+          "reward_sum": -93.54104366275715,
+          "loss_contribution": 0.010826509683189484,
+          "mean_loss_within_window": 0.016480099306334945,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.0032420008245487597,
+          "weighted_carbon_loss_contribution": 0.00758450888254393,
+          "electricity_energy_cost": 79.85147082898766,
+          "natural_gas_energy_cost": 812.6202364832861,
+          "total_carbon_emitted": 4829.6827924116515,
+          "total_energy_cost": 892.4717073122738
+        },
+        "delta_loss_contribution": 2.014058558651513e-05,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 6.670036961993649e-06,
+          "carbon": 1.3470595419035926e-05
+        }
+      },
+      "total": {
+        "steps": 8640,
+        "baseline": {
+          "reward_sum": -365.8926296877471,
+          "loss_contribution": 0.042348683991637395,
+          "mean_loss_within_window": 0.042348683991637395,
+          "weighted_comfort_loss_contribution": 0.000715091240128787,
+          "weighted_cost_loss_contribution": 0.011950193635535403,
+          "weighted_carbon_loss_contribution": 0.02968339911367231,
+          "electricity_energy_cost": 338.5940759861842,
+          "natural_gas_energy_cost": 3222.742606769665,
+          "total_carbon_emitted": 19158.961743554566,
+          "total_energy_cost": 3561.3366827558493
+        },
+        "candidate": {
+          "reward_sum": -366.1092860822682,
+          "loss_contribution": 0.04237375996322549,
+          "mean_loss_within_window": 0.04237375996322549,
+          "weighted_comfort_loss_contribution": 0.0007143437809460115,
+          "weighted_cost_loss_contribution": 0.011974689491508225,
+          "weighted_carbon_loss_contribution": 0.029684726748530888,
+          "electricity_energy_cost": 346.4903412843123,
+          "natural_gas_energy_cost": 3222.2274969787104,
+          "total_carbon_emitted": 19160.05479173502,
+          "total_energy_cost": 3568.7178382630227
+        },
+        "delta_loss_contribution": 2.5075971588094104e-05,
+        "delta_weighted_loss_contributions": {
+          "comfort": -7.474591827755141e-07,
+          "cost": 2.4495855972821515e-05,
+          "carbon": 1.3276348585777864e-06
+        }
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "steps": 8640,
+      "occupied": {
+        "steps": 2964,
+        "baseline": {
+          "reward_sum": -22.79609978053486,
+          "loss_contribution": 0.002638437474598942,
+          "mean_loss_within_window": 0.0076909918287904385,
+          "weighted_comfort_loss_contribution": 7.296073305298812e-05,
+          "weighted_cost_loss_contribution": 0.0008436617637818456,
+          "weighted_carbon_loss_contribution": 0.0017218149740613256,
+          "electricity_energy_cost": 190.83482200093567,
+          "natural_gas_energy_cost": 372.1622906827688,
+          "total_carbon_emitted": 2499.449711687863,
+          "total_energy_cost": 562.9971126837045
+        },
+        "candidate": {
+          "reward_sum": -22.836060808389448,
+          "loss_contribution": 0.0026430625935635935,
+          "mean_loss_within_window": 0.007704473956946507,
+          "weighted_comfort_loss_contribution": 7.315659126042818e-05,
+          "weighted_cost_loss_contribution": 0.0008472185498222071,
+          "weighted_carbon_loss_contribution": 0.0017226874444612704,
+          "electricity_energy_cost": 192.89115738496184,
+          "natural_gas_energy_cost": 372.4194760634564,
+          "total_carbon_emitted": 2502.2424701396376,
+          "total_energy_cost": 565.3106334484182
+        },
+        "delta_loss_contribution": 4.625118964651353e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": 1.9585820744005714e-07,
+          "cost": 3.5567860403615346e-06,
+          "carbon": 8.724703999447598e-07
+        }
+      },
+      "unoccupied": {
+        "steps": 5676,
+        "baseline": {
+          "reward_sum": -8.800466311316995,
+          "loss_contribution": 0.0010185724897357634,
+          "mean_loss_within_window": 0.0015504697518176525,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.00029950942162730387,
+          "weighted_carbon_loss_contribution": 0.0007190630674732448,
+          "electricity_energy_cost": 23.33972274325788,
+          "natural_gas_energy_cost": 156.57706269295886,
+          "total_carbon_emitted": 1030.3830841444433,
+          "total_energy_cost": 179.91678543621674
+        },
+        "candidate": {
+          "reward_sum": -8.769279910531623,
+          "loss_contribution": 0.0010149629526078267,
+          "mean_loss_within_window": 0.0015449753189802013,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.00029864087566735446,
+          "weighted_carbon_loss_contribution": 0.0007163220749003408,
+          "electricity_energy_cost": 23.415687646716833,
+          "natural_gas_energy_cost": 155.97673093655612,
+          "total_carbon_emitted": 1026.5448363022879,
+          "total_energy_cost": 179.39241858327296
+        },
+        "delta_loss_contribution": -3.6095371279366503e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": -8.685459599494017e-07,
+          "carbon": -2.740992572903959e-06
+        }
+      },
+      "total": {
+        "steps": 8640,
+        "baseline": {
+          "reward_sum": -31.596566091851855,
+          "loss_contribution": 0.0036570099643347055,
+          "mean_loss_within_window": 0.0036570099643347055,
+          "weighted_comfort_loss_contribution": 7.296073305298812e-05,
+          "weighted_cost_loss_contribution": 0.0011431711854091493,
+          "weighted_carbon_loss_contribution": 0.0024408780415345705,
+          "electricity_energy_cost": 214.17454474419355,
+          "natural_gas_energy_cost": 528.7393533757277,
+          "total_carbon_emitted": 3529.832795832306,
+          "total_energy_cost": 742.9138981199212
+        },
+        "candidate": {
+          "reward_sum": -31.60534071892107,
+          "loss_contribution": 0.0036580255461714202,
+          "mean_loss_within_window": 0.0036580255461714202,
+          "weighted_comfort_loss_contribution": 7.315659126042818e-05,
+          "weighted_cost_loss_contribution": 0.0011458594254895615,
+          "weighted_carbon_loss_contribution": 0.0024390095193616112,
+          "electricity_energy_cost": 216.30684503167868,
+          "natural_gas_energy_cost": 528.3962070000125,
+          "total_carbon_emitted": 3528.7873064419255,
+          "total_energy_cost": 744.7030520316912
+        },
+        "delta_loss_contribution": 1.0155818367147025e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": 1.9585820744005714e-07,
+          "cost": 2.688240080412187e-06,
+          "carbon": -1.8685221729593075e-06
+        }
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "steps": 8640,
+      "occupied": {
+        "steps": 3117,
+        "baseline": {
+          "reward_sum": -9.00279073373531,
+          "loss_contribution": 0.0010419896682564017,
+          "mean_loss_within_window": 0.0028882870496423838,
+          "weighted_comfort_loss_contribution": 1.565086031373792e-06,
+          "weighted_cost_loss_contribution": 0.0006342164030690954,
+          "weighted_carbon_loss_contribution": 0.000406208180421446,
+          "electricity_energy_cost": 248.9040844887495,
+          "natural_gas_energy_cost": 43.77933568763547,
+          "total_carbon_emitted": 394.2331157317385,
+          "total_energy_cost": 292.68342017638497
+        },
+        "candidate": {
+          "reward_sum": -9.031239099800587,
+          "loss_contribution": 0.0010452823032176604,
+          "mean_loss_within_window": 0.002897413891498424,
+          "weighted_comfort_loss_contribution": 1.5675057572492632e-06,
+          "weighted_cost_loss_contribution": 0.0006351854433402574,
+          "weighted_carbon_loss_contribution": 0.0004085293535468669,
+          "electricity_energy_cost": 248.94734973460436,
+          "natural_gas_energy_cost": 44.16899502201704,
+          "total_carbon_emitted": 396.5600714208558,
+          "total_energy_cost": 293.1163447566214
+        },
+        "delta_loss_contribution": 3.2926349612587107e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": 2.419725875471284e-09,
+          "cost": 9.69040271162026e-07,
+          "carbon": 2.3211731254209073e-06
+        }
+      },
+      "unoccupied": {
+        "steps": 5523,
+        "baseline": {
+          "reward_sum": -1.3018084794421156,
+          "loss_contribution": 0.00015067227771320784,
+          "mean_loss_within_window": 0.0002357067679598254,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 4.836703976302993e-05,
+          "weighted_carbon_loss_contribution": 0.00010230523788272372,
+          "electricity_energy_cost": 4.042175770737231,
+          "natural_gas_energy_cost": 15.718027607770637,
+          "total_carbon_emitted": 97.72014964185655,
+          "total_energy_cost": 19.760203378507867
+        },
+        "candidate": {
+          "reward_sum": -1.272080549646489,
+          "loss_contribution": 0.00014723154509797327,
+          "mean_loss_within_window": 0.00023032419874099023,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 4.740354508124222e-05,
+          "weighted_carbon_loss_contribution": 9.982799972021894e-05,
+          "electricity_energy_cost": 4.045287079177797,
+          "natural_gas_energy_cost": 15.317804372869432,
+          "total_carbon_emitted": 95.35441046021879,
+          "total_energy_cost": 19.36309145204723
+        },
+        "delta_loss_contribution": -3.4407326152345716e-06,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": -9.634946817877108e-07,
+          "carbon": -2.4772381625047833e-06
+        }
+      },
+      "total": {
+        "steps": 8640,
+        "baseline": {
+          "reward_sum": -10.304599213177426,
+          "loss_contribution": 0.0011926619459696095,
+          "mean_loss_within_window": 0.0011926619459696095,
+          "weighted_comfort_loss_contribution": 1.565086031373792e-06,
+          "weighted_cost_loss_contribution": 0.0006825834428321253,
+          "weighted_carbon_loss_contribution": 0.0005085134183041697,
+          "electricity_energy_cost": 252.94626025948673,
+          "natural_gas_energy_cost": 59.4973632954061,
+          "total_carbon_emitted": 491.95326537359506,
+          "total_energy_cost": 312.44362355489284
+        },
+        "candidate": {
+          "reward_sum": -10.303319649447076,
+          "loss_contribution": 0.0011925138483156337,
+          "mean_loss_within_window": 0.0011925138483156337,
+          "weighted_comfort_loss_contribution": 1.5675057572492632e-06,
+          "weighted_cost_loss_contribution": 0.0006825889884214997,
+          "weighted_carbon_loss_contribution": 0.0005083573532670859,
+          "electricity_energy_cost": 252.99263681378216,
+          "natural_gas_energy_cost": 59.486799394886475,
+          "total_carbon_emitted": 491.9144818810746,
+          "total_energy_cost": 312.47943620866863
+        },
+        "delta_loss_contribution": -1.480976539757796e-07,
+        "delta_weighted_loss_contributions": {
+          "comfort": 2.419725875471284e-09,
+          "cost": 5.545589374430365e-09,
+          "carbon": -1.5606503708375397e-07
+        }
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "occupied": {
+        "steps": 3121,
+        "baseline": {
+          "reward_sum": -33.7207964733243,
+          "loss_contribution": 0.0039028699621903125,
+          "mean_loss_within_window": 0.010804484611766836,
+          "weighted_comfort_loss_contribution": 2.476297015922866e-06,
+          "weighted_cost_loss_contribution": 0.003163194589023651,
+          "weighted_carbon_loss_contribution": 0.0007371990804555632,
+          "electricity_energy_cost": 1826.8215377442539,
+          "natural_gas_energy_cost": 0.29151420198832056,
+          "total_carbon_emitted": 958.4330804422498,
+          "total_energy_cost": 1827.1130519462422
+        },
+        "candidate": {
+          "reward_sum": -33.7207964733243,
+          "loss_contribution": 0.0039028699621903125,
+          "mean_loss_within_window": 0.010804484611766836,
+          "weighted_comfort_loss_contribution": 2.476297015922866e-06,
+          "weighted_cost_loss_contribution": 0.003163194589023651,
+          "weighted_carbon_loss_contribution": 0.0007371990804555632,
+          "electricity_energy_cost": 1826.8215377442539,
+          "natural_gas_energy_cost": 0.29151420198832056,
+          "total_carbon_emitted": 958.4330804422498,
+          "total_energy_cost": 1827.1130519462422
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      },
+      "unoccupied": {
+        "steps": 5519,
+        "baseline": {
+          "reward_sum": -1.0340366687055393,
+          "loss_contribution": 0.00011968016998906706,
+          "mean_loss_within_window": 0.00018735942538603722,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 9.494056578355875e-05,
+          "weighted_carbon_loss_contribution": 2.473960373330792e-05,
+          "electricity_energy_cost": 47.527112901210785,
+          "natural_gas_energy_cost": 0.6681764101522276,
+          "total_carbon_emitted": 31.56822053802898,
+          "total_energy_cost": 48.19528931136301
+        },
+        "candidate": {
+          "reward_sum": -1.0340366687055393,
+          "loss_contribution": 0.00011968016998906706,
+          "mean_loss_within_window": 0.00018735942538603722,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 9.494056578355875e-05,
+          "weighted_carbon_loss_contribution": 2.473960373330792e-05,
+          "electricity_energy_cost": 47.527112901210785,
+          "natural_gas_energy_cost": 0.6681764101522276,
+          "total_carbon_emitted": 31.56822053802898,
+          "total_energy_cost": 48.19528931136301
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      },
+      "total": {
+        "steps": 8640,
+        "baseline": {
+          "reward_sum": -34.75483314202984,
+          "loss_contribution": 0.004022550132179379,
+          "mean_loss_within_window": 0.004022550132179379,
+          "weighted_comfort_loss_contribution": 2.476297015922866e-06,
+          "weighted_cost_loss_contribution": 0.0032581351548072097,
+          "weighted_carbon_loss_contribution": 0.0007619386841888711,
+          "electricity_energy_cost": 1874.3486506454647,
+          "natural_gas_energy_cost": 0.9596906121405482,
+          "total_carbon_emitted": 990.0013009802788,
+          "total_energy_cost": 1875.3083412576052
+        },
+        "candidate": {
+          "reward_sum": -34.75483314202984,
+          "loss_contribution": 0.004022550132179379,
+          "mean_loss_within_window": 0.004022550132179379,
+          "weighted_comfort_loss_contribution": 2.476297015922866e-06,
+          "weighted_cost_loss_contribution": 0.0032581351548072097,
+          "weighted_carbon_loss_contribution": 0.0007619386841888711,
+          "electricity_energy_cost": 1874.3486506454647,
+          "natural_gas_energy_cost": 0.9596906121405482,
+          "total_carbon_emitted": 990.0013009802788,
+          "total_energy_cost": 1875.3083412576052
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "steps": 8640,
+      "occupied": {
+        "steps": 3098,
+        "baseline": {
+          "reward_sum": -43.915615405887365,
+          "loss_contribution": 0.005082825857162889,
+          "mean_loss_within_window": 0.014175473016748666,
+          "weighted_comfort_loss_contribution": 5.567487337145849e-06,
+          "weighted_cost_loss_contribution": 0.004115615172777325,
+          "weighted_carbon_loss_contribution": 0.0009616431917163061,
+          "electricity_energy_cost": 1191.092249840498,
+          "natural_gas_energy_cost": 0.11960550711955875,
+          "total_carbon_emitted": 624.957609243691,
+          "total_energy_cost": 1191.2118553476175
+        },
+        "candidate": {
+          "reward_sum": -43.915615405887365,
+          "loss_contribution": 0.005082825857162889,
+          "mean_loss_within_window": 0.014175473016748666,
+          "weighted_comfort_loss_contribution": 5.567487337145849e-06,
+          "weighted_cost_loss_contribution": 0.004115615172777325,
+          "weighted_carbon_loss_contribution": 0.0009616431917163061,
+          "electricity_energy_cost": 1191.092249840498,
+          "natural_gas_energy_cost": 0.11960550711955875,
+          "total_carbon_emitted": 624.957609243691,
+          "total_energy_cost": 1191.2118553476175
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      },
+      "unoccupied": {
+        "steps": 5542,
+        "baseline": {
+          "reward_sum": -2.4563312495246237,
+          "loss_contribution": 0.00028429759832460924,
+          "mean_loss_within_window": 0.0004432210843602713,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.0002302805675339841,
+          "weighted_carbon_loss_contribution": 5.401703137916375e-05,
+          "electricity_energy_cost": 59.39140357077122,
+          "natural_gas_energy_cost": 0.2851049813264126,
+          "total_carbon_emitted": 34.44773800652911,
+          "total_energy_cost": 59.67650855209763
+        },
+        "candidate": {
+          "reward_sum": -2.4563312495246237,
+          "loss_contribution": 0.00028429759832460924,
+          "mean_loss_within_window": 0.0004432210843602713,
+          "weighted_comfort_loss_contribution": 0.0,
+          "weighted_cost_loss_contribution": 0.0002302805675339841,
+          "weighted_carbon_loss_contribution": 5.401703137916375e-05,
+          "electricity_energy_cost": 59.39140357077122,
+          "natural_gas_energy_cost": 0.2851049813264126,
+          "total_carbon_emitted": 34.44773800652911,
+          "total_energy_cost": 59.67650855209763
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      },
+      "total": {
+        "steps": 8640,
+        "baseline": {
+          "reward_sum": -46.37194665541199,
+          "loss_contribution": 0.005367123455487499,
+          "mean_loss_within_window": 0.005367123455487499,
+          "weighted_comfort_loss_contribution": 5.567487337145849e-06,
+          "weighted_cost_loss_contribution": 0.004345895740311309,
+          "weighted_carbon_loss_contribution": 0.0010156602230954699,
+          "electricity_energy_cost": 1250.4836534112692,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_carbon_emitted": 659.4053472502201,
+          "total_energy_cost": 1250.8883638997152
+        },
+        "candidate": {
+          "reward_sum": -46.37194665541199,
+          "loss_contribution": 0.005367123455487499,
+          "mean_loss_within_window": 0.005367123455487499,
+          "weighted_comfort_loss_contribution": 5.567487337145849e-06,
+          "weighted_cost_loss_contribution": 0.004345895740311309,
+          "weighted_carbon_loss_contribution": 0.0010156602230954699,
+          "electricity_energy_cost": 1250.4836534112692,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_carbon_emitted": 659.4053472502201,
+          "total_energy_cost": 1250.8883638997152
+        },
+        "delta_loss_contribution": 0.0,
+        "delta_weighted_loss_contributions": {
+          "comfort": 0.0,
+          "cost": 0.0,
+          "carbon": 0.0
+        }
+      }
+    }
+  ],
+  "input_audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+  "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "limitations": [
+    "Contributions use the full8640-step denominator; subset means are separate.",
+    "Occupied/unoccupied grouping is descriptive, not causal attribution to water reset events.",
+    "Empty occupied group is not evidence of occupied comfort. No leaderboard prediction."
+  ]
+}

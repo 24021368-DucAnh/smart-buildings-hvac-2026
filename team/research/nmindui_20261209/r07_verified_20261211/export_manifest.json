@@ -1,0 +1,48 @@
+{
+  "schema": "r07-results-export-v1",
+  "status": "VERIFIED",
+  "decision": "KEEP_R04",
+  "input_audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+  "source_hashes": {
+    "strict_assembly": "VERIFIED_FULL_SUITE_ASSEMBLY",
+    "source_sha": "5188e8f224f65779cc85db88cc08d903c240d4ed",
+    "snapshot_sha": "de44e07ac40b4f0b22d96bfd12b8136faa040421",
+    "source_zip_sha256": "af88992b34b150d72395538a587201c692118b1aef6c303dc6a8c201ea2e3219",
+    "source_manifest_sha256": "8083b76392c1d61163396a6be24d72f5f714c9a868e224f1ea905346888da68a",
+    "benchmark_manifest_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+    "package_manifest_sha256": "f8b21f2b9396cf95334f9f4cc0d6214030470589910e01949a8b12823678d2ad",
+    "package_notebook_sha256": "2320ad52b5f1f288b8276210c9adbb3ace6cf9d3a3257989c4ee50b2b209b466",
+    "expected_source_zip_sha256": "af88992b34b150d72395538a587201c692118b1aef6c303dc6a8c201ea2e3219",
+    "observed_source_zip_sha256": "af88992b34b150d72395538a587201c692118b1aef6c303dc6a8c201ea2e3219",
+    "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+    "summary_sha256": "d36864a6dbbe3dfa6ac483c514f6f6053001afa6d1d80b5734075e0bb3e4c325",
+    "policy_source_sha256": {
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "team/research/nmindui_20261209/water_reset.py": "9c42802450f219c257e43141b0668da39a0f8b66bc59c21a37e1af6b160fed07",
+      "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+      "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2"
+    },
+    "numeric_source_files_verified": 312,
+    "input_files_verified_by_case": {
+      "building_train_1/fairbanks_1": 5,
+      "building_train_2/denver_8": 5,
+      "building_train_4/phoenix_8": 5,
+      "building_train_5/atlanta_6": 5,
+      "building_train_7/singapore_6": 5
+    },
+    "runtime": {
+      "driver_wall_s": 8265.010903642999,
+      "elapsed_wall_s_including_setup": 8322.150654293999
+    },
+    "experiment_prefix": "r07-e776979058bc"
+  },
+  "files_sha256": {
+    "component_delta.png": "37aa21ea69a478047f0743bc49c7d6546910fafcc8b6f1da161f4eb6221e905f",
+    "loss_delta.png": "f164b431d2df8280e52b2c1810b28f08b2974a56b068ec7cf4fcbbb654b3ca2d",
+    "R07_RESULTS.json": "728dcd117045f8b986681453abeb3c3b247334c0165796d38fef38986e23c918",
+    "R07_RESULTS.md": "e686f3c29bc66f459856b94c29e2a35b88aa3af69ec48c89d05800ad0043dd16",
+    "water_diagnostics.csv": "91b4ad83a8e16b0c1c9b6172a6f0842b8e90b584535ad46ed81765ac51c7d605"
+  }
+}

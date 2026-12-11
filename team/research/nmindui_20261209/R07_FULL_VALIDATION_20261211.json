@@ -1,0 +1,40 @@
+{
+  "schema": "r07-full-validation-v1",
+  "date": "2026-12-11",
+  "status": "VERIFIED",
+  "decision": "KEEP_R04",
+  "experiment_prefix": "r07-e776979058bc",
+  "mean": {
+    "loss": {
+      "team3_flow_pressure_r04": 0.011317605897921718,
+      "team3_demand_water_reset_r07": 0.011322794589075884
+    },
+    "delta_loss": 5.188691154166605e-06,
+    "relative_mean_loss_reduction": -0.0004584619044845358
+  },
+  "gates": {
+    "relative_mean_loss_reduction": false,
+    "per_case_total_loss_regression": false,
+    "per_case_comfort_regression": true,
+    "activation": true,
+    "source_and_input_provenance": true,
+    "water_reset_contract": true
+  },
+  "source_sha": "5188e8f224f65779cc85db88cc08d903c240d4ed",
+  "snapshot_sha": "de44e07ac40b4f0b22d96bfd12b8136faa040421",
+  "results_zip_sha256": "d2c603dc993c3ee07726502546e685004dae18bf25c1034a3034d1e2a2ecfcd6",
+  "audit_sha256": "c5f6229526857e057c0a0154f0ea6687e435447e23ceeacdc907c79281f14e3f",
+  "portable_evidence": "team/research/nmindui_20261209/r07_verified_20261211/",
+  "comparison": "Five pairs x8640, immutable original roster/gates; R04 retained.",
+  "execution": {
+    "offline_audit_report_windows_raw_crosscheck": "EXECUTED_ON_SUPPLIED_EXPORT",
+    "new_simulation": "NOT_RUN_BY_AGENT",
+    "new_unit_suites": "NOT_RUN",
+    "r07_original_unit": "USER_REPORTED_57_PASSED_PREVIOUSLY"
+  },
+  "leaderboard_score": null,
+  "target_00938": "NOT_ACHIEVED",
+  "AI_assistance": "Codex-assisted implementation, audit tooling, packaging and analysis",
+  "human_hours": null,
+  "summary_limitation": "Audited summary copied byte-for-byte from supplied ZIP; pasted JSON semantically equal but differently formatted. Not two independent downloads."
+}
