@@ -17,6 +17,7 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
     MARGIN_TAIL_RATE = 0.05
     MARGIN_LEARNING_STEP_K = 0.01
     MARGIN_WARMUP_SAMPLES = 48
+    MARGIN_STARTUP_HOURS = 0.0
 
     def __init__(self, building_meta_data, action_spec=None, *, forecast_margin_enabled=True):
         self.forecast_margin_enabled = bool(forecast_margin_enabled)
@@ -55,7 +56,8 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
 
     def _targets(self, obs, estimate, hour, day):
         low, high, now, engaged = super()._targets(obs, estimate, hour, day)
-        if not self.forecast_margin_enabled or not now or not engaged:
+        if (not self.forecast_margin_enabled or not now or not engaged
+                or (hour - self.day_start) % 24.0 < self.MARGIN_STARTUP_HOURS):
             return low, high, now, engaged
         inherited = np.clip(self.BASE_MARGIN + self.MARGIN_SIGMA * self.noise,
                             self.BASE_MARGIN, self.MAX_MARGIN)
@@ -79,6 +81,7 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
         raw = obs[self.temp_col]
         native = np.where((raw > 150.) & (raw < 450.), raw, raw * std + mean)
         self.margin_valid_readings = np.isfinite(native) & (native > 150.) & (native < 450.)
+        hour, _ = self._clock(obs)
         action = super()._decide(obs)
         record = self.applied[-1]
         if record[3]:
@@ -87,7 +90,8 @@ class Team3ForecastMarginPolicy(Team3FlowPreservingPressurePolicy):
             forecast = self._step_model(self.debug[0], record, self._mode_load(record[3]))
             service_band = ((self.debug[1] >= self.comfort[0])
                             & (self.debug[2] <= self.comfort[1]))
-            issued_valid = self.margin_valid_readings & service_band
+            stable_period = (hour - self.day_start) % 24.0 >= self.MARGIN_STARTUP_HOURS
+            issued_valid = self.margin_valid_readings & service_band & stable_period
             self.margin_forecasts.append((self.k + 1, forecast.copy(),
                                           issued_valid.copy(), self.margin_quantiles.copy()))
         return action

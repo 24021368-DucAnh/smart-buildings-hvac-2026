@@ -402,3 +402,15 @@ R09's offline0.62% estimate remains an estimate. Preparing a fixed five-case
 R04/R09 comparison,8640steps per arm,1worker/thread,14400s shared budget.
 User authorized committing milestones and pushing improvements, plus Kaggle
 submissions after verification and within the displayed team quota.
+
+
+## 2026-12-11 — R10 startup-conditioned forecast margins
+
+Prepared a standalone R04/R10 comparison from a5c374b in an isolated worktree
+while the main checkout runs R09. R10 preserves R04 targets for the first
+scheduled hour and excludes those issued forecasts from R08 calibration.
+This tests a startup-regime hypothesis; R08 hourly slices are not causal proof.
+Changed forecast_margin.py, added startup_margin.py and evaluator/runner,
+extended the existing milestone builder and added three focused regressions.
+Actual check:15passed,1skipped in0.95s. No new dependency. Simulator/Kaggle NOT RUN;
+no demonstrated score gain. Queue a fixed five-case paired run after R09.

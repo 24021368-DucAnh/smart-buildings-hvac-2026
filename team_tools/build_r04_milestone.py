@@ -117,6 +117,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R08 là candidate mới. Kết quả R04/R07 không chứng minh gain của R08."
     if policy == "r09":
         evidence = "R09 là candidate mới. Ước tính từ log không thay kết quả simulator hoặc Kaggle."
+    if policy == "r10":
+        evidence = "R10 là candidate mới. Kết quả R08 không thay kết quả đối chứng R04/R10."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -164,8 +166,18 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R09_M21_20261211"
+    elif policy == "r10":
+        selected_policy = "Team3StartupMarginPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r08-margin", "forecast_margin.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ), (
+            "r10-startup", "startup_margin.py",
+            "from .forecast_margin import Team3ForecastMarginPolicy",
+        ))
+        default_milestone = "R10_M22_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08 or r09")
+        raise ValueError("policy must be r04, r05, r07, r08, r09 or r10")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -376,6 +388,25 @@ Codex assisted integration, review, validation and packaging. Human hours unknow
 
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r10":
+        manifest["attribution"]["r10"] = "Team 3 startup-conditioned R08 forecast-error buffers, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R10"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R10 inherits R04 and applies R08's signed forecast buffers only after the
+first occupied-schedule hour. Startup forecasts are excluded from calibration.
+The original R04 startup targets and preheat apply during that first hour.
+This tests the startup-regime hypothesis from R08, without a gain guarantee.
+Inherited nmindui V2 is Apache-2.0. Codex assisted analysis and implementation.
+Human hours unknown. Local and Kaggle results require separate receipts.
+
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -407,7 +438,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
