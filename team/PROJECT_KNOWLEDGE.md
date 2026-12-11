@@ -327,3 +327,13 @@ actual Kaggle score below0.00952 before marking the goal achieved.
 Hydraulic pilot passed2016steps: loss-0.0149971654%, comfort/cost/carbon all
 decreased. Full10-arm DEV sweep RUNNING in artifacts/hydraulic-full-01;
 no new leaderboard score. See DEVELOPMENT_LOG for exact metrics and limits.
+
+
+## EarnedHydraulic candidate — 11/12/2026
+
+Implementation now exists on feature/earned-hydraulic (separate checkout),
+not in the still-running hydraulic sweep. Source earned_margin.py is inherited
+unchanged at9447cf5; earned_hydraulic.py bridges feature flags. New47-test suite
+passes and notebook/source parity864actions passes. New notebook is prepared,
+combined simulation NOT RUN, no leaderboard gain. Read the latest HANDOFF entry
+and prospective2x2protocol before running. Preserve the current sweep's gates.

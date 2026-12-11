@@ -1,0 +1,72 @@
+{
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "simulation_status": "NOT_RUN",
+  "kaggle_score": null,
+  "selected_policy": "Team3EarnedHydraulicPolicy",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": []
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "embedded_sha256": "6caf116fea62a475a148c2e49bd79939d75e81c614eab99824fae60ec4da5de8",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "6b858d8a70a7d8b1da6e547e1c987d66c36f9910c9f5a47e2477270c8cc63f55",
+      "embedded_sha256": "a52b267716567bc3b4b7ba5abe3e0e671510c26de0d4b176617fb58a5014f3ea",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/hydraulic_trim.py",
+      "original_sha256": "720c904e1ec2265a6bbaf0faceb561aa7668937b2290782bb77620c7801dd5d7",
+      "embedded_sha256": "20df3f592c742302d68efde2a82d1d900706640e65833a62cb5cfef7d108f432",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/earned_margin.py",
+      "original_sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+      "embedded_sha256": "53c7fab4fb55e7686ce34a3d237d2d4a00560e7fd05c298bc077993d10a15ffa",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ]
+    },
+    {
+      "path": "team/research/nmindui_20261209/earned_hydraulic.py",
+      "original_sha256": "676261b9f2d035e897e6cca5a393a676ee62470ceac95d9e2e48f4756c396306",
+      "embedded_sha256": "20a89d52058145a93c9a6a48ea78960c13faae1c51c7976460d99da2c926f257",
+      "removed_imports": [
+        "from .earned_margin import Team3EarnedMarginPolicy",
+        "from .hydraulic_trim import Team3HydraulicTrimPolicy"
+      ]
+    }
+  ],
+  "source_git_base": "11908c3",
+  "numerical_source_dirty": true,
+  "packaging_action_pairs": 864,
+  "packaging_guards": 0,
+  "control_sha256": "3a284f741ad55f2f59930402ffd7ee07d396b7cb3c377ec2e8f4ad86d36b2408",
+  "control_sha256_scope": "Ordered code cell texts, UTF-8 JSON ensure_ascii=False indent=2 final LF.",
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "earned_source_revision": "9447cf5",
+  "attribution": "Inherited nmindui, Team 3 R04/R20, MorS1337 CtrlX; composition/tests/package AI-assisted; human hours unknown.",
+  "notebook": "Team3_EarnedHydraulic_20261211.ipynb",
+  "notebook_sha256": "05017d673266326f0be57258019d7515dd46c434febe6bf6c432fe74426aa926"
+}

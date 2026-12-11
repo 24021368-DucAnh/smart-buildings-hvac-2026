@@ -22,6 +22,8 @@ import numpy as np
 from smart_buildings import evaluate as official
 from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
 from team.research.nmindui_20261209.hydraulic_trim import Team3HydraulicTrimPolicy
+from team.research.nmindui_20261209.earned_margin import Team3EarnedMarginPolicy
+from team.research.nmindui_20261209.earned_hydraulic import Team3EarnedHydraulicPolicy
 from team_tools.benchmark import load_suite, scenario_key
 from team_tools.run_batch import numeric_source_pin, scenario_input_pin, verify_numeric_pin, atomic_write_json, git_value
 
@@ -31,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scenario', required=True)
-    parser.add_argument('--policy', choices=('r04', 'hydraulic_trim'), required=True)
+    parser.add_argument('--policy', choices=('r04', 'hydraulic_trim', 'earned_margin', 'earned_hydraulic'), required=True)
     parser.add_argument('--steps', type=int, choices=(288, 1152, 2016, 8640), default=8640)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--budget-seconds', type=float, default=1800.)
@@ -78,7 +80,9 @@ def main():
         env._occupancy_normalization_constant = 125.0  # same as official evaluator
         meta = official.create_building_meta_data(env, path)
         cls = {'r04': Team3FlowPreservingPressurePolicy,
-               'hydraulic_trim': Team3HydraulicTrimPolicy}[args.policy]
+               'hydraulic_trim': Team3HydraulicTrimPolicy,
+               'earned_margin': Team3EarnedMarginPolicy,
+               'earned_hydraulic': Team3EarnedHydraulicPolicy}[args.policy]
         policy = cls(meta, env.action_spec())
         tracker.reset()
         with (out/'diagnostics.csv').open('x', newline='', encoding='utf-8') as stream:

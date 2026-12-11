@@ -13,3 +13,13 @@ this package does not modify or redistribute the competition dataset.
 
 No new copyright ownership claim is made over inherited material.
 See LICENSE and PROVENANCE.json.
+
+R20 earned_margin.py is inherited unchanged from Team 3 branch
+codex/r20-earned-margin at9447cf5. Its idea and four constants derive from
+MorS1337/sb26-stop-heating CtrlX (Apache-2.0), source blob
+9a0d26c7d022024140b61a247c73baafd241f7e6:
+https://github.com/MorS1337/sb26-stop-heating/blob/197f2493f8dd8a78712036af203cf570d9fbb5c0/policies/ctrl_x.py
+Original repository: https://github.com/MorS1337/sb26-stop-heating
+Team 3 R20 adds measured/estimated-temperature gates and reset behavior.
+The earned_hydraulic.py composition and constructor adaptation are AI-assisted.
+Inherited source and hypotheses are not a new algorithm ownership claim.
