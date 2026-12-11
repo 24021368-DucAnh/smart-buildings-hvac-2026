@@ -324,3 +324,22 @@ Do not add their estimated benefits or combine their results implicitly.
 ### 11 Dec 2026 — latest independent research branch
 
 R04 remains the baseline. The R20 teammate branch is the strongest new full-roster research parent, with all five total losses improved and one failed comfort gate. The one-step passive reserve improved R20 comfort locally while missing R04 total-loss gates. Consensus occupancy and V10 transfer pilots also stopped. See team/report/R20_PASSIVE_RESERVE_20261211.md for the source-bound comparisons and the limits of the attribution.
+
+
+## 12/12/2026 — R22 economic horizon implementation
+
+Đã fetch cập nhật nhóm; dùng b300f9f (M39–M41) làm nền của nhánh
+`codex/r22-economic-horizon`, giữ nguyên checkout và các bằng chứng R04–R21.
+User yêu cầu tiếp tục triển khai tự động và tìm thay đổi lớn, thay cho việc
+chỉnh ngưỡng nhỏ. R22 tìm chuỗi AHU liên tục trong 60 phút bằng CEM, tái dùng
+mô hình từng phòng và chỉ thực thi lệnh đầu. Giữ learner/occupancy/preheat/HWS;
+không sửa simulator/reward hoặc mở holdout.
+
+Source mới: economic_horizon.py, evaluator/runner R22, nhánh builder hiện có
+và tests/test_economic_horizon.py. Thiết kế, công thức và nguồn tại R22_RESEARCH.md.
+39 tests passed, 1 optional schema skip (1.00s); microbenchmark đo 10–16ms mỗi
+dispatch trên fixture 1/12/60 phòng, zero guards. Đây là kiểm chứng phần mềm,
+chưa phải cải thiện điều khiển. Reviewer đang kiểm độc lập trước pilot.
+Không có điểm R22; lần đọc UI mới nhất R20 vẫn Notebook Running, R04/R13/R15
+hiển thị 0.00952. Bước tiếp: review source, package sạch, smoke và pilot có
+đối chứng. Nguồn và code mới có Codex hỗ trợ; giờ công cá nhân chưa biết.
