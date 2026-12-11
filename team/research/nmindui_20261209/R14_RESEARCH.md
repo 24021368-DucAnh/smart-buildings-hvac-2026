@@ -26,10 +26,10 @@ All room terms retain the inherited units: K, W, W/K and K/W per step. Each
 step is300s. Load, outside temperature, water temperature and model parameters
 are held constant over these predictions. No future sensor is read.
 
-The energy proxy is inherited in substance from R04, using the selected plan's
-post-trim fan pressure:
+The energy proxy extends R04 with shared-pump power and uses the selected
+plan's post-trim fan pressure:
 
-    kappa = 1.9*(Pfan + Pchiller) + sum(H)     [gas-equivalent W]
+    kappa = 1.9*(Pfan + Pchiller + Ppump_marginal) + sum(H)     [gas-equivalent W]
     J_base = kappa(R04_now) + kappa(R04_next_after_predicted_first_action)
     J_pulse = kappa(pulse_now) + 0            [AHU OFF in the second prediction]
 
@@ -69,9 +69,9 @@ caller's original operational band, not its temporary raised proposal target.
   schedule/release gating and notebook/local action equality. Optional nbformat
   schema check is skipped because that dependency is absent.
 
-Synthetic proxy savings are not measured control savings. Pump electricity,
-boiler charging/standing loss, weather/load changes and a terminal value beyond
-two steps are omitted. Prediction error can prevent the planned coast or harm
+Synthetic proxy savings are not measured control savings. Other AHUs' future
+coil changes, boiler charging/standing loss, weather/load changes and a
+terminal value beyond two steps are omitted. Prediction error can prevent the planned coast or harm
 comfort. Eligible AHUs need three planner queries instead of one; runtime must
 be measured. The prior R04 numerical source hash changes due to extraction;
 no historical receipt is rebound to the new source.
@@ -94,3 +94,29 @@ Next: M26 and paired R04/R14 through the existing five-case8640-step protocol,
 one worker/thread, actual activation and unchanged promotion gates. Run after
 R13 and before lower-priority plant trials within the sprint budget. No frozen
 holdout. Simulator/Kaggle status: NOT RUN at packaging.
+
+
+## M27 correction before the first rollout — shared pump
+
+M26 is retained as the pre-correction notebook. Its original cost omitted pump
+power, even though R07 had shown that electricity can erase gas savings. M27
+therefore evaluates a shared-pump counterfactual, holding other AHUs' prior
+issued heat/supply estimates fixed and replacing only this group's plan:
+
+    want_i = H_i / (K_coil * max(Twater-S_i,1))
+    pressure = clip(1.03*max(want_i)^2,0,20)                  [bar]
+    Vdot = K_coil/(rho_water*cp_water) * sum(min(want_i,sqrt(pressure)))
+    Ppump = 100000*pressure*Vdot/0.98                         [W]
+    Ppump_marginal = Ppump(with group) - Ppump(other groups only)
+
+This includes the higher head imposed on the other groups' estimated flow;
+it does not pretend each AHU has a separate water pump. The assumed efficiency
+0.98 is a public configuration prior, not a runtime metadata value. Other groups
+may actually change their commands, so this remains a local approximation.
+All arrays are copied and the learner's issued record is preserved.
+
+The comparison uses energy proxy only; the pulse must also pass the two-step
+comfort filter. It does not count a comfort-penalty reduction as an energy saving.
+A new regression matches the marginal formula to the real public pump component
+and checks record immutability. Latest focused check:12passed,1skipped in0.76s.
+No rollout or Kaggle gain is established. R14 runtime will bind M27's source.

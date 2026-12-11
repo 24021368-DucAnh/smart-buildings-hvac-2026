@@ -218,7 +218,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure",
             ),
         ))
-        default_milestone = "R14_M26_20261211"
+        default_milestone = "R14_M27_20261211"
     else:
         raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13 or r14")
     if milestone is None:
@@ -513,8 +513,9 @@ Attach official competition data, select CPU and disable Internet.
 Control SHA-256 `{control_hash}` binds the executable cells in order.
 R14 compares R04 for two predicted steps with a 1 K heating pulse followed by
 one predicted OFF step. It selects the pulse only within the inherited target
-bands and at lower modeled two-step cost, then replans next call. Pump, tank
-charging and future weather/load changes are omitted from this proxy. This is
+bands and at lower modeled two-step cost, then replans next call. Shared-pump
+power uses other groups' prior issued heat. Tank charging and future weather/
+load changes remain omitted from this proxy. This is
 an experimental finite-action lookahead, not global optimality or comfort
 certification. Inherited nmindui V2 is Apache-2.0; Codex assisted the adaptation.
 Human hours unknown. Full local and Kaggle results are separate evidence.

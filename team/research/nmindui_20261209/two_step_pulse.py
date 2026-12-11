@@ -44,7 +44,27 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         weights=self.last_flow[group]
         return float(np.sum(weights*temperature)/max(np.sum(weights),1e-9))
 
-    def _power_proxy(self, plan, back, outside):
+    def _pump_power(self, heat, supply, water):
+        lift=np.maximum(water-supply,1.)
+        want=np.maximum(heat,0.)/(self.COIL_WK*lift)
+        pressure=float(np.clip(float(want.max())**2*1.03,0.,20.)) if np.any(heat>1.) else 0.
+        flow=self.COIL_WK/(4180.*1000.)*float(np.minimum(want,np.sqrt(pressure)).sum())
+        return 1e5*pressure*flow/.98
+
+    def _marginal_pump_power(self, group, plan, outside, water):
+        if self.applied:
+            heat=np.array(self.applied[-1][2],copy=True)
+            supply=np.array(self.applied[-1][1],copy=True)
+        else:
+            heat=np.zeros(self.nz)
+            supply=np.full(self.nz,outside)
+        heat[group]=0.
+        others=self._pump_power(heat,supply,water)
+        heat[group]=plan['coil']
+        supply[group]=plan['supply']
+        return max(0.,self._pump_power(heat,supply,water)-others)
+
+    def _power_proxy(self, group, plan, back, outside, water):
         if not plan['run']:
             return 0.
         pressure=plan['pressure']
@@ -54,7 +74,8 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         fan=air/self.AIR_WK*pressure/self.FAN_EFFICIENCY*(2.-plan['recirc'])
         mixed=plan['recirc']*back+(1.-plan['recirc'])*outside
         chiller=air*max(mixed-float(plan['supply'][0]),0.)/self.COOLING_COP
-        return self.ELECTRIC_WEIGHT*(fan+chiller)+float(plan['coil'].sum())
+        pump=self._marginal_pump_power(group,plan,outside,water)
+        return self.ELECTRIC_WEIGHT*(fan+chiller+pump)+float(plan['coil'].sum())
 
     def _next_baseline_cost(self, group, temperature, mass, low, high, load,
                             outside, water, max_flow, first_plan):
@@ -67,7 +88,7 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
             plan=Team3HeatBalancePolicy._dispatch(
                 self,group,temperature,low,high,load,mass,outside,water,max_flow,True)
             back=self._return_temperature(group,temperature)
-            return self._power_proxy(plan,back,outside)
+            return self._power_proxy(group,plan,back,outside,water)
         finally:
             self.last_flow=previous
 
@@ -85,7 +106,7 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         after=self._predict(group,temp,mass,load,base)
         next_mass=mass+self.MASS_RATE*(after-mass)
         back=self._return_temperature(group,temp)
-        base_cost=(self._power_proxy(base,back,outside)
+        base_cost=(self._power_proxy(group,base,back,outside,water)
                    +self._next_baseline_cost(group,after,next_mass,low,high,load,
                                             outside,water,max_flow,base))
         raised=np.where(eligible,low+self.PULSE_RISE_K,low)
@@ -97,7 +118,7 @@ class Team3TwoStepPulsePolicy(Team3FlowPreservingPressurePolicy):
         reserve=self.MARGIN_SIGMA*self.noise[group]
         within=((first>=low-1e-8)&(first<=high+1e-8)
                 &(second>=low+reserve-1e-8)&(second<=high-reserve+1e-8)).all()
-        pulse_cost=self._power_proxy(pulse,back,outside)
+        pulse_cost=self._power_proxy(group,pulse,back,outside,water)
         if pulse['run'] and within and pulse_cost+1e-7<base_cost:
             self.pulse_selected_plans+=1
             self.pulse_predicted_saved_W_steps+=base_cost-pulse_cost
