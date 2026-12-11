@@ -1,0 +1,87 @@
+{
+  "status": "SOURCE_AND_NOTEBOOK_VERIFIED_RAW_FULL_NOT_INDEPENDENTLY_AUDITED",
+  "branch": "codex/r15-recovered-pulse",
+  "remote_tip": "b791f870548798f07abed6174e7460bbc6446d1d",
+  "full_run_source_sha": "a8ccb8f78ca1bfd0a3fb413f934092b8c861c0ef",
+  "notebook": "Team3_R15_M29_20261211.ipynb",
+  "notebook_sha256": "5d1978761b2b845c8cd105c03e66da6f636485f8b1611148999ccc1da662ebd8",
+  "control_sha256": "169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6",
+  "source_files": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "canonical_source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "canonical_source_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "canonical_source_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2"
+    },
+    {
+      "path": "team/research/nmindui_20261209/empty_confirm.py",
+      "canonical_source_sha256": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+      "embedded_sha256": "1309d55c90dd8847105cc599d20d54d9eb481257f1da87dc02155982ad28af77"
+    },
+    {
+      "path": "team/research/nmindui_20261209/empty_recovery.py",
+      "canonical_source_sha256": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+      "embedded_sha256": "bec8024cfdffb558540473a6722a9e9bb63b1ae82d08ac99c9fb8df216969138"
+    },
+    {
+      "path": "team/research/nmindui_20261209/two_step_pulse.py",
+      "canonical_source_sha256": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+      "embedded_sha256": "e9a8f2df0fe46989dfccad81e207b9f3967120feab3480f40d8937ae674f8f0f"
+    },
+    {
+      "path": "team/research/nmindui_20261209/recovered_pulse.py",
+      "canonical_source_sha256": "8b959de38ce464e5a29013b042dd9707cf36877bcba728bb5fb843dd39f89daa",
+      "embedded_sha256": "45889ef4afbdcd11a27e126d77bc979268a9f9b74f224604a6e02196f1dd1cd5"
+    }
+  ],
+  "teammate_report": {
+    "status": "VERIFIED_FULL",
+    "decision": "KEEP_R04",
+    "mean_loss": {
+      "team3_flow_pressure_r04": 0.011317080817151976,
+      "team3_recovered_pulse_r15": 0.011270682375057125
+    },
+    "relative_loss_reduction": 0.0040998595701933075,
+    "gates": {
+      "relative_mean_loss_reduction": true,
+      "per_case_total_loss_regression": false,
+      "per_case_comfort_regression": true,
+      "activation": true,
+      "source_and_input_provenance": true,
+      "two_step_pulse_activation": true,
+      "empty_recovery_activation": true
+    },
+    "rows": [
+      {
+        "scenario": "building_train_1/fairbanks_1",
+        "delta_loss": -0.00013524108590327877
+      },
+      {
+        "scenario": "building_train_2/denver_8",
+        "delta_loss": -0.00010004189773637866
+      },
+      {
+        "scenario": "building_train_4/phoenix_8",
+        "delta_loss": 2.4348653423825455e-06
+      },
+      {
+        "scenario": "building_train_5/atlanta_6",
+        "delta_loss": 8.559078230104683e-07
+      },
+      {
+        "scenario": "building_train_7/singapore_6",
+        "delta_loss": 0.0
+      }
+    ]
+  },
+  "independent_limit": "No raw ten-arm bundle available here. Use within-run deltas; R04 means differ between branches. No new Kaggle score or release."
+}

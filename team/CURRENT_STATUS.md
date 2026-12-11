@@ -1,22 +1,34 @@
 # Trạng thái hiện tại — đọc trang này trước
 
-Cập nhật11/12/2026, giờ Việt Nam. **Mục tiêu0.00938 chưa đạt.** R04 là baseline; R08 đang full trên Kaggle **theo thông báo user**, chưa nhận kết quả/job receipt để kiểm độc lập. Không chạy full local trùng.
+Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.
 
-## Bây giờ bạn cần làm gì?
+## Ưu tiên thử competition sau khi fetch Git
 
-**Đã thử hai controller độc lập:** [R09/R10 kết quả](report/R09_R10_RESULTS_20261211.md). Hai paired pilot Fairbanks2016 kém R04 lần lượt0.75482%/0.79763%, đã audit và dừng; không mở full hoặc promote. 56focused tests pass. M19/M20 lưu trong `submission/rejected`, không là bản khuyên nộp. M18/R08 vẫn chờ full; R04 fallback. Không có gain mới hoặc bằng chứng0.00938.
+Đã phát hiện nhánh đồng đội `codex/r15-recovered-pulse`, remote tip b791f870548798f07abed6174e7460bbc6446d1d: báo cáo full R15 giảmmean0.409985957%, nhưng Phoenix/Atlanta fail per-case gate. Agent tại đây đã kiểm source/embedded/notebook hashes và59tests ở checkout sạch; chưa audit raw10arms hoặc gateway/score. **Ưu tiên thử M29 nguyên byte nếu muốn đo leaderboard; giữ R04 bản chính.** [Chi tiết và giới hạn](report/R08_FULL_R11_PILOT_20261211.md). M21 posttrim là checkpoint phụ; tên R11 ở hai nhánh khác thuật toán, luôn dùng policy/hash để phân biệt. Không merge tự động.
 
-**Không cần chạy thêm lệnh trong lúc Kaggle full đang chạy.** Khi xong, tải `r08-summary.json` và `r08-results.zip`, gửi đường dẫn hoặc file. Mình kiểm receipt/source và kết quả từng ca trước khi xét thay R04.
+## Kết quả và bước tiếp theo
 
-| Thành phần | Trạng thái / chỗ đọc |
-|---|---|
-| R04 | Baseline có bằng chứng; [fallback M04](submission/Team3_R04_M04_20261210.ipynb) |
-| R05 / R06 / R07 | KEEP_R04; R05 kém0.00542%, R06 mean không đổi/activation0, R07 kém0.04585% trên DEV |
-| R08 controller | User báo59tests pass; actual smoke288 không lỗi nhưng raised0/13heating và alloccupancy0, chưa gain |
-| R08 full | USER_REPORTED_RUNNING; không suy ETA hoặc kết quả từ trạng thái này |
-| Công cụ full | Offline suites49pass; [audit/report/windows playbook](report/C_R08_RESULTS_PLAYBOOK.md) |
-| Nghiên cứu độc lập mới | [Cost proxy, fuel budget và giới hạn](report/OBJECTIVE_ALIGNMENT_20261211.md);30unit tests pass, không benchmark |
-| Điểm leaderboard | User báo R04/R05 hiển thị0.00952; chưa có score R08 hoặc source-bound xác nhận0.00938 |
+[Đọc kết quả R08 full / R11 pilot, giải thích A/B/C và quyết định](report/R08_FULL_R11_PILOT_20261211.md).
+
+| Thành phần | Kết quả thật | Quyết định |
+|---|---|---|
+| R04 | Baseline đã có bằng chứng; [fallback M04](submission/Team3_R04_M04_20261210.ipynb) | Giữ làm bản chính |
+| R08 full | Đủ5ca/10arms/8640 bước, loss tăng0.00588764%; chỉ Fairbanks raised112 | KEEP_R04; M18 giữ nguyên byte, không promote |
+| R09/R10 pilot | Loss tăng0.75482% /0.79763% trên Fairbanks2016 | Dừng, M19/M20 lưu nghiên cứu |
+| R11 pilot | Fairbanks2016, loss giảm0.05181660%, accepted747/769, errors0 | Dưới gate0.1%; chưa full/score, M21 thử nghiệm |
+| Goal0.00938 | Chưa có submission đạt hoặc DEV gain đủ cơ sở dự báo | Không cam kết đạt hôm nay |
+
+Không cần chạy lại R08. M21 là notebook competition thử nghiệm; notebook CPU R04/R11 là công cụ nghiên cứu riêng. [Guide R11](R11_KAGGLE_GUIDE.md) chứa lệnh kiểm và artifact; không bắt team chạy full cho candidate chưa qua pilot gate.
+
+## A/B/C đã làm độc lập
+
+- A: R11 tính lại flow/coil một hàng tại pressure sau trim; per-zone/component guards và flag-off/reset. Không đổi R04/R08.
+- B: raw audit R08, window accounting; R11 pilot hai arms, audit đủ132source/5original/5staged và SHA độc lập; regression tests chống thiếu inventory/receipt sai.
+- C: M21/source-aware CPU builder/auditor và guide; phân biệt experiment/rejected/release; ghi log và Notion cùng dossier.
+
+Giữ original full gates gain>=0.1%, mỗi ca delta loss<=1e-7, comfort<=1e-6, activation/provenance/contract. R11 chưa qua pilot progression nên không hạ gate để mở full. Đích user trước23:59; freeze23:00 là đề xuất. Nhánh dài hạn: dự báo nhu cầu nhiệt theo horizon và storage/recovery, cần kiểm chứng mới, chưa triển khai MPC.
+
+Các mục frozen/source bên dưới lưu lịch sử; trạng thái hiện tại nằm ở bảng trên.
 
 ## Nguồn và notebook đang đóng băng
 
@@ -32,8 +44,8 @@ Cập nhật11/12/2026, giờ Việt Nam. **Mục tiêu0.00938 chưa đạt.** R
 |---|---|---|
 | A: zone/air | Invariants, target-vs-currentwater, giới hạn capacity/storage và fuel budget | Đọc comfort/occupied windows, kiểm nguyên nhân regression; không suy guarantee từ công thức |
 | B: evaluation/pump | Source-bound auditor/reporter/windows; diagnostic đối chiếu proxy với reward thật | Audit đủ10arms/5ca/8640, phân rã gain/components/meters/activation |
-| C: plant/release | M18/source pins, fallback R04, trang bàn giao này | Đúng source/version/gates/gateway trước người dùng nộp; ghi score thật |
+| C: plant/release | M18 lịch sử, M21 thử nghiệm, fallback R04 | Đúng source/version/gates/gateway trước người dùng nộp; ghi score thật |
 
-Giữ original gates: gain>=0.1%, từng ca delta loss<=1e-7, comfort<=1e-6, activation/provenance/boost contract hợp lệ. Nếu không đủ evidence hoặc regression, giữ R04. Proposed freeze23:00, mốc user trước23:59 hôm nay; không mở vòng full mới sau17:30 nếu không còn đủ ngân sách.
+Lịch sử trước khi full R08 về: nhóm giữ original gates và đề xuất freeze23:00. Trạng thái mới R08/R11 và quyết định không mở full R11 ở đầu trang thay thế kế hoạch chờ cũ.
 
 User cho phép agent tự chạy necessarylocaltests/experiments và futureKaggle uploads; tránh duplicate lượt đang chạy. Competition submit/release cần chỉ dẫn riêng. Ghi chi tiết trong [development log](DEVELOPMENT_LOG.md); các nhãn cũ trong guide/Notion giữ lịch sử, trang này là trạng thái hiện tại. Cập nhật gọn, không gửi lại nhiều khối lệnh khi chưa có việc mới.

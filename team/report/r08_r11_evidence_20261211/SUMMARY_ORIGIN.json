@@ -1,0 +1,8 @@
+{
+  "r08_summary_origin": "Exact bytes of r08-summary.json from user results ZIP; not independently downloaded.",
+  "r08_summary_sha256": "ee14cf6b71383d866ee4d7516357dad16f0e0fe8992d4c1dd30c72740236784f",
+  "r11_scope": "One2016-step Fairbanks pair, not full or leaderboard.",
+  "r11_decision": "STOP_R11_PILOT_REGRESSION_OR_NO_GAIN",
+  "human_hours": null,
+  "AI_assistance": "Codex implementation, execution, analysis, tests and packaging; separate static AI review."
+}

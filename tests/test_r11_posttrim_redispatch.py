@@ -54,24 +54,90 @@ def test_disabled_is_exact_r04_over_actions_and_reset():
 
 def test_reset_and_nontrimmed_plan_no_probe():
     p,args=fixture();p._dispatch(*args);p.reset();assert p.r11_refined_plans==p.r11_errors==0
-    meta,obs,_=_layout([[1,2]]);p=R11(meta)
-    p.get_action(obs);assert p.r11_refined_plans==0
+    p,args=fixture();p.grid_p=np.array([p.PRESSURE_FLOOR])
+    method=Team3HeatBalancePolicy._dispatch;calls=0
+    def counted(self,*values):
+        nonlocal calls
+        calls+=1
+        return method(self,*values)
+    with patch.object(Team3HeatBalancePolicy,'_dispatch',counted):actual=p._dispatch(*args)
+    assert actual['run']==p.on_plans==1
+    assert actual['pressure']==p.PRESSURE_FLOOR
+    assert calls==p.r11_dispatches==1
+    assert p.trimmed_plans==p.r11_eligible_plans==p.r11_refined_plans==0
+    assert p.r11_max_extra_grid_rows==0
 
-@pytest.mark.parametrize('kind',['coil','flow','supply','pressure','miss'])
-def test_proposals_violating_a_component_or_zone_miss_guard_keep_baseline(kind):
-    p,args=fixture();b,_=fixture(R04);base=b._dispatch(*args)
-    bad={k:(v.copy() if isinstance(v,np.ndarray) else v) for k,v in base.items()}
-    if kind=='coil':bad['coil'][1]+=1.
-    elif kind=='flow':bad['conductance'][1]+=1.
-    elif kind=='supply':bad['supply'][1]+=1.
-    elif kind=='pressure':bad['pressure']+=1.
-    else:bad['coil'][0]-=100.
+
+def _independent_metrics(policy,plan,args):
+    """Check the admission gates with the native AHU and zone heat balance."""
+    group,temp,low,high,load,mass,outside,_,_,_=args
+    ahu=AirHandler(plan['recirc'],plan['setpoint'],plan['pressure'],.9)
+    ahu.air_flow_rate=float(np.sum(plan['conductance'])/policy.AIR_WK)
+    electric=(ahu.compute_intake_fan_energy_rate()+ahu.compute_exhaust_fan_energy_rate()
+              +abs(ahu.compute_cooling_electrical_energy_rate(float(np.mean(temp)),outside)))
+    flow=plan['conductance'];gain=policy.gain[group];tie=policy.coupling[group]
+    net_heat=(plan['coil']+flow*(plan['supply']-temp)+load+tie*(mass-temp))
+    after=temp+gain*net_heat/(1+gain*(flow+tie))
+    miss=np.maximum(low-after,0.)+np.maximum(after-high,0.)
+    return electric,float(np.sum(plan['coil'])),miss
+
+
+@pytest.mark.parametrize('kind',['valid','coil','flow','supply','pressure','miss'])
+def test_only_the_violated_guard_rejects_an_otherwise_winning_proposal(kind):
+    p,args=fixture();b,_=fixture(R04)
+    # This warmer zone has comfort slack, so extra flow need not add a miss.
+    args[1][1]=args[5][1]=295.
+    base=b._dispatch(*args)
+    witness,_=fixture();good=witness._dispatch(*args)
+    assert witness.r11_refined_plans==1
+    proposal={k:(v.copy() if isinstance(v,np.ndarray) else v) for k,v in good.items()}
+    if kind=='coil':proposal['coil'][1]=base['coil'][1]+1.
+    elif kind=='flow':proposal['conductance'][1]=base['conductance'][1]+1.
+    elif kind=='supply':proposal['supply'][1]+=1.
+    elif kind=='pressure':proposal['pressure']=base['pressure']+1.
+    elif kind=='miss':proposal['coil'][0]-=100.
+    # Keep native damper/flow consistency even when flow or pressure changes.
+    proposal['damper']=(proposal['conductance']/p.AIR_WK/args[8]
+                        *np.sqrt(p.DESIGN_PRESSURE/proposal['pressure']))
+    assert np.all((proposal['damper']>=0.) & (proposal['damper']<=1.+1e-12))
+
+    be,bc,bm=_independent_metrics(p,base,args)
+    pe,pc,pm=_independent_metrics(p,proposal,args)
+    assert be==pytest.approx(2742.7187632173036)
+    assert bc==pytest.approx(71477.27335596507)
+    assert pe<be-50. and pc<bc-1400.  # Both strict-improvement gates stay open.
+    metrics=plan_metrics(p,proposal,args)
+    assert metrics['electric_w']==pytest.approx(pe)
+    assert metrics['coil_w']==pytest.approx(pc)
+    np.testing.assert_allclose(metrics['miss'],pm,atol=1e-12)
+    gates={
+        'coil':bool(np.all(proposal['coil']<=base['coil']+1e-8)),
+        'flow':bool(np.all(proposal['conductance']<=base['conductance']+1e-8)),
+        'supply':np.array_equal(proposal['supply'],base['supply']),
+        'pressure':proposal['pressure']<=base['pressure']+1e-8,
+        'miss':bool(np.all(pm<=bm+1e-8)),
+    }
+    assert gates=={guard:guard!=kind for guard in gates}
+    assert proposal['run']==base['run']==1
+    assert proposal['setpoint']==base['setpoint']
+    assert proposal['recirc']==base['recirc']
+
     method=Team3HeatBalancePolicy._dispatch;calls=0
     def second(self,*values):
         nonlocal calls
         calls+=1
-        return bad if calls==2 else method(self,*values)
-    with patch.object(Team3HeatBalancePolicy,'_dispatch',second):actual=p._dispatch(*args)
-    np.testing.assert_array_equal(actual['coil'],base['coil'])
-    np.testing.assert_array_equal(actual['conductance'],base['conductance'])
-    assert p.r11_refined_plans==0
+        return proposal if calls==2 else method(self,*values)
+    # Isolate admission: normal trimming would erase the pressure violation.
+    # R04's baseline still uses its real trim; only R11's probe trim is identity.
+    with patch.object(Team3HeatBalancePolicy,'_dispatch',second),patch(
+        'team.research.nmindui_20261209.airflow_redispatch.trim_pressure',
+        side_effect=lambda pressure,dampers,**_: (pressure,dampers),
+    ) as probe_trim:
+        actual=p._dispatch(*args)
+    assert calls==2 and probe_trim.call_count==1
+    assert p.r11_eligible_plans==1 and p.r11_errors==0
+    expected=proposal if kind=='valid' else base
+    for key in ('coil','conductance','supply','damper'):
+        np.testing.assert_array_equal(actual[key],expected[key])
+    assert actual['pressure']==expected['pressure']
+    assert p.r11_refined_plans==int(kind=='valid')

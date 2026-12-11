@@ -13,3 +13,6 @@ team/report/reward_proxy_evidence_20261211/** -text whitespace=cr-at-eol
 team/report/plant_microbench_20261211/** -text whitespace=cr-at-eol
 team/report/r09_r10_pilot_20261211/** -text whitespace=cr-at-eol
 team/submission/rejected/** -text whitespace=cr-at-eol
+
+team/report/r08_r11_evidence_20261211/** -text whitespace=cr-at-eol
+team/submission/experimental/** -text whitespace=cr-at-eol

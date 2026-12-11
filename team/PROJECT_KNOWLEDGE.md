@@ -373,3 +373,13 @@ User yêu cầu làm nghiên cứu/mô phỏng độc lập trong lúc Kaggle R0
 ## 11/12 — R09/R10 substantive prestart pilots rejected
 
 User asked more independent algorithm work. R09 per-zone air lead and R10 observer-EMA-mass veto are isolated R04 subclasses, no R08 changes. Source-bound Fairbanks2016paired pilots worsen loss0.75482%/0.79763%, zero guard/target errors, activation77/78steps. Pre-occupation gas reductions are offset later; no mass-causality claim. Both STOP, no full runs/promote.56focused tests and clean-checkout replay pass; M19/M20 stored as RESEARCH_ONLY_PILOT_REJECTED. report/R09_R10_RESULTS_20261211.md records methods, exact deltas, caveats and next decision. R04 fallback; R08 full pending;0.00938 unachieved.
+
+
+## 11/12/2026 — R08 full về, R11 pilot có gain nhỏ
+
+R08 actual full raw audit VERIFIED/KEEP_R04: mean loss tăng0.00588764%, Fairbanks raised112, bốn ca còn lại không đổi. Summary được lấy exact bytes từ results ZIP, không independently downloaded. R11 isolated post-trim redispatch pilot Fairbanks2016 source220068e4b06fc50cf332f38f4e415392b7dbc3ab giảm loss0.05181660%, comfort+3.023462579e-7, accepted747/769/errors0. Chưa đạt preset0.1% progression gate; không mở full/promote, R04baseline. Source/input/CSV/receipt reconciliation thực hiện; giữ khác biệt pilot/full/LB. Xem report/R08_FULL_R11_PILOT_20261211.md và CURRENT_STATUS.md. M21 là file thử nghiệm, không score hoặc release. Giữ nguyên numerical R04/R08/sourceZIP/M18. Goal0.00938 còn chưa đạt; không infer human hours/authorship từ role A/B/C.
+
+
+## 11/12/2026 — fetched parallel teammate R15 line
+
+Remote codex/r15-recovered-pulse b791f870548798f07abed6174e7460bbc6446d1d reports full mean gain0.409985957% vs its own R04; Phoenix/Atlanta fail original per-case gates, KEEP_R04. Independent here:59focused tests clean checkout,7source/embedded digests, notebook/control hashes; raw10arms/gateway/score not independently verified. M29 priority exploratory trial, R04 release baseline. Different baseline means drift5.2508077e-7; compare within-run only. Rxx identifiers collide across branches (ourR11 posttrim vs teammateR11 economic water); use branch+policy+SHA/controlhash. Do not auto-merge conflicting files or claim teammate controller authorship. Full details in report/R08_FULL_R11_PILOT_20261211.md.

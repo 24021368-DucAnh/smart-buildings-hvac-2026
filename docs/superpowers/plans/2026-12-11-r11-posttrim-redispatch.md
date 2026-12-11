@@ -16,6 +16,10 @@ R04/R08 frozen; flag/reset/grid restoration; every-zone flow/coil/miss guard and
 
 ## Tasks
 
-- [ ] A: RED tests for39zone heating witness, native energy/pump comparison, fallback/flag/reset/grid restoration; implement helper and policy; GREEN.
-- [ ] B: commit source-bound evaluator/pilot/full-run validator; run Fairbanks2016once, independently reconcile summaries/CSV/receipts and inspect progression gates.
+- [x] A: RED tests for39zone heating witness, native energy/pump comparison, fallback/flag/reset/grid restoration; implement helper and policy; GREEN.
+- [x] B: commit source-bound evaluator/pilot/full-run validator; run Fairbanks2016once, independently reconcile summaries/CSV/receipts and inspect progression gates.
 - [ ] C: fresh technical review and embedded-policy replay; prepare M21/full CPU only with accurate status, additional/full comparison only if evidence and time justify. Update Notion/log/git and concise delivery.
+
+## Observed decision
+
+Fairbanks2016 source220068e4b06fc50cf332f38f4e415392b7dbc3ab: loss reduction0.05181660%, below preset0.1% progression gate. Keep STOP status; no full or promotion. Raw/source-bound postrun reconciliation complete. C packaging is experimental only; no score. R08 full audited KEEP_R04.

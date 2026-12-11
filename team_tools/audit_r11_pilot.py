@@ -1,10 +1,14 @@
 """Read-only reconciliation and progression decision for R11 pilot, not full audit."""
 import argparse
+import ast
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
+import re
 import subprocess
+from zipfile import ZipFile
 
 from team_tools.run_r06_shadow import ROOT,CASES,digest,write_json
 from team_tools.run_r11_pilot import POLICIES
@@ -14,10 +18,77 @@ from team_tools.run_nmindui_r11 import valid_redispatch
 def require(condition,message):
     if not condition:raise ValueError(message)
 
-def reconcile_child_receipt(arm,receipt):
+BASE_SOURCE=('team_tools/r06_shadow.py','team_tools/run_r06_shadow.py','team_tools/run_batch.py',
+    'team_tools/dataset.py','pyproject.toml','uv.lock',
+    'team/research/nmindui_20261209/R06_WITNESS_POLICY_PINS.json')
+POSTRUN_ONLY={'team_tools/audit_r11_pilot.py','tests/test_r11_posttrim_redispatch.py'}
+
+def validate_source_sha(observed,expected):
+    require(isinstance(expected,str) and re.fullmatch('[0-9a-f]{40}',expected)
+            and observed==expected,'expected source SHA differs from pilot')
+
+def source_archive(sha):
+    data=subprocess.check_output(['git','-c','core.autocrlf=false','archive','--format=zip',sha],cwd=ROOT)
+    with ZipFile(io.BytesIO(data)) as z:return {n:z.read(n) for n in z.namelist() if not n.endswith('/')}
+
+def verify_source_inventory(pins,files,root):
+    root=Path(root).resolve()
+    expected={p for p in files if p.endswith('.py') and (
+        (p.startswith('smart_buildings/') and not {'results','__pycache__'} & set(p.split('/')))
+        or p.startswith('team/policy/')
+        or (p.startswith('team/research/nmindui_20261209/') and p.count('/')==3))}
+    tree=ast.parse(files['team_tools/run_r11_pilot.py'])
+    extra=[ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign)
+        and any(isinstance(t,ast.Name) and t.id=='EXTRA' for t in n.targets)]
+    require(len(extra)==1 and isinstance(extra[0],tuple),'commit EXTRA inventory missing')
+    expected.update(BASE_SOURCE);expected.update(extra[0])
+    require(set(pins)==expected,'source inventory differs from committed complete set')
+    for key in expected:
+        require(key in files,'source absent from commit:'+key)
+        require(hashlib.sha256(files[key].replace(b'\r\n',b'\n')).hexdigest()==pins[key],
+                'source pin differs from expected commit:'+key)
+        if key not in POSTRUN_ONLY:
+            path=(root/key).resolve();require(path.is_relative_to(root),'source path escape')
+            require(hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==pins[key],
+                    'current numerical source differs:'+key)
+
+def normalized_inventory(values):
+    result={}
+    for key,value in values.items():
+        name=key.replace('\\','/')
+        require(name not in result and not name.startswith('/') and ':' not in name
+                and not {'..','.'} & set(name.split('/')),'ambiguous inventory path')
+        result[name]=value
+    return result
+
+def verify_input_inventory(pin,root,pilot,scenario):
+    root,pilot=Path(root).resolve(),Path(pilot).resolve()
+    source=root/'smart_buildings/training_scenarios'/scenario;dest=pilot/'staged'/scenario
+    names=('config.gin','config.yaml','floor_plan.npy','zone_map.npy')
+    expected={p:(source/p) for p in names};inputs={p.relative_to(root).as_posix():digest(p) for p in expected.values()}
+    text=(source/'config.gin').read_text(encoding='utf-8')
+    for field,target in (('weather_csv_path','weather.csv'),('floor_plan_filepath','floor_plan.npy'),('zone_map_filepath','zone_map.npy')):
+        pattern=rf'(?m)^(\s*{field}\s*=\s*)([\x22\x27].*[\x22\x27])\s*(?:#.*)?$'
+        matches=list(re.finditer(pattern,text));require(len(matches)==1,'expected one original macro:'+field)
+        path=(root/ast.literal_eval(matches[0][2].replace('\\','/'))).resolve()
+        require(path.is_relative_to(root),'original input escape')
+        inputs[path.relative_to(root).as_posix()]=digest(path);expected[target]=path
+        text=re.sub(pattern,lambda m:m[1]+json.dumps((dest/target).as_posix()),text)
+    text=re.sub(r'(?m)^(\s*metrics_path\s*=).*$',lambda m:m[1]+' '+json.dumps((dest/'metrics').as_posix()),text)
+    observed_inputs=normalized_inventory(pin['inputs']);staged=normalized_inventory(pin['staged'])
+    require(observed_inputs==inputs,'original input inventory/digest mismatch')
+    require(set(staged)=={(dest/p).relative_to(pilot).as_posix() for p in expected},'staged input inventory mismatch')
+    for name,original in expected.items():
+        actual=dest/name;require(digest(actual)==staged[actual.relative_to(pilot).as_posix()],'staged pin mismatch')
+        if name=='config.gin':require(actual.read_text(encoding='utf-8')==text,'staged GIN rewrite differs')
+        else:require(actual.read_bytes()==original.read_bytes(),'staged copy differs from original:'+name)
+
+def reconcile_child_receipt(arm,receipt,expected_steps=None):
     for key in ('status','failure','steps','diagnostics','guarded_action_steps','wall_s','process_cpu_s'):
         require(key in arm and key in receipt and arm[key]==receipt[key],'child receipt differs:'+key)
     require(type(receipt['guarded_action_steps']) is int and receipt['guarded_action_steps']==0,'guarded child action')
+    require(receipt['failure'] is None and receipt['status']=='PILOT_ARM_COMPLETE','unsuccessful child receipt')
+    if expected_steps is not None:require(type(receipt['steps']) is int and receipt['steps']==expected_steps,'child steps mismatch')
 
 def reconcile_summary(summary,rows,policy,steps):
     require(summary.get('policy')==policy,'summary policy mismatch')
@@ -30,19 +101,16 @@ def reconcile_summary(summary,rows,policy,steps):
     actual=float(summary['avg_reward']);expected=math.fsum(float(r['agent_reward']) for r in rows)/steps
     require(math.isfinite(actual) and math.isclose(actual,expected,rel_tol=1e-8,abs_tol=1e-8),'average reward mismatch')
 
-def verify(pilot):
+def verify(pilot,expected_source_sha):
     pilot=Path(pilot).resolve();raw=json.loads((pilot/'pilot-summary.json').read_text())
     require(raw['status']=='PILOT_COMPLETE' and raw['scope']=='PILOT_ONLY_NOT_FULL_SUITE','complete pilot required')
     require(tuple(raw['policies'])==POLICIES and raw['scenario'] in CASES.values(),'wrong policies/scenario')
     n=raw['steps_per_arm'];require(n in (288,2016) and len(raw['arms'])==2,'wrong pilot size')
+    validate_source_sha(raw['source_sha'],expected_source_sha)
     pin=json.loads((pilot/'source-input-pins.json').read_text())
-    for key,checksum in pin['source'].items():
-        path=(ROOT/key).resolve();require(path.is_relative_to(ROOT),'source path escape')
-        require(hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()==checksum,'source pin mismatch:'+key)
-    for kind,base in (('inputs',ROOT),('staged',pilot)):
-        for key,checksum in pin[kind].items():
-            path=(base/key).resolve();require(path.is_relative_to(base),'input path escape')
-            require(digest(path)==checksum,'input pin mismatch:'+key)
+    files=source_archive(expected_source_sha)
+    verify_source_inventory(pin['source'],files,ROOT)
+    verify_input_inventory(pin,ROOT,pilot,raw['scenario'])
     accounting_path='team_tools/analyse_r07_windows.py'
     committed=subprocess.check_output(['git','show',raw['source_sha']+':'+accounting_path],cwd=ROOT).replace(b'\r\n',b'\n')
     require(committed==(ROOT/accounting_path).read_bytes().replace(b'\r\n',b'\n'),'accounting source differs from pilot commit')
@@ -54,7 +122,7 @@ def verify(pilot):
         for path,key in ((result/'summary.json','summary_sha256'),(result/'reward_components.csv','reward_csv_sha256'),
                          (folder/'child-receipt.json','receipt_sha256')):
             require(digest(path)==arm[key],'arm artifact mismatch:'+key)
-        reconcile_child_receipt(arm,json.loads((folder/'child-receipt.json').read_text()))
+        reconcile_child_receipt(arm,json.loads((folder/'child-receipt.json').read_text()),n)
         summary=json.loads((result/'summary.json').read_text());rows=csv_rows((result/'reward_components.csv').read_bytes())
         reconcile_summary(summary,rows,policy,n)
         weights.append(tuple(float(summary[k]) for k in ('productivity_weight','energy_weight','carbon_weight')))
@@ -75,17 +143,23 @@ def verify(pilot):
         'arms':arms,'pilot_gates':gates,'decision':'PROMISING_PILOT_NEEDS_FULL' if all(gates.values()) else 'STOP_R11_PILOT_REGRESSION_OR_NO_GAIN',
         'pilot_summary_sha256':digest(pilot/'pilot-summary.json'),'source_input_manifest_sha256':digest(pilot/'source-input-pins.json'),
         'postrun_accounting_source_sha256':hashlib.sha256(committed).hexdigest(),
+        'inventory_verification':{'expected_source_sha':expected_source_sha,'source_files':len(pin['source']),
+            'original_inputs':len(pin['inputs']),'staged_inputs':len(pin['staged']),
+            'current_file_exemptions':sorted(POSTRUN_ONLY),
+            'exemption_reason':'Postrun auditor and strengthened tests may differ; their run-start pins still match the complete expected Git commit. Numerical code must match.'},
         'postrun_sources_sha256_lf':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
             for p in ('team_tools/audit_r11_pilot.py',accounting_path,'team_tools/run_nmindui_r11.py')},
         'limits':['Accounting source pinned from run start and independently recomputed against original summaries/CSV.',
             'One short development case; not a full5case result or a Kaggle score/promotion.',
-            'Activation counts target changes, not a count of changed actuator actions.',
+            'Activation counts accepted redispatch plans, not a count of changed final actuator actions.',
+            'Source/input consistency checks and child receipts are not cryptographic execution attestation.',
             'Guards compare same-state modeled airflow/coil/miss, not future comfort or measured gas.']}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pilot-dir',type=Path,required=True)
+    p.add_argument('--expected-source-sha',required=True)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
-    try:result=verify(a.pilot_dir)
+    try:result=verify(a.pilot_dir,a.expected_source_sha)
     except Exception as exc:
         write_json(a.output/'audit.json',{'status':'REJECTED','failure':f'{type(exc).__name__}: {exc}'});raise
     write_json(a.output/'audit.json',result);print(result['decision']+' | '+str(a.output/'audit.json'))

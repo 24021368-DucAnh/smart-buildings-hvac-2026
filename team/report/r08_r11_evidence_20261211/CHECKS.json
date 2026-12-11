@@ -1,0 +1,66 @@
+{
+  "schema": "r11-source-software-checks-v1",
+  "status": "PASSED_FOCUSED_NOT_FULL_CONTROLLER",
+  "r11_pytest_result": "68 passed,30subtests passed in58.93s",
+  "r11_test_files": [
+    "tests/test_r11_posttrim_redispatch.py",
+    "tests/test_r11_runner.py",
+    "tests/test_r11_pilot_provenance.py",
+    "tests/test_r11_packaging.py",
+    "tests/test_audit_r11_results.py",
+    "tests/test_nmindui_pressure_trim.py"
+  ],
+  "r11_junit_counts": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "98",
+    "time": "58.927"
+  },
+  "r11_junit_sha256": "1ac7e79e40f3ef7fb1bfe746ad6e0cbd90c7c31754dc0e2e68c01482dbfae7c3",
+  "r11_test_source_sha256_lf": {
+    "tests/test_r11_posttrim_redispatch.py": "c0d0f101e6da64536e32234e8bb8c9a2b34f80e54572aaa9bab04ae2ba028cca",
+    "tests/test_r11_runner.py": "8d6cebf726ce0e22223267a18cb4dcc8d80d2888d8f020803ca05d1403492e23",
+    "tests/test_r11_pilot_provenance.py": "e7a9ed4a1607b3605ba635489c1f080292d5145e5272762b5e19a592889edf6c",
+    "tests/test_r11_packaging.py": "59feebafb9b6be7f0ba9e0d60f60eef6b79446a50e7c88a5ee382b8d0ea88cfc",
+    "tests/test_audit_r11_results.py": "8a9bcdeb6dd86ee28130019a442a6501ecc8190966765f76d6f329ae7d910a3d",
+    "tests/test_nmindui_pressure_trim.py": "5fe3cada1212726787061f2e1067ad758bcd7f6a1d2a5dd78eac87ae402ccd21"
+  },
+  "r11_numerical_source_sha256_lf": {
+    "team/research/nmindui_20261209/airflow_redispatch.py": "04c141902a5585d47e18a331c0ecd9ae668ef269f3e0498c05be8243608496e9",
+    "team_tools/run_r11_pilot.py": "64714698419a98df13911cc8d375c24d8983edb67f5c3bee68a8bdddcef439fa",
+    "team_tools/run_nmindui_r11.py": "6e287adca012659e7e3cd18356af8ef796d7a271d113f600dc00e2d03b4e1959",
+    "team_tools/audit_r11_pilot.py": "388c2a73867b5b1f67b15800d07200dbd88035192877d797d9e39ec3564d1b63",
+    "team_tools/audit_r11_results.py": "fe77b92cdd49c61b8eb63020f1afaac845b855b5081b18242b9bb2e9b66216fc",
+    "team_tools/build_r11_milestone.py": "931fa44e67c9514c7d2015e0633d8fd2850e6893e9829f0bff63d74c8ac221e1",
+    "team_tools/build_kaggle_r11_cpu.py": "2417676a565f3c4752bbb5d2c2a80e61306fc405369c6b0be5849a1412258496"
+  },
+  "r15_clean_checkout": {
+    "source_sha": "b791f870548798f07abed6174e7460bbc6446d1d",
+    "pytest_result": "59 passed in2.18s",
+    "junit_counts": {
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "59",
+      "time": "2.178"
+    },
+    "junit_sha256": "2eb9b336e27d4c6c40c88999730e9a0625d4a734f868b518633628fd6c19448b"
+  },
+  "review": {
+    "scope": "Independent static review, not independent runtime/full audit",
+    "critical_open": 0,
+    "important_open": 0,
+    "resolved": [
+      "Complete pilot source/input inventory+expected SHA",
+      "Nonvacuous winning-proposal guard tests",
+      "Full CSV reward/component/paired cadence/occupancy reconciliation",
+      "Conflicting pilot reference validation"
+    ]
+  },
+  "limits": [
+    "Software/synthetic fixture checks are not DEV full performance, gateway success or Kaggle score.",
+    "R11 pilot below progression gate; no full launched. R15 rawfull not independently audited here.",
+    "No person-hours inferred."
+  ]
+}
