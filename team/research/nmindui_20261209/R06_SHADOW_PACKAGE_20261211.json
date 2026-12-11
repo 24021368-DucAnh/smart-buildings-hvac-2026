@@ -1,0 +1,35 @@
+{
+  "schema": "r06-shadow-package-v1",
+  "status": "NOT_RUN",
+  "source_sha": "ac1895c9d83793da9a073f51e2c4ccb4ca25b057",
+  "source_zip": "r06-shadow-source.zip.bin",
+  "source_zip_sha256": "8766d9b7b3575cec2cbedf494d6fc215efa0507bda2f525272e9a2fcce10d01e",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8"
+  },
+  "setup_helper_canonical_lf_sha256": "851db08f7ee80a4737189135a62dd40fb42403079a2bfc731d4a07c064f953ac",
+  "attribution": {
+    "starter_kit": "https://github.com/smart-buildings-2026/starter-kit",
+    "starter_kit_revision": "1fb75606d12e016463fbc63de704967c5b2bf9d5",
+    "nmindui": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "license": "Apache-2.0",
+    "AI_assistance": "Codex assisted shadow tooling/tests/docs/packaging",
+    "human_hours": null
+  },
+  "purpose": "diagnosis only; unchanged R04 actions; no gain or leaderboard notebook",
+  "delivery_zip_sha256": "4d9a12b5178629cdeca78231190300754154ac4936a30370d8fc0e1372186488",
+  "notebook_sha256": "45ad2590868c9388153fb970c6c8c6a6f25392a27eec78b7b64a676fc5505320",
+  "static_verification": "Archive hashes, inherited policy hashes, fixture/notice membership, extracted Python ASTs and notebook code ASTs verified; no source execution from fresh extraction.",
+  "independent_review": "Static review performed; material findings addressed in source/test definitions. Runtime fixes not verified by tests.",
+  "unit_tests": "NOT RUN",
+  "preflight": "NOT RUN",
+  "diagnosis": "NOT RUN",
+  "score_effect": "Not measured; frozen R04 action source unchanged.",
+  "packaging_history": "Attempt01 failed on optional namespace initializer pathspec; preserved local. Attempt02 packaged successfully."
+}
