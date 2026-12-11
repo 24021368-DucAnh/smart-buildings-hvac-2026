@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure
+from .pressure_trim import Team3FlowPreservingPressurePolicy
 
 
 def _running_pressure_after_trim(pressure_pa, dampers, floor_pa):
@@ -124,36 +124,6 @@ class Team3PostTrimRankingPolicy(Team3FlowPreservingPressurePolicy):
             "coil": coil[best], "miss": float(miss[best].sum()),
         }
         return self._trim_selected_plan(plan, max_flow)
-
-    def _trim_selected_plan(self, plan, max_flow):
-        """Apply the frozen R04 post-selection action and diagnostic accounting."""
-        self.on_plans += 1
-        pressure, dampers = plan["pressure"], plan["damper"]
-        flow = dampers * max_flow * math.sqrt(pressure / self.DESIGN_PRESSURE)
-        fan_wh_per_flow_pa = (
-            (2.0 - plan["recirc"]) * self.STEP_SECONDS / (3600.0 * self.FAN_EFFICIENCY)
-        )
-        old_fan_wh = float(flow.sum()) * pressure * fan_wh_per_flow_pa
-        self.modeled_fan_Wh_before += old_fan_wh
-
-        if pressure <= self.PRESSURE_FLOOR or dampers.max() >= 1.0:
-            self.modeled_fan_Wh_after += old_fan_wh
-            return plan
-
-        self.eligible_plans += 1
-        new_pressure, new_dampers = trim_pressure(pressure, dampers, floor_pa=self.PRESSURE_FLOOR)
-        if new_pressure >= pressure:
-            self.modeled_fan_Wh_after += old_fan_wh
-            return plan
-
-        self.trimmed_plans += 1
-        new_flow = new_dampers * max_flow * math.sqrt(new_pressure / self.DESIGN_PRESSURE)
-        self.modeled_fan_Wh_after += float(new_flow.sum()) * new_pressure * fan_wh_per_flow_pa
-        relative_error = np.divide(
-            np.abs(new_flow - flow), flow, out=np.zeros_like(flow), where=flow > 0.0
-        )
-        self.max_flow_relative_error = max(self.max_flow_relative_error, float(relative_error.max()))
-        return {**plan, "pressure": new_pressure, "damper": new_dampers}
 
     def experiment_diagnostics(self):
         """Add same-grid ranking counters measured against R04's fan term."""

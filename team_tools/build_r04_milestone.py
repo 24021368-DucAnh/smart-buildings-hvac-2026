@@ -26,7 +26,7 @@ POLICY_SOURCES = (
 
 R05_POLICY_SOURCES = (*POLICY_SOURCES, (
     "r05-ranking", "rank_trim.py",
-    "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure",
+    "from .pressure_trim import Team3FlowPreservingPressurePolicy",
 ))
 
 
@@ -70,11 +70,13 @@ def _embed_policy(path, removed_import=None):
     removed_imports = []
     if removed_import is not None:
         lines = source.splitlines(keepends=True)
-        if lines.count(removed_import + "\n") != 1:
-            raise ValueError(f"expected exactly one import line in {path}: {removed_import}")
-        lines.remove(removed_import + "\n")
+        imports = (removed_import,) if isinstance(removed_import, str) else removed_import
+        for import_line in imports:
+            if lines.count(import_line + "\n") != 1:
+                raise ValueError(f"expected exactly one import line in {path}: {import_line}")
+            lines.remove(import_line + "\n")
+            removed_imports.append(import_line)
         source = "".join(lines)
-        removed_imports.append(removed_import)
     tree = ast.parse(source, filename=path.as_posix())
     if any(isinstance(node, ast.ImportFrom) and node.level for node in ast.walk(tree)):
         raise ValueError(f"unexpected relative import in embedded source: {path}")
@@ -125,6 +127,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R12 là candidate mới; điểm proxy không chứng minh gain closed loop."
     if policy == "r13":
         evidence = "R13 là candidate mới; kết quả R09 không chứng minh gain R13."
+    if policy == "r14":
+        evidence = "R14 là candidate mới; tiết kiệm dự báo hai bước không phải gain đo được."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -206,8 +210,17 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .empty_confirm import Team3AdaptiveEmptyConfirmPolicy",
         ))
         default_milestone = "R13_M25_20261211"
+    elif policy == "r14":
+        selected_policy = "Team3TwoStepPulsePolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r14-pulse", "two_step_pulse.py", (
+                "from .policy import Team3HeatBalancePolicy",
+                "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure",
+            ),
+        ))
+        default_milestone = "R14_M26_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12 or r13")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13 or r14")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -488,6 +501,25 @@ R09 results do not establish R13 gain. Inherited nmindui V2 is Apache-2.0.
 Codex assisted analysis and implementation. Human hours unknown.
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r14":
+        manifest["attribution"]["r14"] = "Team 3 two-step pulse/coast comparison, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R14"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R14 compares R04 for two predicted steps with a 1 K heating pulse followed by
+one predicted OFF step. It selects the pulse only within the inherited target
+bands and at lower modeled two-step cost, then replans next call. Pump, tank
+charging and future weather/load changes are omitted from this proxy. This is
+an experimental finite-action lookahead, not global optimality or comfort
+certification. Inherited nmindui V2 is Apache-2.0; Codex assisted the adaptation.
+Human hours unknown. Full local and Kaggle results are separate evidence.
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -519,7 +551,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

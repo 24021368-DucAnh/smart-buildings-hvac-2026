@@ -64,6 +64,10 @@ class Team3FlowPreservingPressurePolicy(Team3HeatBalancePolicy):
         plan = super()._dispatch(
             group, temp, low, high, load, mass, outside, water, max_flow, engaged
         )
+        return self._trim_selected_plan(plan, max_flow)
+
+    def _trim_selected_plan(self, plan, max_flow):
+        """Apply the frozen R04 post-selection action and diagnostic accounting."""
         if not self.pressure_trim_enabled or not plan["run"]:
             return plan
 
