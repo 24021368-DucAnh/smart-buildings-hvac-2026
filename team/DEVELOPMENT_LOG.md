@@ -561,3 +561,7 @@ M29 diagnostic c5fc7fc preserves206pinnedruntimefiles, all bytehash-equal to pub
 Next: retainR04, carry explicitnegative evidence into report. Pulsehorizon/regime question needs a separately designed shadowforecast collection before a new controlmodule; sharedplantvacancy recovery needs validmetadata/capacity assumptions. Do not promote a harmful module merely to retain a contribution.
 
 Portable delivery check: clean committed checkout without generatedartifacts passed13newfocusedchecks1.18s, gitstatusclean. No additional simulation.
+
+### 11 Dec 2026 — attributed margin, release and transfer tests
+
+Fetched R18–R21 evaluation branches. Recalculated R20 five-case total-loss reduction 0.270469% from team summaries and confirmed its local M36 control hash. The new R20 directional coast rule improved comfort against R20 in Fairbanks/2016, but increased loss 0.021158% against R04. Stop. Partial-departure consensus and the four-arm elreyleon V10 transfer screen also stopped on comfort. Existing team pressure trim transferred to V10 with a 0.117580% within-parent pilot benefit. No team leaderboard gain established. See team/report/R20_PASSIVE_RESERVE_20261211.md and team/report/DEPARTURE_CONSENSUS_20261211.md for source freezes, gates, attribution and raw-accounting scope. AI-assisted.
