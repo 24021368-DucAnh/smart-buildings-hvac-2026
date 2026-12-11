@@ -268,3 +268,9 @@ total-loss gate. KEEP_R04 remains the promotion decision.
 hash remains 169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6.
 Notebook/local/immutable remote bytes verified. Kaggle NOT_SUBMITTED;
 leaderboard score unknown. No result-only notebook copy was generated.
+
+
+M30 — R16 economic water reset on R15. Frozen source 448db82a4b1ea3823503b3c06eef5c85891fb1f4.
+9 focused checks passed; 1 optional schema check skipped. Source/embedded
+cells/compile/notebook hashes verified. Control SHA-256 `97d344335422611b22dd583332ea65d5a1363f0ab97ef620f3a9e798caea8264`.
+DEV-SMALL and Kaggle NOT RUN at packaging. No gain or promotion claim.
