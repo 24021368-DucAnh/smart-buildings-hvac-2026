@@ -538,3 +538,19 @@ R15 is the best aggregate development candidate in this sprint, with its own
 portable result. No numerical code or notebook changed in this closeout.
 Kaggle remains NOT_SUBMITTED. R11/R12 have no launch logs/reports; no new
 benchmark was started after 05:04 UTC.
+
+
+## 11/12/2026 — R17 hourly public-default energy objective
+
+Replaced only the fixed electricity/gas ranking ratio on R15, using observed
+hour/day and published cost/carbon scales. Annual mean gas price is a declared
+prior; weekday holidays are unobservable. Comfort penalty/observer/grids and
+official evaluator remain unchanged. Source: hourly_energy.py, R17_RESEARCH.md,
+R17 evaluator/runner, milestone builder and tests/test_hourly_energy.py.
+Verification: 9 passed, 1 optional schema check skipped in 1.26 s. Formula was
+compared with real public cost/carbon classes across 48 hour/day settings;
+flag-off/missing-clock identity, one observer update, restoration on failure
+and embedded/local equality checked. Initial test exposed a January holiday
+fixture assumption; corrected test dates and documented the calendar limit.
+R17 simulator/Kaggle NOT RUN. No gain claim. Freeze M31 before paired R15/R17.
+Code and research documentation AI-assisted; human hours unknown.

@@ -221,7 +221,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R14_M28_20261211"
-    elif policy == "r15":
+    elif policy in ("r15", "r17"):
         selected_policy = "Team3RecoveredPulsePolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r09-empty", "empty_confirm.py",
@@ -241,8 +241,15 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R15_M29_20261211"
+        if policy == "r17":
+            selected_policy = "Team3HourlyEnergyPolicy"
+            policy_sources = (*policy_sources, (
+                "r17-hourly-energy", "hourly_energy.py",
+                "from .recovered_pulse import Team3RecoveredPulsePolicy",
+            ))
+            default_milestone = "R17_M31_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14 or r15")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15 or r17")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -563,6 +570,24 @@ or a comfort certificate. The nmindui V2 base is Apache-2.0; Codex assisted
 composition, checks and packaging. Human hours unknown. Attach the official
 competition data, select CPU and disable Internet. Kaggle score unverified.
 """
+    if policy == "r17":
+        manifest["attribution"]["r17"] = "Team 3 hourly public-default energy tradeoff on R15, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R15/R17"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R17 changes only R15's electricity/gas ranking coefficient using observed
+hour/day and the public reward's cost/carbon defaults. Gas price uses the
+annual mean because month is not observed. The observer, comfort penalty,
+bands and grids are inherited. This is a ranking surrogate with unverified
+closed-loop gain, not the exact official objective or a comfort guarantee.
+The nmindui base is Apache-2.0; Codex assisted adaptation and packaging.
+Human hours unknown. Attach official data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -594,7 +619,7 @@ competition data, select CPU and disable Internet. Kaggle score unverified.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r17"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
