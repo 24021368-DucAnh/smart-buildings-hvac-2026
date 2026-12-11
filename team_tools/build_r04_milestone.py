@@ -123,6 +123,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R11 là candidate mới; surrogate không phải tiết kiệm đo được."
     if policy == "r12":
         evidence = "R12 là candidate mới; điểm proxy không chứng minh gain closed loop."
+    if policy == "r13":
+        evidence = "R13 là candidate mới; kết quả R09 không chứng minh gain R13."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -194,8 +196,18 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R12_M24_20261211"
+    elif policy == "r13":
+        selected_policy = "Team3EmptyRecoveryPolicy"
+        policy_sources = (*POLICY_SOURCES, (
+            "r09-empty", "empty_confirm.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ), (
+            "r13-recovery", "empty_recovery.py",
+            "from .empty_confirm import Team3AdaptiveEmptyConfirmPolicy",
+        ))
+        default_milestone = "R13_M25_20261211"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11 or r12")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12 or r13")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -459,6 +471,23 @@ HVAC optimization or a gain guarantee. Inherited nmindui V2 is Apache-2.0.
 Codex assisted analysis and implementation. Human hours unknown.
 Attach official competition data, select CPU and disable Internet.
 """
+    if policy == "r13":
+        manifest["attribution"]["r13"] = "Team 3 R09 empty-day recovery prior, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R13"}
+        explanation = f"""# ThermoShift / Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells in order.
+R13 combines R09 with a recovery-aware preheat ceiling after an observed empty
+day. It uses the inherited mass time constant; the existing lead request and
+target ramp remain. Additional preheat can cost more energy than it saves.
+R09 results do not establish R13 gain. Inherited nmindui V2 is Apache-2.0.
+Codex assisted analysis and implementation. Human hours unknown.
+Attach official competition data, select CPU and disable Internet.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -490,7 +519,7 @@ Attach official competition data, select CPU and disable Internet.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
