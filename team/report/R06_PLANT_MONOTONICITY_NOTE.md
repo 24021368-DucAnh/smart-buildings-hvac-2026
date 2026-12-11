@@ -37,3 +37,7 @@ Không thêm S<=S0 vào controller ngay:guard thêm cóthể chặn phươngán 
 
 ## Công việc song song
 A/reviewer: kiểm phép suy luận/giảthiết, tìm proof rộng hơn hoặc reachablewitness ởmiềnS tăng. B: giữmetric/provenance,sẵn sàngaudit outputthật. C: chuẩn bịrecord scoreversion/controlhash vàreport,frozencontroller giữnguyên. Không cần chạybenchmark,testsuite,fitmodel hoặc dùngthêmquota đểđọc/tínhghi chú này.
+
+## Làm rõ nhãn boost
+
+1[p>9] là indicator vượtngưỡng. Code chỉ cậpnhậtboost_until trongnhánh cówater_slot. Lemma pressure/indicator không tự xácnhận một actualboostevent hoặc toàn bộhistory. Verifier mới ghi new_boost_threshold_crossing,khôngghi boostđãthựcthi.

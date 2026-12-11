@@ -304,3 +304,7 @@ Hướng ưu tiênnghiêncứu: khoảngcách proxy–reward và AHU→sharedpla
 ## 11/12 — Userreported leaderboard và plantbound
 
 R01hiểnthị0.00953,R04/R05hiểnthị0.00952 qua5entryusergửi;webtoolkhôngđọcđược,nênchưaindependentverification hoặc uploadedcodebinding. LocalR04M01/M04samecontrol,R05M05/M06samecontrol. Chưa phân biệtrawscore hoặc kếtluậnR05tốtR04;DEVgatesgiữR04. Researchlemma trongreport/R06_PLANT_MONOTONICITY_NOTE.md thu hẹpmechanism:coil1<=coil0 vàsupply1<=supply0 đủcho pressure1<=pressure0 tại cùngcompositionstate. Không implementedguard hoặc returnguarantee. R06Kaggle~7000suserreported,chưaresult.
+
+## 11/12 — Analytic pumpwitnesscandidate
+
+R06_PLANT_WITNESS_CANDIDATE.md dựng11zonecase bằngcùng thermal equations vàgrid;scalarpumpformula8.96697→9.03929,kèmcoil/fan giảm. Chưa chạyactualR04/R06dispatch nênstatus ANALYTIC_CANDIDATE_NOT_SOURCE_EXECUTED. Verifier mới user-run,khôngbenchmark;pin5module,đủ360row,tracer khôngđổiwinner. __new__ injection khôngchứngminh_targets/observer/realepisode reachability. Vượt9làthresholdcrossing,actualboost_until cầnwater_slot. Không sửacontroller/guard/payload;chưa claimcounterexample hoànchỉnh hoặcscoreeffect.

@@ -1,0 +1,16 @@
+{
+  "status": "STATIC_REVIEWED_RUNTIME_NOT_RUN",
+  "date": "2026-12-11",
+  "canonical_sha256": {
+    "team_tools/verify_r06_plant_witness.py": "ce1285bf6a9c1d0e8781caef1b1c50a26eb6c5238b8d4441a49c11a98ace4316",
+    "tests/test_r06_plant_witness.py": "66294aa330dda1dee1f5976232f94185e54bac50f405b5f6588e9f52adb3655e"
+  },
+  "review": "Independent static reviewer: boost-event scope corrected/rechecked; no other blocking finding in scope.",
+  "actual_verifier": "NOT RUN",
+  "tests": "NOT RUN",
+  "scalar_algebra": "R06_PLANT_WITNESS_ANALYTIC.json",
+  "scope": "Constructed dispatcher-input candidate; full controller/history/scenario reachability not established.",
+  "controller": "UNCHANGED",
+  "new_benchmarks": 0,
+  "gain": null
+}

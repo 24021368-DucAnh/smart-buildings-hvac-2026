@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**Ứng viên pump witness:** [state đại số và verifier user chạy](report/R06_PLANT_WITNESS_CANDIDATE.md). Chưa chạy actualsourceverification;không claim đã tìmwitness thật. Pumpformula8.96697→9.03929 làanalyticcandidate,không rollout/score.
+
 **11/12:** user gửi R01=0.00953,R04/R05=0.00952 hiển thị; [phạm vi bằng chứng](report/LEADERBOARD_STATUS_20261211.md). Webreader chưa xác thực uploadedcode/score. [Ghi chú proof plant](report/R06_PLANT_MONOTONICITY_NOTE.md) thu hẹp researchquestion;không đổi controller.
 
 **Hướng nghiên cứu:** [đánh giá prior art,mức mới và hướng AHU–plant](report/R06_DEVELOPMENT_DIRECTION_REVIEW.md), [phân tích sensitivity từ export cũ](report/R06_DIRECTION_EVIDENCE.json). Không có candidate/benchmark mới;R04 giữ baseline,R06 chờ Kaggle.

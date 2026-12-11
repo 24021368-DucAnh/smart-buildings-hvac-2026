@@ -1,0 +1,10 @@
+{
+  "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+  "canonical_lf_sha256": {
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+    "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+    "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b"
+  }
+}
