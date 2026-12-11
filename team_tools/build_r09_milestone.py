@@ -10,7 +10,7 @@ POLICY_SOURCES=(*base.POLICY_SOURCES,('r09-zonal-prestart','zonal_prestart.py',
     'from .pressure_trim import Team3FlowPreservingPressurePolicy'))
 
 
-def build(output,*,milestone='R09_M19_20261211'):
+def build(output,*,milestone='R09_M19_20261211',pilot_reference=None):
     import re
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]*',milestone):raise ValueError('invalid milestone')
     output=Path(output)
@@ -35,13 +35,13 @@ def build(output,*,milestone='R09_M19_20261211'):
     head,dirty=base._source_revision(POLICY_SOURCES)
     if dirty:raise ValueError('commit numerical sources before submission packaging')
     notebook_name=f'Team3_{milestone}.ipynb'
-    manifest={'milestone':milestone,'status':'PREPARED_NOT_KAGGLE_VERIFIED','notebook':notebook_name,
+    manifest={'milestone':milestone,'status':('RESEARCH_ONLY_PILOT_REJECTED' if pilot_reference and str(pilot_reference.get('decision','')).startswith('STOP_') else 'PREPARED_NOT_KAGGLE_VERIFIED'),'notebook':notebook_name,
         'selected_policy':'Team3ZonalPrestartPolicy','control_sha256':control_hash,
         'control_sha256_scope':'Ordered executable cell texts as canonical JSON using inherited builder serializer',
         'source_git_head':head,'numerical_source_dirty':dirty,'sources':records,
         'builder_sha256':base._sha256(Path(__file__).read_bytes()),
         'upstream':provenance,'dev_small_reference':{'status':'NOT_RUN','comparison':'R04/R09'},
-        'kaggle_score':None,'attribution':{'R04':'Inherited nmindui plus Team3 wrapper and all-zone trim',
+        'pilot_reference':pilot_reference,'kaggle_score':None,'attribution':{'R04':'Inherited nmindui plus Team3 wrapper and all-zone trim',
             'R09':'Zone-specific heating prestart using inherited lead formula and current zone gaps',
             'AI_assistance':'Codex implementation/tests/research/tooling/docs','human_hours':None}}
     explanation=f'''# Team 3 — {milestone}
@@ -57,6 +57,8 @@ human hours unknown. Attach official competition data; CPU, Internet OFF.
 Save & Run All, inspect server log; submit manually only if the team chooses.
 No Kaggle score or return gain has been established for this notebook.
 '''
+    if manifest['status']=='RESEARCH_ONLY_PILOT_REJECTED':
+        explanation='**PILOT REJECTED — NOT RECOMMENDED FOR SUBMISSION. Research archive only.**\n\n'+explanation
     notice=(ROOT/base.SOURCE/'NOTICE').read_text(encoding='utf-8')
     nb={'nbformat':4,'nbformat_minor':5,'metadata':{
         'kernelspec':template['metadata']['kernelspec'],'language_info':template['metadata']['language_info'],

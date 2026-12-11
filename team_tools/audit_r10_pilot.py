@@ -14,6 +14,11 @@ from team_tools.run_nmindui_r10 import valid_prestart
 def require(condition,message):
     if not condition:raise ValueError(message)
 
+def reconcile_child_receipt(arm,receipt):
+    for key in ('status','failure','steps','diagnostics','guarded_action_steps','wall_s','process_cpu_s'):
+        require(key in arm and key in receipt and arm[key]==receipt[key],'child receipt differs:'+key)
+    require(type(receipt['guarded_action_steps']) is int and receipt['guarded_action_steps']==0,'guarded child action')
+
 def reconcile_summary(summary,rows,policy,steps):
     require(summary.get('policy')==policy,'summary policy mismatch')
     require(type(summary.get('total_steps')) is int and summary['total_steps']==steps==len(rows),'summary steps mismatch')
@@ -41,6 +46,7 @@ def verify(pilot):
     accounting_path='team_tools/analyse_r07_windows.py'
     committed=subprocess.check_output(['git','show',raw['source_sha']+':'+accounting_path],cwd=ROOT).replace(b'\r\n',b'\n')
     require(committed==(ROOT/accounting_path).read_bytes().replace(b'\r\n',b'\n'),'accounting source differs from pilot commit')
+    require(hashlib.sha256(committed).hexdigest()==pin['source'].get(accounting_path),'missing run-start accounting pin')
     parsed=[];weights=[];arms=[]
     for role,policy,arm in zip(('baseline','candidate'),POLICIES,raw['arms']):
         require(arm['policy']==policy and arm['status']=='PILOT_ARM_COMPLETE' and arm['guarded_action_steps']==0,'invalid arm receipt')
@@ -48,6 +54,7 @@ def verify(pilot):
         for path,key in ((result/'summary.json','summary_sha256'),(result/'reward_components.csv','reward_csv_sha256'),
                          (folder/'child-receipt.json','receipt_sha256')):
             require(digest(path)==arm[key],'arm artifact mismatch:'+key)
+        reconcile_child_receipt(arm,json.loads((folder/'child-receipt.json').read_text()))
         summary=json.loads((result/'summary.json').read_text());rows=csv_rows((result/'reward_components.csv').read_bytes())
         reconcile_summary(summary,rows,policy,n)
         weights.append(tuple(float(summary[k]) for k in ('productivity_weight','energy_weight','carbon_weight')))
@@ -70,7 +77,7 @@ def verify(pilot):
         'postrun_accounting_source_sha256':hashlib.sha256(committed).hexdigest(),
         'postrun_sources_sha256_lf':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
             for p in ('team_tools/audit_r10_pilot.py',accounting_path,'team_tools/run_nmindui_r10.py')},
-        'limits':['Pilot source manifest omitted accounting code; independently recomputed and bound here to its Git source.',
+        'limits':['Accounting source pinned from run start and independently recomputed against original summaries/CSV.',
             'One short development case; not a full5case result or a Kaggle score/promotion.',
             'Activation counts target changes, not a count of changed actuator actions.',
             'Target identity applies to scheduled comfort mode at equal state, not every positive-occupancy observation.']}
