@@ -126,6 +126,20 @@
           "cost": 0.011945666026541504,
           "carbon": 0.02968227898789
         }
+      },
+      {
+        "scenario": "building_train_2/denver_8",
+        "policy": "r04",
+        "result_dir": "02-denver_8-r04",
+        "cpu_s": 937.203125,
+        "wall_s": 967.9330252,
+        "run_sha256": "7279bd3c03f532e1f9f180007959856cc15f6c65e5bcef99ae481037148ac5ce",
+        "metrics": {
+          "loss": 0.003657007544324255,
+          "comfort": 7.295834274061343e-05,
+          "cost": 0.0011431711597708308,
+          "carbon": 0.0024408780391105985
+        }
       }
     ],
     "verified_pairs": [
@@ -141,6 +155,6 @@
       }
     ],
     "scope": "Completed pairs only; not full five-case mean",
-    "batch_receipt_sha256_at_observation": "671449c4f2444cf30a6d78afc85d654d146e9c11c911db0d76eddc742fb0d1a5"
+    "batch_receipt_sha256_at_observation": "fc6a2aca2759115a035a879332b95db8f13fc5239f3f4ac5d6fdb1d6a8418a9c"
   }
 }
