@@ -1,0 +1,113 @@
+{
+  "milestone": "R15_M29_20261211",
+  "note": "R13 recovery plus R14 occupied two-step planning; separate full paired validation required.",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R15_M29_20261211.ipynb",
+  "selected_policy": "Team3RecoveredPulsePolicy",
+  "control_sha256": "169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/empty_confirm.py",
+      "original_sha256": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+      "canonical_original_sha256": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+      "embedded_sha256": "1309d55c90dd8847105cc599d20d54d9eb481257f1da87dc02155982ad28af77",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r09-empty"
+    },
+    {
+      "path": "team/research/nmindui_20261209/empty_recovery.py",
+      "original_sha256": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+      "canonical_original_sha256": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+      "embedded_sha256": "bec8024cfdffb558540473a6722a9e9bb63b1ae82d08ac99c9fb8df216969138",
+      "removed_imports": [
+        "from .empty_confirm import Team3AdaptiveEmptyConfirmPolicy"
+      ],
+      "cell_id": "r13-recovery"
+    },
+    {
+      "path": "team/research/nmindui_20261209/two_step_pulse.py",
+      "original_sha256": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+      "canonical_original_sha256": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+      "embedded_sha256": "e9a8f2df0fe46989dfccad81e207b9f3967120feab3480f40d8937ae674f8f0f",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure"
+      ],
+      "cell_id": "r14-pulse"
+    },
+    {
+      "path": "team/research/nmindui_20261209/recovered_pulse.py",
+      "original_sha256": "8b959de38ce464e5a29013b042dd9707cf36877bcba728bb5fb843dd39f89daa",
+      "canonical_original_sha256": "8b959de38ce464e5a29013b042dd9707cf36877bcba728bb5fb843dd39f89daa",
+      "embedded_sha256": "45889ef4afbdcd11a27e126d77bc979268a9f9b74f224604a6e02196f1dd1cd5",
+      "removed_imports": [
+        "from .empty_recovery import Team3EmptyRecoveryPolicy",
+        "from .two_step_pulse import Team3TwoStepPulsePolicy"
+      ],
+      "cell_id": "r15-combined"
+    }
+  ],
+  "source_git_head": "b0974cd84efa6883dc46da0a936ed6bd9ebf20c4",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "c8c372efaaaad1186fe01b5c6cde98dc8da6d4ddec6edf78b530c33e0c920feb",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "5164acbbaace8f7e1fcea26b451b79dcc34297a04064281a94ec457d6789d1f0"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r15": "Team 3 composition of R13 recovery and R14 pulse planning, AI-assisted"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R15"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "5d1978761b2b845c8cd105c03e66da6f636485f8b1611148999ccc1da662ebd8"
+}

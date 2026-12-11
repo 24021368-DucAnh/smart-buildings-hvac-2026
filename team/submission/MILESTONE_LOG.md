@@ -250,3 +250,11 @@ infeasible coast choices.14focused checks passed,1optional check skipped.
 Control SHA-256 9a860102439a26e08fd57dfaa91513818f611c037293398c42abe632251aa4f7.
 M26/M27 remain pre-rollout snapshots. Simulator/Kaggle NOT RUN.
 [Notebook](Team3_R14_M28_20261211.ipynb).
+
+
+M29 — R15 recovery/pulse composition. Parent controller sources unchanged;
+focused check12passed,1skipped in1.26s. M29 source/embedded-cell/compile and
+control hash equality verified on committed numerical sourceb0974cd.
+Control SHA-256 `169e6193eca1c9ae6e3a8c0a09c80f12963dd999e6626a8d0ce1033facf1ecf6`.
+Full DEV-SMALL and Kaggle NOT RUN at packaging; no combined gain claim.
+R04 remains the selected baseline.
