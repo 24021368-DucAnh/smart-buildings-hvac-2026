@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**R07 unit/smoke đã về:** user báo 57 passed/0.99s; Fairbanks 288 hai arm SUCCEEDED_SMOKE đã kiểm receipt/source/input hashes. Water reset kích hoạt 5/13 bước heating, lỗi 0; cả 288 dòng reward có occupancy0 nên chưa kiểm occupied comfort. [Evidence](research/nmindui_20261209/R07_USER_VALIDATION_20261211.json). Giữ nguyên gói/code để chạy full Kaggle; chưa gain/release, R04 vẫn baseline. Các nhãn unit/smoke NOT RUN bên dưới là lịch sử; full/Kaggle vẫn NOT RUN.
+
 **R07 đã implementation, chưa runtime:** [unit/smoke/Kaggle và notebook competition](R07_KAGGLE_GUIDE.md). Candidate chỉ reset water target; R04 giữ baseline. [Cơ sở SciSpace và giới hạn](report/R07_RESEARCH_AND_METHOD.md). Review tĩnh độc lập đã thực hiện; unit/benchmark/Kaggle NOT RUN. Các nhãn R07 NOT_IMPLEMENTED phía dưới là lịch sử trước mốc này.
 
 **Fairbanks 2016 đã phân tích:** [kết quả shadow và hướng R07](report/R06_SHADOW_DIAGNOSIS_RESULTS.md). Exact R04 2016 bước; cả 156 đề xuất tăng fan/tổng coil và dùng giảm miss để bù proxy, R06 chặn hết; 61 pump tăng, 3 threshold crossing. Hướng chọn: demand-based hot-water boost reset, **NOT IMPLEMENTED/NOT RUN**. R04 giữ baseline và notebook dự phòng; không chạy thêm shadow trước khi làm candidate này.

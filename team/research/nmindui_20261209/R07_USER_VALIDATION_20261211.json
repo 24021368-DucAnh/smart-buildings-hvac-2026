@@ -1,0 +1,100 @@
+{
+  "schema": "r07-user-validation-v1",
+  "date": "2026-12-11",
+  "unit": {
+    "status": "USER_REPORTED_PASSED",
+    "passed": 57,
+    "duration_seconds": 0.99,
+    "run_sha": null,
+    "JUnit": "NOT SUPPLIED",
+    "scope": "Three files last requested: R07 water reset/packaging and R04 pressure trim; source-bound run SHA not independently recorded."
+  },
+  "smoke": {
+    "status": "RECEIPTS_CHECKED_SUCCEEDED_SMOKE",
+    "report_status": "PREFLIGHT_ONLY",
+    "steps_per_arm": 288,
+    "case": "building_train_1/fairbanks_1",
+    "source_sha": "c12b518a052c304e981bf08121f303584e4b619d",
+    "package_source_sha": "5188e8f224f65779cc85db88cc08d903c240d4ed",
+    "numerical_sources_and_tests_match_package": true,
+    "report_sha256": "5cb97a7cb5869c97a12a7f7f6060aef58d1800f0524e9c63d09eeb87ac4c5b3e",
+    "driver_sha256": "988a453341fe15aa761d512cf6867f2298ea8b35c8ba50cf34d9a836ecac3652",
+    "index_sha256": "da6566209ae83ac0948627bc86d2291c15a9d990043c039d8cc5495190175d5f",
+    "arms": {
+      "team3_flow_pressure_r04": {
+        "run_metadata_sha256": "dfc04091237437fec0bb299da1a51b7107a572b1e5c06becaba4f8581747bb6d",
+        "diagnostic_sha256": "9dc953ef17a135d970cc54b341e089e7182c3bf2640439a7b80ffd8b42c774e4",
+        "summary_sha256": "45a633bf73b1ba44d2beda5498e3341e2189f00edd69925db58bd463b69ef4e5"
+      },
+      "team3_demand_water_reset_r07": {
+        "run_metadata_sha256": "a04cb02de71cea660b20196347d96fe90814d2ecdba2bca5f03caa8922f7b112",
+        "diagnostic_sha256": "dd92de97a8f56a452367b8fde69f0407ba1ac38a55d438a2fc54f07f40c9d387",
+        "summary_sha256": "c8b501399f677d312b72dc961ac0c8fcadbe5c1172afea71fd3b1ed026e37e62"
+      }
+    },
+    "candidate_diagnostics": {
+      "occupancy_departures_seen": 0,
+      "occupancy_departures_credited": 0,
+      "occupancy_released_zone_steps": 0,
+      "occupancy_ahu_on_steps": 52,
+      "occupancy_ahu_off_steps": 1100,
+      "occupancy_shortfall_k": 3.0127011996228248e-12,
+      "occupancy_signature": 0.0,
+      "occupancy_capacity": 1,
+      "occupancy_day_disabled": 0.0,
+      "occupancy_lead_scale": 1.0,
+      "on_plans": 52,
+      "eligible_plans": 9,
+      "trimmed_plans": 9,
+      "modeled_fan_Wh_before": 3008.0215553436633,
+      "modeled_fan_Wh_after": 2865.5809816772944,
+      "max_flow_relative_error": 3.5637748722575684e-16,
+      "r07_flag_enabled": 1,
+      "r07_decisions": 288,
+      "r07_heating_decisions": 13,
+      "r07_lowered_steps": 5,
+      "r07_infeasible_steps": 0,
+      "r07_idle_steps": 275,
+      "r07_missing_water_steps": 0,
+      "r07_capture_errors": 0,
+      "r07_metadata_errors": 0,
+      "r07_bound_violations": 0,
+      "r07_target_reduction_k_sum": 63.11041259765625,
+      "r07_max_target_reduction_k": 15.798248291015625,
+      "r07_max_target_increase_k": 0,
+      "r07_max_predicted_pressure_excess": 0,
+      "occupancy_guarded_steps": 0
+    },
+    "baseline_metrics": {
+      "loss": 0.0035432653611577633,
+      "weighted_comfort_loss": -0.0,
+      "weighted_cost_loss": 0.0010436742851096725,
+      "weighted_carbon_loss": 0.0024995910844558644,
+      "measured": {
+        "electricity_energy_cost": 0.6210099691525102,
+        "natural_gas_energy_cost": 8.952100411057472,
+        "total_energy_cost": 9.573110380209982,
+        "total_carbon_emitted": 53.06305864453316
+      }
+    },
+    "candidate_metrics": {
+      "loss": 0.0033314520810058135,
+      "weighted_comfort_loss": -0.0,
+      "weighted_cost_loss": 0.0009846385025108855,
+      "weighted_carbon_loss": 0.002346813576554673,
+      "measured": {
+        "electricity_energy_cost": 0.6315464684739709,
+        "natural_gas_energy_cost": 8.400057807564735,
+        "total_energy_cost": 9.031604276038706,
+        "total_carbon_emitted": 49.817873269319534
+      }
+    },
+    "occupancy_note": "All 288 reward-component rows have total_occupancy=0 in both arms; occupied comfort is not exercised.",
+    "limitations": "Workflow/activation only; gates and mean_loss null; not full DEV gain, holdout, Kaggle score or release approval."
+  },
+  "next": "Run unchanged frozen CPU package MODE=full on Kaggle, five pairs at8640; R04 stays baseline.",
+  "full_comparison": "NOT RUN",
+  "Kaggle_server": "NOT RUN",
+  "Kaggle_score": null,
+  "agent_execution": "No new runtime tests or simulator; read/hash/parse existing outputs only."
+}

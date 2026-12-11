@@ -346,3 +346,7 @@ R07 hướng được chọn là demand-based hot-water boost reset theo request
 New water_reset.py là R04 subclass: target reset theo requested coil toàn building với Pnominal9, factor1.03, bounds332..350; chỉ hạ target của R04. Kiểm complete zone coverage, explicit normalization/role, effective native float32 và activation thật. Histories current delivered heat không đổi. Future action/comfort/pump energy có thể khác, cần đối chứng đầy đủ.
 
 Evaluator/run_nmindui_r07, raw auditor, CPU comparison builder và R07 milestone builder mới; frozen R04/R06 untouched. Unit definitions gồm nonlinear quantization, metadata/roles/zone failures, identity/reset/history, runner/audit/package checks. All runtime NOT RUN. SciSpace chỉ mechanism context, có prior art, không guaranteed saving/novelty. Guide team/R07_KAGGLE_GUIDE.md; R04 fallback nếu full evidence không đủ hôm nay.
+
+## 11/12 — R07 unit và smoke hợp lệ để chuyển full
+
+USER_REPORTED unit57passed/0.99s. Smoke Fairbanks288actualreceipts checked:2verified arms, water reset5/13heating steps,error0; code/tests bằng frozen CPUpackage5188e8f. Source unitrunSHA chưa độc lập ghi lại. Tất cảrewardrow occupancy0, không suy comfort/gain trên episodeoccupied. Full/Kaggle NOT RUN. Giữ nguyên candidate/CPU/M17, chạy MODE=full; không cần thêm local benchmark/shadow trước. R04 baseline/releasefallback giữ nguyên.
