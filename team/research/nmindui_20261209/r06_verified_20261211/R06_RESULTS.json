@@ -1,0 +1,616 @@
+{
+  "schema": "r06-results-report-v1",
+  "input_schema": "r06-results-audit-v1",
+  "status": "VERIFIED",
+  "decision": "KEEP_R04",
+  "suite": "dev_small",
+  "steps": 8640,
+  "verified_arms": 10,
+  "baseline_policy": "team3_flow_pressure_r04",
+  "candidate_policy": "team3_component_guard_r06",
+  "mean": {
+    "loss": {
+      "team3_flow_pressure_r04": 0.011317605413919627,
+      "team3_component_guard_r06": 0.011317605413919627
+    },
+    "delta_loss": 0.0,
+    "relative_mean_loss_reduction": 0.0
+  },
+  "cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline": {
+        "total_reward": -365.8926296877471,
+        "loss": 0.042348683991637395,
+        "weighted_comfort_loss": 0.000715091240128787,
+        "weighted_cost_loss": 0.011950193635535403,
+        "weighted_carbon_loss": 0.02968339911367231,
+        "runtime_wall_s": 798.54,
+        "process_cpu_s": 796.2077003210001,
+        "weighted_loss_totals": {
+          "comfort": 6.17838831471272,
+          "cost": 103.24967301102589,
+          "carbon": 256.46456834212876
+        },
+        "raw_component_residual": -1.9879735191352665e-08,
+        "measured": {
+          "electricity_energy_cost": 338.5940759861842,
+          "natural_gas_energy_cost": 3222.742606769665,
+          "total_energy_cost": 3561.3366827558493,
+          "total_carbon_emitted": 19158.961743554566
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "on_plans": 14760,
+          "eligible_plans": 2952,
+          "trimmed_plans": 2952,
+          "modeled_fan_Wh_before": 1567260.4334406278,
+          "modeled_fan_Wh_after": 1478410.7857072672,
+          "max_flow_relative_error": 5.63966781751604e-16
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -365.8926296877471,
+        "loss": 0.042348683991637395,
+        "weighted_comfort_loss": 0.000715091240128787,
+        "weighted_cost_loss": 0.011950193635535403,
+        "weighted_carbon_loss": 0.02968339911367231,
+        "runtime_wall_s": 797.437,
+        "process_cpu_s": 793.701156054,
+        "weighted_loss_totals": {
+          "comfort": 6.17838831471272,
+          "cost": 103.24967301102589,
+          "carbon": 256.46456834212876
+        },
+        "raw_component_residual": -1.9879735191352665e-08,
+        "measured": {
+          "electricity_energy_cost": 338.5940759861842,
+          "natural_gas_energy_cost": 3222.742606769665,
+          "total_energy_cost": 3561.3366827558493,
+          "total_carbon_emitted": 19158.961743554566
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "on_plans": 14760,
+          "eligible_plans": 2952,
+          "trimmed_plans": 2952,
+          "rank_evaluations": 14760,
+          "rank_changed": 0,
+          "off_to_on": 0,
+          "modeled_fan_Wh_before": 1567260.4334406278,
+          "modeled_fan_Wh_after": 1478410.7857072672,
+          "max_flow_relative_error": 5.63966781751604e-16,
+          "r06_accepted": 0,
+          "r06_unrestricted_changes": 834,
+          "r06_rejected_proposals": 834,
+          "r06_off_kept": 0,
+          "r06_eligible_alternatives": 163345,
+          "r06_max_fan_increase": 0,
+          "r06_max_chiller_increase": 0,
+          "r06_max_zone_coil_increase": 0,
+          "r06_max_zone_miss_increase": 0
+        },
+        "modeled_fan_Wh_saved": 88849.64773336053
+      },
+      "arm_artifact_sha256": {
+        "baseline": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "608aa8f730a935f1b0715ac9aaf4886006bc4f149023edd340ff4081e00e7b39",
+          "summary_sha256": "9cd4865a39e6ba74fb0d3423f6d36d327d8be7ecc5fb861e0876f9f0fd8f11fb",
+          "diagnostics_sha256": "1698278fe508ae72a05a7e8a952cc1ce58acdbdd1c5a983e4305776b7a397a2b",
+          "measured_components_sha256": "6f05ab4cd5ed15f779c36ee08a59aad9d2e9100f553745689a058fdfb4d5ff21"
+        },
+        "candidate": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "0f916ea5991ac6c34367725f053122f616e604d6014f061ed56febcbdedae90e",
+          "summary_sha256": "c5a4d9cb32da6165fda1b4345349910aad80559090a9854b4f74fdde5377dbe4",
+          "diagnostics_sha256": "d087d46de28d8d6baea756ce4a028310f9e0f987373907f0031efda5141ef2c3",
+          "measured_components_sha256": "6f05ab4cd5ed15f779c36ee08a59aad9d2e9100f553745689a058fdfb4d5ff21"
+        }
+      },
+      "delta_loss": 0.0,
+      "delta_weighted_comfort_loss": 0.0,
+      "delta_weighted_cost_loss": 0.0,
+      "delta_weighted_carbon_loss": 0.0,
+      "delta_measured": {
+        "electricity_energy_cost": 0.0,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": 0.0,
+        "total_carbon_emitted": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "baseline": {
+        "total_reward": -31.596545182961563,
+        "loss": 0.003657007544324255,
+        "weighted_comfort_loss": 7.295834274061343e-05,
+        "weighted_cost_loss": 0.0011431711597708308,
+        "weighted_carbon_loss": 0.0024408780391105985,
+        "runtime_wall_s": 1470.367,
+        "process_cpu_s": 1466.241183876,
+        "weighted_loss_totals": {
+          "comfort": 0.6303600812789,
+          "cost": 9.876998820419978,
+          "carbon": 21.08918625791557
+        },
+        "raw_component_residual": -2.3347112687588378e-08,
+        "measured": {
+          "electricity_energy_cost": 214.17452081292868,
+          "natural_gas_energy_cost": 528.7393573361769,
+          "total_energy_cost": 742.9138781491056,
+          "total_carbon_emitted": 3529.8327983133495
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 28348,
+          "occupancy_ahu_off_steps": 49412,
+          "on_plans": 28348,
+          "eligible_plans": 948,
+          "trimmed_plans": 948,
+          "modeled_fan_Wh_before": 961581.0656376213,
+          "modeled_fan_Wh_after": 949942.6582528461,
+          "max_flow_relative_error": 4.983725581838643e-16
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -31.596545182961563,
+        "loss": 0.003657007544324255,
+        "weighted_comfort_loss": 7.295834274061343e-05,
+        "weighted_cost_loss": 0.0011431711597708308,
+        "weighted_carbon_loss": 0.0024408780391105985,
+        "runtime_wall_s": 1466.618,
+        "process_cpu_s": 1462.7421281329998,
+        "weighted_loss_totals": {
+          "comfort": 0.6303600812789,
+          "cost": 9.876998820419978,
+          "carbon": 21.08918625791557
+        },
+        "raw_component_residual": -2.3347112687588378e-08,
+        "measured": {
+          "electricity_energy_cost": 214.17452081292868,
+          "natural_gas_energy_cost": 528.7393573361769,
+          "total_energy_cost": 742.9138781491056,
+          "total_carbon_emitted": 3529.8327983133495
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 28348,
+          "occupancy_ahu_off_steps": 49412,
+          "on_plans": 28348,
+          "eligible_plans": 948,
+          "trimmed_plans": 948,
+          "rank_evaluations": 28365,
+          "rank_changed": 0,
+          "off_to_on": 0,
+          "modeled_fan_Wh_before": 961581.0656376213,
+          "modeled_fan_Wh_after": 949942.6582528461,
+          "max_flow_relative_error": 4.983725581838643e-16,
+          "r06_accepted": 0,
+          "r06_unrestricted_changes": 446,
+          "r06_rejected_proposals": 446,
+          "r06_off_kept": 17,
+          "r06_eligible_alternatives": 170718,
+          "r06_max_fan_increase": 0,
+          "r06_max_chiller_increase": 0,
+          "r06_max_zone_coil_increase": 0,
+          "r06_max_zone_miss_increase": 0
+        },
+        "modeled_fan_Wh_saved": 11638.40738477523
+      },
+      "arm_artifact_sha256": {
+        "baseline": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "3190f52407e08664f1050cad54213833fca491540315d7af75ce29b24e73475f",
+          "summary_sha256": "6ae4c76b37478e08d0bd9caf316432a9241493e9c87a98d35a93634688d953fa",
+          "diagnostics_sha256": "8f1b77efaca07e3aea17a7a72a5ce6c736888ad3e55f939faabb0f244b36a262",
+          "measured_components_sha256": "fbb5d6cedd7e45e7aa15874928717dc075b0740b92fd4169597826fa4f5371e2"
+        },
+        "candidate": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "e5a0fc1d06d82a1fb5d3aad0d9617341dfc644dc8f8dd54e3142f9e457abed25",
+          "summary_sha256": "f6f8aae8ee47fe7676afdd31d0b630d9004ffabdd831ffc93eb3d322e856a2f0",
+          "diagnostics_sha256": "23f27d9956d48da6018a09663cd19717d7e689214ad56d98814742eef5152272",
+          "measured_components_sha256": "fbb5d6cedd7e45e7aa15874928717dc075b0740b92fd4169597826fa4f5371e2"
+        }
+      },
+      "delta_loss": 0.0,
+      "delta_weighted_comfort_loss": 0.0,
+      "delta_weighted_cost_loss": 0.0,
+      "delta_weighted_carbon_loss": 0.0,
+      "delta_measured": {
+        "electricity_energy_cost": 0.0,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": 0.0,
+        "total_carbon_emitted": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "baseline": {
+        "total_reward": -10.304599213177426,
+        "loss": 0.0011926619459696095,
+        "weighted_comfort_loss": 1.565086031373792e-06,
+        "weighted_cost_loss": 0.0006825834428321253,
+        "weighted_carbon_loss": 0.0005085134183041697,
+        "runtime_wall_s": 1061.232,
+        "process_cpu_s": 1058.341208961,
+        "weighted_loss_totals": {
+          "comfort": 0.013522343311069562,
+          "cost": 5.897520946069562,
+          "carbon": 4.393555934148026
+        },
+        "raw_component_residual": 1.0351232759830964e-08,
+        "measured": {
+          "electricity_energy_cost": 252.94626025948673,
+          "natural_gas_energy_cost": 59.4973632954061,
+          "total_energy_cost": 312.44362355489284,
+          "total_carbon_emitted": 491.95326537359506
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 19542,
+          "occupancy_ahu_off_steps": 32298,
+          "on_plans": 19542,
+          "eligible_plans": 212,
+          "trimmed_plans": 212,
+          "modeled_fan_Wh_before": 823371.3132078683,
+          "modeled_fan_Wh_after": 821321.0627205945,
+          "max_flow_relative_error": 4.834200055451995e-16
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -10.304599213177426,
+        "loss": 0.0011926619459696095,
+        "weighted_comfort_loss": 1.565086031373792e-06,
+        "weighted_cost_loss": 0.0006825834428321253,
+        "weighted_carbon_loss": 0.0005085134183041697,
+        "runtime_wall_s": 1086.499,
+        "process_cpu_s": 1083.834666261,
+        "weighted_loss_totals": {
+          "comfort": 0.013522343311069562,
+          "cost": 5.897520946069562,
+          "carbon": 4.393555934148026
+        },
+        "raw_component_residual": 1.0351232759830964e-08,
+        "measured": {
+          "electricity_energy_cost": 252.94626025948673,
+          "natural_gas_energy_cost": 59.4973632954061,
+          "total_energy_cost": 312.44362355489284,
+          "total_carbon_emitted": 491.95326537359506
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 19542,
+          "occupancy_ahu_off_steps": 32298,
+          "on_plans": 19542,
+          "eligible_plans": 212,
+          "trimmed_plans": 212,
+          "rank_evaluations": 19552,
+          "rank_changed": 0,
+          "off_to_on": 0,
+          "modeled_fan_Wh_before": 823371.3132078683,
+          "modeled_fan_Wh_after": 821321.0627205945,
+          "max_flow_relative_error": 4.834200055451995e-16,
+          "r06_accepted": 0,
+          "r06_unrestricted_changes": 414,
+          "r06_rejected_proposals": 414,
+          "r06_off_kept": 10,
+          "r06_eligible_alternatives": 77755,
+          "r06_max_fan_increase": 0,
+          "r06_max_chiller_increase": 0,
+          "r06_max_zone_coil_increase": 0,
+          "r06_max_zone_miss_increase": 0
+        },
+        "modeled_fan_Wh_saved": 2050.250487273792
+      },
+      "arm_artifact_sha256": {
+        "baseline": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "17f9be84db5886c5d4dc0fd7ea768a38a09304e8e28b4cc336d0944fbf08d041",
+          "summary_sha256": "1e42302687a65a4028f7da882aa572cccb973c215396c7c74a757b13cd95bc6f",
+          "diagnostics_sha256": "27e9418930cbc8173636a2603e63afea23b8d2eeb023d885138548233d34c989",
+          "measured_components_sha256": "e45efa2ece0c6e0692acf9ea270c043f0dee3c4a5bceb85a15bf72b068c2becc"
+        },
+        "candidate": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "2729066f519d165326b4b06a3e62a906464a56c5265359573712156b6a5ac163",
+          "summary_sha256": "047d74ae6875a1a7274495e44df64ea1cc8d08ec4af38816eb118b878da9920c",
+          "diagnostics_sha256": "2b4bddb3e4023b50bca85af23efeec2789bba264c59c138772a637d9e97af383",
+          "measured_components_sha256": "e45efa2ece0c6e0692acf9ea270c043f0dee3c4a5bceb85a15bf72b068c2becc"
+        }
+      },
+      "delta_loss": 0.0,
+      "delta_weighted_comfort_loss": 0.0,
+      "delta_weighted_cost_loss": 0.0,
+      "delta_weighted_carbon_loss": 0.0,
+      "delta_measured": {
+        "electricity_energy_cost": 0.0,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": 0.0,
+        "total_carbon_emitted": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "baseline": {
+        "total_reward": -34.75483314202984,
+        "loss": 0.004022550132179379,
+        "weighted_comfort_loss": 2.476297015922866e-06,
+        "weighted_cost_loss": 0.0032581351548072097,
+        "weighted_carbon_loss": 0.0007619386841888711,
+        "runtime_wall_s": 1117.517,
+        "process_cpu_s": 1114.708698499,
+        "weighted_loss_totals": {
+          "comfort": 0.02139520621757356,
+          "cost": 28.150287737534292,
+          "carbon": 6.583150231391847
+        },
+        "raw_component_residual": 3.311387075655148e-08,
+        "measured": {
+          "electricity_energy_cost": 1874.3486506454647,
+          "natural_gas_energy_cost": 0.9596906121405482,
+          "total_energy_cost": 1875.3083412576052,
+          "total_carbon_emitted": 990.0013009802788
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 26110,
+          "occupancy_ahu_off_steps": 43010,
+          "on_plans": 26110,
+          "eligible_plans": 58,
+          "trimmed_plans": 58,
+          "modeled_fan_Wh_before": 812694.780269535,
+          "modeled_fan_Wh_after": 811918.1654366482,
+          "max_flow_relative_error": 4.660524191293424e-16
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -34.75483314202984,
+        "loss": 0.004022550132179379,
+        "weighted_comfort_loss": 2.476297015922866e-06,
+        "weighted_cost_loss": 0.0032581351548072097,
+        "weighted_carbon_loss": 0.0007619386841888711,
+        "runtime_wall_s": 1126.718,
+        "process_cpu_s": 1123.848769519,
+        "weighted_loss_totals": {
+          "comfort": 0.02139520621757356,
+          "cost": 28.150287737534292,
+          "carbon": 6.583150231391847
+        },
+        "raw_component_residual": 3.311387075655148e-08,
+        "measured": {
+          "electricity_energy_cost": 1874.3486506454647,
+          "natural_gas_energy_cost": 0.9596906121405482,
+          "total_energy_cost": 1875.3083412576052,
+          "total_carbon_emitted": 990.0013009802788
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 26110,
+          "occupancy_ahu_off_steps": 43010,
+          "on_plans": 26110,
+          "eligible_plans": 58,
+          "trimmed_plans": 58,
+          "rank_evaluations": 26110,
+          "rank_changed": 0,
+          "off_to_on": 0,
+          "modeled_fan_Wh_before": 812694.780269535,
+          "modeled_fan_Wh_after": 811918.1654366482,
+          "max_flow_relative_error": 4.660524191293424e-16,
+          "r06_accepted": 0,
+          "r06_unrestricted_changes": 255,
+          "r06_rejected_proposals": 255,
+          "r06_off_kept": 0,
+          "r06_eligible_alternatives": 14212,
+          "r06_max_fan_increase": 0,
+          "r06_max_chiller_increase": 0,
+          "r06_max_zone_coil_increase": 0,
+          "r06_max_zone_miss_increase": 0
+        },
+        "modeled_fan_Wh_saved": 776.6148328868439
+      },
+      "arm_artifact_sha256": {
+        "baseline": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "149229ee65cf70b250f3bcc67d3d9154d2d6bf55846e233cc697adc60f701857",
+          "summary_sha256": "b9d179ecc4ae9db47a14c9e89edb38c097bfae078e22f58003ed41de236dd928",
+          "diagnostics_sha256": "26a60152bd416eff5599747c2b5a89a5d369777ac7c4f6e2f216283f1a1f3b49",
+          "measured_components_sha256": "09113aa75a6c1ef5e3820672b8a4b4d6991bd17c766e7c05c18bc98d7e2e5f92"
+        },
+        "candidate": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "1cb33c1e97e1b41c8a9670a059c710da5661dd70eacf1cacc04af75b0acb7107",
+          "summary_sha256": "a47b4be37dc68e8300775c1b0f6f9f7f7892ebb5946bec89b75c2bd05519cfef",
+          "diagnostics_sha256": "d0737d5e8f6cbeafc7917877c4e50a15e151eb3aa14370504ed1b938eacc28a2",
+          "measured_components_sha256": "09113aa75a6c1ef5e3820672b8a4b4d6991bd17c766e7c05c18bc98d7e2e5f92"
+        }
+      },
+      "delta_loss": 0.0,
+      "delta_weighted_comfort_loss": 0.0,
+      "delta_weighted_cost_loss": 0.0,
+      "delta_weighted_carbon_loss": 0.0,
+      "delta_measured": {
+        "electricity_energy_cost": 0.0,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": 0.0,
+        "total_carbon_emitted": 0.0
+      }
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "baseline": {
+        "total_reward": -46.37194665541199,
+        "loss": 0.005367123455487499,
+        "weighted_comfort_loss": 5.567487337145849e-06,
+        "weighted_cost_loss": 0.004345895740311309,
+        "weighted_carbon_loss": 0.0010156602230954699,
+        "runtime_wall_s": 541.51,
+        "process_cpu_s": 540.069691453,
+        "weighted_loss_totals": {
+          "comfort": 0.048103090592940136,
+          "cost": 37.54853919628971,
+          "carbon": 8.775304327544859
+        },
+        "raw_component_residual": -4.098448158629253e-08,
+        "measured": {
+          "electricity_energy_cost": 1250.4836534112692,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_energy_cost": 1250.8883638997152,
+          "total_carbon_emitted": 659.4053472502201
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 13068,
+          "occupancy_ahu_off_steps": 21492,
+          "on_plans": 13068,
+          "eligible_plans": 6,
+          "trimmed_plans": 6,
+          "modeled_fan_Wh_before": 400925.07773599814,
+          "modeled_fan_Wh_after": 400821.6845132174,
+          "max_flow_relative_error": 2.9561703954217274e-16
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -46.37194665541199,
+        "loss": 0.005367123455487499,
+        "weighted_comfort_loss": 5.567487337145849e-06,
+        "weighted_cost_loss": 0.004345895740311309,
+        "weighted_carbon_loss": 0.0010156602230954699,
+        "runtime_wall_s": 544.822,
+        "process_cpu_s": 543.415927318,
+        "weighted_loss_totals": {
+          "comfort": 0.048103090592940136,
+          "cost": 37.54853919628971,
+          "carbon": 8.775304327544859
+        },
+        "raw_component_residual": -4.098448158629253e-08,
+        "measured": {
+          "electricity_energy_cost": 1250.4836534112692,
+          "natural_gas_energy_cost": 0.40471048844597135,
+          "total_energy_cost": 1250.8883638997152,
+          "total_carbon_emitted": 659.4053472502201
+        },
+        "diagnostics": {
+          "occupancy_guarded_steps": 0,
+          "occupancy_ahu_on_steps": 13068,
+          "occupancy_ahu_off_steps": 21492,
+          "on_plans": 13068,
+          "eligible_plans": 6,
+          "trimmed_plans": 6,
+          "rank_evaluations": 13068,
+          "rank_changed": 0,
+          "off_to_on": 0,
+          "modeled_fan_Wh_before": 400925.07773599814,
+          "modeled_fan_Wh_after": 400821.6845132174,
+          "max_flow_relative_error": 2.9561703954217274e-16,
+          "r06_accepted": 0,
+          "r06_unrestricted_changes": 4,
+          "r06_rejected_proposals": 4,
+          "r06_off_kept": 0,
+          "r06_eligible_alternatives": 12225,
+          "r06_max_fan_increase": 0,
+          "r06_max_chiller_increase": 0,
+          "r06_max_zone_coil_increase": 0,
+          "r06_max_zone_miss_increase": 0
+        },
+        "modeled_fan_Wh_saved": 103.39322278072359
+      },
+      "arm_artifact_sha256": {
+        "baseline": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "1c8ed747a3e35fd01e0dc8a4c6663dd09f6f89b63411934c27e8b1fd5197ea3e",
+          "summary_sha256": "07b1868b536dd802ec6ad5f1206a986ab0a52d6f861def329b73c19fb6302223",
+          "diagnostics_sha256": "27a19ddebeae1cb895172699e97c068aa8c0e61c267189722964fc85bbb6b84b",
+          "measured_components_sha256": "bc27f54b7903b6baaf55adfc794b722dbec307eb28943d232aa36686e0a37dbc"
+        },
+        "candidate": {
+          "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+          "receipt_sha256": "f33224da9b79aabfac131badaad28c0ee43482695ffeb0be7032505a4a58c02f",
+          "summary_sha256": "a2834eed415e3ec43976927ce25ef3d6877e48f7ea38fa174303de053720dbe7",
+          "diagnostics_sha256": "e53f4c36b9b1bf9848901a22a1dddf6d905ed00b38923f71c1c5d51d2c9de06e",
+          "measured_components_sha256": "bc27f54b7903b6baaf55adfc794b722dbec307eb28943d232aa36686e0a37dbc"
+        }
+      },
+      "delta_loss": 0.0,
+      "delta_weighted_comfort_loss": 0.0,
+      "delta_weighted_cost_loss": 0.0,
+      "delta_weighted_carbon_loss": 0.0,
+      "delta_measured": {
+        "electricity_energy_cost": 0.0,
+        "natural_gas_energy_cost": 0.0,
+        "total_energy_cost": 0.0,
+        "total_carbon_emitted": 0.0
+      }
+    }
+  ],
+  "gates": {
+    "relative_mean_loss_reduction": false,
+    "per_case_total_loss_regression": true,
+    "per_case_comfort_regression": true,
+    "activation": true,
+    "source_and_input_provenance": true,
+    "rank_change_activation": false,
+    "component_guard": true
+  },
+  "provenance": {
+    "strict_assembly": "VERIFIED_FULL_SUITE_ASSEMBLY",
+    "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+    "snapshot_sha": "4ccc84418870e41a5487ef7db84c0288e961083e",
+    "source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+    "source_manifest_sha256": "438ebda398f93aa459232843e9d6fc13ea6052bf3320c8a1dd1de9b5d4d7e93a",
+    "benchmark_manifest_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+    "package_manifest_sha256": "085c219e9258b50bb336f471abe824443a309eb6b37bd0b18ca6293712c0001c",
+    "package_notebook_sha256": "9b858982c4a329ce6d95a709480b266b53eeffa056e80ad0a76e1f2899a1bd2c",
+    "expected_source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+    "observed_source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+    "results_zip_sha256": "29812b71f2e24fd4dbca409cbe56b6d9c3fc0a085dc5f4ff64e620451dfc6530",
+    "summary_sha256": "d6619486377d60018218398510c287d08efacd6ef6b24fe4874183975b047063",
+    "policy_source_sha256": {
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+      "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+      "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+      "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2"
+    },
+    "numeric_source_files_verified": 313,
+    "input_files_verified_by_case": {
+      "building_train_1/fairbanks_1": 5,
+      "building_train_2/denver_8": 5,
+      "building_train_4/phoenix_8": 5,
+      "building_train_5/atlanta_6": 5,
+      "building_train_7/singapore_6": 5
+    },
+    "runtime": {
+      "driver_wall_s": 10038.289919265,
+      "elapsed_wall_s_including_setup": 10112.239867731
+    }
+  },
+  "guard_summary": {
+    "evaluations": 101855,
+    "accepted": 0,
+    "acceptance_rate": 0.0,
+    "unrestricted_changes": 1953,
+    "rejected_proposals": 1953,
+    "off_kept": 27,
+    "eligible_alternatives": 438255,
+    "maximum_increases": {
+      "r06_max_fan_increase": 0,
+      "r06_max_chiller_increase": 0,
+      "r06_max_zone_coil_increase": 0,
+      "r06_max_zone_miss_increase": 0
+    }
+  },
+  "input_audit_sha256": "0bb494de895470cda134d75b61158ba6f9cc4b526b1aedb16e2a5235a013c768"
+}

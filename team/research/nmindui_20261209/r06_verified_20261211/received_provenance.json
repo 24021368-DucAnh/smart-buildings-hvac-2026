@@ -1,0 +1,26 @@
+{
+  "status": "VERIFIED_AFTER_ARCHIVE_SUMMARY_AUDIT",
+  "date": "2026-12-11",
+  "experiment_prefix": "r06-e9ffdd3c8111",
+  "summary_acquisition": "Exact bytes copied from user-pasted JSON text attachment; not a separately downloaded original JSON file.",
+  "summary_sha256": "741709cd72c0a8e72b30cb9633fa284c02e5fbeb86de31d45d35fde50ce8079a",
+  "results_zip_sha256": "29812b71f2e24fd4dbca409cbe56b6d9c3fc0a085dc5f4ff64e620451dfc6530",
+  "source_package": "artifacts/kaggle-r06-cpu-20261210-01",
+  "note": "Summary-vs-ZIP consistency is not an independent execution replication.",
+  "summary_comparison": {
+    "pasted_bytes": 28499,
+    "archived_bytes": 27780,
+    "equal_bytes": false,
+    "equal_after_crlf_normalization": false,
+    "equal_parsed_json": true,
+    "archived_summary_sha256": "d6619486377d60018218398510c287d08efacd6ef6b24fe4874183975b047063"
+  },
+  "audit_summary_source": "Exact fixed member r06-summary.json copied from ZIP; original pasted bytes preserved.",
+  "first_attempt": "r06-kaggle-audit-01: INCONCLUSIVE, downloaded/archived byte mismatch. Not overwritten.",
+  "caveat": "Successful follow-up uses same-archive summary equality, not an independent downloaded-summary byte check or separate execution.",
+  "audit": "r06-kaggle-audit-02",
+  "first_attempt_preserved": true,
+  "decision": "KEEP_R04",
+  "verified_arms": 10,
+  "visual_inspection": "Both exported PNGs viewed; R06-minus-R04 labels, five cases and zero deltas confirmed."
+}

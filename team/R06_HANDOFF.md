@@ -1,5 +1,7 @@
 # R06 bàn giao cho A/B/C — 10/12/2026
 
+**Kết quả mới nhất 11/12:** [R06 audit VERIFIED/KEEP_R04](research/nmindui_20261209/R06_RESULTS.md). Metrics cả 5 ca bằng R04; số lần chấp nhận đổi phương án bằng 0. Không promote. Lượt full Kaggle đã hoàn tất; các ghi chú chờ kết quả bên dưới là lịch sử. Pump witness verifier vẫn NOT RUN. Trong PowerShell mới, cần `Set-Location` vào checkout và gán `$py` trước khi gọi module.
+
 **Cập nhật mới nhất:** user báo auditor19passed/18subtests trong22.61s;reporter29passed/32subtests trước đó. Cả hai là USER_REPORTED vàkhông là benchmarkgain. Chờ realKaggleexport. Acc thứ hai dùng [brief review độc lập](R06_SECOND_ACCOUNT_BRIEF.md),không sửa controller/workingtree acc chính. Không cần submit M16 hoặc notebook mới cho việc ghi nhận test.
 
 **M16 mới nhất:** user đã chạy reporter suite29passed,32subtests passed,14warnings trong1.23s. [Receipt](research/nmindui_20261209/R06_REPORTER_USER_UNIT_EVIDENCE.json) ghi rõ thiếu runSHA/JUnit. Thêm [ma trận lỗi auditor](report/B_R06_AUDIT_FAULT_MATRIX.md) và tests/test_audit_r06_results.py; test mới NOT RUN. Chạy cùng tests/test_audit_r05_results.py nếu kiểm bước này. Controller/payload không đổi, chưa có gain R06.

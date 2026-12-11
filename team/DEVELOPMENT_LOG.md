@@ -251,3 +251,11 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - SourceAST2fileOK;policy/payload không sửa. R06_PLANT_WITNESS_CANDIDATE.md + ANALYTIC.json ghi assumptions,12scalarcases vàcáchdiễn giảiNOT_CONFIRMED. Unit/verifierusercommandđã chuẩn bị;không thêmR07 hoặc notebooksubmission.
 - Appbundledruntime cũ bịthay,mấtPythonbase khiếnvenvlauncher khôngkhởiđộng. Đã tìmcurrentbundlePython3.12.16,cùngversionvới venv;backup pyvenv.cfg rồi chỉ thaybasepaths. Packages khôngđổi. --version xácnhậnlauncher hoạtđộng;không importcontroller/chạyverifier/test. Chi tiếtrepairpaths giữlocal.
 - CậpnhậtNotion/log,push. Next:user chạy1syntheticcase verifier rồi gửiwitness.json/grid_rows.json;chỉ nângstatus khi cóactualresult. Chưa cógain,realKaggleR06 hoặcrealepisodewitness.
+
+## 2026-12-11 — Nhận vàaudit actualR04/R06:VERIFIED/KEEP_R04
+
+- User gửi r06-results.zip vàpastedsummary attachment,r06-e9ffdd3c8111. Lưurawreceivedlocal/hash. Audit01 từpastedbytes INCONCLUSIVE(downloaded/archivedbytesmismatch);parsedJSONequal. Không sửachecker:copyfixedsummarymember nguyênbyte,audit02freshoutput VERIFIED10arms. Ghi rõsame-archiveequality,khôngdownloadsummary/replicationđộc lập. ZIPsha29812b71f2e24fd4dbca409cbe56b6d9c3fc0a085dc5f4ff64e620451dfc6530,sourceZIP30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00.
+- MeanR04=R06=0.011317605413919627,gain0%;5case/component/meters đều delta0. 101855rankevals,1953unrestrictedproposals bịloại,accepted/rankchanged0,438255weakeligiblerows,tínhlặp. Gain vàrankactivationgatefalse;KEEP_R04. Không suy bit-exactactiontrace hoặc R06leaderboard.
+- Chạy offlineauditor/reporter hiệncó trên export đã có,không chạybenchmark/tests/controllerinference mới. Xuất report vàmở2PNG kiểmlabels/zeroaxes/5case. Portableevidence+R06_RESULTS.md đãsoạn;rawlogs/data/ZIP giữlocal. Driver10038.29s,setup+run10112.24s,không làpersonhours.
+- Sửa hướng dẫn PowerShell mới:định nghĩa$py vàSet-Location checkout trướcmodulecall. Error$py usergửi xảyra trướcverifier,chưa cówitnessresult;actualwitness verifier vẫn NOT RUN. Không biến analyticcandidate thành observedcounterexample.
+- CậpnhậtNotion/history vàpush,không đổicontroller/auditor/gates/payload hoặc phát hànhnotebook mới. Next:user chạywitness nếumuốnkiểm lýthuyết;nghiêncứu performance tiếp cần phânrãrejectedtradeoff trước khi thêmconstraintR06.

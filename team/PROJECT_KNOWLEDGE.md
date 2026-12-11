@@ -308,3 +308,9 @@ R01hiểnthị0.00953,R04/R05hiểnthị0.00952 qua5entryusergửi;webtoolkhông
 ## 11/12 — Analytic pumpwitnesscandidate
 
 R06_PLANT_WITNESS_CANDIDATE.md dựng11zonecase bằngcùng thermal equations vàgrid;scalarpumpformula8.96697→9.03929,kèmcoil/fan giảm. Chưa chạyactualR04/R06dispatch nênstatus ANALYTIC_CANDIDATE_NOT_SOURCE_EXECUTED. Verifier mới user-run,khôngbenchmark;pin5module,đủ360row,tracer khôngđổiwinner. __new__ injection khôngchứngminh_targets/observer/realepisode reachability. Vượt9làthresholdcrossing,actualboost_until cầnwater_slot. Không sửacontroller/guard/payload;chưa claimcounterexample hoànchỉnh hoặcscoreeffect.
+
+## R06 full đã audit — 11/12/2026
+
+Runr06-e9ffdd3c8111,snapshot4ccc84418870e41a5487ef7db84c0288e961083e,sourcec5cdc33:VERIFIED/KEEP_R04. MeanR04=R06=0.011317605413919627,từngcase/component/meterdelta0. 101855evaluations,1953unrestrictedchanges/rejections,accepted0,weakeligible438255,tínhlặp. Gain/rankactivationfalse. Không thêmguard hoặc promoteR06;không dùnganalyticpumpcandidate chưaverified đểquylỗi cho realno-optrial. Report/portableaudit trong research/nmindui_20261209/R06_RESULTS.md vàr06_verified_20261211.
+
+Pastedsummary khácbyte vớiZIPnhưng parsedJSONbằngnhau. Audit01 INCONCLUSIVE giữlocal;02 dùngexactZIPsummary vàVERIFIED,same-archiveequality khôngdownload/replicationđộc lập. Giữnguyênauditor/controller/payload. ReporterPNG đãxemzerodeltas. Driver10038.29s,setup+run10112.24s,không person-hours.

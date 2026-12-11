@@ -1,0 +1,6 @@
+scenario,rank_evaluations,rank_changed,off_to_on,r06_accepted,r06_unrestricted_changes,r06_rejected_proposals,r06_off_kept,r06_eligible_alternatives,r06_max_fan_increase,r06_max_chiller_increase,r06_max_zone_coil_increase,r06_max_zone_miss_increase
+building_train_1/fairbanks_1,14760,0,0,0,834,834,0,163345,0,0,0,0
+building_train_2/denver_8,28365,0,0,0,446,446,17,170718,0,0,0,0
+building_train_4/phoenix_8,19552,0,0,0,414,414,10,77755,0,0,0,0
+building_train_5/atlanta_6,26110,0,0,0,255,255,0,14212,0,0,0,0
+building_train_7/singapore_6,13068,0,0,0,4,4,0,12225,0,0,0,0

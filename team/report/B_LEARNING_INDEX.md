@@ -1,5 +1,9 @@
 # Lộ trình học toàn bộ phần B
 
+## Kết quả R06 đã về
+
+[Chốt R06 VERIFIED/KEEP_R04](../research/nmindui_20261209/R06_RESULTS.md): R06 không chấp nhận lần đổi phương án nào; metrics cả 5 ca bằng R04. Chương 17 Notion lưu kết quả, phân tích và provenance. Các ghi chú pending ở chương trước được giữ như lịch sử. Witness verifier vẫn NOT RUN.
+
 ## Nghiên cứu hướng phát triển
 
 Chương16 Notion bổ sung [prior art,đóng góp và hướng AHU–plant](R06_DEVELOPMENT_DIRECTION_REVIEW.md);trang16.1 có script/JSON/sourcehash. Literature extraction không là fullPDFreview;plant-onlyexample không là reachablecounterexample. Không có codecontroller hoặc rollout mới.

@@ -1,0 +1,33 @@
+{
+  "schema": "r06-results-export-v1",
+  "status": "VERIFIED",
+  "decision": "KEEP_R04",
+  "input_audit_sha256": "0bb494de895470cda134d75b61158ba6f9cc4b526b1aedb16e2a5235a013c768",
+  "source_hashes": {
+    "source_sha": "c5cdc333293d818c97002638b5f985ee52b4ca1f",
+    "snapshot_sha": "4ccc84418870e41a5487ef7db84c0288e961083e",
+    "policy_source_sha256": {
+      "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "team/research/nmindui_20261209/pressure_trim.py": "11f3fc8ebf4ad0aa28ac40d3e35a998e0f521956cff503421646707b0350de50",
+      "team/research/nmindui_20261209/rank_trim.py": "a93a4ca05922896406b4e8870f6565677e31ba858c38e7d0738a1c32b51ccbb8",
+      "team/research/nmindui_20261209/guarded_rank.py": "bfdf8ca78540788513d98c16fea272749f3d3ebd5438a48a9cab274ce9d9c35b",
+      "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+      "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2"
+    },
+    "source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+    "source_manifest_sha256": "438ebda398f93aa459232843e9d6fc13ea6052bf3320c8a1dd1de9b5d4d7e93a",
+    "benchmark_manifest_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+    "package_manifest_sha256": "085c219e9258b50bb336f471abe824443a309eb6b37bd0b18ca6293712c0001c",
+    "package_notebook_sha256": "9b858982c4a329ce6d95a709480b266b53eeffa056e80ad0a76e1f2899a1bd2c",
+    "expected_source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00",
+    "observed_source_zip_sha256": "30bcc20b3f3be9ee2b60df19d5b7fb64927eaa342731f4f5c2a09d4105d11e00"
+  },
+  "files_sha256": {
+    "component_delta.png": "cdfeec0e7c0d17478e1087af05468b0d05b89532daf2d0b5f5c18ed075959a33",
+    "guard_diagnostics.csv": "bb4a57641eafffc0f987c3438abdcb92cd19986781ff8cb0435642360e4f07c7",
+    "loss_delta.png": "841c3a79445d8cc46f9e3a92b2fd0d175188556ce3923f0cd1b6c36917c988dd",
+    "R06_RESULTS.json": "8f9d478cd8fd6788af5c26f00e20443f2e9e1a231a9b9da92ba19fb8244238cd",
+    "R06_RESULTS.md": "514b04e75209bf29819b831e709bf83279e2c2403eb99c0bcd8e07ff3f094e20"
+  }
+}
