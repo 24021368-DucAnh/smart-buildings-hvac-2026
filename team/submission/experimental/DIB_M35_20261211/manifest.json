@@ -1,0 +1,69 @@
+{
+  "milestone": "DIB_M35_20261211",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "research_decision": "STOP_NO_PROMOTION",
+  "selected_policy": "Team3DirectionalBufferPolicy",
+  "notebook": "Team3_DIB_M35_20261211.ipynb",
+  "source_git_head": "456d49a275be032c892759f133481032c0eb3d3a",
+  "numerical_source_dirty": false,
+  "control_sha256": "2d059aac4a4c8a30a24db59eb1fc493ce65021c75675ecbb40d490e07299a2e2",
+  "control_sha256_scope": "SHA-256 of ordered code cell texts as UTF-8 JSON, ensure_ascii=False, indent2, finalLF",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/directional_buffer.py",
+      "original_sha256": "619903734c3b3198fd6a98196f9677df08d1ac743fd80c543a218b3c3e1a46f8",
+      "canonical_original_sha256": "619903734c3b3198fd6a98196f9677df08d1ac743fd80c543a218b3c3e1a46f8",
+      "embedded_sha256": "c7a7b0aee7aaa2d74cf9bd40e9a7c1369094f19cb6a1f5bed4d326d4b83442ff",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "directional-buffer"
+    }
+  ],
+  "upstream": {
+    "upstream_author": "nmindui",
+    "upstream_url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "upstream_selected_version": 2,
+    "upstream_license_observed": "Apache-2.0",
+    "upstream_source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "builder_sha256": "1c363ae58ffc0854e5157d846dea208c19eefe56ce4d345919869519da78a28a",
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "kaggle_score": null,
+  "attribution": {
+    "inherited": "nmindui V2 full thermal observer, learning, classifier, dispatch and plant; Team3 R04 airflow-preserving pressure trim",
+    "team_question": "Signed learner-innovation EWMA versus fixed half-noise ablation, retaining exact parent model",
+    "prior_team": "R08/R10 already investigated asymmetric issued-forecast buffers; this does not claim their invention",
+    "AI_assistance": "Codex research, implementation, tests, evaluation and packaging",
+    "human_hours": "UNKNOWN"
+  },
+  "notebook_sha256": "f98ce6b57f9082ad9d44d94d9c42c6747cba7edf420bf69e86e2a3022b41d66e"
+}

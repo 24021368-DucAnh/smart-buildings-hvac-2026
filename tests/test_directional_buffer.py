@@ -48,8 +48,9 @@ def test_half_and_directional_differ_with_same_unclipped_total_budget():
     assert (ld<lh).all() and (hd<hh).all()
 
 
-def test_disabled_actions_and_core_state_match_parent_across_reset():
-    p,obs=make(enabled=False);meta,_,_=_layout([[1,2,3]]);r=Team3FlowPreservingPressurePolicy(meta)
+@pytest.mark.parametrize('mode,enabled',[('directional',False),('off',True)])
+def test_disabled_actions_and_core_state_match_parent_across_reset(mode,enabled):
+    p,obs=make(mode,enabled);meta,_,_=_layout([[1,2,3]]);r=Team3FlowPreservingPressurePolicy(meta)
     for _ in range(2):
         p.reset();r.reset()
         for step in range(64):
@@ -65,7 +66,17 @@ def test_invalid_raw_observation_resets_support_even_when_parent_repairs_it():
     o=obs.copy();o[p.temp_col[0]]=np.nan
     p.get_action(o)
     assert p.buffer_samples[0]==0
+    np.testing.assert_array_equal(p.buffer_samples[1:],[80,80])
     np.testing.assert_allclose(p.negative[0],p.noise[0]/2)
     p.get_action(obs);assert p.buffer_samples[0]==0  # previous physical observation invalid
     p.get_action(obs);assert p.buffer_samples[0]==1
     assert p.stats.get('guarded_steps',0)==0
+
+
+def test_enabled_reset_clears_signed_support_and_counters():
+    p,_=make();p.buffer_samples[:]=99;p.negative[:]=.2;p.positive[:]=.4;p.buffer_zone_steps=9
+    p.reset()
+    np.testing.assert_array_equal(p.buffer_samples,np.zeros(3,dtype=int))
+    np.testing.assert_array_equal(p.negative,p.noise/2)
+    np.testing.assert_array_equal(p.positive,p.noise/2)
+    assert p.buffer_zone_steps==p.buffer_eligible_zone_steps==p.buffer_clipped_edges==0

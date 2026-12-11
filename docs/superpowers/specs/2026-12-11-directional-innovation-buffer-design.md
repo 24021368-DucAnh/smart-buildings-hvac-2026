@@ -1,6 +1,8 @@
 # Directional innovation buffers on R04 — bounded research design
 
-Status: SELECTED_FOR_BOUNDED_PILOT, not proven improvement. User explicitly asks
+Final outcome: REJECTED_AFTER_FAIRBANKS_PILOT; KEEP_R04. See team/report/M29_DIRECTIONAL_RESEARCH_20261211.md.
+
+Pre-run status: SELECTED_FOR_BOUNDED_PILOT, not proven improvement. User explicitly asks
 for autonomous research/implementation with existing sources and no more files.
 
 ## Research question and prior art

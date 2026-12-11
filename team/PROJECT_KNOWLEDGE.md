@@ -1,3 +1,5 @@
+> Cập nhật cuối11/12/2026: KEEP_R04. DIB/Fairbanks2016 thất bại gate, không có gain mới; M29 chỉ sourcebound/storedonecase. RawR15full không có và không còn được yêu cầu. [CURRENT_STATUS](CURRENT_STATUS.md) và [báo cáo mới](report/M29_DIRECTIONAL_RESEARCH_20261211.md) thay các trạng thái lịch sử “đang chạy” hoặc đề nghị R18-first bên dưới.
+
 # Nguồn gốc, AI và tri thức làm việc chung
 
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
