@@ -129,3 +129,31 @@ def test_r14_embedded_policy_matches_local_with_planning_active(tmp_path):
             np.testing.assert_array_equal(x[key],y[key])
     assert a.pulse_evaluations>0
     assert a.stats.get('guarded_steps',0)==0
+
+
+def test_shared_pump_marginal_cost_includes_other_groups_without_mutating_record():
+    from smart_buildings.smart_control.simulator.pump import WaterPump
+    meta,_,_=_layout([[1,2,3],[4,5]])
+    p=Team3TwoStepPulsePolicy(meta)
+    heat=np.array([1000.,2000.,1000.,17500.,14000.])
+    supply=np.full(5,290.)
+    p.applied=[(np.zeros(5),supply.copy(),heat.copy(),True,np.full(5,294.))]
+    before=p.applied[-1][2].copy()
+    plan={'coil':np.array([20000.,12000.,5000.]),'supply':np.full(3,290.)}
+    group=np.arange(3)
+    others=heat.copy()
+    others[group]=0.
+    combined=others.copy()
+    combined[group]=plan['coil']
+    def real_power(duty):
+        want=duty/(p.COIL_WK*(332.-supply))
+        pressure=min(20.,1.03*float(want.max())**2)
+        flow=p.COIL_WK/(4180.*1000.)*np.minimum(want,np.sqrt(pressure)).sum()
+        pump=WaterPump(6.,.98)
+        pump.differential_pressure_setpoint=pressure
+        return pump.compute_pump_power(flow)
+    expected=real_power(combined)-real_power(others)
+    assert p._marginal_pump_power(group,plan,260.,332.)==pytest.approx(expected)
+    assert expected>0.
+    np.testing.assert_array_equal(p.applied[-1][2],before)
+    np.testing.assert_array_equal(p.applied[-1][1],supply)

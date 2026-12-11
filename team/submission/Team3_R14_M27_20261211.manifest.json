@@ -1,0 +1,82 @@
+{
+  "milestone": "R14_M27_20261211",
+  "note": "R14 submission snapshot",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R14_M27_20261211.ipynb",
+  "selected_policy": "Team3TwoStepPulsePolicy",
+  "control_sha256": "5a905336ccdbf6acc1a3a9db5fa619d529dc7e0f0693b5b378fb38f110b76479",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/two_step_pulse.py",
+      "original_sha256": "01edbe77a52ebf17a829e13bcfd8dfeb280c856908bd958e37b6e67027efb671",
+      "canonical_original_sha256": "01edbe77a52ebf17a829e13bcfd8dfeb280c856908bd958e37b6e67027efb671",
+      "embedded_sha256": "ec0c087f8e38d5c079169df9b5ff4d8d624e0dfba23b8df4376aa3be8caa6f9e",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy, trim_pressure"
+      ],
+      "cell_id": "r14-pulse"
+    }
+  ],
+  "source_git_head": "aac8a7466cf8fccae451d999a281d098180292d9",
+  "numerical_source_dirty": true,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "05d42b98793f20536f7e3a70638f358107cf5250cc0a0e0a580dd4e88db39551",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "5f6a867e0f1b80bc558935ae409a703fe34a395f9e7bbf644aca423f11dde7b0"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r14": "Team 3 two-step pulse/coast comparison, AI-assisted"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R14"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "87a8eaf0aead5782eec93354d0529adb4244ccb801a77992d083fe2bf94a0100"
+}

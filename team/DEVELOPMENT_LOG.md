@@ -475,3 +475,15 @@ on the tested traces;36R04/R05 tests passed. Final focused R14/notebook check
 11passed,1skipped in0.74s. M26 source hash and research assumptions are recorded.
 Simulator/Kaggle NOT RUN; no measured gain. Queue now prioritizes R13 thenR14
 after running R10, before R11/R12, all within05:04UTC and one worker/thread.
+
+
+### R14 M27 — include shared-pump cost before rollout
+
+Added the common pump's marginal power, including its head effect on other
+AHUs' prior issued coil flows. Uses the published20bar cap and0.98efficiency
+prior; copies issued arrays. Tank charging and other groups' future changes
+remain unmodeled. The selection compares energy proxy only and requires
+comfort feasibility; it does not label comfort-penalty reductions as energy
+savings. Regression matches the real pump and checks issued-record immutability.
+Latest focused checks12passed,1skipped in0.76s. M26 is retained as the earlier
+software snapshot; benchmark will use M27. Control gain and Kaggle NOT RUN.

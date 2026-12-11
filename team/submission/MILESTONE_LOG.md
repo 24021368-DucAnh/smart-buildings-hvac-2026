@@ -231,3 +231,13 @@ OFF step, retaining comfort buffers. Control SHA-256
 R04 accounting extraction passed frozen-source replay and36component checks;
 final R14/notebook checks11passed,1skipped. Simulator/Kaggle NOT RUN.
 [Notebook](Team3_R14_M26_20261211.ipynb).
+
+
+## R14 M27 — shared-pump-aware two-step objective
+
+Before the first rollout, includes marginal common-pump power and preserves
+issued records.12focused tests passed,1optional schema test skipped.
+Control SHA-256 5a905336ccdbf6acc1a3a9db5fa619d529dc7e0f0693b5b378fb38f110b76479.
+M26 is the pre-correction snapshot; its checks do not establish M27 gain.
+Simulator/Kaggle NOT RUN.
+[Notebook](Team3_R14_M27_20261211.ipynb).
