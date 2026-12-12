@@ -1,4 +1,4 @@
-"""Register the R04/R20 policies with the official evaluator."""
+"""Register the R04/R20/R25 policies with the official evaluator."""
 
 from __future__ import annotations
 
@@ -9,12 +9,12 @@ from pathlib import Path
 from team import evaluate_nmindui as diagnostics
 from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
 from team.research.nmindui_20261209.earned_margin import Team3EarnedMarginPolicy
-
+from team.research.nmindui_20261209.departure_assignment import Team3DepartureAssignmentPolicy
 
 HELPER = "team.evaluate_nmindui_r20"
 POLICY_MAP = {
     policy.name: diagnostics._instrument(policy)
-    for policy in (Team3FlowPreservingPressurePolicy, Team3EarnedMarginPolicy)
+    for policy in (Team3FlowPreservingPressurePolicy, Team3EarnedMarginPolicy, Team3DepartureAssignmentPolicy)
 }
 
 

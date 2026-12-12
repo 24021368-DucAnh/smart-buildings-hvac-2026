@@ -113,6 +113,8 @@ def _upload_guide(milestone, notebook_name, policy):
         )
     if policy == "r20":
         evidence = "R20 là earned margin mới; kết quả R04 hoặc CtrlX không chứng minh gain R20."
+    if policy == "r25":
+        evidence = "R25 so với R20. Điểm Public của R20 không phải kết quả của R25."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -139,15 +141,20 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         selected_policy = "Team3PostTrimRankingPolicy"
         policy_sources = R05_POLICY_SOURCES
         default_milestone = DEFAULT_R05_MILESTONE
-    elif policy == "r20":
+    elif policy in ("r20", "r25"):
         selected_policy = "Team3EarnedMarginPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r20-margin", "earned_margin.py",
             "from .pressure_trim import Team3FlowPreservingPressurePolicy",
         ))
         default_milestone = "R20_M36_20261211"
+        if policy == "r25":
+            selected_policy = "Team3DepartureAssignmentPolicy"
+            policy_sources += (("r25-assignment", "departure_assignment.py",
+                                "from .earned_margin import Team3EarnedMarginPolicy"),)
+            default_milestone = "R25_M45_20261212"
     else:
-        raise ValueError("policy must be r04, r05 or r20")
+        raise ValueError("policy must be r04, r05, r20 or r25")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -298,7 +305,7 @@ inspect the official inference server log before any manual submission.
 The four embedded controller sources are bound to the hashes in
 notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 """
-    if policy == "r20":
+    if policy in ("r20", "r25"):
         manifest["attribution"]["r20"] = "Earned-margin idea from MorS1337 CtrlX; Team3 observed/estimated gating and daily reset, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R20"}
         explanation = f"""# Team 3 — {milestone}
@@ -317,6 +324,15 @@ policies/ctrl_x.py, Apache-2.0; see R20_RESEARCH.md for the adaptation.
 Inherited nmindui V2 is Apache-2.0. Codex assisted implementation and tests.
 Control SHA256 `{control_hash}`. Human hours unknown. CPU, Internet OFF;
 attach official competition data. Simulator and leaderboard status remain separate.
+"""
+    if policy == "r25":
+        manifest["attribution"]["r25"] = "Count-constrained departure assignment, Team 3, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R25"}
+        explanation += """
+R25 resolves a subset of ambiguous departures left unassigned by R20.
+Integer least squares matches thermal signatures to the measured drop in
+headcount. Only separated assignments count toward the inherited release
+rule. Incorrect room attribution can reduce comfort.
 """
     notebook = {
         "nbformat": 4,
@@ -349,7 +365,7 @@ attach official competition data. Simulator and leaderboard status remain separa
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r20"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r20", "r25"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

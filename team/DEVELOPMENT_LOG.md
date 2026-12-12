@@ -528,3 +528,10 @@ Kaggle accepted M36 Version1/scriptVersionId381305035, score pending; receipt
 R20_KAGGLE_STATUS.json separates gateway from LB. One new submission this round.
 No holdout access, official-source edits or final selection. Next: finish
 separate R21 screening, at most one more submission, then stop for user review.
+
+## 12/12/2026 — R25 trên nền R20
+
+Thêm departure_assignment.py, đăng ký R25 vào bộ chạy R20 với --assignment,
+đóng gói M45 và kiểm thử phân bổ nguyên. 40 tests đạt trong 0,92 giây.
+[Giả thuyết và tiêu chí](research/nmindui_20261209/R25_RESEARCH.md).
+Tại mốc source chưa chạy simulator hoặc nộp M45. Codex hỗ trợ.
