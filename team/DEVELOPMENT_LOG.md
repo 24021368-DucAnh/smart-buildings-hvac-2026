@@ -676,3 +676,12 @@ builder and test_deadline_start.py. R24_RESEARCH.md records rationale, limits
 and the single authorized pair. Focused pytest for R04/R22/R23/R24 passed
 74 tests in 2.85s including active embedded parity. No measured gain at freeze.
 Next action is one paired Fairbanks screen and stop. No Kaggle submission.
+
+## 12/12/2026 — R24/M44, thử nghiệm giờ khởi động riêng cho từng AHU
+
+Source 115582d. Cặp Fairbanks sau khi chạy bù riêng candidate giảm 0,4642%
+loss so với R04 nhưng tăng phạt comfort 4,005e-6, vượt ngưỡng 1e-6.
+Xem [kết quả](research/nmindui_20261209/R24_RESULTS.json) và
+[phân tích](research/nmindui_20261209/R24_RESEARCH.md). Đã so hash 5 nguồn
+và biên dịch 7 cell. Kaggle nhận V1 381563962, đang chấm. R20 đạt 0,00949,
+R23 timeout. Chưa thay bản chọn cuối. Codex hỗ trợ phân tích và đóng gói.
