@@ -35,8 +35,9 @@ hệ số đáp ứng, hệ số trao đổi, nhiệt độ khối vật liệu 
 ước lượng. Nếu dự báo vẫn thiếu nhiệt và phòng còn lạnh, yêu cầu T*
 ngay. Bộ điều phối chọn áp suất, gió và nước theo trạng thái hiện tại.
 Trước khi R26C bắt đầu, các phòng khác trên cùng AHU dùng cận thấp hơn
-giữa ngưỡng nghỉ và nhiệt độ dự báo nếu không bật gió. Điều này hạn chế
-làm lạnh thêm phòng bên cạnh do lưu lượng tối thiểu. Chỉ thi hành lệnh
+giữa giới hạn trên lúc nghỉ và nhiệt độ dự báo nếu không bật gió.
+Nếu lệnh được chọn dự báo phòng bên cạnh thấp hơn cận này, bỏ phương án
+bật sớm. Phép kiểm chỉ bảo vệ trong mô hình, trước lượng tử hóa lệnh. Chỉ thi hành lệnh
 đầu tiên. Nếu không có phòng cần sưởi gấp, dùng đường điều khiển R26C.
 
 Việc cộng thêm giờ sưởi có thể làm tăng chi phí hoặc phát thải nhiều hơn

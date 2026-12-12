@@ -76,11 +76,15 @@ class Team3CapacityPolicy(Team3RecoveryPolicy):
         # Avoid adding a cold draft below the passive trajectory in adjacent rooms.
         gain, tie = self.gain[group], self.coupling[group]
         passive = (temp+gain*(tie*mass+load))/(1.+gain*tie)
-        other = low if engaged else np.minimum(low, passive)
+        other = low if engaged else np.minimum(high, passive)
         request = np.where(critical, np.maximum(goal, low), other)
         plan = self._base_plan(group, temp, request, high, load, mass, outside, water, max_flow, True)
         if not plan["run"] or not np.any(plan["coil"][critical] > 1.):
             return super()._dispatch(*args)
+        if not engaged:
+            predicted = self._predict(group, temp, mass, load, plan)
+            if not np.all(predicted[~critical] >= other[~critical]-1e-7):
+                return super()._dispatch(*args)
         self.started.add(key)
         self.capacity_calls += 1
         self.early_calls += int(not engaged)

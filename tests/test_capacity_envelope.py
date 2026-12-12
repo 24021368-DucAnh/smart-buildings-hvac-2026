@@ -75,3 +75,31 @@ def test_packaged_urgent_room_starts_one_ahu_and_pump(tmp_path):
     assert p.applied[-1][2][0] > 0 and not p.stats.get("guarded_steps")
     p.reset()
     assert p.early_calls == p.deadline == p.empty_ticks == 0
+
+
+def test_shared_ahu_neighbour_does_not_pay_for_early_heat():
+    meta, obs = deep_cold()
+    p = R29(meta)
+    prepare(p)
+    p.get_action(obs)
+    assert p.early_calls == 1 and p.capacity_rooms == 1
+    state = p._step_model(p.seen, p.applied[-1], p.load)
+    passive = (p.seen + p.gain*(p.coupling*p.mass+p.load))/(1.+p.gain*p.coupling)
+    assert state[1] >= passive[1]-1e-7
+
+
+def test_infeasible_neighbour_compensation_keeps_ahu_off(monkeypatch):
+    meta, obs = deep_cold()
+    p = R29(meta)
+    prepare(p)
+    original = p._base_plan
+
+    def no_reheat_next_door(*args):
+        plan = original(*args)
+        if plan["run"] and len(plan["coil"]) == 2:
+            plan["coil"][1] = 0.
+        return plan
+
+    monkeypatch.setattr(p, "_base_plan", no_reheat_next_door)
+    equal_actions(p.get_action(obs), R26(meta).get_action(obs))
+    assert p.capacity_checks and not p.capacity_calls and not p.stats.get("guarded_steps")
