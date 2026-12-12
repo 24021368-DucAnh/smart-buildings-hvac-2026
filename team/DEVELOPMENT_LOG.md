@@ -527,3 +527,30 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
 - Final static review: no Critical/Important; verified pinnedcomponentmath,
   percentages/Denver share, source-vs-causal limits, R23bucket attribution and
   proposedstartup scope. Notion B dossier updated. No runtime/gain claim.
+
+
+## 2026-12-12 — Structured B learning chapter and verified R23 timeout
+
+- User requested detailed Git/source teaching and sameNotionB updates. Fetch
+  found no new numericaltip after723a254. Added chapter19 underexistingroot,
+ 5readable childpages: architecture/Git, R20math, R22/R23MPC, evaluator/gates,
+  runtimefailure. Full5source snapshots609lines preserved with SHA/revision;
+  no newroot/sharing change. Rootnavigation now points to currentchapter while
+  preserving01–18historicalsource106df1c and oldstates.
+- New userfile/image reportedR23timeout. Read Edge live: version381420745
+  publicLogsSucceeded848.1s/Atlanta_2/8641reportedsteps/823s; SubmissionDetails
+  saysNotebookTimeout/exceededallowedruntime. R20version381305035 live
+  Succeeded/public0.00949. No hiddenelapsed/case/stack exposed; no hard claim
+  it ranexactly9h or preciseMPC hotspot. Officialcode requirement cap9h read.
+- Fileparquet946B/PAR1magic/hash recorded, contents notdecoded: existingvenv
+  lacksparquetengine; no installation. Do not infer invalidformat frompreview
+  or hiddencompletion frompublicoutput. Keeprawfile/privateUIdumps local.
+- Teaching explicitly distinguishes R23prospective5%/1e-5protocol fromstrict
+  historicalR20, approximateq_z fromexactposterior, Gaussianassumptions from
+  guarantees, and flagoffR22/R04layers. ContributionB is ownership/knowledge,
+  not inferredpersonalcodeauthorship. AIassisted; humanhoursunknown.
+- All5pages saved/readback,5embeddedmodules match pinnedGit afternewline
+  normalization. Independentstaticreview noCritical/Important/readability
+  blocker. Docs/receipts only: no controllerchange, tests/simulation/submit,
+  mainmerge or newpredictionnotebook. Notionchapter and compactpublicguide
+  retain learningroute, sources/status and futurediagnostic requirements.

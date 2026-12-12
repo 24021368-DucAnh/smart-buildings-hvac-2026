@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "observed_at_utc": "2026-12-12T04:22:06Z",
+  "evidence": "USER_SCREENSHOT_AND_LIVE_KAGGLE_UI",
+  "milestone": "R23_M43",
+  "script_version_id": 381420745,
+  "source_revision": "c012510965a6a3b3db449ad17d61a39cb50a9bbc",
+  "benchmark_revision": "c3916a8bbeba2dbc67caf92e594ec3fc7912fe32",
+  "competition_status": "NOTEBOOK_TIMEOUT",
+  "competition_score": null,
+  "submission_details_message": "Your submission notebook exceeded the allowed runtime.",
+  "public_notebook": {
+    "url": "https://www.kaggle.com/code/dxngcm/team3-r23-expectedregret-m43/log?scriptVersionId=381420745",
+    "status": "SUCCEEDED",
+    "wall_s": 848.1,
+    "scenario": "building_train_1/atlanta_2",
+    "steps_reported": 8641,
+    "simulation_wall_s_reported": 823,
+    "episode_reward": -23.27802152534059,
+    "output_bytes": 946
+  },
+  "local_output_file": {
+    "name": "submission.parquet",
+    "bytes": 946,
+    "sha256": "d23086477856fe323e12ab1eda29a1a52d14b8e0ed85ec03854e02078ae690f7",
+    "parquet_magic_header_footer": true,
+    "decoded": false,
+    "reason": "No installed parquet engine in current project environment; no dependency installed",
+    "remote_byte_identity": "NOT_VERIFIED"
+  },
+  "screenshot_sha256": "ca42b31f3b7e315272de08083dd25a9c6881ae3a1040f33f484a41248bee0da7",
+  "confirmed_other_entry": {
+    "milestone": "R20_EarnedMargin_M36",
+    "script_version_id": 381305035,
+    "status": "SUCCEEDED",
+    "displayed_public_score": 0.00949
+  },
+  "public_code_requirements": {
+    "url": "https://www.kaggle.com/competitions/neurips-2026-smart-buildings/",
+    "notebook_runtime_cap_hours": 9,
+    "hidden_final_scenarios": 30,
+    "limit": "Exact failure elapsed time, hidden case and failing stack not exposed by inspected pages"
+  },
+  "runtime_hypothesis": "R23 CEM/rollout/expected-penalty compute is a scaling risk from source. Not profiled; no precise hotspot or guarantee inferred.",
+  "diagnostic_scope": {
+    "new_benchmark": false,
+    "controller_modified": false,
+    "competition_resubmitted": false,
+    "baseline": "R04",
+    "goal00938": "UNACHIEVED"
+  },
+  "submission_details_additional_note": "The UI refers users to the competition time limits and notes hidden data may differ from public data."
+}

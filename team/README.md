@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12 — R23 timeout đã xác minh:** SubmissionDetails version381420745 ghi vượtallowedruntime, no score. Publicgateway chỉ1caAtlanta thành công848.1s. R20version381305035Succeeded/public0.00949 đã đọc live; R04baseline. [Hồ sơ họcB mới và giới hạn](report/B_LEARNING_UPDATE_20261212.md), [receipt timeout](report/R23_TIMEOUT_20261212.json). NotionB thêm chương19/5trang/609dòngsource; những mục chờR23 bên dưới là lịch sử. Không đổi controller hoặc chạy lạibenchmark.
+
 ## Cập nhật12/12 — điểm và nghiên cứu mới
 
 **R20 EarnedMargin M36 đạt0.00949 theo ảnh submissions người dùng gửi.**

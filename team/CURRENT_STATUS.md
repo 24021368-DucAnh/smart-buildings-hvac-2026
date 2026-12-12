@@ -1,5 +1,7 @@
 # Trạng thái hiện tại — đọc trang này trước
 
+**12/12 — R23 timeout đã xác minh:** SubmissionDetails version381420745 ghi vượtallowedruntime, no score. Publicgateway chỉ1caAtlanta thành công848.1s. R20version381305035Succeeded/public0.00949 đã đọc live; R04baseline. [Hồ sơ họcB mới và giới hạn](report/B_LEARNING_UPDATE_20261212.md), [receipt timeout](report/R23_TIMEOUT_20261212.json). NotionB thêm chương19/5trang/609dòngsource; những mục chờR23 bên dưới là lịch sử. Không đổi controller hoặc chạy lạibenchmark.
+
 **12/12 — R20 diagnosis và hướng kế tiếp:** [phân tích](report/R20_DIAGNOSIS_AND_NEXT_20261212.md). Fairbanks cost+carbon saving3.70006e-5 bù comfortincrease5.62776e-6, nên totalloss giảm nhưng strictcomfortgate fail. Không có rawR20trace để kết luận giờ/zone/mép gây vi phạm. Không lặp passive-reserve đã thất bại. Ưu tiên nghiên cứu deadline-aware startupMPC trênR04, sau diagnostic opportunity; chưa implementation/run. R23 giữ frozen, chưa có score mới trong lượt này; R04 baseline.
 
 ## Cập nhật12/12 — điểm và nghiên cứu mới
