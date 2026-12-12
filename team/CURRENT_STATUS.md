@@ -1,3 +1,11 @@
+## 12/12/2026 — R27/M47, 15 lượt đã xác minh, giữ R04
+
+[Đối chứng ba bản](research/nmindui_20261209/R27_COMPARISON.md). R27 giảm mean
+loss 0,5012% so với R04 và 0,2262% so với R20, nhưng tăng phạt tiện nghi vượt
+ngưỡng ở Denver và Phoenix. Bỏ Fairbanks thì R27 kém R20 0,2782%.
+M47 chỉ để thăm dò. Mốc điểm R20 0,00949, chưa có điểm R27 được cung cấp.
+Mục tiêu 0,00938 chưa đạt. Các ghi chú một ca bên dưới là lịch sử.
+
 ## 12/12/2026 — R27/M47 qua sàng lọc Fairbanks so với R20
 
 **Giữ R04 làm chuẩn.** [R27/M47](submission/experimental/Team3_R27_M47_20261212.ipynb)

@@ -735,3 +735,20 @@ team_tools/audit_r27_pair.py và chạy lại đối chiếu receipt, dữ liệ
 46 kiểm thử đạt tại workspace. Thời gian wall/CPU (giây) theo run.json
 R20 342,555/333,672 và R27 342,424/333,625. Không mở holdout, chưa review độc lập.
 Codex hỗ trợ. Chưa xác định giờ công. Cần đối chứng đa khí hậu và R04.
+
+## 12/12/2026 — R27/M47, 15 lượt đã xác minh, giữ R04
+
+[Đối chứng ba bản](research/nmindui_20261209/R27_COMPARISON.md). R27 giảm mean
+loss 0,5012% so với R04 và 0,2262% so với R20, nhưng tăng phạt tiện nghi vượt
+ngưỡng ở Denver và Phoenix. Bỏ Fairbanks thì R27 kém R20 0,2782%.
+M47 chỉ để thăm dò. Mốc điểm R20 0,00949, chưa có điểm R27 được cung cấp.
+Mục tiêu 0,00938 chưa đạt. Các ghi chú một ca bên dưới là lịch sử.
+
+Nguồn 0f00a65. Mở rộng đăng ký evaluator nghiên cứu cho R04, thêm
+team_tools/run_r27_comparison.py, team_tools/audit_r27_phases.py và kiểm thử.
+15 lượt mới, 129.600 bước, 2.120,969 s wall, 8.072,25 s tổng CPU evaluator.
+Không có retry, không có fallback, không mở holdout. 48 tests trước kiểm tra
+theo giờ trên clone sạch, 51 tests sau bổ sung tại workspace. SHA notebook
+36470424d68e2c4c3a5e10b440c4762ca9bf00294b42ca8b4da441b619c01aec không đổi.
+Bước sau kiểm tra bằng log nội bộ quyết định thả phòng và thời điểm hồi nhiệt.
+Mã và phân tích có Codex hỗ trợ, không xác định giờ công. Chưa có review độc lập.
