@@ -48,3 +48,15 @@ không vượt ngưỡng mơ hồ 0,45 có sẵn thì giữ biên phục vụ. �
 = 0,215. Trên log tĩnh, chặn 1/42 sự kiện R27 Denver, trùng VAV_7 và
 57 mốc lạnh. Tại Phoenix chặn 3/306. Không suy ra lợi ích khi chưa chạy lại.
 Các địa chỉ, ngày và số thứ tự cột chỉ phục vụ phân tích.
+
+## Sàng lọc R28/M48 trước khi chạy
+
+Thử đúng quy tắc trên tại từng phòng, chỉ xét lần đầu chuyển cờ released.
+Giữ sổ đếm gốc và che cờ khi tính mục tiêu đến khi cờ gốc tắt. Thiếu 4
+mẫu hợp lệ thì giữ R27. Không sửa lịch, observer, bơm hay bộ học.
+Hai ca Denver và Phoenix so R27 với R28, 8.640 bước/lượt, một worker/luồng
+mỗi lượt, tối đa hai cặp đồng thời, 1.800 giây mỗi lượt, 3.600 giây mỗi cặp,
+không retry. Cần đúng nguồn, có kích hoạt, không fallback, gain trung bình
+≥0,1%, mỗi ca Δloss ≤1e−7 và Δcomfort ≤1e−6 so R27. Nếu trượt, không tích hợp.
+Đây là hai ca dùng để phát hiện vấn đề, không phải tập độc lập. Phải kiểm
+đa khí hậu với R04 và R20 nếu đạt, chưa tự nộp Kaggle.
