@@ -1,3 +1,11 @@
+## 12/12/2026 — R26/M46 bị loại ở Fairbanks
+
+**KEEP_R04. Không nộp M46.** [Số liệu đối chứng](research/nmindui_20261209/R26_RESULTS.json)
+và [phân tích](research/nmindui_20261209/R26_RESEARCH.md). Cặp chạy từ bc60571
+đã xác minh 2 × 8.640 bước. Loss giảm 0,00655% so với yêu cầu 0,1%.
+Phạt tiện nghi tăng 6,99843e-6, vượt trần 1e-6. Không chạy tiếp bốn ca.
+Chưa có điểm R26. R20/M36 vẫn là mốc 0,00949. Các trạng thái trước đây là lịch sử.
+
 ## 12/12/2026 — R26/M46, giới hạn hoãn khởi động theo phản hồi
 
 [Thiết kế và tiêu chí](research/nmindui_20261209/R26_RESEARCH.md). Nhánh này
