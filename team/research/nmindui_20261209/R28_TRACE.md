@@ -60,3 +60,22 @@ không retry. Cần đúng nguồn, có kích hoạt, không fallback, gain trun
 ≥0,1%, mỗi ca Δloss ≤1e−7 và Δcomfort ≤1e−6 so R27. Nếu trượt, không tích hợp.
 Đây là hai ca dùng để phát hiện vấn đề, không phải tập độc lập. Phải kiểm
 đa khí hậu với R04 và R20 nếu đạt, chưa tự nộp Kaggle.
+
+## Kết quả — STOP_R28
+
+[Đối chứng](R28_RESULTS.json) 5d866e4, 8.640 bước mỗi lượt. R27 lặp lại
+trùng mã băm reward với so sánh ba bên. Denver giảm 1,70383% so với R27.
+Số mốc có phòng dưới 292 K chiều 01/12 khi toàn nhà có người từ 57 về 0.
+Chặn một quyết định, bảo vệ 62 bước phòng. Δcomfort −6,33679e−5.
+Phoenix chặn ba lần, bảo vệ 181 bước phòng. Δcomfort +1,63133e−8
+nhưng Δloss +9,5684e−7 vượt mức 1e−7. Mean hai ca giảm 1,2660%, vẫn dừng.
+
+Đối chiếu trace R27 trước khi thiết kế tiếp cho thấy ở Denver, bốn bước
+trước sự kiện có công suất sưởi ước lượng 2,43–2,62 kW. Ba sự kiện tại
+Phoenix đều có 0 W trong bốn bước trước. Chỉ bảo vệ phòng đang cần sưởi
+là giả thuyết sau khi xem log. Chưa chứng minh tổng quát.
+
+Nhánh đồng đội 3597b26 giữ nguyên closing_step.py từ R27 và recovery_mpc.py
+từ c40715d. R28C thất bại Denver với Δcomfort +6,3420e−5 so với R26C.
+Cùng ngày và gần cùng biên độ với R27 trên R20, không chứng minh cùng
+quyết định thả phòng. Cần kiểm trên nhánh ghép riêng, giữ nguồn kế thừa.

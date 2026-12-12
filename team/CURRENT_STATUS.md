@@ -1,3 +1,11 @@
+## 12/12/2026 — R28/M48 và R28C/M48C là hai bản khác nhau
+
+**Không nộp nguyên bản nào. Giữ R04.** [R28](research/nmindui_20261209/R28_TRACE.md)
+giảm loss Denver 1,7038% so R27 nhưng tăng 0,0810% ở Phoenix. Đồng đội
+đã ghép R26C với R27 thành [R28C](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/3597b26/team/research/nmindui_20261209/R28C_RESEARCH.md).
+So R26C, Fairbanks giảm 0,3582% nhưng Denver tăng 1,4228%. Tiếp theo cần
+kiểm riêng tác dụng bảo vệ phòng đang cần sưởi. Không cộng gain hai nhánh.
+
 ## 12/12/2026 — R27/M47, 15 lượt đã xác minh, giữ R04
 
 [Đối chứng ba bản](research/nmindui_20261209/R27_COMPARISON.md). R27 giảm mean

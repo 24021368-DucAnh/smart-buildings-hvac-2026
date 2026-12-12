@@ -761,3 +761,17 @@ Nguồn e75fe28, team/evaluate_r28_trace.py và team_tools/run_r28_trace.py.
 793,812 s, CPU từng lượt xem R28_TRACE.json. [Phân tích](research/nmindui_20261209/R28_TRACE.md).
 Không sửa dự đoán, không tạo điểm hay notebook mới ở bước này. Tiếp theo
 kiểm tra nhiễu trước quyết định thả phòng. Codex hỗ trợ. Giờ công chưa biết.
+
+## 12/12/2026 — R28/M48 và R28C/M48C là hai bản khác nhau
+
+**Không nộp nguyên bản nào. Giữ R04.** [R28](research/nmindui_20261209/R28_TRACE.md)
+giảm loss Denver 1,7038% so R27 nhưng tăng 0,0810% ở Phoenix. Đồng đội
+đã ghép R26C với R27 thành [R28C](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/3597b26/team/research/nmindui_20261209/R28C_RESEARCH.md).
+So R26C, Fairbanks giảm 0,3582% nhưng Denver tăng 1,4228%. Tiếp theo cần
+kiểm riêng tác dụng bảo vệ phòng đang cần sưởi. Không cộng gain hai nhánh.
+
+Nguồn 5d866e4. release_confidence.py, runner, evaluator và M48. 43 tests
+đạt trên workspace và clone sạch, SHA notebook 69517aa6e42953a0e767dbfb5c5b37c9a6ef7d7ab82de6dc930e540dca3d774b.
+Đã đối chiếu 4 lượt qua team_tools/audit_r28.py, không chạy lại khi tiếp tục.
+Wall cặp Denver/Phoenix 1280,656/985,219 s song song, CPU từng lượt xem
+R28_RESULTS.json. Codex hỗ trợ. Giờ công chưa xác định. Chưa có điểm mới.
