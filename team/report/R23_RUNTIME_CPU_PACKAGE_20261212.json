@@ -1,0 +1,75 @@
+{
+  "status": "NOT_RUN_ON_KAGGLE",
+  "source_sha": "7e11277f4f15bd89dfbd35e9ba08312d2e8b90d8",
+  "source_zip": "r23fast-source.zip.bin",
+  "source_zip_sha256": "0938ac4547ea551b13c0f4f1b5a69e1a3ec7db7fbac91df6425f03ded0393ab1",
+  "builder_sha256": "2ff31b35844ce71480405e0faec24ea7dc5707030805889ca3f6aa7517f4fa72",
+  "inherited_builder_sha256": "2e491bd679c964a3e4b214868634217ce15b68679bf8e6041b6fd91037f218f6",
+  "notebook": "kaggle-r23fast-cpu.ipynb",
+  "runner_module": "team_tools.run_nmindui_r23_fast",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/__init__.py": "fe496ee4d894c06f51f6b696460a6ec160dc5b443562c42f39cb77fb3f362785",
+    "team/research/nmindui_20261209/demand_water.py": "9e1fda7d685983af8bf779d719a3e64f8c7ff5a3e5f7dcd16fa62c47e1a6b13b",
+    "team/research/nmindui_20261209/departure_consensus.py": "6d6796ba72923cc6a712e38ec14abd7e71a46b87ba8a2cf5330d703d1a99e18c",
+    "team/research/nmindui_20261209/directional_buffer.py": "619903734c3b3198fd6a98196f9677df08d1ac743fd80c543a218b3c3e1a46f8",
+    "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+    "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+    "team/research/nmindui_20261209/economic_water.py": "3972f2543b57473141638a0dc97ffe3ea7741810e20f369c67c83d55e03a6b81",
+    "team/research/nmindui_20261209/economizer_breakpoint.py": "02ae73bd108a1baa73bf84553390b299383024fd8d0cfe2635a2f5d372fd786f",
+    "team/research/nmindui_20261209/empty_confirm.py": "c5988ca220cd4a8cfc691c983ed03173c235da55d489a5732a10b4b90fe1335a",
+    "team/research/nmindui_20261209/empty_recovery.py": "457f2e5dcb41887b532e476f8b8891df41b73e7fd2fcae12a156d35305692d71",
+    "team/research/nmindui_20261209/expected_regret.py": "784a772369c8df6858556aae68ace3dcd1dda669b75354a81bb8137183042ef1",
+    "team/research/nmindui_20261209/expected_regret_fast.py": "2c1358f410786e624846054f60e03d708449b49c2b8429e5ecb4c6956a83fb2c",
+    "team/research/nmindui_20261209/forecast_margin.py": "41a4e68e55100a65c46eacfc84e3f67880a798d537f27d563e59928543fc3ccd",
+    "team/research/nmindui_20261209/independent_observer.py": "258e2f154327f8fe6259c335e10ad6b59814410d90ffbde8a8edc10736b47856",
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/passive_reserve.py": "fc286a1fbabaea061eda3e458793461d190903a35baa45b4a1f5b80de5c0d2de",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/policy_next.py": "5af831d39c34e112ea78b128f9bbb96883fc48ae05c87e5cd09025fbdbc02ff2",
+    "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+    "team/research/nmindui_20261209/rank_trim.py": "a7ef450d816f31e3778c23e7eabdee9ae74a633d6e49e82458f5dc6bb48d0b7d",
+    "team/research/nmindui_20261209/recovered_pulse.py": "8b959de38ce464e5a29013b042dd9707cf36877bcba728bb5fb843dd39f89daa",
+    "team/research/nmindui_20261209/startup_margin.py": "3183c71005a842bb1e7e6bd4327fb4b8eaf08d0c1cea7f2c6cc0fb5aec57a12b",
+    "team/research/nmindui_20261209/two_step_pulse.py": "39780dc53029e8162638a2b2fc8d36db1209fc5e569ea8e489197da6d6f79b39",
+    "team/research/nmindui_20261209/upper_comfort_check.py": "dca97b49c9e51ae09fda117794e26a03d59f2c6c6699b9ffaccb15c42fb4abdb",
+    "team/research/nmindui_20261209/v10_split.py": "d4c54ecf93b1f17e7ba5b814b0e870b5e1d59b541ab74d5a8a3e85d55601196c"
+  },
+  "runtime_source_sha256": {
+    "team/evaluate_nmindui_r23_fast.py": "95bf59df418fbe3b848ef7a6af77e08b8bc1372ca392e6e288cfda2e2f493b9a",
+    "team_tools/run_nmindui_r23_fast.py": "9077723fbff6bc0ec4f8e67ca74850a6221ab1c59d37299231a4106bdac9b38d",
+    "team_tools/run_nmindui_r23.py": "280452b933cfe1f7ffa313e847200f7244871a68d460ad24519802ef4db4f9a8",
+    "team_tools/build_kaggle_r23_fast_cpu.py": "977f4b46cac6aedda0d1cb0ccff363912c7857038b51a1d13404f146bc7e35bc",
+    "team/research/nmindui_20261209/expected_regret_fast.py": "2c1358f410786e624846054f60e03d708449b49c2b8429e5ecb4c6956a83fb2c"
+  },
+  "attribution": {
+    "R04": "inherited nmindui with Team 3 flow-preserving trim",
+    "R23Fast": "Team 3 R23 MPC with AI-assisted fused rollout; original search retained",
+    "human_hours": null
+  },
+  "protocol": {
+    "suite": "dev_small",
+    "scenarios": [
+      "building_train_1/fairbanks_1",
+      "building_train_2/denver_8",
+      "building_train_4/phoenix_8",
+      "building_train_5/atlanta_6",
+      "building_train_7/singapore_6"
+    ],
+    "policies": [
+      "team3_flow_pressure_r04",
+      "team3_expected_regret_fast_r23"
+    ],
+    "full_steps_per_arm": 8640,
+    "preflight_steps_per_arm": 288,
+    "workers": 1,
+    "threads": 1,
+    "retries": 0,
+    "timeout_seconds": 3600,
+    "max_wall_seconds": 14400
+  },
+  "notebook_sha256": "449d3f3a35f8191f42112c69d08c288a43be366f685e2e55298b135711e6784c",
+  "validation_source_sha": "fd5e8b47235150617ed9f73770972521d0a1ae06",
+  "inference_modules_match_validated_snapshot": true,
+  "delivery_zip_sha256": "68e522b5e3faa59ad7c583321d2915d3eec1559a0ba61fbb23b467c2b82e992e",
+  "delivery_type": "OPTIONAL_CPU_RESEARCH_NOT_COMPETITION_SUBMISSION"
+}

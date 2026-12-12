@@ -39,5 +39,12 @@
     "passed": 79,
     "wall_s": 15.76,
     "scope": "same seven focused test modules after research timeout/helper/guide configuration; inference module bytes unchanged"
+  },
+  "final_fresh_clone_checks": {
+    "source_sha": "7e11277f4f15bd89dfbd35e9ba08312d2e8b90d8",
+    "passed": 79,
+    "wall_s": 16.32,
+    "generated_artifacts_present": false,
+    "local_venv_present": false
   }
 }
