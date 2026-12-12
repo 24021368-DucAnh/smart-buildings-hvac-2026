@@ -1,3 +1,7 @@
+## 12/12/2026 — R31/M51 đã kiểm, không ưu tiên nộp
+
+[Phân tích R31](research/nmindui_20261209/R31_RESEARCH.md) có đủ 10 lượt. Mean loss cao hơn R30 0,0348%. Giữ R04 làm chuẩn và R30/M50 là bản thăm dò ưu tiên hơn M51. Chưa ghi nhận điểm Kaggle mới.
+
 ## 12/12/2026 — R30/M50 đã kiểm đủ 25 lượt, giữ R04
 
 [Đối chứng R30](research/nmindui_20261209/R30_RESEARCH.md) giảm mean loss DEV 0,9409% so R04 và 0,6671% so R20. Phoenix vượt ngưỡng tiện nghi, Fairbanks tăng loss so R28C. [M50](submission/experimental/Team3_R30_M50_20261212.ipynb) chỉ để nộp thử. Chưa có điểm M50. Mốc public đã biết của R20 là 0,00949.

@@ -786,3 +786,9 @@ Source 827b099. Codex hỗ trợ mã, audit, tài liệu và đóng gói. Chưa 
 ## 12/12/2026 — R31/M51, trước đối chứng
 
 Nguồn cha 72293d4. directional_reserve.py, evaluator, runner, builder và tiêu chí R31_RESEARCH.md. 53 tests đạt, 14 cảnh báo. DEV và Kaggle R31 chưa chạy. Codex hỗ trợ. Tiếp theo so R30.
+
+## 12/12/2026 — R31/M51 đã kiểm, không ưu tiên nộp
+
+[Phân tích R31](research/nmindui_20261209/R31_RESEARCH.md) có đủ 10 lượt. Mean loss cao hơn R30 0,0348%. Giữ R04 làm chuẩn và R30/M50 là bản thăm dò ưu tiên hơn M51. Chưa ghi nhận điểm Kaggle mới.
+
+Nguồn bc514da. team_tools/audit_r31.py xác minh 10/10, wall 2384,781 s và CPU 8949,859 s. 53 tests đạt ở workspace và clone, 14 cảnh báo. Codex hỗ trợ. Giờ công chưa có. Tiếp theo tách hai tác động nới/siết.
