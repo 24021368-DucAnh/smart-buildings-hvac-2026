@@ -135,6 +135,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R24 là thử nghiệm. Một cặp Fairbanks chưa đủ để thay R04."
     if policy == "r26":
         evidence = "R26 chưa được xác nhận trên DEV hoặc Kaggle. Giữ R04."
+    if policy == "r27":
+        evidence = "R27 là bản nghiên cứu chưa xác nhận. Chờ so sánh R20 và R04."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -254,6 +256,16 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
+    elif policy == "r27":
+        selected_policy = "Team3ClosingStepPolicy"
+        default_milestone = "R27_M47_20261212"
+        policy_sources = (*POLICY_SOURCES, (
+            "r20-margin", "earned_margin.py",
+            "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+        ), (
+            "r27-close", "closing_step.py",
+            "from .earned_margin import Team3EarnedMarginPolicy",
+        ))
     elif policy in ("r23", "r24", "r26"):
         selected_policy = "Team3ExpectedRegretPolicy"
         policy_sources = (*POLICY_SOURCES, (
@@ -282,7 +294,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "from .deadline_start import Team3DeadlineStartPolicy",
             ))
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24 or r26")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24, r26 or r27")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -679,6 +691,21 @@ cold readings from previous occupied openings. A full clean opening hour
 earns one tick back. R04 handles occupied dispatch. Team 3 AI-assisted,
 based on R24, R22 and nmindui V2 (Apache-2.0). No performance claim.
 """
+    if policy == "r27":
+        manifest["attribution"]["r20"] = "CtrlX adaptation: https://github.com/MorS1337/sb26-stop-heating (Apache-2.0)"
+        manifest["attribution"]["r27"] = "Team 3 closing boundary, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R27"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}`. R27 ends normal AHU service one verified
+five-minute tick before the configured evening transition. R20 adapts CtrlX
+(https://github.com/MorS1337/sb26-stop-heating) over R04 and nmindui V2
+(Apache-2.0). AI-assisted. No claim of improved score or guaranteed comfort.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -710,7 +737,7 @@ based on R24, R22 and nmindui V2 (Apache-2.0). No performance claim.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26", "r27"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
