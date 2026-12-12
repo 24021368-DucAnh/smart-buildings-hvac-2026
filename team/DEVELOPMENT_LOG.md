@@ -543,3 +543,7 @@ bước, loss +1,00%, phạt comfort +67,40%. Đã kiểm source, receipt, rewar
 cùng timestamp và headcount. Bản xuất Git sạch đạt 8 kiểm thử, bỏ riêng
 test đóng gói đã chạy trong suite chính. M45 khớp 5 payload, 7 cell biên
 dịch được. Dừng trước Denver. M45 không gửi Kaggle. Codex hỗ trợ.
+
+## 12/12/2026 · R27C Storage
+
+a7527a6, storage_reachability.py và M47 Storage. Review phát hiện trường hợp vô nghiệm. Hai kiểm thử tái hiện trước sửa. 53 test đạt sau sửa, bản xuất sạch 12 đạt và 1 bỏ qua. Review tĩnh đạt. Hai lượt đã kiểm lại, xem R27C_RESULTS.json. Không nộp. Codex hỗ trợ phân tích và tích hợp. Giờ công cá nhân chưa rõ.

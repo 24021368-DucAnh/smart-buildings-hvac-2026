@@ -63,3 +63,24 @@ thử Denver, chênh loss tối đa +1e-7, cùng ngưỡng comfort. Hai ca khôn
 đủ kết luận trên toàn DEV-SMALL. Giữ nguyên holdout và bản nộp chính.
 
     python -m team_tools.run_nmindui_r20 --storage --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r27-fairbanks-20261212-01 --max-wall-seconds 1200
+
+## R27C · Loại phương án tăng nhiệt tích trữ
+
+Tên R27C dùng để phân biệt với [Closing Step của nhóm](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/8c26745).
+[Đối chứng Fairbanks](R27C_RESULTS.json) ở a7527a6 mất 623,14 giây,
+CPU tương ứng 288,93 s và 279,09 s. Mỗi bên có 8.640 bước, trong đó
+2.964 bước có người. Khớp giờ, thời tiết và số người. Không có bước lỗi dự phòng.
+
+| Loss mỗi bước | R20 | R27C | Thay đổi |
+|---|---:|---:|---:|
+| Tổng | 0,04231468 | 0,04231750 | +0,00666% |
+| Comfort | 0,00072066 | 0,00072019 | −0,0651% |
+| Chi phí | 0,01193855 | 0,01193938 | +0,00694% |
+| Carbon | 0,02965548 | 0,02965793 | +0,00829% |
+
+Mô hình tích lũy 19 buổi và kiểm tra 565 lần, chỉ nâng nhiệt độ mục tiêu
+ở 15 bước. Trong 22 lượt phòng thay đổi, 12 lượt không tìm thấy lịch
+khả thi. Lịch bật AHU giống R20, lưu lượng bắt đầu khác lúc 03h05 ngày
+09/01. Tổng loss từ 03h đến trước 09h giảm 0,0111 nhưng các giờ còn lại
+tăng 0,0354. Dù xác định được nhóm phòng hay lạnh, cách tăng nhiệt này
+chưa mang lại lợi ích ròng. Không thử Denver và không nộp M47 Storage.

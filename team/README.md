@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12/2026 · R27C Storage** — Fairbanks tăng loss 0,00666% so với R20 dù phạt comfort giảm 0,0651%. Loại Storage, không liên quan đến Closing Step của nhóm. [Chi tiết](research/nmindui_20261209/R27_RESEARCH.md). Các cập nhật bên dưới là lịch sử.
+
 **12/12/2026** — R20/M36 đạt 0,00949 Public, R23 timeout. R24/M44 đã gửi
 [phiên bản 381563962](https://www.kaggle.com/code/dxngcm/team3-r24-deadlinestart-m44?scriptVersionId=381563962).
 [Loại R25](research/nmindui_20261209/R25_RESEARCH.md) vì loss tăng 1,00%

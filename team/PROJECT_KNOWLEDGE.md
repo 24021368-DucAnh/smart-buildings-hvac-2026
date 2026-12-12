@@ -412,3 +412,8 @@ Kaggle accepted M36 Version1/scriptVersionId381305035, score pending; receipt
 R20_KAGGLE_STATUS.json separates gateway from LB. One new submission this round.
 No holdout access, official-source edits or final selection. Next: finish
 separate R21 screening, at most one more submission, then stop for user review.
+
+## 12/12/2026 · R27C Storage
+
+Fairbanks tăng loss 0,00666% so với R20 dù phạt comfort giảm 0,0651%. Loại Storage, không liên quan đến Closing Step của nhóm.
+[Xem phương pháp và giới hạn](research/nmindui_20261209/R27_RESEARCH.md).

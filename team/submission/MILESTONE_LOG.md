@@ -202,3 +202,7 @@ separate R21 screening, at most one more submission, then stop for user review.
 tái lập thử nghiệm. Control SHA-256 f73c538a45f7aba3b21424962bc850a63a83da45d55f4833d62eba22452ca87f.
 [Manifest](experimental/Team3_R25_M45_20261212.manifest.json) ghi lúc đóng gói.
 Kết quả Fairbanks sau đó trượt cả tiêu chí loss và comfort so với R20.
+
+## 12/12/2026 · R27C Storage
+
+[M47 Storage](experimental/Storage/manifest.json) chỉ để tái lập. Control faad48592027, 7 cell code, 5 nguồn. Không đạt ngưỡng Fairbanks. Không đưa lên Kaggle.
