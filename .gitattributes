@@ -5,3 +5,6 @@ team/submission/Team3_R04_M*.ipynb text eol=lf
 team/submission/Team3_R04_M*.manifest.json text eol=lf
 team/submission/Team3_R05_M*.ipynb text eol=lf
 team/submission/Team3_R05_M*.manifest.json text eol=lf
+
+team/submission/experimental/*R26_M*.ipynb text eol=lf
+team/submission/experimental/R26_M*.manifest.json text eol=lf
