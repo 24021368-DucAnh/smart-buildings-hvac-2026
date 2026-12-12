@@ -1,5 +1,11 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12/2026** — R20/M36 đạt 0,00949 Public, R23 timeout. R24/M44 đã gửi
+[phiên bản 381563962](https://www.kaggle.com/code/dxngcm/team3-r24-deadlinestart-m44?scriptVersionId=381563962).
+[Loại R25](research/nmindui_20261209/R25_RESEARCH.md) vì loss tăng 1,00%
+so với R20 trên Fairbanks. M45 chỉ lưu nghiên cứu. Giữ R04 làm đối chứng.
+Các trạng thái cũ bên dưới là lịch sử.
+
 **11/12 — R20/M36:** full DEV-SMALL đã audit10/10, mean loss giảm0,2705%;
 cả năm ca giảm loss nhưng comfort Fairbanks vượt gate, nên giữ R04.
 Kaggle đã nhận Version1, đang chờ điểm.

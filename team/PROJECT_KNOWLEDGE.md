@@ -1,5 +1,11 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+**12/12/2026** — R20/M36 đạt 0,00949 Public, R23 timeout. R24/M44 đã gửi
+[phiên bản 381563962](https://www.kaggle.com/code/dxngcm/team3-r24-deadlinestart-m44?scriptVersionId=381563962).
+[Loại R25](research/nmindui_20261209/R25_RESEARCH.md) vì loss tăng 1,00%
+so với R20 trên Fairbanks. M45 chỉ lưu nghiên cứu. Giữ R04 làm đối chứng.
+Các trạng thái cũ bên dưới là lịch sử.
+
 **11/12 — Bàn giao ngay theo user:** [R18 handoff](HANDOFF_R18_20261211.md), [nghiên cứu nguồn ngoài](report/EXTERNAL_RESEARCH_20261211.md). R18 tests92pass/44subtests; pilot/full/gateway NOT RUN. M29 user-reported0.00952, R04 baseline, goal0.00938 chưa đạt. Trạng thái chờ M29 bên dưới là lịch sử.
 
 **11/12 — Handoff A/B/C hiện tại:** [CURRENT_STATUS](CURRENT_STATUS.md) là điểm vào gọn. [Đối chiếu objective](report/OBJECTIVE_ALIGNMENT_20261211.md) dùng R04 đã audit, không benchmark mới: điện/gas chiếm20.9670%/77.6234% của mean weighted DEV loss; không là tỷ trọng kWh. Marginal ratio1.81335..2.34598 so với proxy1.9. Bound0.61069% chỉ cho same-flow3%pump slack với gas/comfort cố định, không áp R08 hoặc dự báo Kaggle.30tests PASS; R08 full USER_REPORTED_RUNNING, source ZIP/M18 unchanged, goal0.00938 chưa đạt. Các trạng thái cũ bên dưới giữ lịch sử.

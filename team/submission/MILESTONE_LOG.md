@@ -195,3 +195,10 @@ Kaggle accepted M36 Version1/scriptVersionId381305035, score pending; receipt
 R20_KAGGLE_STATUS.json separates gateway from LB. One new submission this round.
 No holdout access, official-source edits or final selection. Next: finish
 separate R21 screening, at most one more submission, then stop for user review.
+
+## R25/M45 — 12/12/2026, không nộp
+
+[Notebook](experimental/Team3_R25_M45_20261212.ipynb) từ e813f9b chỉ dùng
+tái lập thử nghiệm. Control SHA-256 f73c538a45f7aba3b21424962bc850a63a83da45d55f4833d62eba22452ca87f.
+[Manifest](experimental/Team3_R25_M45_20261212.manifest.json) ghi lúc đóng gói.
+Kết quả Fairbanks sau đó trượt cả tiêu chí loss và comfort so với R20.

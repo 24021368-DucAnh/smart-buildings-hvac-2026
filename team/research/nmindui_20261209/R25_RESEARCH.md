@@ -34,3 +34,28 @@ Nếu qua, kiểm tra Denver trước khi cân nhắc nộp thử. Chưa thay R0
 khẳng định lợi ích trên toàn bộ 5 ca.
 
     python -m team_tools.run_nmindui_r20 --assignment --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r25-fairbanks-20261212-01 --max-wall-seconds 1200
+
+## Kết quả trên Fairbanks, 12/12/2026
+
+[Đối chứng](R25_RESULTS.json) từ e813f9b. Cùng 8.640 mốc thời gian, 2.964
+bước có người, không có bước fallback. File reward R20 khớp từng byte với
+r20-full-20261211-01-002. Tổng thời gian 548,68 giây. CPU R20 và R25 lần
+lượt 268,54 và 266,98 giây. Không có đánh giá trung bình năm ca.
+
+| Loss trung bình mỗi bước | R20 | R25 | Thay đổi |
+|---|---:|---:|---:|
+| Tổng | 0,04231468 | 0,04273772 | +1,00% |
+| Comfort | 0,00072066 | 0,00120635 | +67,40% |
+| Chi phí | 0,01193855 | 0,01192639 | −0,10% |
+| Carbon | 0,02965548 | 0,02960498 | −0,17% |
+
+Số lượt rời phòng được hệ thống ghi nhận tăng từ 307 lên 562. Số bước
+phòng được nới dải nhiệt tăng từ 1.779 lên 4.912. Riêng từ 16h đến trước
+19h, tổng phạt comfort tăng từ 0,0172 lên 3,6636. Phần tăng này chiếm
+khoảng 87% mức tăng phạt của cả ca. Log không xác nhận chính xác ai ở
+phòng nào, nên chưa thể tính tỷ lệ nhận nhầm phòng trống.
+
+Loại R25. Không chạy Denver, không gửi M45. Nếu xét lại suy luận phòng
+trống, cần tách mức tin cậy khỏi mức nới dải nhiệt và đo thiệt hại khi
+nhận sai. R20 vẫn là mốc Public tốt nhất đã đối chiếu, R04 là đối chứng
+của nhóm. M45 chỉ lưu để tái lập.

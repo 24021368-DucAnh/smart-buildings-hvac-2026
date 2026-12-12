@@ -535,3 +535,11 @@ Thêm departure_assignment.py, đăng ký R25 vào bộ chạy R20 với --assig
 đóng gói M45 và kiểm thử phân bổ nguyên. 40 tests đạt trong 0,92 giây.
 [Giả thuyết và tiêu chí](research/nmindui_20261209/R25_RESEARCH.md).
 Tại mốc source chưa chạy simulator hoặc nộp M45. Codex hỗ trợ.
+
+## 12/12/2026 — Loại R25 sau khi so với R20
+
+[Fairbanks](research/nmindui_20261209/R25_RESULTS.json), e813f9b, 2 × 8.640
+bước, loss +1,00%, phạt comfort +67,40%. Đã kiểm source, receipt, reward,
+cùng timestamp và headcount. Bản xuất Git sạch đạt 8 kiểm thử, bỏ riêng
+test đóng gói đã chạy trong suite chính. M45 khớp 5 payload, 7 cell biên
+dịch được. Dừng trước Denver. M45 không gửi Kaggle. Codex hỗ trợ.
