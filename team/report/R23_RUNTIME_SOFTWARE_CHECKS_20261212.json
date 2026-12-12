@@ -46,5 +46,13 @@
     "wall_s": 16.32,
     "generated_artifacts_present": false,
     "local_venv_present": false
+  },
+  "windows_artifact_checkout": {
+    "status": "VERIFIED",
+    "source_sha": "3859045",
+    "core_autocrlf": true,
+    "notebook_sha256": "4c53c9ffc3ff331ba3b141dbcb537341bafdfc4871cf9bd4fdd15cb1bd5edc8b",
+    "lf_only": true,
+    "control_code_unchanged": true
   }
 }

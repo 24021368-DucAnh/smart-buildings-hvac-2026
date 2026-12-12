@@ -705,3 +705,5 @@ Existing Notion B chapter19.6 and parent navigation updated with complete code, 
 ## 2026-12-12 — Preserve M45 bytes on Windows checkout
 
 Final actual tracked-artifact check found a fresh Windows clone produced notebook SHAa5967b66... instead of manifest4c53c9ff... because Git converted outer JSON line endings. The ordered executable control hash remained the same; local delivery LF notebook was already correct. Extended existing .gitattributes byte-pinning policy to R23Fast experimental notebook/manifest patterns (LF), preserving committed blob/control code. No score or inference change. Validate actual checkout bytes with core.autocrlf=true before handoff; no repeated physical benchmark needed.
+
+VERIFIED final Windows checkout with core.autocrlf=true on3859045: actual tracked M45 notebook is LF-only, SHA4c53c9ff... matches manifest; control hash unchanged. Receipt updated and local delivery evidence refreshed. No new benchmark or inference change.
