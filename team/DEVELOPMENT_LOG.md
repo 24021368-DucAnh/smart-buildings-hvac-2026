@@ -685,3 +685,12 @@ Xem [kết quả](research/nmindui_20261209/R24_RESULTS.json) và
 [phân tích](research/nmindui_20261209/R24_RESEARCH.md). Đã so hash 5 nguồn
 và biên dịch 7 cell. Kaggle nhận V1 381563962, đang chấm. R20 đạt 0,00949,
 R23 timeout. Chưa thay bản chọn cuối. Codex hỗ trợ phân tích và đóng gói.
+
+## 12/12/2026 — R26, lập lịch sưởi phòng và phục hồi nhiệt
+
+Từ 44c51de, thêm recovery_mpc.py và test, đăng ký R20/R26 qua --recovery
+và notebook M46. So tối đa bốn lịch theo hai kịch bản tải trước mở cửa
+và ba giờ tiếp theo. Dùng lệnh đầu của bộ điều phối trong dự báo. Kiểm
+thử R26/R24/áp suất đạt 48 trong 0,85 giây. Đối chứng và điểm chưa có
+tại mốc này. [Thiết kế](research/nmindui_20261209/R26_RESEARCH.md).
+Codex hỗ trợ thiết kế, code và kiểm thử.

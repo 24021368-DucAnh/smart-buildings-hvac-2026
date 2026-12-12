@@ -133,6 +133,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R15 ghép R13/R14; không cộng gain riêng thành kết quả của bản ghép."
     if policy == "r24":
         evidence = "R24 là thử nghiệm. Một cặp Fairbanks chưa đủ để thay R04."
+    if policy == "r26":
+        evidence = "R26 là thử nghiệm riêng trên R20. Chờ kết quả đo và so sánh."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -252,7 +254,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
-    elif policy in ("r23", "r24"):
+    elif policy in ("r23", "r24", "r26"):
         selected_policy = "Team3ExpectedRegretPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r22-horizon", "economic_horizon.py", (
@@ -262,7 +264,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         ), (
             "r24-deadline", "deadline_start.py",
             "from .economic_horizon import Team3EconomicHorizonPolicy",
-        ) if policy == "r24" else (
+        ) if policy in ("r24", "r26") else (
             "r23-regret", "expected_regret.py", (
                 "from .economic_horizon import Team3EconomicHorizonPolicy",
                 "from .policy import Team3HeatBalancePolicy",
@@ -272,8 +274,20 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         if policy == "r24":
             selected_policy = "Team3DeadlineStartPolicy"
             default_milestone = "R24_M44_20261212"
+        if policy == "r26":
+            selected_policy = "Team3RecoveryPolicy"
+            default_milestone = "R26_M46_20261212"
+            policy_sources += ((
+                "r20-earned", "earned_margin.py",
+                "from .pressure_trim import Team3FlowPreservingPressurePolicy",
+            ), (
+                "r26-recovery", "recovery_mpc.py", (
+                    "from .deadline_start import Team3DeadlineStartPolicy",
+                    "from .earned_margin import Team3EarnedMarginPolicy",
+                ),
+            ))
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23 or r24")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24 or r26")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -656,6 +670,20 @@ R04 handles actual ON commands and all occupied steps. Model feasibility
 cannot guarantee comfort. AI-assisted research using Team 3 R22 and
 nmindui V2 (Apache-2.0). No performance or release claim. CPU, Internet off.
 """
+    if policy == "r26":
+        manifest["attribution"]["r26"] = "Team 3 recovery MPC on R20, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R26"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`. {note}
+
+R26 plans preheating by room and AHU using two thermal load scenarios
+through the first three scheduled hours. It compares energy and stored heat
+subject to predicted temperature constraints. R20 controls occupied periods.
+The forecasts do not guarantee comfort or savings. AI-assisted development
+on nmindui V2 and the CtrlX earned-margin idea (MorS1337/sb26-stop-heating,
+Apache-2.0). CPU, Internet off. Control SHA-256 `{control_hash}`.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -687,7 +715,7 @@ nmindui V2 (Apache-2.0). No performance or release claim. CPU, Internet off.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
