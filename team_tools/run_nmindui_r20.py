@@ -1,4 +1,4 @@
-"""Run R04/R20 by default, or R20/R25 with --assignment, through B02."""
+"""Run R04/R20 by default, R20/R25 with --assignment or R20/R27 with --storage, through B02."""
 
 from __future__ import annotations
 
@@ -22,14 +22,15 @@ EXTRA_SOURCE = ("team/evaluate_nmindui_r20.py", "team_tools/run_nmindui_r20.py")
 
 def _report(core_report, driver, complete, selected, assembled):
     report = core_report(driver, complete, selected, assembled)
-    assignment = core.CANDIDATE == "team3_departure_assignment_r25"
-    keep = "KEEP_R20" if assignment else "KEEP_R04"
-    if assignment:
+    counter = {"team3_departure_assignment_r25": "assignment_releases",
+               "team3_storage_reachability_r27": "storage_steps"}.get(core.CANDIDATE)
+    keep = "KEEP_R20" if counter else "KEEP_R04"
+    if counter:
         report["activation_observed"] = any(
-            row["candidate"]["diagnostics"]["assignment_releases"] > 0 for row in report["rows"]
+            row["candidate"]["diagnostics"][counter] > 0 for row in report["rows"]
         )
     if report["gates"] is not None:
-        if assignment:
+        if counter:
             report["gates"]["activation"] = report["activation_observed"]
         relax_changes = (row["candidate"]["diagnostics"].get("margin_relax_steps", 0) for row in report["rows"])
         report["gates"]["earned_margin_activation"] = any(
@@ -42,7 +43,7 @@ def _report(core_report, driver, complete, selected, assembled):
 
 
 @contextmanager
-def configured_core(*, assignment=False):
+def configured_core(*, assignment=False, storage=False):
     """Scope R20 policy names, producer pins and report handling to one CLI call."""
     settings = {
         "BASELINE": BASELINE,
@@ -54,8 +55,8 @@ def configured_core(*, assignment=False):
         "_report": partial(_report, core._report),
         "__doc__": __doc__,
     }
-    if assignment:
-        pair = (CANDIDATE, "team3_departure_assignment_r25")
+    if assignment or storage:
+        pair = (CANDIDATE, "team3_storage_reachability_r27" if storage else "team3_departure_assignment_r25")
         settings.update(BASELINE=pair[0], CANDIDATE=pair[1], POLICIES=pair)
     previous = {name: getattr(core, name) for name in settings}
     try:
@@ -67,9 +68,11 @@ def configured_core(*, assignment=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
-    parser.add_argument("--assignment", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--assignment", action="store_true")
+    group.add_argument("--storage", action="store_true")
     options, args = parser.parse_known_args(argv)
-    with configured_core(assignment=options.assignment):
+    with configured_core(assignment=options.assignment, storage=options.storage):
         return core.main(args)
 
 

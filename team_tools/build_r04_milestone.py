@@ -115,6 +115,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R20 là earned margin mới; kết quả R04 hoặc CtrlX không chứng minh gain R20."
     if policy == "r25":
         evidence = "R25 so với R20. Điểm Public của R20 không phải kết quả của R25."
+    if policy == "r27":
+        evidence = "R27 học theo lịch sử từng phòng. Kết quả của R20 không dự báo điểm R27."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -141,7 +143,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         selected_policy = "Team3PostTrimRankingPolicy"
         policy_sources = R05_POLICY_SOURCES
         default_milestone = DEFAULT_R05_MILESTONE
-    elif policy in ("r20", "r25"):
+    elif policy in ("r20", "r25", "r27"):
         selected_policy = "Team3EarnedMarginPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r20-margin", "earned_margin.py",
@@ -153,8 +155,13 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             policy_sources += (("r25-assignment", "departure_assignment.py",
                                 "from .earned_margin import Team3EarnedMarginPolicy"),)
             default_milestone = "R25_M45_20261212"
+        if policy == "r27":
+            selected_policy = "Team3StoragePolicy"
+            policy_sources += (("r27-storage", "storage_reachability.py",
+                                "from .earned_margin import Team3EarnedMarginPolicy"),)
+            default_milestone = "R27_M47_20261212"
     else:
-        raise ValueError("policy must be r04, r05, r20 or r25")
+        raise ValueError("policy must be r04, r05, r20, r25 or r27")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -305,7 +312,7 @@ inspect the official inference server log before any manual submission.
 The four embedded controller sources are bound to the hashes in
 notebook metadata. The adapter selects R05 via the pinned R01 handshake.
 """
-    if policy in ("r20", "r25"):
+    if policy in ("r20", "r25", "r27"):
         manifest["attribution"]["r20"] = "Earned-margin idea from MorS1337 CtrlX; Team3 observed/estimated gating and daily reset, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R20"}
         explanation = f"""# Team 3 — {milestone}
@@ -333,6 +340,16 @@ R25 resolves a subset of ambiguous departures left unassigned by R20.
 Integer least squares matches thermal signatures to the measured drop in
 headcount. Only separated assignments count toward the inherited release
 rule. Incorrect room attribution can reduce comfort.
+"""
+    if policy == "r27":
+        manifest["attribution"]["r27"] = "Team 3 historical risk and inverse thermal storage, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R27"}
+        explanation += """
+R27 learns which rooms were slow to warm up on prior mornings and computes
+the latest linear air-temperature ramp meeting a thermal mass requirement.
+If no ramp can meet it, R27 requests immediate recovery.
+Capacity is an optimistic model bound. The approach assumes the temperature
+history is informative for future mornings. No score or comfort guarantee.
 """
     notebook = {
         "nbformat": 4,
@@ -365,7 +382,7 @@ rule. Incorrect room attribution can reduce comfort.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r20", "r25"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r20", "r25", "r27"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
