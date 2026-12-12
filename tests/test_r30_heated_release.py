@@ -8,7 +8,7 @@ from test_deadline_start import morning, equal_actions
 from test_closing_step import sample
 from team.research.nmindui_20261209.heated_release import Team3HeatedReleasePolicy as R30
 from team.research.nmindui_20261209.service_cycle import Team3ServiceCyclePolicy as Cycle
-from team_tools import build_r04_milestone
+from team_tools import m50
 
 
 def test_disabled_identity_and_reset():
@@ -47,7 +47,7 @@ def test_heating_only_on_new_release(heat, expected, monkeypatch):
 
 
 def test_payload(tmp_path):
-    m = build_r04_milestone.build(tmp_path/"pack", policy="r30")
+    m = m50.build(tmp_path/"pack")
     nb = json.loads((tmp_path/"pack"/m["notebook"]).read_text(encoding="utf8"))
     scope = {}
     for cell in nb["cells"]:

@@ -6,8 +6,8 @@ import math
 from pathlib import Path
 
 from team_tools import run_r30_comparison as run
-from team_tools.audit_r26_pair import read, digest, check, series
-from team_tools.audit_r27_phases import phase_contrast, afternoon, peak_risk
+from team_tools.measurements import read, digest, check, series
+from team_tools.measurements import phase_contrast, afternoon, peak_risk
 
 
 def sensitivity(base, candidate):
@@ -36,7 +36,7 @@ def audit(stage):
           "resource protocol mismatch")
     rebuilt = run.verify(stage, frozen, progress["pins"])
     check(all(report[k] == v for k, v in rebuilt.items()), "report changed")
-    old = read(core.rb.REPO_ROOT / "team/research/nmindui_20261209/R27_COMPARISON.json")
+    old = read(core.rb.REPO_ROOT / "evidence/R27_COMPARISON.json")
     cases = {}
     for case in core.ROSTER:
         config = (core.rb.DEFAULT_SCENARIOS/case/"config.gin").read_text(encoding="utf8").splitlines()
