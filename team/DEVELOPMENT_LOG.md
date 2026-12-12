@@ -704,3 +704,9 @@ bao gồm 6 trường hợp quanh ngưỡng 1 W. Đóng gói lại M46 trước 
 ## 12/12/2026 · R26C Recovery MPC
 
 c40715d, recovery_mpc.py, 54 test đạt, bản xuất Git sạch 15 đạt, 1 bỏ qua. Review xác nhận sửa ngưỡng bơm. Đã đối chiếu 4 lượt chạy, xem R26C_RESULTS.json. Đạt hai điều kiện sàng lọc, chờ kiểm chứng Kaggle. Codex hỗ trợ code và phân tích. Giờ công cá nhân chưa rõ.
+
+### 12/12/2026 · Nộp R26C và kiểm tra ảnh hưởng cắt cuối ca
+
+Không đổi mã điều khiển. Đã gửi V1 381657489, Kaggle đang chấm. Phân tích
+lại CSV xác nhận phần tiết kiệm ngoài ngày cuối ở Fairbanks còn 0,9690.
+Denver nhạy với ngày tốt nhất. Xem R26_RESEARCH.md. Không suy ra điểm Public.

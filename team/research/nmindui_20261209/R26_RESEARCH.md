@@ -101,3 +101,17 @@ bản chính. Thời gian thực lần lượt 574,97 s và 1.047,56 s. CPU mỗ
 xem JSON. Để lặp lại cặp Denver, dùng lệnh Fairbanks với scenario
 building_train_2/denver_8 và prefix r26-denver-20261212-01 tại c40715d,
 trong thư mục chưa có kết quả. Mỗi lượt mới dùng tên riêng.
+
+### Độ nhạy theo ngày và trạng thái nộp
+
+Tại Fairbanks, ca 8.640 bước chạy từ 06h05 ngày 01/01 đến 06h00 ngày
+31/01. Riêng ngày cuối giảm 0,7751 trên 1,7441 tổng loss tiết kiệm (44,4%).
+Mô phỏng dừng trước khi thấy phần sưởi bù sau 06h. Nếu chỉ tính 29 ngày
+đủ 288 dòng theo lịch, tổng loss vẫn giảm 0,9690. Denver giảm 0,01248
+trên toàn ca, nhưng nếu bỏ riêng ngày có lợi nhất (06/11) thì tăng 0,00286.
+Đây là kiểm tra độ nhạy sau thí nghiệm, không dùng thay kết quả chính.
+
+[Kaggle V1](https://www.kaggle.com/code/dxngcm/team3-r26c-recovery-mpc-m46?scriptVersionId=381657489)
+nhập từ commit 08a3ffd, CPU, Internet tắt. Gateway thành công 863,4 s.
+Lượt nộp đã xuất hiện ở Submissions, Notebook Running lúc 15h18 ngày 12/12.
+Chưa có điểm Public khi ghi. Không thay final selection.

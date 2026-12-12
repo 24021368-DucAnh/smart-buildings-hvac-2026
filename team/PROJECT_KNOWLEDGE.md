@@ -413,3 +413,7 @@ R20/M36 đạt 0,00949 public. R23 hết thời gian chấm, dù chạy thử th
 
 So với R20, loss giảm 0,4770% tại Fairbanks và 0,0403% tại Denver. Chưa có trung bình năm ca. Giữ R04 làm đối chứng.
 [Xem phương pháp và giới hạn](research/nmindui_20261209/R26_RESEARCH.md).
+
+M46 Recovery MPC đã nộp V1 381657489. Lợi ích Fairbanks giảm từ 1,7441 còn
+0,9690 khi bỏ hai phần ngày không đủ 288 bước. Nên kiểm tra ranh giới chu kỳ
+trước khi quy kết lợi ích cho việc hoãn khởi động. Denver nhạy với một ngày.
