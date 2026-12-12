@@ -64,3 +64,12 @@ cùng giới hạn comfort. Đo riêng 03–06h, 06–09h và phần còn lại 
 chi phí bù. Không mở holdout. Không nâng bản chính từ hai ca.
 
     python -m team_tools.run_nmindui_r24 --recovery --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r26-fairbanks-20261212-01 --max-wall-seconds 1200
+
+### Sửa mô hình bơm trước khi chấm R26
+
+Dừng r26-fairbanks-20261212-01 tại 0b47b23 trong lúc chạy R20 sau khi
+review phát hiện thiếu ngưỡng bơm ở dự báo bước đầu. Chưa có cặp kết quả,
+chưa chạy candidate. Giữ hồ sơ INTERRUPTED. Với yêu cầu 0,5 W và 1 W khi
+không có AHU khác bật bơm, dự báo phải cho 0 W. Hai test thất bại trước
+sửa, 54 test đạt sau sửa. Dự báo vẫn dùng nhu cầu của AHU khác từ bước
+gần nhất. Chạy lại cặp với nguồn mới, đổi hậu tố từ -01 thành -02.

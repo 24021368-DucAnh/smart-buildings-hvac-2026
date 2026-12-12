@@ -92,3 +92,30 @@ def test_registered_pair_and_notebook_actions(tmp_path):
         equal_actions(p.get_action(obs), embedded.get_action(obs))
     assert p.margin_relax_steps > 0
     assert not p.stats.get("guarded_steps")
+
+
+@pytest.mark.parametrize("watts", [.5, 1., 1.5])
+@pytest.mark.parametrize("other_on", [False, True])
+def test_first_step_pump_cutoff_does_not_mutate_command(monkeypatch, watts, other_on):
+    meta, obs = morning()
+    p = R26(meta)
+    p.start_steps = 15
+    t = obs[:2]
+    args = (p.members[0], t, t+.5, np.full(2, 297.), np.zeros(2), t, 260., 332., np.full(2, 2.))
+    base = p._base_plan(*args, True)
+    base["coil"][:] = [watts, 0.]
+    monkeypatch.setattr(p, "_other_pump", lambda *_: (0., 0., other_on))
+    for method in ("_energy", "_predict"):
+        original = getattr(p, method)
+        observed = []
+        def capture(*a, **kw):
+            plan = a[0] if method == "_energy" else a[4]
+            observed.append(plan["coil"].copy())
+            return original(*a, **kw)
+        with monkeypatch.context() as patch:
+            patch.setattr(p, method, capture)
+            p._schedule(*args, base)
+        rows = observed[0]
+        expected = watts if other_on or watts > 1. else 0.
+        assert rows[0, 0] == rows[len(rows)//2, 0] == expected
+        assert base["coil"][0] == watts

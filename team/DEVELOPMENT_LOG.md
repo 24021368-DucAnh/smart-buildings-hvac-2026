@@ -694,3 +694,9 @@ và ba giờ tiếp theo. Dùng lệnh đầu của bộ điều phối trong d�
 thử R26/R24/áp suất đạt 48 trong 0,85 giây. Đối chứng và điểm chưa có
 tại mốc này. [Thiết kế](research/nmindui_20261209/R26_RESEARCH.md).
 Codex hỗ trợ thiết kế, code và kiểm thử.
+
+## 12/12/2026 — Ngưỡng bơm trong R26
+
+Review phát hiện thiếu cutoff bơm khi dự báo lệnh đầu. Dừng đối chứng
+-01 trước khi R26 chạy. Chỉ sửa dự báo trên bản sao. 54 tests đạt,
+bao gồm 6 trường hợp quanh ngưỡng 1 W. Đóng gói lại M46 trước lượt -02.

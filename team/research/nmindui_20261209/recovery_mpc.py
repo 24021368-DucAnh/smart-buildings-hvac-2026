@@ -69,6 +69,8 @@ class Team3RecoveryPolicy(Team3DeadlineStartPolicy, Team3EarnedMarginPolicy):
             if t == 0:
                 plan = {key: np.asarray([a[key] for a in first]*2)
                         for key in base if key != 'miss'}
+                pump = np.any(plan['coil'] > 1., axis=1) | other[2]
+                plan['coil'][~pump] = 0.
                 controls[:, 4] = plan['run']
             else:
                 ramp = np.minimum(goal, state+(goal-state)/max(1, n-t))
