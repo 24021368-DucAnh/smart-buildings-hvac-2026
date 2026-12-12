@@ -27,9 +27,15 @@ def _report(parent, driver, complete, selected, assembled):
                 and c.get('runtime_action_mismatches') == 0
                 and c.get('runtime_rng_mismatches') == 0 for c in counters),
             'hidden_runtime_verified': False,
+            'warm_profile_identity': all(c.get('runtime_warm_mismatches') == 0 for c in counters),
+            'learner_and_applied_identity': all(c.get('runtime_learner_mismatches') == 0
+                                               and c.get('runtime_applied_mismatches') == 0 for c in counters),
         }
         if report['gates'] is not None:
             report['gates']['original_R23_action_identity'] = report['runtime_validation']['original_R23_lockstep']
+            report['gates']['original_R23_internal_state_identity'] = (
+                report['runtime_validation']['warm_profile_identity']
+                and report['runtime_validation']['learner_and_applied_identity'])
             if not all(report['gates'].values()):
                 report['status'] = 'KEEP_R04'
     return report

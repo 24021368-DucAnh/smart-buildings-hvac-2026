@@ -157,13 +157,6 @@ class Team3FastExpectedRegretPolicy(Team3ExpectedRegretPolicy):
         super().reset()
         self.runtime_fused_rollouts = 0
 
-    def _comfort_cost(self, group, state, low, high, step):
-        if not (self.regret_enabled and self.horizon_enabled):
-            return super()._comfort_cost(group, state, low, high, step)
-        scale = self.noise[group]*math.sqrt(math.pi/2.)*math.sqrt(step+1.)
-        risk = fast_gaussian_shortfall(state, scale, self.comfort[0], self.comfort[1])
-        return .6/self.regret_gas_reference*(risk*self.regret_shares[group]).sum(axis=1)
-
     def _rollout(self, group, temp, low, high, load, mass, outside, water,
                  max_flow, profiles, *, first_override=None):
         if (first_override is not None or not (self.regret_enabled and self.horizon_enabled)
@@ -180,9 +173,18 @@ class Team3FastExpectedRegretPolicy(Team3ExpectedRegretPolicy):
             self._other_pump(group, water), self.regret_coeffs,
             self.regret_gas_reference, self.comfort, constants)
         self.runtime_fused_rollouts += 1
-        names = ('run', 'pressure', 'setpoint', 'recirc', 'damper', 'conductance', 'supply', 'coil')
-        first = dict(zip(names, result[1:9]))
-        return result[0], first, result[9], result[10], result[11]
+        # The learner stores the selected *physical* plan before float32 wire
+        # normalization. Last-bit scalar-kernel drift here feeds back through
+        # online identification even when the wire action initially matches.
+        # Reconstruct the issued stage with the original NumPy operations;
+        # fused predictions are used only to score hypothetical trajectories.
+        state = np.broadcast_to(temp, (len(profiles), len(group))).copy()
+        slab = np.broadcast_to(mass, state.shape).copy()
+        flow = np.broadcast_to(self.last_flow[group], state.shape).copy()
+        first = self._stage(group, state, slab, load, low, high, outside, water,
+                            max_flow, flow, profiles[:, 0], self._other_pump(group, water), step=0)
+        first_temp = self._predict(group, state, slab, load, first)
+        return result[0], first, first_temp, result[10], result[11]
 
     def experiment_diagnostics(self):
         return {**super().experiment_diagnostics(), 'runtime_fused_rollouts': self.runtime_fused_rollouts}

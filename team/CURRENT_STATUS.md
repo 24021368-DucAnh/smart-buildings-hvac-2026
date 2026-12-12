@@ -1,3 +1,21 @@
+> **Cập nhật runtime mới nhất 12/12:** Prototype M44/source e8ded7f đã dừng sau cặp Fairbanks do action/RNG drift; không nộp. M45 tính lại issued first-stage bằng NumPy gốc và giữ reference SciPy gốc; 79 focused tests pass, replay 2016 bước 0 action/RNG mismatch, controller CPU khoảng2x nhanh hơn. Full năm ca của M45 chưa chạy ở commit này. R04 giữ baseline; các trạng thái “full e8ded7f đang chạy” bên dưới là lịch sử prototype. Xem R23_RUNTIME_GUIDE.md và hai receipt M44/M45 trong team/report.
+
+# Cập nhật 12/12/2026 — R23 runtime đang kiểm chứng
+
+R04 vẫn là baseline. R20/M36 có điểm Kaggle đã xem trực tiếp 0.00949;
+R23/M43 bị Notebook Timeout, không có điểm. Public gateway 848.1s không
+chứng minh hidden evaluation hoàn tất. Các trạng thái cũ bên dưới là lịch sử.
+
+Nhánh `codex/r23-runtime` thêm subclass runtime tùy chọn, không sửa R04 hoặc
+R23 gốc: Numba Gaussian moments và rollout explicit-mode, cùng search budget,
+RNG, guard và objective. 73 focused tests qua checkout mới, independent review
+không có lỗi Critical/Important. Full 5 cặp R04/R23Fast đang chạy trên source
+`e8ded7fa0e76f05191620942d9d67c650e28e3fa`, có original R23 shadow kiểm action.
+Chưa tuyên bố full pass, gain mới hoặc hidden runtime pass.
+
+Đọc [hướng dẫn và phạm vi](R23_RUNTIME_GUIDE.md). Notebook M44/CPU package
+chỉ được đánh dấu theo bằng chứng thực nhận; không auto-submit hoặc merge main.
+
 # Trạng thái thực — 11/12/2026, sau M29/DIB study
 
 **KEEP_R04. Chưa có cải tiến leaderboard mới. Mục tiêu0.00938 chưa đạt.**

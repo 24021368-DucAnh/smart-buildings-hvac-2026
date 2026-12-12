@@ -270,7 +270,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "r23-runtime", "expected_regret_fast.py",
                 "from .expected_regret import Team3ExpectedRegretPolicy",
             ))
-            default_milestone = "R23Fast_M44_20261212"
+            default_milestone = "R23Fast_M45_20261212"
     else:
         raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22 or r23")
     if milestone is None:
@@ -640,8 +640,13 @@ data, select CPU and disable Internet. Human hours unknown.
 """
         if policy == "r23fast":
             manifest["attribution"]["r23_runtime"] = "AI-assisted fused Numba explicit rollout; same R23 search/objective, numerical parity measured separately"
-            manifest["runtime_status"] = "LOCAL_VALIDATION_REQUIRED_NOT_HIDDEN_RUNTIME_VERIFIED"
-            explanation += "\nRuntime variant M44: original M43 is preserved. Numba kernels precompile before serving. No fastmath, reduced search budget or disk cache. Last-bit numerical differences require control/score validation; local timing cannot guarantee the hidden deadline. R04 remains baseline.\n"
+            manifest["runtime_status"] = "HIDDEN_RUNTIME_NOT_VERIFIED"
+            manifest["runtime_builder_sha256"] = _sha256(Path(__file__).read_bytes())
+            manifest["dev_small_reference"] = {
+                "status": "SEE_SEPARATE_SOURCE_BOUND_RUNTIME_REPORT", "comparison": "R04/R23Fast",
+                "report": "team/report/R23_RUNTIME_RESULTS_20261212.json",
+            }
+            explanation += "\nRuntime variant M45: original M43 and rejected prototype M44 are preserved. Numba kernels precompile before serving. The issued first stage and reference use original NumPy/SciPy; fused hypothetical future costs can differ in last bits. No fastmath, reduced search budget or disk cache. Control/score validation is separate; local timing cannot guarantee the hidden deadline. R04 remains baseline.\n"
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,

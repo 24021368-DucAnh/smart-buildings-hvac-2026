@@ -23,6 +23,18 @@ def test_runtime_notebook_embedded_class_and_sources_match(tmp_path):
         action = local.get_action(obs); other = embedded.get_action(obs)
         for key in action:
             np.testing.assert_array_equal(action[key], other[key])
+    for policy in (local, embedded):
+        policy.gain[:] = .002; policy.coupling[:] = 10.
+    for tick in range(3):
+        plans = []
+        for policy in (local, embedded):
+            temp = np.array([293., 295., 295.5])
+            lo, hi, _, _ = policy._targets(obs, temp, 12.+tick/12., 0)
+            plans.append(policy._dispatch(np.arange(3), temp, lo, hi, np.array([-100., 0., 0.]),
+                                         temp.copy(), 260., 332., np.full(3, 2.), True))
+        for key in plans[0]:
+            np.testing.assert_array_equal(plans[0][key], plans[1][key])
+    assert local.runtime_fused_rollouts > 0
 
 
 def test_runtime_research_registers_r04_and_checked_fast():
@@ -30,3 +42,30 @@ def test_runtime_research_registers_r04_and_checked_fast():
     from team_tools import run_nmindui_r23_fast as runner
     assert tuple(evaluator.POLICY_MAP) == runner.POLICIES
     assert runner.BASELINE == 'team3_flow_pressure_r04'
+
+
+def test_cpu_research_notebook_uses_fast_runner_and_preserves_protocols():
+    import ast
+    from team_tools.build_kaggle_r23_fast_cpu import make_notebook
+    notebook = make_notebook({'source_sha': 'a'*40})
+    code = '\n'.join(''.join(cell['source']) for cell in notebook['cells'] if cell['cell_type'] == 'code')
+    ast.parse(code)
+    assert 'team_tools.run_nmindui_r23_fast' in code
+    assert 'team_tools.run_nmindui_pressure' not in code
+    assert 'runtime_validation' in code and 'original_strict_comfort_rule_passed' in code
+    assert 'r23fast-results.zip' in code and 'r23fast-summary.json' in code
+    assert 'r04-summary.json' not in code
+
+
+def test_checked_evaluator_records_complete_identity_and_reset():
+    from team.evaluate_nmindui_r23_fast import CheckedFastPolicy
+    meta, obs, _ = _layout([[1, 2, 3]])
+    policy = CheckedFastPolicy(meta)
+    for _ in range(2):
+        policy.get_action(obs)
+    counters = policy.experiment_diagnostics()
+    assert counters['runtime_action_steps'] == 2
+    assert counters['runtime_action_mismatches'] == counters['runtime_rng_mismatches'] == 0
+    assert counters['runtime_reference_cpu_s'] >= 0.
+    policy.reset()
+    assert policy.runtime_action_steps == policy.reference.k == 0

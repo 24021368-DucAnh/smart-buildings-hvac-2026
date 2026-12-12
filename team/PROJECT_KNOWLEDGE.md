@@ -1,6 +1,20 @@
+> **Cập nhật runtime mới nhất 12/12:** Prototype M44/source e8ded7f đã dừng sau cặp Fairbanks do action/RNG drift; không nộp. M45 tính lại issued first-stage bằng NumPy gốc và giữ reference SciPy gốc; 79 focused tests pass, replay 2016 bước 0 action/RNG mismatch, controller CPU khoảng2x nhanh hơn. Full năm ca của M45 chưa chạy ở commit này. R04 giữ baseline; các trạng thái “full e8ded7f đang chạy” bên dưới là lịch sử prototype. Xem R23_RUNTIME_GUIDE.md và hai receipt M44/M45 trong team/report.
+
 > Cập nhật cuối11/12/2026: KEEP_R04. DIB/Fairbanks2016 thất bại gate, không có gain mới; M29 chỉ sourcebound/storedonecase. RawR15full không có và không còn được yêu cầu. [CURRENT_STATUS](CURRENT_STATUS.md) và [báo cáo mới](report/M29_DIRECTIONAL_RESEARCH_20261211.md) thay các trạng thái lịch sử “đang chạy” hoặc đề nghị R18-first bên dưới.
 
 # Nguồn gốc, AI và tri thức làm việc chung
+
+## Runtime R23 — 12/12/2026, đang kiểm chứng
+
+M43 đã timeout; gateway thành công không là hidden pass. R23Fast giữ search
+budget/RNG/objective, gộp rollout explicit-mode trong Numba, compile trước
+request; không fastmath hoặc đổi mặc định R04. Phép cộng và CDF có thể lệch
+bit cuối nên phải kiểm action/RNG/closed-loop, không chỉ kiểm công thức.
+73 focused tests qua checkout mới; full 5 cặp đang chạy source e8ded7f.
+Original R23 shadow thêm chi phí nghiên cứu, không nằm trong notebook nộp.
+Các số đo tổng hợp có cProfile không thay runtime simulator/hidden.
+R20 best score quan sát 0.00949; mục tiêu 0.00938 chưa đạt. Source/AI attribution
+và human hours unknown giữ rõ. Xem [hướng dẫn](R23_RUNTIME_GUIDE.md).
 
 **Kết quả hiện tại:** [R05 đã audit VERIFIED, KEEP_R04](research/nmindui_20261209/R05_RESULTS.md): mean loss tăng0.0054196016%, Fairbanks/Denver vượt gate. Không promote R05. Các nhãn PENDING/đang chạy bên dưới là lịch sử trước khi nhận ZIP.
 

@@ -1,4 +1,12 @@
+> **Cập nhật runtime mới nhất 12/12:** Prototype M44/source e8ded7f đã dừng sau cặp Fairbanks do action/RNG drift; không nộp. M45 tính lại issued first-stage bằng NumPy gốc và giữ reference SciPy gốc; 79 focused tests pass, replay 2016 bước 0 action/RNG mismatch, controller CPU khoảng2x nhanh hơn. Full năm ca của M45 chưa chạy ở commit này. R04 giữ baseline; các trạng thái “full e8ded7f đang chạy” bên dưới là lịch sử prototype. Xem R23_RUNTIME_GUIDE.md và hai receipt M44/M45 trong team/report.
+
 # Workspace nhóm — Smart Buildings HVAC 2026
+
+**Mốc runtime 12/12:** R23/M43 đã timeout ở hidden evaluation. Bản R23Fast
+tùy chọn đang đối chứng full với R04, kèm kiểm action/RNG với R23 gốc;
+73 focused tests qua checkout mới. [Trạng thái](CURRENT_STATUS.md) và
+[hướng dẫn M44/CPU](R23_RUNTIME_GUIDE.md). R04 giữ baseline; các câu “chờ điểm
+M43” bên dưới là lịch sử trước khi Kaggle báo timeout.
 
 **Cập nhật 12/12:** [R23](research/nmindui_20261209/R23_RESULTS.json) đã kiểm
 hai cặp Fairbanks/Denver, loss giảm lần lượt0,194%/0,037%; chưa có mean năm ca.

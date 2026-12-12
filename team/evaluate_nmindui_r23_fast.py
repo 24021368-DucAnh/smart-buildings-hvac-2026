@@ -31,6 +31,7 @@ class CheckedFastPolicy(Team3FastExpectedRegretPolicy):
         self.reference.reset()
         self.runtime_action_steps = self.runtime_action_mismatches = 0
         self.runtime_discrete_mismatches = self.runtime_rng_mismatches = 0
+        self.runtime_warm_mismatches = self.runtime_learner_mismatches = self.runtime_applied_mismatches = 0
         self.runtime_max_action_abs_error = 0.
         self.runtime_reference_cpu_s = self.runtime_fast_cpu_s = 0.
         self.runtime_reference_wall_s = self.runtime_fast_wall_s = 0.
@@ -56,6 +57,17 @@ class CheckedFastPolicy(Team3FastExpectedRegretPolicy):
             float(np.max(np.abs(action['continuous_action']-original['continuous_action']), initial=0.)))
         if self.horizon_rng.bit_generator.state != self.reference.horizon_rng.bit_generator.state:
             self.runtime_rng_mismatches += 1
+        if (self.horizon_warm.keys() != self.reference.horizon_warm.keys()
+                or any(not np.array_equal(value, self.reference.horizon_warm[key])
+                       for key, value in self.horizon_warm.items())):
+            self.runtime_warm_mismatches += 1
+        if any(not np.array_equal(getattr(self, key), getattr(self.reference, key))
+               for key in ('gain', 'coupling', 'noise', 'load', 'mass', 'last_flow')):
+            self.runtime_learner_mismatches += 1
+        if (len(self.applied) != len(self.reference.applied)
+                or (self.applied and any(not np.array_equal(x, y)
+                                        for x, y in zip(self.applied[-1], self.reference.applied[-1])))):
+            self.runtime_applied_mismatches += 1
         return action
 
     def experiment_diagnostics(self):
