@@ -704,3 +704,7 @@ bao gồm 6 trường hợp quanh ngưỡng 1 W. Đóng gói lại M46 trước 
 ## 12/12/2026 · R26C Recovery MPC
 
 c40715d, recovery_mpc.py, 54 test đạt, bản xuất Git sạch 15 đạt, 1 bỏ qua. Review xác nhận sửa ngưỡng bơm. Đã đối chiếu 4 lượt chạy, xem R26C_RESULTS.json. Đạt hai điều kiện sàng lọc, chờ kiểm chứng Kaggle. Codex hỗ trợ code và phân tích. Giờ công cá nhân chưa rõ.
+
+## 12/12/2026 · R28C Service Cycle
+
+35f40ed, service_cycle.py ghép Recovery MPC và Closing Step. Review tĩnh đạt. 59 test đạt, xuất Git sạch 4 đạt và 1 test đóng gói chạy riêng trong bộ chính. Xác minh bốn lượt, xem R28C_RESULTS.json. Không nộp. Codex hỗ trợ code và phân tích, giờ công cá nhân chưa rõ. Tạm dừng theo yêu cầu.

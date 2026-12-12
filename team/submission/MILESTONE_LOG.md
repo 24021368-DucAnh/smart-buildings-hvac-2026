@@ -316,3 +316,7 @@ Notebook Running, chưa có điểm khi ghi nhận. Không thay final selection.
 ## 12/12/2026 · R26C Recovery MPC
 
 [M46](experimental/RecoveryMPC/manifest.json) của c40715d, control 353b607bceb5. Đã kiểm 9 cell code và 7 nguồn. Khác Opening Feedback cùng số. Chưa có kết quả Kaggle cho Recovery MPC tại mốc này.
+
+## 12/12/2026 · R28C Service Cycle
+
+[M48C](experimental/ServiceCycle/manifest.json) chỉ để tái lập. Control 0de5f6dacb8a, 11 cell mã, 9 nguồn. Không nộp do vượt ngưỡng Denver. M46 Recovery MPC đã nộp riêng, phiên bản Kaggle 381657489.

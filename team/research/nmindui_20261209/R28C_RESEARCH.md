@@ -30,3 +30,37 @@ người đã quan sát, sai số nhiệt quy đổi ra W, các bộ đếm rờ
 nhiệt, nhóm AHU và diện tích. Dùng để kiểm tra giả thuyết định vị, không có
 nhãn người theo phòng và không dùng trong notebook. Kiểm tra đồng nhất với
 policy gốc khi bật ghi. Giữ file này ngoài Git.
+
+## Kết quả · Loại R28C, giữ R26C để so sánh
+
+[Đối chứng tại 35f40ed](R28C_RESULTS.json) gồm hai ca. Mỗi lượt đủ 8.640
+bước, trong đó 2.964 bước có người. Hai policy cùng giờ, thời tiết, số người
+và không có bước dự phòng do lỗi. Đã kiểm lại nguồn, dữ liệu đầu vào, CPU,
+số dòng và các tổng có trọng số của CSV. Thời gian thực mỗi cặp là 600,84 s
+và 1.193,51 s. Chưa có trung bình 5 ca. Giữ R04 làm chuẩn dự án.
+
+| Ca | Loss R26C | Loss R28C | Δloss tương đối | Δcomfort mỗi bước | Δchi phí | Δcarbon |
+|---|---:|---:|---:|---:|---:|---:|
+| Fairbanks | 0,04211282 | 0,04196196 | −0,3582% | −8,1812e−5 | −0,2221% | −0,1445% |
+| Denver | 0,00358180 | 0,00363276 | +1,4228% | +6,3420e−5 | −0,3270% | −0,3593% |
+
+Ở cả hai ca, bộ điều khiển đổi 19 quyết định cuối ngày. Tại mốc 19h,
+số lệnh bật AHU tại Fairbanks giảm từ 76 về 0, tại Denver từ 167 về 0.
+Các khung giờ dưới đây lấy theo thời điểm ghi reward. Số âm có lợi.
+
+| Ca | Δloss cộng dồn lúc 19h | 03h đến trước 09h | Giờ còn lại | Cả ca |
+|---|---:|---:|---:|---:|
+| Fairbanks | −1,01589 | −0,90513 | +0,61760 | −1,30343 |
+| Denver | −0,06664 | −0,02756 | +0,53451 | +0,44031 |
+
+Tại Fairbanks, phạt tiện nghi giảm 11,44%, chủ yếu vào buổi sáng. Denver
+có 18 ngày tốt hơn nhưng riêng ngày 01/12 của mô phỏng đã tăng 0,51819
+tổng loss. Mức phạt tiện nghi tăng nhiều nhất lúc 18h30, khi có 18 người
+trong tòa nhà. Hiện tượng xảy ra trước mốc 19h nên không thể quy trực
+tiếp cho lệnh tắt cuối ngày đó. Trạng thái nhiệt, dự báo và phân bổ phòng
+trống đều có thể thay đổi qua nhiều ngày. Không có nhãn người theo phòng
+để kết luận nhận sai. Giữ đủ mọi ngày khi đánh giá.
+
+Denver vượt cả giới hạn loss và comfort. Không gửi M48C lên Kaggle và
+không dùng kết quả này để đánh giá riêng Closing Step trên R20. Dừng theo
+yêu cầu của thành viên C. Mã điều khiển không đổi sau khi thêm ghi nội bộ.
