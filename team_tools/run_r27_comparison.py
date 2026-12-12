@@ -31,8 +31,8 @@ def jobs(stage):
             for i in order for j, policy in enumerate(POLICIES)]
 
 
-def run_arm(job, sha, deadline):
-    with configured():
+def run_arm(job, sha, deadline, configure=configured):
+    with configure():
         frozen = core.FrozenInputs.capture(True)
         core._require(sha == frozen.sha, 'source changed before launch')
         core._require(time.monotonic() < deadline, 'budget expired')
@@ -92,15 +92,15 @@ def verify(stage, frozen, pins):
                 metrics={s: {p: rows[s, p] for p in POLICIES} for s in core.ROSTER})
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def execute(configure, make_jobs, verifier, description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--prefix', required=True)
     parser.add_argument('--concurrent', type=int, choices=range(1, 5), default=1)
     args = parser.parse_args()
     start = time.monotonic()
     stage = core.rb.REPO_ROOT / 'artifacts' / 'nmindui-pressure' / core._prefix(args.prefix)
     core._prefix(stage.name + '-00')
-    with configured():
+    with configure():
         frozen = core.FrozenInputs.capture(True)
         stage.mkdir(parents=True, exist_ok=False)
         pins = {}
@@ -114,18 +114,19 @@ def main():
         save()
         try:
             with ProcessPoolExecutor(max_workers=args.concurrent) as pool:
-                futures = {pool.submit(run_arm, j, frozen.sha, start + BUDGET): j for j in jobs(stage)}
+                futures = {pool.submit(run_arm, j, frozen.sha, start + BUDGET, configure): j
+                           for j in make_jobs(stage)}
                 try:
                     for future in as_completed(futures):
                         job = futures[future]
                         pins[job.directory.name] = future.result()
-                        print(f'{len(pins)}/15 verified {job.scenario} {job.policy}', flush=True)
+                        print(f'{len(pins)}/{len(futures)} verified {job.scenario} {job.policy}', flush=True)
                         save()
                 except BaseException:
                     for future in futures:
                         future.cancel()
                     raise
-            result = verify(stage, frozen, pins)
+            result = verifier(stage, frozen, pins)
             core._require(time.monotonic() - start <= BUDGET, 'budget expired')
             result['concurrent_limit'] = args.concurrent
             result['wall_s'] = time.monotonic() - start
@@ -137,6 +138,10 @@ def main():
             raise
         finally:
             save()
+
+
+def main():
+    execute(configured, jobs, verify, __doc__)
 
 
 if __name__ == '__main__':
