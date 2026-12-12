@@ -73,3 +73,31 @@ chưa chạy candidate. Giữ hồ sơ INTERRUPTED. Với yêu cầu 0,5 W và 1
 không có AHU khác bật bơm, dự báo phải cho 0 W. Hai test thất bại trước
 sửa, 54 test đạt sau sửa. Dự báo vẫn dùng nhu cầu của AHU khác từ bước
 gần nhất. Chạy lại cặp với nguồn mới, đổi hậu tố từ -01 thành -02.
+
+## R26C · Recovery MPC, bản chạy c40715d
+
+Để tránh trùng số với [Opening Feedback 7155ccd](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/7155ccd),
+dùng nhãn R26C cho Recovery MPC khi trao đổi. Tên lớp và gói M46 gốc được giữ
+nguyên để khớp lượt chạy. Hai thuật toán khác nhau.
+
+[Hai cặp đã đối chiếu](R26C_RESULTS.json) có 8.640 bước mỗi lượt, 2.964 bước
+có người, khớp giờ và số người trong từng cặp. Không có bước lỗi dự phòng.
+Mỗi thành phần dưới đây là mức phạt trung bình một bước theo trọng số chính thức.
+
+| Ca | Loss R20 | Loss R26C | Thay đổi | Δcomfort | Δchi phí | Δcarbon |
+|---|---:|---:|---:|---:|---:|---:|
+| Fairbanks | 0,04231468 | 0,04211282 | −0,4770% | −5,446e−6 | −5,935e−5 | −1,371e−4 |
+| Denver | 0,00358325 | 0,00358180 | −0,0403% | +1,072e−7 | −4,863e−7 | −1,065e−6 |
+
+Tại Fairbanks, tổng loss giảm 7,604 trước 06h, tăng 3,456 lúc 06–09h
+và tăng 2,404 trong thời gian còn lại. Sau cả ca chỉ tiết kiệm 1,744.
+Trong 607 lần đổi quyết định, cả 607 lần đều hoãn cả AHU. Denver có
+15 lần hoãn cả AHU và 18 lần giữ lại một số phòng. Không thể quy riêng
+lợi ích cho lịch từng phòng. Phạt comfort Denver tăng 0,901% từ mức nền
+rất nhỏ. Mức tăng tuyệt đối nằm trong giới hạn đã chọn.
+
+Cả hai cặp đạt tiêu chí thử nghiệm. Chưa có trung bình 5 ca, chưa thay
+bản chính. Thời gian thực lần lượt 574,97 s và 1.047,56 s. CPU mỗi lượt
+xem JSON. Để lặp lại cặp Denver, dùng lệnh Fairbanks với scenario
+building_train_2/denver_8 và prefix r26-denver-20261212-01 tại c40715d,
+trong thư mục chưa có kết quả. Mỗi lượt mới dùng tên riêng.

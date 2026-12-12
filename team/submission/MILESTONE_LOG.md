@@ -312,3 +312,7 @@ User requested closing this iteration; no further candidate launched.
 Notebook Running, chưa có điểm khi ghi nhận. Không thay final selection.
 [Manifest](experimental/R24_M44_20261212.manifest.json) ghi trạng thái lúc
 đóng gói. Đã kiểm hash trong máy, chưa so từng byte với notebook trên Kaggle.
+
+## 12/12/2026 · R26C Recovery MPC
+
+[M46](experimental/RecoveryMPC/manifest.json) của c40715d, control 353b607bceb5. Đã kiểm 9 cell code và 7 nguồn. Khác Opening Feedback cùng số. Chưa có kết quả Kaggle cho Recovery MPC tại mốc này.

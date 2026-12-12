@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12/2026 · R26C Recovery MPC** — So với R20, loss giảm 0,4770% tại Fairbanks và 0,0403% tại Denver. Chưa có trung bình năm ca. Giữ R04 làm đối chứng. [Chi tiết](research/nmindui_20261209/R26_RESEARCH.md). Các cập nhật bên dưới là lịch sử.
+
 **Cập nhật 12/12:** [R23](research/nmindui_20261209/R23_RESULTS.json) đã kiểm
 hai cặp Fairbanks/Denver, loss giảm lần lượt0,194%/0,037%; chưa có mean năm ca.
 [M43 trên Kaggle](https://www.kaggle.com/code/dxngcm/team3-r23-expectedregret-m43?scriptVersionId=381420745)

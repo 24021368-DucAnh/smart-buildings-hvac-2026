@@ -700,3 +700,7 @@ Codex hỗ trợ thiết kế, code và kiểm thử.
 Review phát hiện thiếu cutoff bơm khi dự báo lệnh đầu. Dừng đối chứng
 -01 trước khi R26 chạy. Chỉ sửa dự báo trên bản sao. 54 tests đạt,
 bao gồm 6 trường hợp quanh ngưỡng 1 W. Đóng gói lại M46 trước lượt -02.
+
+## 12/12/2026 · R26C Recovery MPC
+
+c40715d, recovery_mpc.py, 54 test đạt, bản xuất Git sạch 15 đạt, 1 bỏ qua. Review xác nhận sửa ngưỡng bơm. Đã đối chiếu 4 lượt chạy, xem R26C_RESULTS.json. Đạt hai điều kiện sàng lọc, chờ kiểm chứng Kaggle. Codex hỗ trợ code và phân tích. Giờ công cá nhân chưa rõ.

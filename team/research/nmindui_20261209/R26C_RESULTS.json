@@ -1,0 +1,319 @@
+{
+  "method": "Team3RecoveryPolicy",
+  "source_sha": "c40715d7844ddba1a5bc42ef6ee58d3e5812a424",
+  "control_sha256": "353b607bceb5001e44e6dffd743d8c9568a2e9cdb0477349932f4734c330cc64",
+  "status": "VERIFIED_PARTIAL",
+  "mean_loss": null,
+  "pairs": [
+    {
+      "status": "VERIFIED_PARTIAL",
+      "benchmark_id": "r26-fairbanks-20261212-02",
+      "source_sha": "c40715d7844ddba1a5bc42ef6ee58d3e5812a424",
+      "driver_status": "SUCCEEDED_FULL_PAIR",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 2,
+      "workers": 1,
+      "runtime_wall_s": 574.9695974999922,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "rows": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline": {
+            "total_reward": -365.59882590256166,
+            "loss": 0.0423146789239076,
+            "weighted_comfort_loss": 0.0007206567324583761,
+            "weighted_cost_loss": 0.0119385466182097,
+            "weighted_carbon_loss": 0.029655475517712252,
+            "weighted_loss_totals": {
+              "comfort": 6.22647416844037,
+              "cost": 103.14904278133181,
+              "carbon": 256.22330847303385
+            },
+            "raw_component_residual": -4.797556130142766e-07,
+            "measured": {
+              "electricity_energy_cost": 338.2465399922803,
+              "natural_gas_energy_cost": 3219.6040357691236,
+              "total_energy_cost": 3557.850575761404,
+              "total_carbon_emitted": 19140.273602496367
+            },
+            "experiment_id": "r26-fairbanks-20261212-02-001",
+            "runtime_wall_s": 277.555,
+            "process_cpu_s": 271.710602,
+            "diagnostics": {
+              "occupancy_departures_seen": 1172,
+              "occupancy_departures_credited": 307,
+              "occupancy_released_zone_steps": 1779,
+              "occupancy_ahu_on_steps": 14764,
+              "occupancy_ahu_off_steps": 19796,
+              "occupancy_shortfall_k": 316494.48218265065,
+              "occupancy_signature": 1.3223262554937116,
+              "occupancy_capacity": 2,
+              "occupancy_day_disabled": 0.0,
+              "occupancy_lead_scale": 4.0,
+              "on_plans": 14764,
+              "eligible_plans": 2931,
+              "trimmed_plans": 2931,
+              "modeled_fan_Wh_before": 1562022.8244986653,
+              "modeled_fan_Wh_after": 1473800.4577429567,
+              "max_flow_relative_error": 5.571897086251724e-16,
+              "margin_relax_steps": 2736,
+              "margin_relax_K_zone_steps": 2527.4584000000054,
+              "margin_relax_max_K": 0.04,
+              "margin_violating_zone_steps": 1334,
+              "occupancy_guarded_steps": 0
+            },
+            "modeled_fan_Wh_saved": null
+          },
+          "candidate": {
+            "total_reward": -363.8547497712134,
+            "loss": 0.04211281826055711,
+            "weighted_comfort_loss": 0.0007152112269912199,
+            "weighted_cost_loss": 0.011879200678498887,
+            "weighted_carbon_loss": 0.029518406339697052,
+            "weighted_loss_totals": {
+              "comfort": 6.17942500120414,
+              "cost": 102.63629386223039,
+              "carbon": 255.03903077498254
+            },
+            "raw_component_residual": -1.3279634458740475e-07,
+            "measured": {
+              "electricity_energy_cost": 341.48595212656073,
+              "natural_gas_energy_cost": 3205.3467289980035,
+              "total_energy_cost": 3546.8326811245643,
+              "total_carbon_emitted": 19057.886519991443
+            },
+            "experiment_id": "r26-fairbanks-20261212-02-002",
+            "runtime_wall_s": 295.401,
+            "process_cpu_s": 283.665387,
+            "diagnostics": {
+              "occupancy_departures_seen": 1172,
+              "occupancy_departures_credited": 337,
+              "occupancy_released_zone_steps": 1731,
+              "occupancy_ahu_on_steps": 14161,
+              "occupancy_ahu_off_steps": 20399,
+              "occupancy_shortfall_k": 317539.5339315986,
+              "occupancy_signature": 1.3027915334483744,
+              "occupancy_capacity": 2,
+              "occupancy_day_disabled": 0.0,
+              "occupancy_lead_scale": 4.0,
+              "on_plans": 14161,
+              "eligible_plans": 3036,
+              "trimmed_plans": 3036,
+              "modeled_fan_Wh_before": 1576037.788408097,
+              "modeled_fan_Wh_after": 1485745.883100994,
+              "max_flow_relative_error": 5.869446788188692e-16,
+              "margin_relax_steps": 2736,
+              "margin_relax_K_zone_steps": 2539.9359999999974,
+              "margin_relax_max_K": 0.04,
+              "margin_violating_zone_steps": 1314,
+              "horizon_evaluations": 0,
+              "horizon_selected": 0,
+              "horizon_predicted_saved_W_steps": 0.0,
+              "startup_checks": 699,
+              "startup_deferred_ahu_steps": 607,
+              "split_calls": 0,
+              "zone_holds": 0,
+              "recovery_changes": 607,
+              "occupancy_guarded_steps": 0
+            },
+            "modeled_fan_Wh_saved": 90291.90530710318
+          },
+          "delta_loss": -0.00020186066335049074,
+          "delta_weighted_comfort_loss": -5.445505467156276e-06,
+          "delta_weighted_cost_loss": -5.9345939710813214e-05,
+          "delta_weighted_carbon_loss": -0.00013706917801519988
+        }
+      ],
+      "report_sha256": "780262f30f5bcf2e345c73f60c6da6a4dcb62b0dbfd51a495847f6ff7a955f8e",
+      "audit": {
+        "status": "VERIFIED_PARTIAL",
+        "source_input_runtime_receipt_reward_bindings": "VERIFIED",
+        "completed_arms": [
+          {
+            "id": "r26-fairbanks-20261212-02-001",
+            "scenario": "building_train_1/fairbanks_1",
+            "policy": "team3_earned_margin_r20",
+            "steps": 8640,
+            "occupied_steps": 2964,
+            "loss": 0.0423146789239076,
+            "receipt_sha256": "d4e7091215247c13067ae198537d5b3b27fec838f589598c4c43a9bb3df0e1fb",
+            "summary_sha256": "51af98971d80d94ede5406aeda2c3e2337bc2e356cfd99e79b48a9b8bb6c2b9a",
+            "diagnostics_sha256": "fba79f3a7ce0ca89db29532a359883b1f69e52f6a57a542eb77c07e33a203198",
+            "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+            "measured_components_sha256": "38d354123067b8dd56a701ba7aef9082d749cdc850db56af6fbd2ed0f5aa2b7e"
+          },
+          {
+            "id": "r26-fairbanks-20261212-02-002",
+            "scenario": "building_train_1/fairbanks_1",
+            "policy": "team3_recovery_mpc_r26",
+            "steps": 8640,
+            "occupied_steps": 2964,
+            "loss": 0.04211281826055711,
+            "receipt_sha256": "8f0b906e9b67181b55480d01e2aa8047350940bd73fae8e9962c03ccbc831692",
+            "summary_sha256": "a4c6637d33b94e6c0849856e5a3587c291cea7ca2389977d9e7bd5fd1a0494db",
+            "diagnostics_sha256": "66e34cbce46900595f6004b72d3efbc215de8e5536515d7382b47b12e51fa27c",
+            "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+            "measured_components_sha256": "35a503c946a6609ded9933861aeba4247064691d04f1ff6a114de88e882fbc0d"
+          }
+        ]
+      }
+    },
+    {
+      "status": "VERIFIED_PARTIAL",
+      "benchmark_id": "r26-denver-20261212-01",
+      "source_sha": "c40715d7844ddba1a5bc42ef6ee58d3e5812a424",
+      "driver_status": "SUCCEEDED_FULL_PAIR",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 2,
+      "workers": 1,
+      "runtime_wall_s": 1047.555818666995,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "rows": [
+        {
+          "scenario": "building_train_2/denver_8",
+          "baseline": {
+            "total_reward": -30.959245333069703,
+            "loss": 0.0035832459876238083,
+            "weighted_comfort_loss": 1.1896793323809735e-05,
+            "weighted_cost_loss": 0.0011378352866598916,
+            "weighted_carbon_loss": 0.0024335139031474553,
+            "weighted_loss_totals": {
+              "comfort": 0.10278829431771612,
+              "cost": 9.830896876741463,
+              "carbon": 21.025560123194012
+            },
+            "raw_component_residual": -3.881651267079178e-08,
+            "measured": {
+              "electricity_energy_cost": 211.91925306804478,
+              "natural_gas_energy_cost": 527.2718574141036,
+              "total_energy_cost": 739.1911104821484,
+              "total_carbon_emitted": 3519.0087355412543
+            },
+            "experiment_id": "r26-denver-20261212-01-001",
+            "runtime_wall_s": 528.214,
+            "process_cpu_s": 512.4980009999999,
+            "diagnostics": {
+              "occupancy_departures_seen": 2539,
+              "occupancy_departures_credited": 469,
+              "occupancy_released_zone_steps": 1981,
+              "occupancy_ahu_on_steps": 28355,
+              "occupancy_ahu_off_steps": 49405,
+              "occupancy_shortfall_k": 7882.430693770231,
+              "occupancy_signature": 1.0870429072574168,
+              "occupancy_capacity": 2,
+              "occupancy_day_disabled": 0.0,
+              "occupancy_lead_scale": 0.624,
+              "on_plans": 28355,
+              "eligible_plans": 925,
+              "trimmed_plans": 925,
+              "modeled_fan_Wh_before": 955283.8811916217,
+              "modeled_fan_Wh_after": 943906.043622663,
+              "max_flow_relative_error": 4.955928229689329e-16,
+              "margin_relax_steps": 2736,
+              "margin_relax_K_zone_steps": 5713.297200000004,
+              "margin_relax_max_K": 0.04,
+              "margin_violating_zone_steps": 1007,
+              "occupancy_guarded_steps": 0
+            },
+            "modeled_fan_Wh_saved": null
+          },
+          "candidate": {
+            "total_reward": -30.946767599656596,
+            "loss": 0.0035818018055158098,
+            "weighted_comfort_loss": 1.2003982595826615e-05,
+            "weighted_cost_loss": 0.0011373489573358914,
+            "weighted_carbon_loss": 0.002432448867020193,
+            "weighted_loss_totals": {
+              "comfort": 0.10371440962794196,
+              "cost": 9.826694991382102,
+              "carbon": 21.016358211054467
+            },
+            "raw_component_residual": 1.2407912919343289e-08,
+            "measured": {
+              "electricity_energy_cost": 211.85945692751557,
+              "natural_gas_energy_cost": 527.0489064003341,
+              "total_energy_cost": 738.9083633278497,
+              "total_carbon_emitted": 3517.4958561956882
+            },
+            "experiment_id": "r26-denver-20261212-01-002",
+            "runtime_wall_s": 517.494,
+            "process_cpu_s": 507.989417,
+            "diagnostics": {
+              "occupancy_departures_seen": 2539,
+              "occupancy_departures_credited": 439,
+              "occupancy_released_zone_steps": 1929,
+              "occupancy_ahu_on_steps": 28340,
+              "occupancy_ahu_off_steps": 49420,
+              "occupancy_shortfall_k": 7882.636889948408,
+              "occupancy_signature": 1.0806274169897696,
+              "occupancy_capacity": 2,
+              "occupancy_day_disabled": 0.0,
+              "occupancy_lead_scale": 0.624,
+              "on_plans": 28340,
+              "eligible_plans": 926,
+              "trimmed_plans": 926,
+              "modeled_fan_Wh_before": 954962.9315239891,
+              "modeled_fan_Wh_after": 943603.8613975153,
+              "max_flow_relative_error": 4.688801681539912e-16,
+              "margin_relax_steps": 2736,
+              "margin_relax_K_zone_steps": 5715.950000000004,
+              "margin_relax_max_K": 0.04,
+              "margin_violating_zone_steps": 1011,
+              "horizon_evaluations": 0,
+              "horizon_selected": 0,
+              "horizon_predicted_saved_W_steps": 0.0,
+              "startup_checks": 309,
+              "startup_deferred_ahu_steps": 15,
+              "split_calls": 18,
+              "zone_holds": 86,
+              "recovery_changes": 33,
+              "occupancy_guarded_steps": 0
+            },
+            "modeled_fan_Wh_saved": 11359.070126473787
+          },
+          "delta_loss": -1.4441821079985706e-06,
+          "delta_weighted_comfort_loss": 1.0718927201688015e-07,
+          "delta_weighted_cost_loss": -4.863293240002075e-07,
+          "delta_weighted_carbon_loss": -1.0650361272623865e-06
+        }
+      ],
+      "report_sha256": "95c173df61f8f734a414964d4c8ab254c49e043f3a0456019c36cd576c99068d",
+      "audit": {
+        "status": "VERIFIED_PARTIAL",
+        "source_input_runtime_receipt_reward_bindings": "VERIFIED",
+        "completed_arms": [
+          {
+            "id": "r26-denver-20261212-01-001",
+            "scenario": "building_train_2/denver_8",
+            "policy": "team3_earned_margin_r20",
+            "steps": 8640,
+            "occupied_steps": 2964,
+            "loss": 0.0035832459876238083,
+            "receipt_sha256": "376c0940d200edd571e5788bdfd31707934e63b3516c447f60d97f9f10bfd9ba",
+            "summary_sha256": "ac809c47723adad7c89ce53927470ef8b033291d834685b1d54b00b39ad0ca5e",
+            "diagnostics_sha256": "5e608a587ee3e119babfcb7aa462b467be1649c87ae34e2920cc6ba1f93d3fa7",
+            "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+            "measured_components_sha256": "851eb4a0bb663d4b96d46426d1f4d66ab68a9f268c831d525e33d1a247a1a5e6"
+          },
+          {
+            "id": "r26-denver-20261212-01-002",
+            "scenario": "building_train_2/denver_8",
+            "policy": "team3_recovery_mpc_r26",
+            "steps": 8640,
+            "occupied_steps": 2964,
+            "loss": 0.0035818018055158098,
+            "receipt_sha256": "29aee463be52acd77792541b2844be26c2e36c644eb3e435ebebc229ae4e8fbc",
+            "summary_sha256": "2f059d027921fc78cedb3eaa2be00e4e7e97e9fc6829419c423503eea929cdad",
+            "diagnostics_sha256": "5d36196271a29d68c77ec4ac7cb3f9b8127891810d856a523c4deaee93898183",
+            "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+            "measured_components_sha256": "03e9a57d865d13ecb052227a988f7b25017cf3c97d56c4525c5fba50c3fc6cd4"
+          }
+        ]
+      }
+    }
+  ]
+}
