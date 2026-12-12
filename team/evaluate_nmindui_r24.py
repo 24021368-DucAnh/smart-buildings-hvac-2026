@@ -11,12 +11,13 @@ from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPres
 from team.research.nmindui_20261209.deadline_start import Team3DeadlineStartPolicy
 from team.research.nmindui_20261209.earned_margin import Team3EarnedMarginPolicy
 from team.research.nmindui_20261209.recovery_mpc import Team3RecoveryPolicy
+from team.research.nmindui_20261209.capacity_envelope import Team3CapacityPolicy
 
 HELPER = "team.evaluate_nmindui_r24"
 POLICY_MAP = {
     policy.name: diagnostics._instrument(policy)
     for policy in (Team3FlowPreservingPressurePolicy, Team3DeadlineStartPolicy,
-                   Team3EarnedMarginPolicy, Team3RecoveryPolicy)
+                   Team3EarnedMarginPolicy, Team3RecoveryPolicy, Team3CapacityPolicy)
 }
 
 

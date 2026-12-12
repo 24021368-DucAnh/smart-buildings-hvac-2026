@@ -1,4 +1,4 @@
-"""Run the R04/R24 or (--recovery) R20/R26 comparison through B02."""
+"""Run R04/R24, R20/R26 (--recovery), or R26/R29C (--capacity) through B02."""
 
 from __future__ import annotations
 
@@ -22,9 +22,11 @@ EXTRA_SOURCE = ("team/evaluate_nmindui_r24.py", "team_tools/run_nmindui_r24.py")
 
 def _report(core_report, driver, complete, selected, assembled):
     report = core_report(driver, complete, selected, assembled)
-    recovery = core.CANDIDATE == "team3_recovery_mpc_r26"
-    keep = "KEEP_R20" if recovery else "KEEP_R04"
-    counter = "recovery_changes" if recovery else "startup_deferred_ahu_steps"
+    keep, counter = {
+        CANDIDATE: ("KEEP_R04", "startup_deferred_ahu_steps"),
+        "team3_recovery_mpc_r26": ("KEEP_R20", "recovery_changes"),
+        "team3_capacity_envelope_r29c": ("KEEP_R26C", "capacity_calls"),
+    }[core.CANDIDATE]
     report["activation_observed"] = any(
         row["candidate"]["diagnostics"].get(counter, 0) > 0
         for row in report["rows"]
@@ -38,7 +40,7 @@ def _report(core_report, driver, complete, selected, assembled):
 
 
 @contextmanager
-def configured_core(*, recovery=False):
+def configured_core(*, recovery=False, capacity=False):
     """Scope R24 policy names, producer pins and report handling to one CLI call."""
     settings = {
         "BASELINE": BASELINE,
@@ -50,8 +52,9 @@ def configured_core(*, recovery=False):
         "_report": partial(_report, core._report),
         "__doc__": __doc__,
     }
-    if recovery:
-        pair = ("team3_earned_margin_r20", "team3_recovery_mpc_r26")
+    if recovery or capacity:
+        pair = (("team3_recovery_mpc_r26", "team3_capacity_envelope_r29c") if capacity
+                else ("team3_earned_margin_r20", "team3_recovery_mpc_r26"))
         settings.update(BASELINE=pair[0], CANDIDATE=pair[1], POLICIES=pair)
     previous = {name: getattr(core, name) for name in settings}
     try:
@@ -63,9 +66,11 @@ def configured_core(*, recovery=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
-    parser.add_argument("--recovery", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--recovery", action="store_true")
+    group.add_argument("--capacity", action="store_true")
     options, args = parser.parse_known_args(argv)
-    with configured_core(recovery=options.recovery):
+    with configured_core(recovery=options.recovery, capacity=options.capacity):
         return core.main(args)
 
 
