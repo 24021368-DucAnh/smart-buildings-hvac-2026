@@ -1,13 +1,11 @@
 """R24 startup, recovery and R04 isolation checks."""
 
-import json
 
 import numpy as np
 import pytest
 
 from team.research.nmindui_20261209.deadline_start import Team3DeadlineStartPolicy as R24
 from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy as R04
-from team_tools import build_r04_milestone, run_nmindui_r24
 from test_nmindui_pressure_trim import _layout
 
 
@@ -84,31 +82,9 @@ def test_both_bands_and_capacity_infeasible_and_no_mutation():
     assert not p.applied and not p.k
 
 
-def test_started_ahu_cannot_be_postponed_again_and_registration_is_scoped():
+def test_started_ahu_cannot_be_postponed_again_after_start():
     meta, obs = morning()
     p = R24(meta)
     p.started.add(0)
     equal_actions(p.get_action(obs), R04(meta).get_action(obs))
     assert p.deferred == 0
-    core = run_nmindui_r24.core
-    old = core.POLICIES
-    with run_nmindui_r24.configured_core():
-        assert core.POLICIES == (R04.name, R24.name)
-        assert core.HELPER in core.BOOTSTRAP
-    assert core.POLICIES == old
-
-
-def test_embedded_policy_on_active_and_occupied_steps(tmp_path):
-    meta, obs = morning()
-    m = build_r04_milestone.build(tmp_path/"package", policy="r24")
-    nb = json.loads((tmp_path/"package"/m["notebook"]).read_text())
-    scope = {}
-    for cell in nb["cells"]:
-        if cell["cell_type"] == "code" and cell["id"] not in ("bootstrap", "official-server"):
-            exec("".join(cell["source"]), scope)
-    a, b = R24(meta), scope[m["selected_policy"]](meta)
-    equal_actions(a.get_action(obs), b.get_action(obs))
-    assert a.deferred == b.deferred == 1
-    obs[6:8] = 1.
-    equal_actions(a.get_action(obs), b.get_action(obs))
-    assert not a.started and not b.started

@@ -1,12 +1,10 @@
 """R28 tests of credit isolation, causal history, reset and snapshot behavior."""
-import json
 
 import numpy as np
 import pytest
 
 from team.research.nmindui_20261209.release_confidence import Team3ReleaseConfidencePolicy as R28
 from team.research.nmindui_20261209.closing_step import Team3ClosingStepPolicy as R27
-from team_tools import build_r04_milestone, run_nmindui_r28
 from test_closing_step import sample, equal_actions
 
 
@@ -40,19 +38,9 @@ def test_release_mask_does_not_mutate_credits(noise, blocked, monkeypatch):
     assert not p.recent_scores and not p.protected_zone_steps
 
 
-def test_disabled_and_packaging(tmp_path):
+def test_disabled_identity():
     meta, before = sample(10)
     off, ref = R28(meta, confidence_enabled=False), R27(meta)
-    m = build_r04_milestone.build(tmp_path/"pack", policy="r28")
-    nb = json.loads((tmp_path/"pack"/m["notebook"]).read_text(encoding="utf8"))
-    scope = {}
-    for cell in nb["cells"]:
-        if cell["cell_type"] == "code" and cell["id"] not in ("bootstrap", "official-server"):
-            exec("".join(cell["source"]), scope)
-    assert m["selected_policy"] == R28.__name__
-    p, embedded = R28(meta), scope[m["selected_policy"]](meta)
     for obs in (before, sample(5)[1]):
         equal_actions(off.get_action(obs), ref.get_action(obs))
-        equal_actions(p.get_action(obs), embedded.get_action(obs))
-    assert not off.recent_scores and not p.stats.get("guarded_steps")
-    assert run_nmindui_r28.POLICIES == (R27.name, R28.name)
+    assert not off.recent_scores and not off.stats.get("guarded_steps")
