@@ -402,3 +402,9 @@ assistance; no human-hours estimate. No new candidate after the stop request.
 Next action requires user review; the research note holds unimplemented
 partial-heat and deadline-startup hypotheses with their required checks.
 R22's383c331 two-case result is copied unchanged for shared context.
+
+## 12/12/2026 — Kết quả mới sau R23
+
+[Nhật ký R24](research/nmindui_20261209/R24_RESEARCH.md) cho thấy phần lớn
+mức tiết kiệm trước 06h bị bù trừ sau đó tại Fairbanks. Giữ R04 làm đối chứng.
+R20/M36 đạt 0,00949 public. R23 hết thời gian chấm, dù chạy thử thành công.

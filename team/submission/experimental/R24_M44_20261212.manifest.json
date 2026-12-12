@@ -1,0 +1,92 @@
+{
+  "milestone": "R24_M44_20261212",
+  "note": "R24 submission snapshot",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R24_M44_20261212.ipynb",
+  "selected_policy": "Team3DeadlineStartPolicy",
+  "control_sha256": "6bbce63b8a47e142d58a81198165478af91a2dbb81653f5d5bcc8700f908aaaa",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/economic_horizon.py",
+      "original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "canonical_original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "embedded_sha256": "2b37369e30376b138488cdacdf615a5abc370660fcb363feb6d98357625198bb",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r22-horizon"
+    },
+    {
+      "path": "team/research/nmindui_20261209/deadline_start.py",
+      "original_sha256": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+      "canonical_original_sha256": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+      "embedded_sha256": "85d35b24499e38a23e54e9b8c30967ac2ce51ae6e21b8256defae4f543270f14",
+      "removed_imports": [
+        "from .economic_horizon import Team3EconomicHorizonPolicy"
+      ],
+      "cell_id": "r24-deadline"
+    }
+  ],
+  "source_git_head": "115582d6ebc5157c30b0c231d1193cdda79fd229",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "8e4de587ab8660dcfb514fe49706992dc5a183c456aa11ac977580bd84dbf7f4",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "150b03135fe2bfba4ae3e3a8c2648f01537690d62231d609434929e61206f4ff"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r24": "AI-assisted optimal start using R22 thermal rollout primitives"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R04/R24"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "b222e6704a742888f885c021b6a97fa523290087eda6bfd299251839b8766dd1"
+}

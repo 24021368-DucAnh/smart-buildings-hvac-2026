@@ -1,0 +1,257 @@
+{
+  "status": "VERIFIED_PARTIAL",
+  "driver_status": "RECOVERED_PAIR",
+  "original_driver_last_status": "RUNNING",
+  "interrupted_arm": "r24-fairbanks-20261212-01-002",
+  "replacement_id": "r24-fairbanks-20261212-recovery",
+  "decision": "KEEP_R04",
+  "source_sha": "115582d6ebc5157c30b0c231d1193cdda79fd229",
+  "benchmark_id": "r24-fairbanks-20261212-01",
+  "steps_per_arm": 8640,
+  "workers": 1,
+  "combined_completed_arm_wall_s": 634.296,
+  "recovery_elapsed_s": 343.54292291699676,
+  "report_sha256": "80372f3af9369b40e166b3a057b65cc8ccb9fbfd128b80033c618631939143a6",
+  "control_sha256": "6bbce63b8a47e142d58a81198165478af91a2dbb81653f5d5bcc8700f908aaaa",
+  "notebook_sha256": "b222e6704a742888f885c021b6a97fa523290087eda6bfd299251839b8766dd1",
+  "gates_fairbanks_only": {
+    "activated": true,
+    "relative_gain_at_least_0.001": true,
+    "weighted_comfort_delta_at_most_1e-6": false,
+    "no_guards": true
+  },
+  "passed_pair_screen": false,
+  "relative_loss_reduction": 0.00464226980431548,
+  "mean_loss": null,
+  "rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline": {
+        "total_reward": -365.86988688803103,
+        "loss": 0.04234605172315174,
+        "weighted_comfort_loss": 0.0007150289686225935,
+        "weighted_cost_loss": 0.011949689997325347,
+        "weighted_carbon_loss": 0.029681332761567182,
+        "weighted_loss_totals": {
+          "comfort": 6.177850288899208,
+          "cost": 103.245321576891,
+          "carbon": 256.44671505994046
+        },
+        "raw_component_residual": 3.769963541344623e-08,
+        "measured": {
+          "electricity_energy_cost": 338.60611008293927,
+          "natural_gas_energy_cost": 3222.5078879775247,
+          "total_energy_cost": 3561.113998060464,
+          "total_carbon_emitted": 19157.587255804334
+        },
+        "experiment_id": "r24-fairbanks-20261212-01-001",
+        "runtime_wall_s": 291.88,
+        "process_cpu_s": 267.681058,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 424,
+          "occupancy_released_zone_steps": 2697,
+          "occupancy_ahu_on_steps": 14760,
+          "occupancy_ahu_off_steps": 19800,
+          "occupancy_shortfall_k": 316613.86144101206,
+          "occupancy_signature": 1.3099922935044415,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14760,
+          "eligible_plans": 2952,
+          "trimmed_plans": 2952,
+          "modeled_fan_Wh_before": 1567294.43859524,
+          "modeled_fan_Wh_after": 1478453.2301245362,
+          "max_flow_relative_error": 5.575500232929965e-16,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -364.17142015982245,
+        "loss": 0.042149469925905375,
+        "weighted_comfort_loss": 0.0007190339445086617,
+        "weighted_cost_loss": 0.011890175563060407,
+        "weighted_carbon_loss": 0.029540260421664515,
+        "weighted_loss_totals": {
+          "comfort": 6.212453280554837,
+          "cost": 102.73111686484191,
+          "carbon": 255.2278500431814
+        },
+        "raw_component_residual": 2.8755721359630115e-08,
+        "measured": {
+          "electricity_energy_cost": 342.9822117332369,
+          "natural_gas_energy_cost": 3207.8137821095297,
+          "total_energy_cost": 3550.7959938427666,
+          "total_carbon_emitted": 19073.216796290362
+        },
+        "experiment_id": "r24-fairbanks-20261212-recovery-002",
+        "runtime_wall_s": 342.416,
+        "process_cpu_s": 313.36019000000005,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 452,
+          "occupancy_released_zone_steps": 2597,
+          "occupancy_ahu_on_steps": 14113,
+          "occupancy_ahu_off_steps": 20447,
+          "occupancy_shortfall_k": 318735.8135380264,
+          "occupancy_signature": 1.2955036355851433,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14113,
+          "eligible_plans": 3093,
+          "trimmed_plans": 3093,
+          "modeled_fan_Wh_before": 1584550.328599772,
+          "modeled_fan_Wh_after": 1493050.1119563465,
+          "max_flow_relative_error": 5.618422776973801e-16,
+          "horizon_evaluations": 0,
+          "horizon_selected": 0,
+          "horizon_predicted_saved_W_steps": 0.0,
+          "startup_checks": 747,
+          "startup_deferred_ahu_steps": 651,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 91500.2166434254
+      },
+      "delta_loss": -0.00019658179724636737,
+      "delta_weighted_comfort_loss": 4.004975886068188e-06,
+      "delta_weighted_cost_loss": -5.9514434264940075e-05,
+      "delta_weighted_carbon_loss": -0.00014107233990266754
+    }
+  ],
+  "audit": {
+    "team3_flow_pressure_r04": {
+      "receipt_sha256": "d5083aec73630f7c172a9f6c1efc3889455980a865696929572544e879bf874d",
+      "summary_sha256": "485d21c692cd77a66501f6cc6273c47a13eb86e47fc4ced4bd9580d68edd412c",
+      "diagnostics_sha256": "d41cda36edf733a64d0ac500287235f2c8480c29f9dc81abb81051b39fd9f326",
+      "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+      "measured_components_sha256": "0695bf2ed6373e2d5337c7804696b1375d22e428c89958cec884b8234d620bc4",
+      "csv_sha256": {
+        "reward_components.csv": "0695bf2ed6373e2d5337c7804696b1375d22e428c89958cec884b8234d620bc4",
+        "ahu_log.csv": "4761f3c38736c7564f1e176cb482934c410efef404d9c1d54fab66dcaccfc4a5",
+        "timeseries.csv": "ef45a3bc10a3738ef5fca6686eaecff696e3fac94160b3bf3c4af45fcb340d93"
+      },
+      "occupied_steps": 2964
+    },
+    "team3_deadline_start_r24": {
+      "receipt_sha256": "2078d95f357e2b0cbdc4a3515443a8dede000e5bc9fe5ec2c9eaa9800742825a",
+      "summary_sha256": "f59774e99c154e6b4d18ba9dc608d4f890a4423388103fef862a8b51316f6b0c",
+      "diagnostics_sha256": "b8cc76c493bafff4d013f12cde756b34ba06041769feb8502100d85700e1ac40",
+      "manifest_snapshot_sha256": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+      "measured_components_sha256": "66db05ff10d083a977d58e665e2bec110d6b72f17c31d26612e48e8fb4eb0c72",
+      "csv_sha256": {
+        "reward_components.csv": "66db05ff10d083a977d58e665e2bec110d6b72f17c31d26612e48e8fb4eb0c72",
+        "ahu_log.csv": "74e8fc33254355190529baddb659ce949f80721c6eac7dba0d090890897a5eda",
+        "timeseries.csv": "4d95620e4a2124768d172e5ef160f6ed5f2265512f6b6667515ca756f55eecc1"
+      },
+      "occupied_steps": 2964
+    }
+  },
+  "local_time_windows_loss_sums_and_ahu_on_counts": {
+    "03-06": {
+      "R04": {
+        "loss": 86.1012694717501,
+        "comfort": 0.0,
+        "cost": 25.72247381961788,
+        "carbon": 60.378795599413564,
+        "on": 2720.0
+      },
+      "R24": {
+        "loss": 77.6681853442278,
+        "comfort": 0.0,
+        "cost": 23.267921085719713,
+        "carbon": 54.400264185359994,
+        "on": 2073.0
+      },
+      "delta": {
+        "loss": -8.433084127522303,
+        "comfort": 0.0,
+        "cost": -2.4545527338981628,
+        "carbon": -5.9785314140535775,
+        "on": -647.0
+      }
+    },
+    "06-09": {
+      "R04": {
+        "loss": 114.20540591792084,
+        "comfort": 5.432220513695205,
+        "cost": 31.880857865966387,
+        "carbon": 76.89232742822496,
+        "on": 2844.0
+      },
+      "R24": {
+        "loss": 118.1044359996158,
+        "comfort": 5.485592308660848,
+        "cost": 33.02433519194601,
+        "carbon": 79.5945083411294,
+        "on": 2844.0
+      },
+      "delta": {
+        "loss": 3.899030081694946,
+        "comfort": 0.053371794965642594,
+        "cost": 1.14347732597962,
+        "carbon": 2.7021809129044416,
+        "on": 0.0
+      }
+    },
+    "09-19": {
+      "R04": {
+        "loss": 164.51473147387142,
+        "comfort": 0.7456297752039945,
+        "cost": 45.332646421622464,
+        "carbon": 118.43645548315253,
+        "on": 9120.0
+      },
+      "R24": {
+        "loss": 167.3393211857182,
+        "comfort": 0.7268609718939817,
+        "cost": 46.12633334323762,
+        "carbon": 120.4861271321075,
+        "on": 9120.0
+      },
+      "delta": {
+        "loss": 2.8245897118467833,
+        "comfort": -0.018768803310012943,
+        "cost": 0.7936869216151539,
+        "carbon": 2.0496716489549724,
+        "on": 0.0
+      }
+    },
+    "19-03": {
+      "R04": {
+        "loss": 1.0484800244885057,
+        "comfort": 0.0,
+        "cost": 0.3093434696842403,
+        "carbon": 0.7391365491494037,
+        "on": 76.0
+      },
+      "R24": {
+        "loss": 1.059477630260496,
+        "comfort": 0.0,
+        "cost": 0.31252724393852516,
+        "carbon": 0.7469503845844848,
+        "on": 76.0
+      },
+      "delta": {
+        "loss": 0.010997605771990333,
+        "comfort": 0.0,
+        "cost": 0.0031837742542848504,
+        "carbon": 0.007813835435081217,
+        "on": 0.0
+      }
+    }
+  },
+  "calendar_dates_including_partial_endpoints": {
+    "lower": 14,
+    "higher": 8,
+    "unchanged": 9
+  },
+  "limits": [
+    "Original candidate interrupted after lost connection. Separately authorized recovery of the candidate only, no new tuning. Identical source, inputs and evaluator. Timing excludes interrupted work.",
+    "One paired DEV-SMALL scenario only. No suite mean, promotion or Kaggle evaluation.",
+    "Times are log timestamps. Windows describe realized trajectories and cannot isolate causal effects.",
+    "Manifest describes packaging before measurement. Source, scenario and output hashes verified after the run."
+  ]
+}

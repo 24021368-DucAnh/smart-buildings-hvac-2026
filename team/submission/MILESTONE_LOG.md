@@ -304,3 +304,11 @@ reported8641steps on building_train_1/atlanta_2, not a paired DEV comparison.
 Fairbanks/Denver full pairs audited VERIFIED_PARTIAL at c3916a8; relative loss
 -0.1938926%/-0.0371702%, no five-case mean. See R23_RESULTS.json. R04 retained.
 User requested closing this iteration; no further candidate launched.
+
+## 12/12/2026 — R24/M44
+
+[Version 1](https://www.kaggle.com/code/dxngcm/team3-r24-deadlinestart-m44?scriptVersionId=381563962)
+đã chạy thử thành công trong 779,2 giây. Đã gửi một lượt, Kaggle hiển thị
+Notebook Running, chưa có điểm khi ghi nhận. Không thay final selection.
+[Manifest](experimental/R24_M44_20261212.manifest.json) ghi trạng thái lúc
+đóng gói. Đã kiểm hash trong máy, chưa so từng byte với notebook trên Kaggle.
