@@ -1,0 +1,124 @@
+{
+  "milestone": "R29C_M49C_20261212",
+  "note": "R29C submission snapshot",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R29C_M49C_20261212.ipynb",
+  "selected_policy": "Team3CapacityPolicy",
+  "control_sha256": "9c6aefb743b46e84429a813ff876d139265f4ff23dc40c2b3431a68b3dd97643",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/economic_horizon.py",
+      "original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "canonical_original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "embedded_sha256": "2b37369e30376b138488cdacdf615a5abc370660fcb363feb6d98357625198bb",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r22-horizon"
+    },
+    {
+      "path": "team/research/nmindui_20261209/deadline_start.py",
+      "original_sha256": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+      "canonical_original_sha256": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+      "embedded_sha256": "85d35b24499e38a23e54e9b8c30967ac2ce51ae6e21b8256defae4f543270f14",
+      "removed_imports": [
+        "from .economic_horizon import Team3EconomicHorizonPolicy"
+      ],
+      "cell_id": "r24-deadline"
+    },
+    {
+      "path": "team/research/nmindui_20261209/earned_margin.py",
+      "original_sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+      "canonical_original_sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+      "embedded_sha256": "4efa004feab57906cf3e10ae53f5a1ed95f64fef6682b4343f8687b6a0eaf029",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r20-earned"
+    },
+    {
+      "path": "team/research/nmindui_20261209/recovery_mpc.py",
+      "original_sha256": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+      "canonical_original_sha256": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+      "embedded_sha256": "298ad0302d11cbc09403ebf37640dfafa1d93cfd444da865382b14b9e17af05a",
+      "removed_imports": [
+        "from .deadline_start import Team3DeadlineStartPolicy",
+        "from .earned_margin import Team3EarnedMarginPolicy"
+      ],
+      "cell_id": "r26-recovery"
+    },
+    {
+      "path": "team/research/nmindui_20261209/capacity_envelope.py",
+      "original_sha256": "2d2830fba759d2d60cec448cae85c49c04b2b2c0323064379a73b168f2f16cf1",
+      "canonical_original_sha256": "2d2830fba759d2d60cec448cae85c49c04b2b2c0323064379a73b168f2f16cf1",
+      "embedded_sha256": "e91cd327577a97f85fc05fdc352a8e133d8075874192fdb6636979e2d818116e",
+      "removed_imports": [
+        "from .recovery_mpc import Team3RecoveryPolicy"
+      ],
+      "cell_id": "r29c-capacity"
+    }
+  ],
+  "source_git_head": "11ee8cc6f78e9e5e83b8e9c442bbf716097327af",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "4c618c22d7b4f47d7f13787e0dcae9223d1f93828f5971c38c5c24f8a14fb6c3",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "123d77b396458f26b2027518f3cb57f92d422847408da14961cacc9bb51ecff1"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r26": "Team 3 recovery MPC on R20, AI-assisted",
+    "r29c": "Team 3 capacity_envelope on Recovery MPC c40715d, AI-assisted"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R26C/R29C"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "398e621da0f0e564f2712d93a0530a3b729717d34999571676a79b5f88ec2824"
+}

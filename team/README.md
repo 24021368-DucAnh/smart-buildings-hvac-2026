@@ -1,5 +1,7 @@
 # Workspace nhóm — Smart Buildings HVAC 2026
 
+**12/12/2026 · R29C Capacity** — Đã kiểm tra phần mềm, chưa chạy mô phỏng hay nộp Kaggle. Tạm dừng ở 11ee8cc. [Chi tiết](research/nmindui_20261209/R29C_RESEARCH.md). Các cập nhật bên dưới là lịch sử.
+
 **12/12/2026 · R26C Recovery MPC** — So với R20, loss giảm 0,4770% tại Fairbanks và 0,0403% tại Denver. Chưa có trung bình năm ca. Giữ R04 làm đối chứng. [Chi tiết](research/nmindui_20261209/R26_RESEARCH.md). Các cập nhật bên dưới là lịch sử.
 
 **Cập nhật 12/12:** [R23](research/nmindui_20261209/R23_RESULTS.json) đã kiểm

@@ -54,3 +54,13 @@ hồi quy với Δloss ≤ 1e−7 và cùng ngưỡng comfort. Báo cáo cả ch
 trước 03h, các ngày sau kỳ nghỉ và tác động cả ca. Không mở holdout.
 
     python -m team_tools.run_nmindui_r24 --capacity --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r29c-fairbanks-20261212-01 --max-wall-seconds 1200
+
+## Dừng ở kiểm thử phần mềm ngày 12/12
+
+Review phát hiện gió lạnh có thể làm giảm nhiệt độ dự báo của phòng
+bên cạnh từ 290,00 xuống 288,99 K trong ví dụ tổng hợp. Đã thêm kiểm tra
+phương án sau khi điều phối, bao gồm trường hợp thiếu công suất bù nhiệt.
+66 test đạt, bản Git sạch có 11 test đạt, 1 test đóng gói đã chạy ở bộ chính.
+Review tĩnh tại 11ee8cc xác nhận đúng mã nhúng. Gói c58c60d hết hiệu lực.
+Đã dừng trước rollout theo yêu cầu của thành viên C. Không có bằng chứng
+cải thiện điểm, không dùng số liệu R26C thay cho R29C.

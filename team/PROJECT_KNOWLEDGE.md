@@ -413,3 +413,8 @@ R20/M36 đạt 0,00949 public. R23 hết thời gian chấm, dù chạy thử th
 
 So với R20, loss giảm 0,4770% tại Fairbanks và 0,0403% tại Denver. Chưa có trung bình năm ca. Giữ R04 làm đối chứng.
 [Xem phương pháp và giới hạn](research/nmindui_20261209/R26_RESEARCH.md).
+
+## 12/12/2026 · R29C Capacity
+
+Đã kiểm tra phần mềm, chưa chạy mô phỏng hay nộp Kaggle. Tạm dừng ở 11ee8cc.
+[Xem phương pháp và giới hạn](research/nmindui_20261209/R29C_RESEARCH.md).
