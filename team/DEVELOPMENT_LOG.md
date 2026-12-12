@@ -782,3 +782,7 @@ R28_RESULTS.json. Codex hỗ trợ. Giờ công chưa xác định. Chưa có đ
 
 Source 827b099. Codex hỗ trợ mã, audit, tài liệu và đóng gói. Chưa ghi nhận giờ công. Wall 3588,078 s, CPU 13437,047 s. Chi tiết trong R30_RESEARCH.md.
 53 tests đạt, 14 cảnh báo. Không mở holdout, chưa có đánh giá độc lập.
+
+## 12/12/2026 — R31/M51, trước đối chứng
+
+Nguồn cha 72293d4. directional_reserve.py, evaluator, runner, builder và tiêu chí R31_RESEARCH.md. 53 tests đạt, 14 cảnh báo. DEV và Kaggle R31 chưa chạy. Codex hỗ trợ. Tiếp theo so R30.

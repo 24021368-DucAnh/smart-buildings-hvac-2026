@@ -139,8 +139,10 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R27 là bản nghiên cứu chưa xác nhận. Chờ so sánh R20 và R04."
     if policy == "r28":
         evidence = "R28 thăm dò độ tin cậy của quyết định thả phòng. Chờ kiểm chứng."
-    if policy == "r30":
+    if policy in ("r30", "r31"):
         evidence = "R30 thăm dò R28C và bảo vệ phòng đang sưởi. Chưa xác nhận trên Kaggle."
+    if policy == "r31":
+        evidence = "R31 thăm dò biên nhiệt riêng cho từng phía. Chưa có điểm Kaggle."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -260,7 +262,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
-    elif policy in ("r27", "r28", "r30"):
+    elif policy in ("r27", "r28", "r30", "r31"):
         selected_policy = "Team3ClosingStepPolicy"
         default_milestone = "R27_M47_20261212"
         policy_sources = (*POLICY_SOURCES, (
@@ -270,14 +272,14 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             "r27-close", "closing_step.py",
             "from .earned_margin import Team3EarnedMarginPolicy",
         ))
-        if policy in ("r28", "r30"):
+        if policy in ("r28", "r30", "r31"):
             selected_policy = "Team3ReleaseConfidencePolicy"
             default_milestone = "R28_M48_20261212"
             policy_sources = (*policy_sources, (
                 "r28-confidence", "release_confidence.py",
                 "from .closing_step import Team3ClosingStepPolicy",
             ))
-        if policy == "r30":
+        if policy in ("r30", "r31"):
             selected_policy = "Team3HeatedReleasePolicy"
             default_milestone = "R30_M50_20261212"
             policy_sources = (*policy_sources, (
@@ -302,6 +304,14 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "r30-heat", "heated_release.py", (
                     "from .release_confidence import Team3ReleaseConfidencePolicy",
                     "from .service_cycle import Team3ServiceCyclePolicy",
+                ),
+            ))
+        if policy == "r31":
+            selected_policy = "Team3DirectionalReservePolicy"
+            default_milestone = "R31_M51_20261212"
+            policy_sources = (*policy_sources, (
+                "r31-reserve", "directional_reserve.py", (
+                    "from .heated_release import Team3HeatedReleasePolicy",
                 ),
             ))
     elif policy in ("r23", "r24", "r26"):
@@ -332,7 +342,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "from .deadline_start import Team3DeadlineStartPolicy",
             ))
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24, r26, r27, r28 or r30")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24, r26, r27, r28, r30 or r31")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -729,7 +739,7 @@ cold readings from previous occupied openings. A full clean opening hour
 earns one tick back. R04 handles occupied dispatch. Team 3 AI-assisted,
 based on R24, R22 and nmindui V2 (Apache-2.0). No performance claim.
 """
-    if policy in ("r27", "r28", "r30"):
+    if policy in ("r27", "r28", "r30", "r31"):
         manifest["attribution"]["r20"] = "CtrlX adaptation: https://github.com/MorS1337/sb26-stop-heating (Apache-2.0)"
         manifest["attribution"]["r27"] = "Team 3 closing boundary, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R27"}
@@ -748,11 +758,15 @@ five-minute tick before the configured evening transition. R20 adapts CtrlX
         manifest["attribution"]["r28"] = "Team 3 release confidence, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R27/R28"}
         explanation += "\nR28 checks recent local noise before allowing an inferred vacant zone to relax.\n"
-    if policy == "r30":
+    if policy in ("r30", "r31"):
         manifest["attribution"]["r30"] = "AI-assisted R28 (5d866e4) and team R28C (3597b26) with reheat condition"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R28C/R30"}
         explanation += ("\nR30 combines Team 3 Recovery MPC and Closing Step (R28C) with R28 "
                         "local innovation checks only after four consecutive modeled reheat steps.\n")
+    if policy == "r31":
+        manifest["attribution"]["r31"] = "Team 3 directional reserve over R30, AI-assisted"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R30/R31"}
+        explanation += "R31 adjusts each side using the past hour of signed errors."
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -784,7 +798,7 @@ five-minute tick before the configured evening transition. R20 adapts CtrlX
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26", "r27", "r28", "r30"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26", "r27", "r28", "r30", "r31"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
