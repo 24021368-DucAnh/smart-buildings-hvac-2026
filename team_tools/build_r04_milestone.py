@@ -135,6 +135,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R24 là thử nghiệm. Một cặp Fairbanks chưa đủ để thay R04."
     if policy == "r26":
         evidence = "R26 là thử nghiệm riêng trên R20. Chờ kết quả đo và so sánh."
+    if policy == "r28c":
+        evidence = "So R28C với Recovery MPC. Không cộng mức giảm riêng của hai cơ chế."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -254,7 +256,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
-    elif policy in ("r23", "r24", "r26"):
+    elif policy in ("r23", "r24", "r26", "r28c"):
         selected_policy = "Team3ExpectedRegretPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r22-horizon", "economic_horizon.py", (
@@ -264,7 +266,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         ), (
             "r24-deadline", "deadline_start.py",
             "from .economic_horizon import Team3EconomicHorizonPolicy",
-        ) if policy in ("r24", "r26") else (
+        ) if policy in ("r24", "r26", "r28c") else (
             "r23-regret", "expected_regret.py", (
                 "from .economic_horizon import Team3EconomicHorizonPolicy",
                 "from .policy import Team3HeatBalancePolicy",
@@ -274,7 +276,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
         if policy == "r24":
             selected_policy = "Team3DeadlineStartPolicy"
             default_milestone = "R24_M44_20261212"
-        if policy == "r26":
+        if policy in ("r26", "r28c"):
             selected_policy = "Team3RecoveryPolicy"
             default_milestone = "R26_M46_20261212"
             policy_sources += ((
@@ -286,8 +288,20 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                     "from .earned_margin import Team3EarnedMarginPolicy",
                 ),
             ))
+            if policy == "r28c":
+                selected_policy = "Team3ServiceCyclePolicy"
+                default_milestone = "R28C_M48C_20261212"
+                policy_sources += ((
+                    "r27-closing", "closing_step.py",
+                    "from .earned_margin import Team3EarnedMarginPolicy",
+                ), (
+                    "r28c-cycle", "service_cycle.py", (
+                        "from .closing_step import Team3ClosingStepPolicy",
+                        "from .recovery_mpc import Team3RecoveryPolicy",
+                    ),
+                ))
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24 or r26")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23, r24, r26 or r28c")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -670,7 +684,7 @@ R04 handles actual ON commands and all occupied steps. Model feasibility
 cannot guarantee comfort. AI-assisted research using Team 3 R22 and
 nmindui V2 (Apache-2.0). No performance or release claim. CPU, Internet off.
 """
-    if policy == "r26":
+    if policy in ("r26", "r28c"):
         manifest["attribution"]["r26"] = "Team 3 recovery MPC on R20, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R20/R26"}
         explanation = f"""# Team 3 — {milestone}
@@ -683,6 +697,14 @@ subject to predicted temperature constraints. R20 controls occupied periods.
 The forecasts do not guarantee comfort or savings. AI-assisted development
 on nmindui V2 and the CtrlX earned-margin idea (MorS1337/sb26-stop-heating,
 Apache-2.0). CPU, Internet off. Control SHA-256 `{control_hash}`.
+"""
+        if policy == "r28c":
+            manifest["attribution"]["r28c"] = "Team 3 R26C c40715d and Closing Step 8c26745, AI-assisted"
+            manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R26C/R28C"}
+            explanation += """
+R28C adds Team 3 Closing Step (8c26745) to Recovery MPC (c40715d).
+It requests OFF at the final scheduled action if the observed cadence
+and scheduled transition agree. This can change the next day's recovery.
 """
     notebook = {
         "nbformat": 4,
@@ -715,7 +737,7 @@ Apache-2.0). CPU, Internet off. Control SHA-256 `{control_hash}`.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24", "r26", "r28c"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)
