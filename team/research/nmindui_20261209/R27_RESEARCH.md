@@ -82,3 +82,15 @@ Reward và receipt được đối chiếu theo mã băm. Mã băm log AHU và n
 được tính ở thời điểm phân tích. Notebook giữ nguyên bản đóng gói trước khi chạy.
 Control SHA-256 3472c9fd00fe968284882d623defe4b034e9e2b2769aab320dd425371c6dd4ad.
 Notebook SHA-256 36470424d68e2c4c3a5e10b440c4762ca9bf00294b42ca8b4da441b619c01aec.
+
+## Xác nhận đa khí hậu, thiết kế trước khi chạy
+
+M47 giữ nguyên. Đối chứng ba bên cùng nguồn, gồm R04 chuẩn dự án, R20
+cha trực tiếp và R27. Không tái sử dụng cặp sàng lọc. Đủ 5 ca DEV-SMALL
+× 3 policy × 8.640 bước. Đã đo cặp đơn khoảng 343 s mỗi lượt Fairbanks.
+Tối đa 4 tiến trình evaluator độc lập, mỗi evaluator 1 worker và 1 luồng,
+registry riêng, 1800 s mỗi lượt, 10800 s toàn bộ, không retry.
+Điều kiện xét tiếp với từng chuẩn là mean loss giảm ít nhất 0,1%, mọi ca
+Δloss ≤ 1e−7, Δcomfort ≤ 1e−6, không có fallback, R27 kích hoạt trên cả
+năm ca. Đọc thêm lệnh bật, chi phí, carbon và log đúng mốc đóng cửa.
+Chỉ xét review khi qua cả hai chuẩn. Không thay lựa chọn Kaggle.
