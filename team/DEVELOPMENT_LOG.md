@@ -752,3 +752,4 @@ theo giờ trên clone sạch, 51 tests sau bổ sung tại workspace. SHA noteb
 36470424d68e2c4c3a5e10b440c4762ca9bf00294b42ca8b4da441b619c01aec không đổi.
 Bước sau kiểm tra bằng log nội bộ quyết định thả phòng và thời điểm hồi nhiệt.
 Mã và phân tích có Codex hỗ trợ, không xác định giờ công. Chưa có review độc lập.
+Clone sạch 91abd08 đạt 51 kiểm thử, SHA-256 báo cáo khớp R27_PHASES.json. Khóa LF cho JSON đối chứng để bảo toàn mã băm trên Windows.
