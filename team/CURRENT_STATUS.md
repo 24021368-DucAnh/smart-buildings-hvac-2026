@@ -1,5 +1,7 @@
 # Trạng thái hiện tại — đọc trang này trước
 
+**12/12 — R20 diagnosis và hướng kế tiếp:** [phân tích](report/R20_DIAGNOSIS_AND_NEXT_20261212.md). Fairbanks cost+carbon saving3.70006e-5 bù comfortincrease5.62776e-6, nên totalloss giảm nhưng strictcomfortgate fail. Không có rawR20trace để kết luận giờ/zone/mép gây vi phạm. Không lặp passive-reserve đã thất bại. Ưu tiên nghiên cứu deadline-aware startupMPC trênR04, sau diagnostic opportunity; chưa implementation/run. R23 giữ frozen, chưa có score mới trong lượt này; R04 baseline.
+
 ## Cập nhật12/12 — điểm và nghiên cứu mới
 
 **R20 EarnedMargin M36 đạt0.00949 theo ảnh submissions người dùng gửi.**

@@ -1,0 +1,105 @@
+{
+  "r20_cases": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "loss_gain_percent": 0.07408671639389808,
+      "delta_loss": -3.137279924414482e-05,
+      "comfort_delta": 5.627763835782621e-06,
+      "comfort_relative_percent": 0.7870679486767852,
+      "cost_delta": -1.1143379115646779e-05,
+      "carbon_delta": -2.5857243854929962e-05,
+      "comfort_gate_pass": false,
+      "margin_relax_steps": 2736,
+      "violation_zone_steps": 1334,
+      "baseline_credited_departures": 424,
+      "candidate_credited_departures": 307
+    },
+    {
+      "scenario": "building_train_2/denver_8",
+      "loss_gain_percent": 2.01724070186002,
+      "delta_loss": -7.377083175436321e-05,
+      "comfort_delta": -6.106095705900433e-05,
+      "comfort_relative_percent": -83.69358531288796,
+      "cost_delta": -5.3435914467762045e-06,
+      "carbon_delta": -7.366284494141322e-06,
+      "comfort_gate_pass": true,
+      "margin_relax_steps": 2736,
+      "violation_zone_steps": 1007,
+      "baseline_credited_departures": 459,
+      "candidate_credited_departures": 469
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "loss_gain_percent": 1.1291074510371222,
+      "delta_loss": -1.3466434897627198e-05,
+      "comfort_delta": 3.329565948146436e-07,
+      "comfort_relative_percent": 21.27401229965505,
+      "cost_delta": -8.755376178568378e-06,
+      "carbon_delta": -5.044015240653413e-06,
+      "comfort_gate_pass": true,
+      "margin_relax_steps": 2880,
+      "violation_zone_steps": 205,
+      "baseline_credited_departures": 313,
+      "candidate_credited_departures": 308
+    },
+    {
+      "scenario": "building_train_5/atlanta_6",
+      "loss_gain_percent": 0.38871524927722007,
+      "delta_loss": -1.5636265810893557e-05,
+      "comfort_delta": 6.695619137886412e-07,
+      "comfort_relative_percent": 27.038685260575658,
+      "cost_delta": -1.2234355346191564e-05,
+      "carbon_delta": -4.071481914622813e-06,
+      "comfort_gate_pass": true,
+      "margin_relax_steps": 2880,
+      "violation_zone_steps": 520,
+      "baseline_credited_departures": 1029,
+      "candidate_credited_departures": 971
+    },
+    {
+      "scenario": "building_train_7/singapore_6",
+      "loss_gain_percent": 0.3502743820916122,
+      "delta_loss": -1.8799658519802823e-05,
+      "comfort_delta": -3.447338485113642e-07,
+      "comfort_relative_percent": -6.191910778338486,
+      "cost_delta": -1.4904848972542052e-05,
+      "carbon_delta": -3.5500659335714873e-06,
+      "comfort_gate_pass": true,
+      "margin_relax_steps": 2880,
+      "violation_zone_steps": 57,
+      "baseline_credited_departures": 167,
+      "candidate_credited_departures": 171
+    }
+  ],
+  "loss_delta_sum": -0.0001530459902268316,
+  "denver_absolute_gain_share": 0.48201740957098205,
+  "fairbanks_energy_component_saving": 3.700062297057674e-05,
+  "fairbanks_comfort_over_gate_factor": 5.627763835782622,
+  "fairbanks_posthoc_zero_occupancy_on_loss_share": 0.2551685400305993,
+  "posthoc_scope": "R23 paired-run R04 baseline, not R20 trajectory; observed-zero/any-ON is not proof of preheat or avoidable waste",
+  "remaining_from_displayed_r20_percent": 1.1591148577450023,
+  "new_simulations": false,
+  "evidence_scope": "Portable report arithmetic and static policy inspection; no new raw trace, control experiment or live Kaggle poll",
+  "sources": {
+    "r20_report": {
+      "revision": "9447cf5e0ee4a2d8e7a90d6a2412bd92b4b5af58",
+      "path": "team/research/nmindui_20261209/R20_RESULTS.json",
+      "sha256": "554cdcd42883d2d0bebdf3e41ac83bde5385edb492405d654e1ea0133223566c"
+    },
+    "r20_policy": {
+      "revision": "9447cf5e0ee4a2d8e7a90d6a2412bd92b4b5af58",
+      "path": "team/research/nmindui_20261209/earned_margin.py",
+      "sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e"
+    },
+    "r23_report": {
+      "revision": "43d7a91e14ffb1232bf302ff90c7422a974183eb",
+      "path": "team/research/nmindui_20261209/R23_RESULTS.json",
+      "sha256": "2ac85a0a38c6f6956d9131861e63f9ae27c9b3d4c11c7c357d18dd35f685f39e"
+    },
+    "reserve_report": {
+      "revision": "e5d22ebbd02998570c8295104ddca14ef05a502c",
+      "path": "team/report/R20_PASSIVE_RESERVE_20261211.md",
+      "sha256": "96e41a56f4334c46d7a9785b3936ada08cfcc77b144dbfeecdd00bf104930562"
+    }
+  }
+}

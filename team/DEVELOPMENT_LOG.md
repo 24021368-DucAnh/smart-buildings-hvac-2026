@@ -499,3 +499,31 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
   reviewer found no Critical/Important; no network/rawdata/runtime re-audit.
   Same Notion B dossier updated with dated teamresults and preserved history.
   This is a docs-only milestone; prediction hashes remain unchanged.
+
+
+## 2026-12-12 — R20 objective/comfort diagnosis and next lever
+
+- Recomputed5case weighted components from pinned9447cf5 report: Fairbanks
+  energycomponent saving3.7000623e-5 offsetscomfort+5.6277638e-6, totaldelta
+  -3.1372799e-5; strictcomfort1e-6 fails5.63x. Denver48.20% of absoluteDEVgain.
+  Differentaggregateobjective and percaseconstraint explain the coexistence;
+  hiddenKagglecomponent causality is not known from roundedscore0.00949.
+- Static earned_margin review: seen/currentestimate in-band does not guarantee
+  nextaction outcome; immediateR04targetrestore doesn'trestorethermalstate.
+  Shared occupancyinnovation and symmetriccredit are possible interactions,
+  not proven eventcauses. RawR20trace unavailable in checked localartifactroots;
+  do not substituteR23/R15 traces or countdiagnostics for officialpenalty.
+- Priorpassivereserve screen/readback alreadyfailed vsR04; residualMAE gain
+  didnotreduce missedcoldcrossings. No repeatedguard/controller experiment.
+- Selected nextresearch lever deadline-aware startupMPC onR04, distinctfrom
+  R19constantheat/ramp, R09/R10prestart and R23occupiedMPC. R23R04posthoc
+  zerooccupancyON bucket25.52% is opportunityprioritization, not avoidablegain.
+  Diagnostic prerequisite, model/deadline/plant uncertainty and prospective
+  boundedpilot gates documented. NOT IMPLEMENTED/NOT RUN; noR23duplicate.
+- Report/JSON sourcehasharithmetic checked; independentstaticreview requested.
+  SameNotiondossier to update. No predictionchange/notebook, benchmark,
+  submission/mainmerge. Codex-assistedanalysis; humanhoursunknown.
+
+- Final static review: no Critical/Important; verified pinnedcomponentmath,
+  percentages/Denver share, source-vs-causal limits, R23bucket attribution and
+  proposedstartup scope. Notion B dossier updated. No runtime/gain claim.
