@@ -39,3 +39,14 @@ def test_reject_action_mismatch(tmp_path):
     p.mismatch = 1
     with pytest.raises(ValueError):
         p.dump(tmp_path/"bad.npz")
+
+
+def test_align_permuted_sensor_lag_and_reject_drift():
+    from team_tools.report_r28_trace import align
+    sensor = np.arange(30.).reshape(10, 3)
+    seen = np.vstack((sensor[0], sensor[:-1, [2, 0, 1]]))
+    mapping, error = align(seen, sensor)
+    assert list(mapping) == [2, 0, 1] and error == 0
+    seen[3, 0] += .01
+    with pytest.raises(ValueError):
+        align(seen, sensor)

@@ -753,3 +753,11 @@ theo giờ trên clone sạch, 51 tests sau bổ sung tại workspace. SHA noteb
 Bước sau kiểm tra bằng log nội bộ quyết định thả phòng và thời điểm hồi nhiệt.
 Mã và phân tích có Codex hỗ trợ, không xác định giờ công. Chưa có review độc lập.
 Clone sạch 91abd08 đạt 51 kiểm thử, SHA-256 báo cáo khớp R27_PHASES.json. Khóa LF cho JSON đối chứng để bảo toàn mã băm trên Windows.
+
+## 12/12/2026 — Chẩn đoán R28 trên R20/R27
+
+Nguồn e75fe28, team/evaluate_r28_trace.py và team_tools/run_r28_trace.py.
+13 kiểm thử đạt. Bốn trace 8.640 bước xác nhận action và reward cũ, wall
+793,812 s, CPU từng lượt xem R28_TRACE.json. [Phân tích](research/nmindui_20261209/R28_TRACE.md).
+Không sửa dự đoán, không tạo điểm hay notebook mới ở bước này. Tiếp theo
+kiểm tra nhiễu trước quyết định thả phòng. Codex hỗ trợ. Giờ công chưa biết.
