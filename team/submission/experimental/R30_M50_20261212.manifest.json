@@ -1,0 +1,157 @@
+{
+  "milestone": "R30_M50_20261212",
+  "note": "R30 submission snapshot",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R30_M50_20261212.ipynb",
+  "selected_policy": "Team3HeatedReleasePolicy",
+  "control_sha256": "1061bc5dafba5b3439b4d79abc8db7552eb7d40a5954d9fffc98e8270732eb95",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "60681f40c981d391b8917b1b1b84b32fca8c44a54e16e1f01f21e43f8d9639e3",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/earned_margin.py",
+      "original_sha256": "47c9cfd2bbf1727e689e20e025fde951af678720004c7787f9616f613d00af5e",
+      "canonical_original_sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+      "embedded_sha256": "4efa004feab57906cf3e10ae53f5a1ed95f64fef6682b4343f8687b6a0eaf029",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r20-margin"
+    },
+    {
+      "path": "team/research/nmindui_20261209/closing_step.py",
+      "original_sha256": "137e31337d0d9babc04b4391cde0714f4c8ce34d138ebacbd6640232a5dcffdf",
+      "canonical_original_sha256": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+      "embedded_sha256": "53140ac9636df20d99043fbd42f0bf52f69d9c7721b8bffe641b00bea57e2771",
+      "removed_imports": [
+        "from .earned_margin import Team3EarnedMarginPolicy"
+      ],
+      "cell_id": "r27-close"
+    },
+    {
+      "path": "team/research/nmindui_20261209/release_confidence.py",
+      "original_sha256": "a30a3209992ebd71c3756723b832352c9dd5d96d7917a6fe448ba94c55d2ebc1",
+      "canonical_original_sha256": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+      "embedded_sha256": "c18a3c426c936eaad0ab110f78d41f2fae1bb553b9892e3c9605315cc07de033",
+      "removed_imports": [
+        "from .closing_step import Team3ClosingStepPolicy"
+      ],
+      "cell_id": "r28-confidence"
+    },
+    {
+      "path": "team/research/nmindui_20261209/economic_horizon.py",
+      "original_sha256": "27c0063528dd3a9bd73725d04186b8bef52b5a335aa33fb5841771530fdbf7d4",
+      "canonical_original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "embedded_sha256": "2b37369e30376b138488cdacdf615a5abc370660fcb363feb6d98357625198bb",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r22-horizon"
+    },
+    {
+      "path": "team/research/nmindui_20261209/deadline_start.py",
+      "original_sha256": "329b6c631ac8dfefb3a9dea90b1d5a5b3f5e6532f50e54952474af53d627a490",
+      "canonical_original_sha256": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+      "embedded_sha256": "85d35b24499e38a23e54e9b8c30967ac2ce51ae6e21b8256defae4f543270f14",
+      "removed_imports": [
+        "from .economic_horizon import Team3EconomicHorizonPolicy"
+      ],
+      "cell_id": "r24-deadline"
+    },
+    {
+      "path": "team/research/nmindui_20261209/recovery_mpc.py",
+      "original_sha256": "436ecd5ca84b6aabd69b877f19a3512f859b5d4fa604b77edd90c187114dec12",
+      "canonical_original_sha256": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+      "embedded_sha256": "298ad0302d11cbc09403ebf37640dfafa1d93cfd444da865382b14b9e17af05a",
+      "removed_imports": [
+        "from .deadline_start import Team3DeadlineStartPolicy",
+        "from .earned_margin import Team3EarnedMarginPolicy"
+      ],
+      "cell_id": "r26c-recovery"
+    },
+    {
+      "path": "team/research/nmindui_20261209/service_cycle.py",
+      "original_sha256": "f90bf6dfa2e025200d56fc8fedf6ec27974838537f9adc720ea4fa7b8d9629c2",
+      "canonical_original_sha256": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+      "embedded_sha256": "0a5325ccc5f057ce53b8f084bd21ba71f6e7cd0cd21946defa0dad4306f40683",
+      "removed_imports": [
+        "from .closing_step import Team3ClosingStepPolicy",
+        "from .recovery_mpc import Team3RecoveryPolicy"
+      ],
+      "cell_id": "r28c-cycle"
+    },
+    {
+      "path": "team/research/nmindui_20261209/heated_release.py",
+      "original_sha256": "03faad4f75a900612c905b0d31cb8ae49cdc7046fec655521dcb392a1ddabf51",
+      "canonical_original_sha256": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+      "embedded_sha256": "c3bf5ddc84fb1b3c3eb1af3070defc482688a371a24becd45e88016ef81825e0",
+      "removed_imports": [
+        "from .release_confidence import Team3ReleaseConfidencePolicy",
+        "from .service_cycle import Team3ServiceCyclePolicy"
+      ],
+      "cell_id": "r30-heat"
+    }
+  ],
+  "source_git_head": "827b099fe5121eb6c249147b966f5bd4c8bae5dc",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "d6fdc41f1b4a1ca880758625bfde109a7341f37e53a12d47ae8da4aa89b43eb2",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "a36635bf2be995e1f9c7493fc87fc1f1288e03fc93ea62e8bd5c663614d2f54e"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r20": "CtrlX adaptation: https://github.com/MorS1337/sb26-stop-heating (Apache-2.0)",
+    "r27": "Team 3 closing boundary, AI-assisted",
+    "r30": "AI-assisted R28 (5d866e4) and team R28C (3597b26) with reheat condition"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R28C/R30"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "52d12356384fa17dbea8fc1a0a2707cf4927f2438f7cc0240268f8ac3a7a59fd"
+}

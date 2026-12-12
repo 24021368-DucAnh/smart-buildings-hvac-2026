@@ -31,3 +31,29 @@ Nguồn nhóm từ 3597b26 và 5d866e4, kế thừa nmindui V2 (PROVENANCE.json)
 CtrlX https://github.com/MorS1337/sb26-stop-heating (Apache-2.0). Codex hỗ
 trợ mã, thử nghiệm và tài liệu, không suy ra giờ người làm. Đây là nghiên cứu
 trên DEV đã xem. Chưa xác nhận khả năng tổng quát hoặc điểm Kaggle.
+
+## Kết quả tại 827b099
+
+25/25 lượt, 216.000 bước, 0 lần chạy lại. Wall 3.588,078 s, tổng CPU các lượt 13.437,047 s. [Kết quả](R30_COMPARISON.json) và [phân tích theo ngày](R30_PHASES.json) đã đối chiếu với log. Hash thành phần reward R04 và R20 trùng cả năm ca của phép so R27. Để kiểm lại, dùng mã audit của commit tài liệu dưới dạng module artifacts.audit_r30 tại checkout 827b099 và thư mục log nguyên gốc.
+
+| Chính sách | Mean loss | R30 giảm tương đối |
+|---|---:|---:|
+| R04 | 0,0113176054 | 0,9409% |
+| R20 | 0,0112864108 | 0,6671% |
+| R26C | 0,0112457588 | 0,3080% |
+| R28C | 0,0112233949 | 0,1094% |
+| R30 | 0,0112111189 | — |
+
+| Ca | Giảm loss so R20 | Δcomfort × 10⁶ so R20 | Giảm loss so R28C | Số bước-vùng bảo vệ |
+|---|---:|---:|---:|---:|
+| Fairbanks | 0,8323% | −87,268 | −0,00127% | 103 |
+| Denver | 0,3375% | +0,138 | 1,7043% | 62 |
+| Phoenix | −0,1773% | +2,223 | 0% | 0 |
+| Atlanta | 0,1525% | −1,457 | 0% | 0 |
+| Singapore | 0,1527% | −4,703 | 0% | 0 |
+
+**KEEP_R04**. Phoenix vượt ngưỡng comfort +1 so R04 (+2,556), R20 và R26C, đồng thời tăng loss so R20 và R26C. Fairbanks tăng loss 5,323×10⁻⁷ so R28C. Không thay mặc định. M50 chỉ thăm dò, chưa xác minh Kaggle.
+
+Bỏ Fairbanks, mean loss bốn ca còn lại giảm 0,1720% so R20. Đóng góp riêng của B thể hiện khi so trực tiếp với R28C. Denver chỉ chặn một lần nhưng giữ được 62 bước. Trong 29 ngày đủ 288 bước, bỏ ngày hiệu quả nhất thì lợi ích cộng dồn ở Denver giảm từ 0,53489 còn 0,00187. Chưa đủ để khẳng định khả năng tổng quát.
+
+Tại Phoenix, bộ lọc bỏ qua ba lần bảo vệ và cho cùng loss với R28C. So với R26C, phần đóng ca tiết kiệm 0,02560 đơn vị loss tích lũy nhưng buổi sáng và ban ngày tăng tổng 0,04448. Tiếp theo A kiểm tra trạng thái nhiệt trước đóng ca, B đo mức thiếu tiện nghi sáng hôm sau, C thử điều kiện cho phép đóng sớm và đối chứng với R26C. Đây là giả thuyết cần kiểm tra, chưa có bằng chứng nhân quả.

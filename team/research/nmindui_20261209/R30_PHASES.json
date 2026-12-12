@@ -1,0 +1,898 @@
+{
+  "status": "VERIFIED_PHASE_LOGS",
+  "source": "827b099fe5121eb6c249147b966f5bd4c8bae5dc",
+  "comparison_sha256": "8da5dcaf9b7e88745833c0ad3ecb935215d99818307fc36847e03185834e8198",
+  "cases": {
+    "building_train_1/fairbanks_1": {
+      "hashes_at_analysis": {
+        "team3_flow_pressure_r04": {
+          "ahu": "0dc56e419670551d70fff752e1c47db86ed700d99125b8bc278b043d0c0a989a",
+          "temperatures": "13c1644f25758c424135b51f7929e5a52e88f1e91987b448d9333a1323dabdf5"
+        },
+        "team3_earned_margin_r20": {
+          "ahu": "a4096503b0791ac72d0080ae0fe592d3fe692ea634d1924cadc8ebf69f2669ae",
+          "temperatures": "5368fcd0826e97a682c9a83e0e65bbfd7041a2d9dcaa03ebdfba73de85465620"
+        },
+        "team3_recovery_mpc_r26": {
+          "ahu": "45ba541525391f91194250b61fb9b7c2ba51067a30af97057b2294ac05ef5f2c",
+          "temperatures": "bf066f4dd2c57bd0cae0b9b6ca9ec42a8fbd674d632046d8bc9412170ffef49a"
+        },
+        "team3_service_cycle_r28c": {
+          "ahu": "e86daecc79aacb31c6bae8e5f6b762c90cbdb5eb19083ff98bfba16b476ffaf8",
+          "temperatures": "c0bf5dec93f60500784edb524c436b465f3856383e03085a3a9079e7279c963f"
+        },
+        "team3_heated_release_r30": {
+          "ahu": "68c1e647c7aa5bed025d96c4d71a786b25f7bbfbd333304672c5271ca08b9d57",
+          "temperatures": "fc156dc62c9b76674ae7da3e33f3f0b682bd2c7aa3dcf85484bd50a603243e20"
+        }
+      },
+      "contrasts": {
+        "team3_flow_pressure_r04": {
+          "sensitivity": {
+            "all_gain": 3.3367069097148487,
+            "full_days": 29,
+            "complete_gain": 2.55949838309607,
+            "complete_without_best": 2.1381042137218174,
+            "wins": 19,
+            "losses": 2
+          },
+          "phases": {
+            "morning": -5.222684406529879,
+            "day": 2.820572941796854,
+            "last_before_close": 0.0587602099403739,
+            "close": -0.9900179990145261,
+            "night": -0.003337655907671433
+          },
+          "afternoon": {
+            "day": "2023-01-20",
+            "delta_at_peak": 0.0015217610362014964,
+            "delta_all": 0.010648965448568505,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 66,
+              "hot_ticks": 0,
+              "lowest_K": 290.5785405799919,
+              "highest_K": 296.94286898637193,
+              "coldest_field": "zone_20_temp"
+            },
+            "candidate": {
+              "comfort": 0.0015217610362014964,
+              "cold_ticks": 66,
+              "hot_ticks": 0,
+              "lowest_K": 290.9855965208145,
+              "highest_K": 296.97750340772404,
+              "coldest_field": "zone_24_temp"
+            }
+          }
+        },
+        "team3_earned_margin_r20": {
+          "sensitivity": {
+            "all_gain": 3.0428492139908485,
+            "full_days": 29,
+            "complete_gain": 2.255237875680905,
+            "complete_without_best": 1.934525521370233,
+            "wins": 18,
+            "losses": 3
+          },
+          "phases": {
+            "morning": -5.063115297161858,
+            "day": 3.0121893668547273,
+            "last_before_close": 0.016345086507499218,
+            "close": -1.0038909334034543,
+            "night": -0.004377436787763145
+          },
+          "afternoon": {
+            "day": "2023-01-26",
+            "delta_at_peak": -0.03399422055762357,
+            "delta_all": -0.031090027495612554,
+            "baseline": {
+              "comfort": 0.0352302146101465,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.11113238278443,
+              "highest_K": 297.02032773776324,
+              "coldest_field": "zone_25_temp"
+            },
+            "candidate": {
+              "comfort": 0.0012359940525229261,
+              "cold_ticks": 25,
+              "hot_ticks": 0,
+              "lowest_K": 290.9972868678031,
+              "highest_K": 296.98442341158034,
+              "coldest_field": "zone_34_temp"
+            }
+          }
+        },
+        "team3_recovery_mpc_r26": {
+          "sensitivity": {
+            "all_gain": 1.2971983998577343,
+            "full_days": 29,
+            "complete_gain": 1.284698881165241,
+            "complete_without_best": 1.0965840891294647,
+            "wins": 16,
+            "losses": 4
+          },
+          "phases": {
+            "morning": -0.9126856053771917,
+            "day": 0.6276348440442234,
+            "last_before_close": 0.00812597293406725,
+            "close": -1.0158933507555048,
+            "night": -0.004380260703328531
+          },
+          "afternoon": {
+            "day": "2023-01-09",
+            "delta_at_peak": 0.0020187278192679535,
+            "delta_all": 0.0027964259839890833,
+            "baseline": {
+              "comfort": 0.009796916179766411,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.351609505907,
+              "highest_K": 295.76403216039347,
+              "coldest_field": "zone_32_temp"
+            },
+            "candidate": {
+              "comfort": 0.011815643999034365,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.3490472053065,
+              "highest_K": 295.76566420662385,
+              "coldest_field": "zone_32_temp"
+            }
+          }
+        },
+        "team3_service_cycle_r28c": {
+          "sensitivity": {
+            "all_gain": -0.004598776111379266,
+            "full_days": 29,
+            "complete_gain": -0.011739865178242326,
+            "complete_without_best": -0.015183596289716661,
+            "wins": 2,
+            "losses": 2
+          },
+          "phases": {
+            "morning": -0.00974087801296264,
+            "day": 0.01417769433464855,
+            "last_before_close": 0.00016195978969335556,
+            "close": 0.0,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-01-25",
+            "delta_at_peak": -3.873838213621638e-05,
+            "delta_all": -3.4046800919896016e-05,
+            "baseline": {
+              "comfort": 0.00022821280249445404,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.22629549169346,
+              "highest_K": 297.3159983787484,
+              "coldest_field": "zone_7_temp"
+            },
+            "candidate": {
+              "comfort": 0.00018947442035823766,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.22629554534126,
+              "highest_K": 297.3159983782846,
+              "coldest_field": "zone_7_temp"
+            }
+          }
+        }
+      }
+    },
+    "building_train_2/denver_8": {
+      "hashes_at_analysis": {
+        "team3_flow_pressure_r04": {
+          "ahu": "e65cead7be07612d8467d05a4906329945904fac39c1de9672937c3b7a4c6712",
+          "temperatures": "25a35319ab6c596044f402f0fd069cbb609c127b9f53e1a436bcfcc0b0a7a7fe"
+        },
+        "team3_earned_margin_r20": {
+          "ahu": "115cc0d8ed6f49baafcf66ba2749ebfa3f4d7d970bafde50bc8d25ac11b1ccc5",
+          "temperatures": "557b7aa7c79f3b498b4056406abd36fb8a3b73693fe3509ac4347414c47d062d"
+        },
+        "team3_recovery_mpc_r26": {
+          "ahu": "9cb1e49bf7b710cb3247f00458645dbe53bb3e3754d55077577fa796eb1efb00",
+          "temperatures": "ea39f9c452c39ddd4b4876953a2aef55d5aa87ca1e36cb5b6d1bb15c42b7c46f"
+        },
+        "team3_service_cycle_r28c": {
+          "ahu": "c6ba03ece817cb8cf60f02ab22268a03324835ddb3846ce88d85a612bd8fb049",
+          "temperatures": "603ff6f6d1e2c9959eccc92c4fee5d464d5441e109c443adc156814f16217817"
+        },
+        "team3_heated_release_r30": {
+          "ahu": "2b4fdd2f0277c326d724265af08e589f7738459be7202b8a17fcd4a73ac4de34",
+          "temperatures": "de6ceb77a18f839d601afbf2887926523af7edefce21a01f908885605bd471ad"
+        }
+      },
+      "contrasts": {
+        "team3_flow_pressure_r04": {
+          "sensitivity": {
+            "all_gain": 0.7443382452547667,
+            "full_days": 29,
+            "complete_gain": 0.7429320543378708,
+            "complete_without_best": 0.18501340564034763,
+            "wins": 19,
+            "losses": 2
+          },
+          "phases": {
+            "morning": -0.060105064294475596,
+            "day": -0.616190129716415,
+            "last_before_close": -2.401240635663271e-05,
+            "close": -0.06728077298248536,
+            "night": -0.0007382658550341148
+          },
+          "afternoon": {
+            "day": "2023-12-01",
+            "delta_at_peak": -0.5449022605152095,
+            "delta_all": -0.5305482533616811,
+            "baseline": {
+              "comfort": 0.5471422297647223,
+              "cold_ticks": 57,
+              "hot_ticks": 0,
+              "lowest_K": 290.90780150914736,
+              "highest_K": 296.9875045761532,
+              "coldest_field": "zone_66_temp"
+            },
+            "candidate": {
+              "comfort": 0.002239969249512796,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.93436943301367,
+              "highest_K": 297.00511989149913,
+              "coldest_field": "zone_0_temp"
+            }
+          }
+        },
+        "team3_earned_margin_r20": {
+          "sensitivity": {
+            "all_gain": 0.10446672223042697,
+            "full_days": 29,
+            "complete_gain": 0.10447250015567988,
+            "complete_without_best": 0.08469174144556746,
+            "wins": 20,
+            "losses": 1
+          },
+          "phases": {
+            "morning": -0.040221789487986825,
+            "day": 0.0035211046342737973,
+            "last_before_close": -0.00025761808501556516,
+            "close": -0.06677015343666426,
+            "night": -0.0007382658550341148
+          },
+          "afternoon": {
+            "day": "2023-11-08",
+            "delta_at_peak": 0.0011554757222455693,
+            "delta_all": 0.0017041248640992993,
+            "baseline": {
+              "comfort": 0.000358507833971089,
+              "cold_ticks": 9,
+              "hot_ticks": 0,
+              "lowest_K": 291.542619682763,
+              "highest_K": 296.9998206040834,
+              "coldest_field": "zone_83_temp"
+            },
+            "candidate": {
+              "comfort": 0.0015139835562166582,
+              "cold_ticks": 9,
+              "hot_ticks": 0,
+              "lowest_K": 291.5418253932121,
+              "highest_K": 296.9998992477453,
+              "coldest_field": "zone_83_temp"
+            }
+          }
+        },
+        "team3_recovery_mpc_r26": {
+          "sensitivity": {
+            "all_gain": 0.0945600309787551,
+            "full_days": 29,
+            "complete_gain": 0.09478885507269297,
+            "complete_without_best": 0.0799578460464545,
+            "wins": 19,
+            "losses": 2
+          },
+          "phases": {
+            "morning": -0.029424946813378483,
+            "day": 0.002461293071974069,
+            "last_before_close": -0.0002135231625288725,
+            "close": -0.06664458821978769,
+            "night": -0.0007382658550341148
+          },
+          "afternoon": {
+            "day": "2023-11-08",
+            "delta_at_peak": 0.001190634514406952,
+            "delta_all": 0.0009251462211608448,
+            "baseline": {
+              "comfort": 0.0003233490418097062,
+              "cold_ticks": 9,
+              "hot_ticks": 0,
+              "lowest_K": 291.54259245495206,
+              "highest_K": 296.9998274221247,
+              "coldest_field": "zone_83_temp"
+            },
+            "candidate": {
+              "comfort": 0.0015139835562166582,
+              "cold_ticks": 9,
+              "hot_ticks": 0,
+              "lowest_K": 291.5418253932121,
+              "highest_K": 296.9998992477453,
+              "coldest_field": "zone_83_temp"
+            }
+          }
+        },
+        "team3_service_cycle_r28c": {
+          "sensitivity": {
+            "all_gain": 0.5349226445541717,
+            "full_days": 29,
+            "complete_gain": 0.5348908175365068,
+            "complete_without_best": 0.001865500642452389,
+            "wins": 2,
+            "losses": 0
+          },
+          "phases": {
+            "morning": -0.0018708594143390656,
+            "day": -0.5332254730747081,
+            "last_before_close": 0.00017368793487548828,
+            "close": 0.0,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-12-01",
+            "delta_at_peak": -0.5474968287549019,
+            "delta_all": -0.5475003880173973,
+            "baseline": {
+              "comfort": 0.5497367980044147,
+              "cold_ticks": 57,
+              "hot_ticks": 0,
+              "lowest_K": 290.8938520230541,
+              "highest_K": 297.00511989149913,
+              "coldest_field": "zone_66_temp"
+            },
+            "candidate": {
+              "comfort": 0.002239969249512796,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.93436943301367,
+              "highest_K": 297.00511989149913,
+              "coldest_field": "zone_0_temp"
+            }
+          }
+        }
+      }
+    },
+    "building_train_4/phoenix_8": {
+      "hashes_at_analysis": {
+        "team3_flow_pressure_r04": {
+          "ahu": "1f54f2067501de62bcba3c1f37f31c7229e77c10860a436fe8b9f36aaedfa6ae",
+          "temperatures": "928130c67822b5d9fe36504e3b8b82860518db8b0446e4cae0955934ca5784b7"
+        },
+        "team3_earned_margin_r20": {
+          "ahu": "481c0b69b8f542e74fcb21802e80dca931f473d21c7d9ae5b49551443f9c3907",
+          "temperatures": "7ac4cca35080055461d0aff9aac89957e562239269d62d0226b91f47c172b235"
+        },
+        "team3_recovery_mpc_r26": {
+          "ahu": "0150e6d3db0e2f22fcb761edf4ce865829a950225fc75e7b9e6ec75e7e44b7e4",
+          "temperatures": "c180aafdae98f7c648271e68e2e278528f2bfd44f3b07b5eb59fef140effcb1d"
+        },
+        "team3_service_cycle_r28c": {
+          "ahu": "07dc65d0cf2e8f87a4116894043fd7ada157440886a6064291004980f6a81d23",
+          "temperatures": "9408d1e510759bc4b6c0fa92c4bbce9a6170f297308b616d8d6bd1b8a9f5026e"
+        },
+        "team3_heated_release_r30": {
+          "ahu": "07dc65d0cf2e8f87a4116894043fd7ada157440886a6064291004980f6a81d23",
+          "temperatures": "9408d1e510759bc4b6c0fa92c4bbce9a6170f297308b616d8d6bd1b8a9f5026e"
+        }
+      },
+      "contrasts": {
+        "team3_flow_pressure_r04": {
+          "sensitivity": {
+            "all_gain": 0.09829034384165425,
+            "full_days": 29,
+            "complete_gain": 0.09769224289630074,
+            "complete_without_best": 0.07736952202685643,
+            "wins": 19,
+            "losses": 2
+          },
+          "phases": {
+            "morning": 0.005509762879228219,
+            "day": -0.07631125903571956,
+            "last_before_close": -0.000165821285918355,
+            "close": -0.02576566561765503,
+            "night": -0.001557360781589523
+          },
+          "afternoon": {
+            "day": "2023-12-08",
+            "delta_at_peak": 0.00041290281806141135,
+            "delta_all": 0.0005912964635513162,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 294.01462805490956,
+              "highest_K": 298.1497083453923,
+              "coldest_field": "zone_29_temp"
+            },
+            "candidate": {
+              "comfort": 0.00041290281806141135,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.97247725822245,
+              "highest_K": 298.1338734811126,
+              "coldest_field": "zone_29_temp"
+            }
+          }
+        },
+        "team3_earned_margin_r20": {
+          "sensitivity": {
+            "all_gain": -0.018059653673844878,
+            "full_days": 29,
+            "complete_gain": -0.018142924156563822,
+            "complete_without_best": -0.025936726458894555,
+            "wins": 14,
+            "losses": 7
+          },
+          "phases": {
+            "morning": 0.01879609248135239,
+            "day": 0.025067174865398556,
+            "last_before_close": 8.411158341914415e-05,
+            "close": -0.025604600887163542,
+            "night": -0.00028312436916166916
+          },
+          "afternoon": {
+            "day": "2023-12-08",
+            "delta_at_peak": 0.00041290281806141135,
+            "delta_all": 0.0004735674013659263,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.9879775488617,
+              "highest_K": 298.0739662929423,
+              "coldest_field": "zone_15_temp"
+            },
+            "candidate": {
+              "comfort": 0.00041290281806141135,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.97247725822245,
+              "highest_K": 298.1338734811126,
+              "coldest_field": "zone_29_temp"
+            }
+          }
+        },
+        "team3_recovery_mpc_r26": {
+          "sensitivity": {
+            "all_gain": -0.018671587175049353,
+            "full_days": 29,
+            "complete_gain": -0.018755095145024825,
+            "complete_without_best": -0.026548897447355557,
+            "wins": 14,
+            "losses": 7
+          },
+          "phases": {
+            "morning": 0.019478309695841745,
+            "day": 0.0249971640878357,
+            "last_before_close": 8.387869456782937e-05,
+            "close": -0.02560464093403425,
+            "night": -0.00028312436916166916
+          },
+          "afternoon": {
+            "day": "2023-12-08",
+            "delta_at_peak": 0.00041290281806141135,
+            "delta_all": 0.0004735674013659263,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.98790670853083,
+              "highest_K": 298.07396518708,
+              "coldest_field": "zone_15_temp"
+            },
+            "candidate": {
+              "comfort": 0.00041290281806141135,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 293.97247725822245,
+              "highest_K": 298.1338734811126,
+              "coldest_field": "zone_29_temp"
+            }
+          }
+        },
+        "team3_service_cycle_r28c": {
+          "sensitivity": {
+            "all_gain": 0.0,
+            "full_days": 29,
+            "complete_gain": 0.0,
+            "complete_without_best": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "phases": {
+            "morning": 0.0,
+            "day": 0.0,
+            "last_before_close": 0.0,
+            "close": 0.0,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-11-20",
+            "delta_at_peak": 0.0,
+            "delta_all": 0.0,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 295.61509849314035,
+              "highest_K": 296.979590936585,
+              "coldest_field": "zone_29_temp"
+            },
+            "candidate": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 295.61509849314035,
+              "highest_K": 296.979590936585,
+              "coldest_field": "zone_29_temp"
+            }
+          }
+        }
+      }
+    },
+    "building_train_5/atlanta_6": {
+      "hashes_at_analysis": {
+        "team3_flow_pressure_r04": {
+          "ahu": "d66087d91356db0e5aa5e3c606c4a7f1fc072c0f86ee6588da7badee7c209eb7",
+          "temperatures": "e328bb07f5d8ff0294f3315026116c06bc3430d820a9308e54d9612c26f02c5c"
+        },
+        "team3_earned_margin_r20": {
+          "ahu": "f0492364258962bfe516329393b21701bb87a7b575d6462530773dd5e7b355e9",
+          "temperatures": "9948627aa2b96c39e077f8239bb6941b24ac42b6603320dc3a1feb9be2f7e122"
+        },
+        "team3_recovery_mpc_r26": {
+          "ahu": "f0492364258962bfe516329393b21701bb87a7b575d6462530773dd5e7b355e9",
+          "temperatures": "9948627aa2b96c39e077f8239bb6941b24ac42b6603320dc3a1feb9be2f7e122"
+        },
+        "team3_service_cycle_r28c": {
+          "ahu": "e306707b76cdfef9d88f5d960e8fb48c96007ce4388bfc13643d192d282a9a32",
+          "temperatures": "d7f9e6d51f256cf6d294d86ef70ca51a63a6ae9f6673aba83b4b86f223e9c633"
+        },
+        "team3_heated_release_r30": {
+          "ahu": "e306707b76cdfef9d88f5d960e8fb48c96007ce4388bfc13643d192d282a9a32",
+          "temperatures": "d7f9e6d51f256cf6d294d86ef70ca51a63a6ae9f6673aba83b4b86f223e9c633"
+        }
+      },
+      "contrasts": {
+        "team3_flow_pressure_r04": {
+          "sensitivity": {
+            "all_gain": 0.18790354367047257,
+            "full_days": 29,
+            "complete_gain": 0.17371404432742565,
+            "complete_without_best": 0.15222507083717574,
+            "wins": 20,
+            "losses": 1
+          },
+          "phases": {
+            "morning": 0.11316872635507025,
+            "day": -0.13574418192729354,
+            "last_before_close": -0.0011356936302036047,
+            "close": -0.16419239446804568,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-15",
+            "delta_at_peak": 0.0001323420481639914,
+            "delta_all": 0.0003800111577220377,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.3712119939209,
+              "highest_K": 298.1503464998516,
+              "coldest_field": "zone_66_temp"
+            },
+            "candidate": {
+              "comfort": 0.0001323420481639914,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.40822965196236,
+              "highest_K": 298.18515752688864,
+              "coldest_field": "zone_53_temp"
+            }
+          }
+        },
+        "team3_earned_margin_r20": {
+          "sensitivity": {
+            "all_gain": 0.05280628995205916,
+            "full_days": 29,
+            "complete_gain": 0.05280992900770798,
+            "complete_without_best": 0.0425013060744277,
+            "wins": 15,
+            "losses": 6
+          },
+          "phases": {
+            "morning": 0.06037849167478271,
+            "day": 0.04869900201447308,
+            "last_before_close": 0.0006809222977608442,
+            "close": -0.1625647059390758,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-15",
+            "delta_at_peak": 8.854005136527116e-06,
+            "delta_all": 1.2886107344911566e-05,
+            "baseline": {
+              "comfort": 0.0001234880430274643,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.40733393283136,
+              "highest_K": 298.1856947321325,
+              "coldest_field": "zone_53_temp"
+            },
+            "candidate": {
+              "comfort": 0.0001323420481639914,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.40822965196236,
+              "highest_K": 298.18515752688864,
+              "coldest_field": "zone_53_temp"
+            }
+          }
+        },
+        "team3_recovery_mpc_r26": {
+          "sensitivity": {
+            "all_gain": 0.05280628995205916,
+            "full_days": 29,
+            "complete_gain": 0.05280992900770798,
+            "complete_without_best": 0.0425013060744277,
+            "wins": 15,
+            "losses": 6
+          },
+          "phases": {
+            "morning": 0.06037849167478271,
+            "day": 0.04869900201447308,
+            "last_before_close": 0.0006809222977608442,
+            "close": -0.1625647059390758,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-15",
+            "delta_at_peak": 8.854005136527116e-06,
+            "delta_all": 1.2886107344911566e-05,
+            "baseline": {
+              "comfort": 0.0001234880430274643,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.40733393283136,
+              "highest_K": 298.1856947321325,
+              "coldest_field": "zone_53_temp"
+            },
+            "candidate": {
+              "comfort": 0.0001323420481639914,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.40822965196236,
+              "highest_K": 298.18515752688864,
+              "coldest_field": "zone_53_temp"
+            }
+          }
+        },
+        "team3_service_cycle_r28c": {
+          "sensitivity": {
+            "all_gain": 0.0,
+            "full_days": 29,
+            "complete_gain": 0.0,
+            "complete_without_best": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "phases": {
+            "morning": 0.0,
+            "day": 0.0,
+            "last_before_close": 0.0,
+            "close": 0.0,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-08-21",
+            "delta_at_peak": 0.0,
+            "delta_all": 0.0,
+            "baseline": {
+              "comfort": 2.4976113490993156e-05,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.3654412940733,
+              "highest_K": 297.0144681490343,
+              "coldest_field": "zone_24_temp"
+            },
+            "candidate": {
+              "comfort": 2.4976113490993156e-05,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.3654412940733,
+              "highest_K": 297.0144681490343,
+              "coldest_field": "zone_24_temp"
+            }
+          }
+        }
+      }
+    },
+    "building_train_7/singapore_6": {
+      "hashes_at_analysis": {
+        "team3_flow_pressure_r04": {
+          "ahu": "b1c2a38f2a84c5288b4dc123b8d6b85813077d0cfc31da49df01f43070e896dd",
+          "temperatures": "300e8c2d182505e7b0ec751b43f4824034ef3397b80c61f6af85ecd5d32674c2"
+        },
+        "team3_earned_margin_r20": {
+          "ahu": "da19fa4e44ca80ae214e559bd9bb6f861fc056c9ea2365be5c560f6095332a39",
+          "temperatures": "3d94d656254a094ac060821b5f771e21b8c6690f974eaf1c0091522432e676e0"
+        },
+        "team3_recovery_mpc_r26": {
+          "ahu": "da19fa4e44ca80ae214e559bd9bb6f861fc056c9ea2365be5c560f6095332a39",
+          "temperatures": "3d94d656254a094ac060821b5f771e21b8c6690f974eaf1c0091522432e676e0"
+        },
+        "team3_service_cycle_r28c": {
+          "ahu": "43e45132da96f23f787079e22001a8691c8286b0ffcae9e716ff3753c78a3661",
+          "temperatures": "7158290a983d79abbbf998103af79e82c0fe81a1e07c2fcbaa41cea1ab1c8558"
+        },
+        "team3_heated_release_r30": {
+          "ahu": "43e45132da96f23f787079e22001a8691c8286b0ffcae9e716ff3753c78a3661",
+          "temperatures": "7158290a983d79abbbf998103af79e82c0fe81a1e07c2fcbaa41cea1ab1c8558"
+        }
+      },
+      "contrasts": {
+        "team3_flow_pressure_r04": {
+          "sensitivity": {
+            "all_gain": 0.23297984240616643,
+            "full_days": 29,
+            "complete_gain": 0.23336974572430336,
+            "complete_without_best": 0.20405734743962967,
+            "wins": 16,
+            "losses": 4
+          },
+          "phases": {
+            "morning": 0.10137385176494718,
+            "day": -0.13458179216831923,
+            "last_before_close": -0.001983857713639736,
+            "close": -0.19778804428915464,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-11",
+            "delta_at_peak": 0.00010131835879292339,
+            "delta_all": 0.00020925374126363748,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 51,
+              "lowest_K": 296.12811300974613,
+              "highest_K": 299.7460626711496,
+              "coldest_field": "zone_20_temp"
+            },
+            "candidate": {
+              "comfort": 0.00010131835879292339,
+              "cold_ticks": 0,
+              "hot_ticks": 51,
+              "lowest_K": 296.16759406130404,
+              "highest_K": 299.5767242435229,
+              "coldest_field": "zone_20_temp"
+            }
+          }
+        },
+        "team3_earned_margin_r20": {
+          "sensitivity": {
+            "all_gain": 0.07055079279507481,
+            "full_days": 29,
+            "complete_gain": 0.0697197229046651,
+            "complete_without_best": 0.0427025117814992,
+            "wins": 15,
+            "losses": 5
+          },
+          "phases": {
+            "morning": 0.053297283593565226,
+            "day": 0.07038073055446148,
+            "last_before_close": 0.0007648831233382225,
+            "close": -0.19499369006643974,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-25",
+            "delta_at_peak": 5.880917015019804e-05,
+            "delta_all": 6.953496292680939e-05,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 58,
+              "lowest_K": 296.2826534660739,
+              "highest_K": 299.6324715426799,
+              "coldest_field": "zone_20_temp"
+            },
+            "candidate": {
+              "comfort": 5.880917015019804e-05,
+              "cold_ticks": 0,
+              "hot_ticks": 58,
+              "lowest_K": 296.28361793303156,
+              "highest_K": 299.6328626112671,
+              "coldest_field": "zone_20_temp"
+            }
+          }
+        },
+        "team3_recovery_mpc_r26": {
+          "sensitivity": {
+            "all_gain": 0.07055079279507481,
+            "full_days": 29,
+            "complete_gain": 0.0697197229046651,
+            "complete_without_best": 0.0427025117814992,
+            "wins": 15,
+            "losses": 5
+          },
+          "phases": {
+            "morning": 0.053297283593565226,
+            "day": 0.07038073055446148,
+            "last_before_close": 0.0007648831233382225,
+            "close": -0.19499369006643974,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-25",
+            "delta_at_peak": 5.880917015019804e-05,
+            "delta_all": 6.953496292680939e-05,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 58,
+              "lowest_K": 296.2826534660739,
+              "highest_K": 299.6324715426799,
+              "coldest_field": "zone_20_temp"
+            },
+            "candidate": {
+              "comfort": 5.880917015019804e-05,
+              "cold_ticks": 0,
+              "hot_ticks": 58,
+              "lowest_K": 296.28361793303156,
+              "highest_K": 299.6328626112671,
+              "coldest_field": "zone_20_temp"
+            }
+          }
+        },
+        "team3_service_cycle_r28c": {
+          "sensitivity": {
+            "all_gain": 0.0,
+            "full_days": 29,
+            "complete_gain": 0.0,
+            "complete_without_best": 0.0,
+            "wins": 0,
+            "losses": 0
+          },
+          "phases": {
+            "morning": 0.0,
+            "day": 0.0,
+            "last_before_close": 0.0,
+            "close": 0.0,
+            "night": 0.0
+          },
+          "afternoon": {
+            "day": "2023-09-05",
+            "delta_at_peak": 0.0,
+            "delta_all": 0.0,
+            "baseline": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.0692345836497,
+              "highest_K": 296.977696952943,
+              "coldest_field": "zone_3_temp"
+            },
+            "candidate": {
+              "comfort": 0.0,
+              "cold_ticks": 0,
+              "hot_ticks": 0,
+              "lowest_K": 296.0692345836497,
+              "highest_K": 296.977696952943,
+              "coldest_field": "zone_3_temp"
+            }
+          }
+        }
+      }
+    }
+  },
+  "scope": "Sensitivity gain = baseline minus R30 cumulative loss; phases and afternoon deltas = R30 minus baseline. AHU and temperature hashes at analysis."
+}
