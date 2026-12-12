@@ -131,6 +131,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R14 là candidate mới; tiết kiệm dự báo hai bước không phải gain đo được."
     if policy == "r15":
         evidence = "R15 ghép R13/R14; không cộng gain riêng thành kết quả của bản ghép."
+    if policy == "r24":
+        evidence = "R24 là thử nghiệm. Một cặp Fairbanks chưa đủ để thay R04."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức
@@ -250,7 +252,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
-    elif policy == "r23":
+    elif policy in ("r23", "r24"):
         selected_policy = "Team3ExpectedRegretPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r22-horizon", "economic_horizon.py", (
@@ -258,14 +260,20 @@ def build(output, *, milestone=None, note=None, policy="r04"):
                 "from .pressure_trim import Team3FlowPreservingPressurePolicy",
             ),
         ), (
+            "r24-deadline", "deadline_start.py",
+            "from .economic_horizon import Team3EconomicHorizonPolicy",
+        ) if policy == "r24" else (
             "r23-regret", "expected_regret.py", (
                 "from .economic_horizon import Team3EconomicHorizonPolicy",
                 "from .policy import Team3HeatBalancePolicy",
             ),
         ))
         default_milestone = "R23_M43_20261212"
+        if policy == "r24":
+            selected_policy = "Team3DeadlineStartPolicy"
+            default_milestone = "R24_M44_20261212"
     else:
-        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22 or r23")
+        raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22, r23 or r24")
     if milestone is None:
         milestone = default_milestone
     if note is None:
@@ -631,6 +639,23 @@ R04 remains reference; no gain follows from packaging. Source/AI attribution
 is in R23_RESEARCH.md. SciPy is required alongside NumPy. Attach competition
 data, select CPU and disable Internet. Human hours unknown.
 """
+    if policy == "r24":
+        manifest["attribution"]["r24"] = "AI-assisted optimal start using R22 thermal rollout primitives"
+        manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R24"}
+        explanation = f"""# Team 3 — {milestone}
+
+**{STATUS}**. Selected policy `{selected_policy}`.
+
+{note}
+
+Control SHA-256 `{control_hash}` binds the executable cells.
+R24 forecasts the cost of delayed AHU starts during empty preheat.
+It checks each room at a common deadline and prices residual thermal debt.
+Forecasts assume constant loads, weather and capped water temperature.
+R04 handles actual ON commands and all occupied steps. Model feasibility
+cannot guarantee comfort. AI-assisted research using Team 3 R22 and
+nmindui V2 (Apache-2.0). No performance or release claim. CPU, Internet off.
+"""
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -662,7 +687,7 @@ data, select CPU and disable Internet. Human hours unknown.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r24"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

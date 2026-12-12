@@ -668,3 +668,11 @@ assistance; no human-hours estimate. No new candidate after the stop request.
 Next action requires user review; the research note holds unimplemented
 partial-heat and deadline-startup hypotheses with their required checks.
 R22's383c331 two-case result is copied unchanged for shared context.
+
+## 12/12/2026 — R24 source freeze
+
+Parent 43d7a91. AI-assisted deadline_start.py, evaluator/runner R24, milestone
+builder and test_deadline_start.py. R24_RESEARCH.md records rationale, limits
+and the single authorized pair. Focused pytest for R04/R22/R23/R24 passed
+74 tests in 2.85s including active embedded parity. No measured gain at freeze.
+Next action is one paired Fairbanks screen and stop. No Kaggle submission.
