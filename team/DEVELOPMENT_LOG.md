@@ -705,3 +705,17 @@ Lệnh sàng lọc dùng Python 3.12 của dự án tại nhánh này, prefix m�
 ```powershell
 & $py -B -m team_tools.run_nmindui_r26 --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r26-fairbanks-20261212-01 --timeout-seconds 1800 --max-wall-seconds 3600
 ```
+
+## 12/12/2026 — R26/M46 bị loại ở Fairbanks
+
+**KEEP_R04. Không nộp M46.** [Số liệu đối chứng](research/nmindui_20261209/R26_RESULTS.json)
+và [phân tích](research/nmindui_20261209/R26_RESEARCH.md). Cặp chạy từ bc60571
+đã xác minh 2 × 8.640 bước. Loss giảm 0,00655% so với yêu cầu 0,1%.
+Phạt tiện nghi tăng 6,99843e-6, vượt trần 1e-6. Không chạy tiếp bốn ca.
+Chưa có điểm R26. R20/M36 vẫn là mốc 0,00949. Các trạng thái trước đây là lịch sử.
+
+Công cụ team_tools/audit_r26_pair.py kiểm lại chỉ số và chia theo giờ.
+46 kiểm thử đạt tại workspace. Thời gian evaluator wall/CPU (giây) theo run.json
+là 359,011/345,516 cho R04 và 350,018/342,875 cho R26.
+Không thay mã suy luận hoặc hash notebook. AI hỗ trợ, chưa có số giờ người làm.
+Hướng tiếp theo là phân tích tải trong giờ có người trên R20 thay vì tiếp tục siết lịch.
