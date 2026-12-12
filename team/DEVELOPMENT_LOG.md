@@ -471,3 +471,31 @@ Notebook theo mốc vẫn ghi riêng tại [MILESTONE_LOG](submission/MILESTONE_
   CPUsourceZIPfe68953884f6f1f23fa354222ce874e79715af37b78620dba3048d6ca9e0c4b4.
   Same private Notion B dossier18.12.8 saved research, fullpolicy and handoff;
   historical18.12.7 prepended actualM29score0.00952. Raw data/logs stay local.
+
+
+## 2026-12-12 — Reconcile new team branches and reported leaderboard scores
+
+- User supplied submissions screenshot: R20EarnedMarginM36 Succeeded0.00949;
+  R18M34/R13M25/R15M29/PressureTrim0.00952; R23M43 NotebookRunning/no score.
+  ScreenshotSHA256 recorded in TEAM_PROGRESS_20261212.json; no independentlive
+  poll or remoteexecutablebinding thisupdate. Do not rewrite oldpendingreceipts.
+- Fetched origin refs, pinned15research tips; main remains1725eb3. Inspected
+  R19/R20/R21/R22/R23 portable resultJSON/source methods, observer M39–M41,
+  consensus/V10transfer, passive reserve and hydraulic/composition handoffs.
+  R20fullmean gain0.270469% but Fairbankscomfort+5.62776e-6 fails originalgate.
+  R23two completed8640pairs reduce loss0.193893%/0.037170%; nofullroster mean.
+- Added crossbranch narrative and structuredledger, sourcehashes/scoreprovenance,
+  attribution and negative-findings; updated currentnavigation. Corrected stale
+  R18NOTRUN and M29pending with dated notes, preserving historical evidence.
+- Scope: documentation/evidence reconciliation only, no newtests/simulations,
+  controllerchanges/submission/mainmerge. No newprediction notebook because
+  controlbytes unchanged. ExistingR20/R23 packages stay on theirsourcebranches.
+  Mathematical/JSON/link/numerical-diff checks and independentstaticreview to
+  record after actual validation. Codex-assisted; individualhumanhoursunknown.
+
+- Validation completed: JSON schema readback, all5portable report SHA256/source
+  bindings, per-case delta/ratio and R20mean arithmetic, exact15remote tips,
+  local reportlinks and git diff whitespace checks PASS. Independent static
+  reviewer found no Critical/Important; no network/rawdata/runtime re-audit.
+  Same Notion B dossier updated with dated teamresults and preserved history.
+  This is a docs-only milestone; prediction hashes remain unchanged.

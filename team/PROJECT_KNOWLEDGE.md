@@ -1,5 +1,23 @@
 # Nguồn gốc, AI và tri thức làm việc chung
 
+## Cập nhật12/12 — điểm và nghiên cứu mới
+
+**R20 EarnedMargin M36 đạt0.00949 theo ảnh submissions người dùng gửi.**
+R18/M34, R13/M25, R15/M29 và PressureTrim hiển thị0.00952. R23/M43 còn
+Notebook Running trong ảnh, chưa có điểm; không phải live job poll ở đây.
+R04 là baseline đối chứng, R20 là best reported submission; goal0.00938 chưa đạt.
+
+[Thành quả, thuật toán, đóng góp A/B/C và các kết quả âm](report/TEAM_PROGRESS_20261212.md)
+· [Ledger nguồn/hash và15remote tips](report/TEAM_PROGRESS_20261212.json).
+R20 DEV giảm0.270469% trên5ca nhưng fail strict comfort Fairbanks; R23 mới
+có2full-length pairs, chưa full-roster. R18 đã chạy pilot inactive, không còn
+NOT RUN. Tách điểm từ ảnh và portable Git evidence khỏi rawaudit/liveverification.
+Không đổi controller hoặc merge main trong đợt đồng bộ này.
+
+Các trạng thái “chưa có leaderboard gain”, “R18 chưa chạy”, “M29 đang chờ”
+ở bên dưới được giữ như lịch sử và được phần12/12 này thay thế.
+
+
 **11/12 — Bàn giao ngay theo user:** [R18 handoff](HANDOFF_R18_20261211.md), [nghiên cứu nguồn ngoài](report/EXTERNAL_RESEARCH_20261211.md). R18 tests92pass/44subtests; pilot/full/gateway NOT RUN. M29 user-reported0.00952, R04 baseline, goal0.00938 chưa đạt. Trạng thái chờ M29 bên dưới là lịch sử.
 
 **11/12 — Handoff A/B/C hiện tại:** [CURRENT_STATUS](CURRENT_STATUS.md) là điểm vào gọn. [Đối chiếu objective](report/OBJECTIVE_ALIGNMENT_20261211.md) dùng R04 đã audit, không benchmark mới: điện/gas chiếm20.9670%/77.6234% của mean weighted DEV loss; không là tỷ trọng kWh. Marginal ratio1.81335..2.34598 so với proxy1.9. Bound0.61069% chỉ cho same-flow3%pump slack với gas/comfort cố định, không áp R08 hoặc dự báo Kaggle.30tests PASS; R08 full USER_REPORTED_RUNNING, source ZIP/M18 unchanged, goal0.00938 chưa đạt. Các trạng thái cũ bên dưới giữ lịch sử.

@@ -1,5 +1,23 @@
 # Trạng thái hiện tại — đọc trang này trước
 
+## Cập nhật12/12 — điểm và nghiên cứu mới
+
+**R20 EarnedMargin M36 đạt0.00949 theo ảnh submissions người dùng gửi.**
+R18/M34, R13/M25, R15/M29 và PressureTrim hiển thị0.00952. R23/M43 còn
+Notebook Running trong ảnh, chưa có điểm; không phải live job poll ở đây.
+R04 là baseline đối chứng, R20 là best reported submission; goal0.00938 chưa đạt.
+
+[Thành quả, thuật toán, đóng góp A/B/C và các kết quả âm](report/TEAM_PROGRESS_20261212.md)
+· [Ledger nguồn/hash và15remote tips](report/TEAM_PROGRESS_20261212.json).
+R20 DEV giảm0.270469% trên5ca nhưng fail strict comfort Fairbanks; R23 mới
+có2full-length pairs, chưa full-roster. R18 đã chạy pilot inactive, không còn
+NOT RUN. Tách điểm từ ảnh và portable Git evidence khỏi rawaudit/liveverification.
+Không đổi controller hoặc merge main trong đợt đồng bộ này.
+
+Các trạng thái “chưa có leaderboard gain”, “R18 chưa chạy”, “M29 đang chờ”
+ở bên dưới được giữ như lịch sử và được phần12/12 này thay thế.
+
+
 Cập nhật11/12/2026. **Mục tiêu Kaggle 0.00938 chưa đạt; R04 vẫn là baseline.** Full R08 đã về và audit VERIFIED / KEEP_R04. R11 có pilot dương nhỏ nhưng dưới ngưỡng tiến triển, không mở full hoặc promote.
 
 ## Bàn giao hiện tại: R18 chưa chạy, nghiên cứu đã ghi lại

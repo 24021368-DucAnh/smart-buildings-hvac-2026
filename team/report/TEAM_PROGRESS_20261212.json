@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Asia/Bangkok",
+  "scope": "Cross-branch repository reconciliation and user-supplied leaderboard screenshot; no controller edits or benchmark",
+  "origin_main_at_fetch": "1725eb39bac344dbc295c56591b24564b8da7262",
+  "branch_snapshot": {
+    "codex/r18-occupancy-rearm": "1aa2ef98ed3efacf60e396f188142dbd0c6e0200",
+    "codex/r18-takeover-evidence": "85800bf58ad5f10a0deef53b803e24db30de6e75",
+    "codex/r18-team-evaluation": "55e98dfdc41fe59c723761b50025b48fe0d562f0",
+    "codex/m29-realization-study": "c27cbb5accca06180043ed7ca70cf12663c012a1",
+    "codex/r19-model-preheat": "02a7522688e828ef59acc7627844dfe7eed893e2",
+    "codex/r20-earned-margin": "9447cf5e0ee4a2d8e7a90d6a2412bd92b4b5af58",
+    "codex/r21-conservative-preheat": "58bfc1d8abc62a1e79314fbf49dbccceacebc78b",
+    "codex/partial-departure-consensus": "e5e40b8c455e4189f54e2e53bafa5acf407625c5",
+    "codex/v10-observer-ablation": "a9b7564115d276e242c11bd6067543286e4cd4b1",
+    "codex/r20-passive-reserve": "e5d22ebbd02998570c8295104ddca14ef05a502c",
+    "codex/independent-occupancy-observer": "b300f9fce31a54103a95d86169dcc027edcd80ca",
+    "feature/hydraulic-energy-trim": "11908c376a9c7e6e2cfbeda6e381ef6654ba0f10",
+    "feature/earned-hydraulic": "1830adced9db095b0969fc345579ee83c43e386f",
+    "codex/r22-economic-horizon": "383c3310c8c3b65a71c632a3f10fbfe6c99dcc4d",
+    "codex/r23-expected-regret": "43d7a91e14ffb1232bf302ff90c7422a974183eb"
+  },
+  "reports": {
+    "R19": {
+      "status": "VERIFIED_PARTIAL",
+      "source_sha": "8019809a8b7e9a36538d130373f060084d64d32d",
+      "benchmark_id": "r19-full-20261211-01",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 2,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "decision": "REJECT_R19_FAIRBANKS_LOSS_REGRESSION",
+      "scope": "One completed Fairbanks pair; trial stopped by SIGINT after first loss gate failed. No five-case mean.",
+      "runtime_wall_s": 552.1815727500361,
+      "branch": "codex/r19-model-preheat",
+      "tip": "02a7522688e828ef59acc7627844dfe7eed893e2",
+      "path": "team/research/nmindui_20261209/R19_RESULTS.json",
+      "sha256": "8a72a7776ce989c1926dd92acbc52b51e28e21bdd372babdacba6f38da2a636f",
+      "verification": "PORTABLE_REPORT_INSPECTED_NOT_RAW_REAUDIT_THIS_UPDATE",
+      "cases": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline_loss": 0.04234605172315174,
+          "candidate_loss": 0.04289118335046219,
+          "relative_loss_reduction": -0.012873257485122575,
+          "delta_loss": 0.0005451316273104509,
+          "delta_weighted_comfort_loss": -0.0002990559697071957,
+          "delta_weighted_cost_loss": 0.0002887554049165273,
+          "delta_weighted_carbon_loss": 0.0005554321956340036
+        }
+      ],
+      "historical_kaggle": {
+        "submission": "NOT_SUBMITTED",
+        "score": null,
+        "version_run": "Started Version1 gateway-only at20:27+07; still running at last observation; rejected local result does not warrant submission."
+      },
+      "package": {
+        "milestone": "R19_M35_20261211",
+        "control_sha256": "7f3c10f3785d77f4d5fda706e615bfcf26c972fcf623a6c67675090e883a596c",
+        "numerical_source_dirty": false
+      }
+    },
+    "R20": {
+      "status": "VERIFIED_FULL",
+      "source_sha": "ff1530841289bea4e757cbc8d4de171cdb6e0296",
+      "benchmark_id": "r20-full-20261211-01",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 10,
+      "mean_loss": {
+        "team3_flow_pressure_r04": 0.011317080817151976,
+        "team3_earned_margin_r20": 0.01128647161910661
+      },
+      "relative_mean_loss_reduction": 0.002704690241230312,
+      "gates": {
+        "relative_mean_loss_reduction": true,
+        "per_case_total_loss_regression": true,
+        "per_case_comfort_regression": false,
+        "activation": true,
+        "source_and_input_provenance": true,
+        "earned_margin_activation": true
+      },
+      "decision": "KEEP_R04_EXPLORATORY_R20",
+      "scope": "Five fixed DEV-SMALL pairs, 8640 steps per arm; all ten arms re-audited. Not leaderboard evidence.",
+      "runtime_wall_s": 3451.2269350830466,
+      "branch": "codex/r20-earned-margin",
+      "tip": "9447cf5e0ee4a2d8e7a90d6a2412bd92b4b5af58",
+      "path": "team/research/nmindui_20261209/R20_RESULTS.json",
+      "sha256": "554cdcd42883d2d0bebdf3e41ac83bde5385edb492405d654e1ea0133223566c",
+      "verification": "PORTABLE_REPORT_INSPECTED_NOT_RAW_REAUDIT_THIS_UPDATE",
+      "cases": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline_loss": 0.04234605172315174,
+          "candidate_loss": 0.0423146789239076,
+          "relative_loss_reduction": 0.0007408671639389808,
+          "delta_loss": -3.137279924414482e-05,
+          "delta_weighted_comfort_loss": 5.627763835782621e-06,
+          "delta_weighted_cost_loss": -1.1143379115646779e-05,
+          "delta_weighted_carbon_loss": -2.5857243854929962e-05
+        },
+        {
+          "scenario": "building_train_2/denver_8",
+          "baseline_loss": 0.0036570168193781716,
+          "candidate_loss": 0.0035832459876238083,
+          "relative_loss_reduction": 0.0201724070186002,
+          "delta_loss": -7.377083175436321e-05,
+          "delta_weighted_comfort_loss": -6.106095705900433e-05,
+          "delta_weighted_cost_loss": -5.3435914467762045e-06,
+          "delta_weighted_carbon_loss": -7.366284494141322e-06
+        },
+        {
+          "scenario": "building_train_4/phoenix_8",
+          "baseline_loss": 0.0011926619459696095,
+          "candidate_loss": 0.0011791955110719823,
+          "relative_loss_reduction": 0.011291074510371223,
+          "delta_loss": -1.3466434897627198e-05,
+          "delta_weighted_comfort_loss": 3.329565948146436e-07,
+          "delta_weighted_cost_loss": -8.755376178568378e-06,
+          "delta_weighted_carbon_loss": -5.044015240653413e-06
+        },
+        {
+          "scenario": "building_train_5/atlanta_6",
+          "baseline_loss": 0.004022550141772864,
+          "candidate_loss": 0.0040069138759619705,
+          "relative_loss_reduction": 0.0038871524927722007,
+          "delta_loss": -1.5636265810893557e-05,
+          "delta_weighted_comfort_loss": 6.695619137886412e-07,
+          "delta_weighted_cost_loss": -1.2234355346191564e-05,
+          "delta_weighted_carbon_loss": -4.071481914622813e-06
+        },
+        {
+          "scenario": "building_train_7/singapore_6",
+          "baseline_loss": 0.005367123455487499,
+          "candidate_loss": 0.005348323796967696,
+          "relative_loss_reduction": 0.003502743820916122,
+          "delta_loss": -1.8799658519802823e-05,
+          "delta_weighted_comfort_loss": -3.447338485113642e-07,
+          "delta_weighted_cost_loss": -1.4904848972542052e-05,
+          "delta_weighted_carbon_loss": -3.5500659335714873e-06
+        }
+      ],
+      "historical_kaggle": {
+        "status": "SUBMISSION_ACCEPTED_SCORE_PENDING",
+        "scriptVersionId": 381305035,
+        "public_score": null,
+        "receipt": "R20_KAGGLE_STATUS.json"
+      },
+      "package": {
+        "milestone": "R20_M36_20261211",
+        "source_sha": "b6c29522bde9577b26846a80be39ff7b91ae7466",
+        "control_sha256": "453cfefb09eba6953ae877b1f12979fc35c0b9030bb293f5d004e3a1d8195e21",
+        "notebook_sha256": "d5347babdcb5b463c27cc62b76e74fc6c5d764c7456045f559775e8f5e6f3882",
+        "numerical_source_dirty": false
+      }
+    },
+    "R21": {
+      "status": "VERIFIED_PARTIAL",
+      "source_sha": "90d4d663c3c1d4e0667b2382d466a261a3c6aa85",
+      "benchmark_id": "r21-full-20261211-01",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 2,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "decision": "STOP_R21_SCREEN_NEGLIGIBLE_FAIRBANKS_SIGNAL",
+      "scope": "One completed Fairbanks pair. Deliberate resource-screening stop, not a failed five-case gate or proof of global inferiority.",
+      "runtime_wall_s": 703.0057497079833,
+      "branch": "codex/r21-conservative-preheat",
+      "tip": "58bfc1d8abc62a1e79314fbf49dbccceacebc78b",
+      "path": "team/research/nmindui_20261209/R21_RESULTS.json",
+      "sha256": "a49a416f425238337902a019e9b0b53c3042860fa3b59c7c64d991e13df59f56",
+      "verification": "PORTABLE_REPORT_INSPECTED_NOT_RAW_REAUDIT_THIS_UPDATE",
+      "cases": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline_loss": 0.04234605172315174,
+          "candidate_loss": 0.04234605083921384,
+          "relative_loss_reduction": 2.0874151569545616e-08,
+          "delta_loss": -8.839379020408877e-10,
+          "delta_weighted_comfort_loss": 5.732820606359386e-09,
+          "delta_weighted_cost_loss": -1.4098434416437433e-09,
+          "delta_weighted_carbon_loss": -5.193005220283098e-09
+        }
+      ],
+      "historical_kaggle": {
+        "status": "NOT_RUN_NOT_SUBMITTED",
+        "score": null
+      },
+      "package": {
+        "milestone": "R21_M37_20261211",
+        "source_sha": "1315ccb7e22b5a7b4b403eba41310b061704fc27",
+        "control_sha256": "f1281d9b1ae758bc63701570cba1e1392bf0386292613e5fdc566a760b289397",
+        "notebook_sha256": "fd862feca160cf1ba55aafac565e708d896547c0eb95043c892cac889d032050",
+        "numerical_source_dirty": false
+      }
+    },
+    "R22": {
+      "status": "VERIFIED_PARTIAL",
+      "source_sha": "a6a0310de2dbde78924193e210a3c438ce96de45",
+      "benchmark_id": "r22-full-20261212-01",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 4,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "decision": "KEEP_R04_R22_SCREEN_STOPPED_PRIORITY_R23",
+      "scope": "Two completed full-length development pairs; voluntary resource-priority stop, not a five-case gate verdict.",
+      "runtime_wall_s": 2162.881691415969,
+      "branch": "codex/r22-economic-horizon",
+      "tip": "383c3310c8c3b65a71c632a3f10fbfe6c99dcc4d",
+      "path": "team/research/nmindui_20261209/R22_RESULTS.json",
+      "sha256": "e20cab82fbf94c315f938075a48895f4229edc6de6dc293e9831567bfa4039b2",
+      "verification": "PORTABLE_REPORT_INSPECTED_NOT_RAW_REAUDIT_THIS_UPDATE",
+      "cases": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline_loss": 0.04234605172315174,
+          "candidate_loss": 0.0423235942825529,
+          "relative_loss_reduction": 0.0005303313930107807,
+          "delta_loss": -2.2457440598845635e-05,
+          "delta_weighted_comfort_loss": -3.864694781799784e-05,
+          "delta_weighted_cost_loss": 7.166619375817418e-06,
+          "delta_weighted_carbon_loss": 9.02288655332123e-06
+        },
+        {
+          "scenario": "building_train_2/denver_8",
+          "baseline_loss": 0.0036570168193781716,
+          "candidate_loss": 0.003656536806015201,
+          "relative_loss_reduction": 0.00013125817754709086,
+          "delta_loss": -4.800133629706375e-07,
+          "delta_weighted_comfort_loss": -2.9910554717262376e-07,
+          "delta_weighted_cost_loss": -1.1321657856805823e-06,
+          "delta_weighted_carbon_loss": 9.512609661518033e-07
+        }
+      ],
+      "historical_kaggle": {
+        "status": "NOT_SUBMITTED",
+        "score": null
+      },
+      "package": {
+        "milestone": "R22_M42_20261212",
+        "source_sha": "8a1d94018fbe93c565a978610ae9e78720d9fa21",
+        "control_sha256": "ad310446e88eb5f030bf323f4f490ab608ffe26eb839a293e86bd849b599b199",
+        "notebook_sha256": "4c40000966772e22fcfaa5784012280b08dc23e07796fa2a15469e1044a52686"
+      }
+    },
+    "R23": {
+      "status": "VERIFIED_PARTIAL",
+      "source_sha": "c3916a8bbeba2dbc67caf92e594ec3fc7912fe32",
+      "benchmark_id": "r23-full-20261212-01",
+      "steps_per_arm": 8640,
+      "completed_arm_count": 4,
+      "mean_loss": null,
+      "relative_mean_loss_reduction": null,
+      "gates": null,
+      "decision": "KEEP_R04_R23_STOPPED_FOR_USER_REVIEW",
+      "scope": "Two completed full-length paired cases. User requested stopping after the current iteration; no full-roster verdict.",
+      "runtime_wall_s": 2477.7406743750325,
+      "branch": "codex/r23-expected-regret",
+      "tip": "43d7a91e14ffb1232bf302ff90c7422a974183eb",
+      "path": "team/research/nmindui_20261209/R23_RESULTS.json",
+      "sha256": "2ac85a0a38c6f6956d9131861e63f9ae27c9b3d4c11c7c357d18dd35f685f39e",
+      "verification": "PORTABLE_REPORT_INSPECTED_NOT_RAW_REAUDIT_THIS_UPDATE",
+      "cases": [
+        {
+          "scenario": "building_train_1/fairbanks_1",
+          "baseline_loss": 0.04234605172315174,
+          "candidate_loss": 0.04226394585294926,
+          "relative_loss_reduction": 0.0019389262247936074,
+          "delta_loss": -8.210587020248544e-05,
+          "delta_weighted_comfort_loss": -4.15902705150768e-05,
+          "delta_weighted_cost_loss": -1.0020679992183562e-05,
+          "delta_weighted_carbon_loss": -3.049496217162953e-05
+        },
+        {
+          "scenario": "building_train_2/denver_8",
+          "baseline_loss": 0.0036570168193781716,
+          "candidate_loss": 0.003655657500480966,
+          "relative_loss_reduction": 0.0003717015710736895,
+          "delta_loss": -1.3593188972057732e-06,
+          "delta_weighted_comfort_loss": 2.0947126182354822e-07,
+          "delta_weighted_cost_loss": -9.637250925017583e-07,
+          "delta_weighted_carbon_loss": -6.050609105538209e-07
+        }
+      ],
+      "historical_kaggle": {
+        "status": "SUBMITTED_NOTEBOOK_RUNNING",
+        "observed_via": "Kaggle browser UI: new submission row and Submission Details",
+        "submitted_at_client_timezone": "2026-12-12T02:03:38+07:00",
+        "notebook_url": "https://www.kaggle.com/code/dxngcm/team3-r23-expectedregret-m43?scriptVersionId=381420745",
+        "notebook_version": 1,
+        "script_version_id": 381420745,
+        "submission_id": null,
+        "submission_id_note": "Not exposed in the inspected UI; do not infer an ID.",
+        "score": null,
+        "source_revision": "c012510965a6a3b3db449ad17d61a39cb50a9bbc",
+        "benchmark_revision": "c3916a8bbeba2dbc67caf92e594ec3fc7912fe32",
+        "control_sha256": "a6f58c8ec654ef5c9e2d05d1bc48fffffd0db63bdb0ba2d2fe65ca97070d4b46",
+        "local_notebook_sha256": "d644445bc8f51fca82321dab52daa0a3265c57d83b3af9f63d5eb7edab71eb55",
+        "gateway": {
+          "status": "SUCCEEDED",
+          "reported_wall_s": 848.1,
+          "scenario": "building_train_1/atlanta_2",
+          "reported_steps": 8641,
+          "reported_episode_reward": -23.27802152534059,
+          "reported_mean_reward_rounded": -0.0027,
+          "reported_scenario_wall_s": 823,
+          "output_bytes": 946,
+          "note": "Gateway log values only, not leaderboard or paired DEV-SMALL."
+        },
+        "settings_observed": {
+          "accelerator": "None",
+          "editor_internet": "OFF",
+          "version_preview_notebook_metadata_isInternetEnabled": true,
+          "note": "UI editor and imported notebook metadata disagree; actual network state is not inferred from preview JSON."
+        },
+        "remaining_submissions_before_submit": 1,
+        "final_selection_observed": "0/2",
+        "promotion": "R04 retained; exploratory submission before full-roster completion"
+      },
+      "package": {
+        "milestone": "R23_M43_20261212",
+        "source_sha": "c012510965a6a3b3db449ad17d61a39cb50a9bbc",
+        "control_sha256": "a6f58c8ec654ef5c9e2d05d1bc48fffffd0db63bdb0ba2d2fe65ca97070d4b46",
+        "notebook_sha256": "d644445bc8f51fca82321dab52daa0a3265c57d83b3af9f63d5eb7edab71eb55"
+      }
+    }
+  },
+  "leaderboard_evidence": {
+    "kind": "USER_SUPPLIED_SCREENSHOT",
+    "image_sha256": "b8d84e84660a7dfab6e5fa716e580fe2d31392e3bc3cdd880d873efad0bbe4c9",
+    "image_publication": "NOT_PUBLISHED",
+    "independent_live_check": "NOT_RUN",
+    "remote_executable_binding": "NOT_RUN_THIS_UPDATE",
+    "rows": [
+      {
+        "milestone": "R20 earned margin M36",
+        "source_prefix": "b6c2952",
+        "status": "Succeeded",
+        "displayed_score": 0.00949
+      },
+      {
+        "milestone": "R18 rearm M34",
+        "status": "Succeeded",
+        "displayed_score": 0.00952
+      },
+      {
+        "milestone": "R13 recovery M25",
+        "status": "Succeeded",
+        "displayed_score": 0.00952
+      },
+      {
+        "milestone": "R15 recovered pulse M29",
+        "status": "Succeeded",
+        "displayed_score": 0.00952
+      },
+      {
+        "milestone": "PressureTrim",
+        "status": "Succeeded",
+        "displayed_score": 0.00952
+      },
+      {
+        "milestone": "R23 expected regret M43",
+        "source_prefix": "c012510",
+        "benchmark_prefix": "c3916a8",
+        "status": "Notebook Running",
+        "displayed_score": null
+      }
+    ],
+    "status_limit": "State visible in supplied screenshot, not a current live job poll"
+  },
+  "displayed_score_arithmetic": {
+    "reference": 0.00952,
+    "best_reported": 0.00949,
+    "absolute_reduction": 3.0000000000000512e-05,
+    "relative_reduction": 0.003151260504201734,
+    "target": 0.00938,
+    "remaining_absolute": 0.00011000000000000072,
+    "remaining_relative": 0.011591148577450023,
+    "limit": "Approximate arithmetic from rounded displayed scores; not unrounded causal attribution"
+  },
+  "selected_comparison_baseline": "R04",
+  "best_screenshot_reported_submission": "R20 earned margin M36",
+  "promotion": "NO_CONTROLLER_PROMOTION_OR_MAIN_MERGE_THIS_UPDATE",
+  "AI_assistance": "Codex-assisted reconciliation and documentation; per-member authorship/human hours not inferred"
+}
