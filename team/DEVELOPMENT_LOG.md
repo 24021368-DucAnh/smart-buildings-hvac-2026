@@ -775,3 +775,10 @@ Nguồn 5d866e4. release_confidence.py, runner, evaluator và M48. 43 tests
 Đã đối chiếu 4 lượt qua team_tools/audit_r28.py, không chạy lại khi tiếp tục.
 Wall cặp Denver/Phoenix 1280,656/985,219 s song song, CPU từng lượt xem
 R28_RESULTS.json. Codex hỗ trợ. Giờ công chưa xác định. Chưa có điểm mới.
+
+## 12/12/2026 — R30/M50 đã kiểm đủ 25 lượt, giữ R04
+
+[Đối chứng R30](research/nmindui_20261209/R30_RESEARCH.md) giảm mean loss DEV 0,9409% so R04 và 0,6671% so R20. Phoenix vượt ngưỡng tiện nghi, Fairbanks tăng loss so R28C. [M50](submission/experimental/Team3_R30_M50_20261212.ipynb) chỉ để nộp thử. Chưa có điểm M50. Mốc public đã biết của R20 là 0,00949.
+
+Source 827b099. Codex hỗ trợ mã, audit, tài liệu và đóng gói. Chưa ghi nhận giờ công. Wall 3588,078 s, CPU 13437,047 s. Chi tiết trong R30_RESEARCH.md.
+53 tests đạt, 14 cảnh báo. Không mở holdout, chưa có đánh giá độc lập.

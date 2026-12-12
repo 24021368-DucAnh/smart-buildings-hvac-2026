@@ -15,3 +15,4 @@ team/submission/experimental/*R28_M*.ipynb text eol=lf
 team/submission/experimental/R28_M*.manifest.json text eol=lf
 team/submission/experimental/*R30_M*.ipynb text eol=lf
 team/submission/experimental/R30_M*.manifest.json text eol=lf
+team/research/nmindui_20261209/R30_COMPARISON.json -text -diff
