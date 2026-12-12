@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from team import evaluate_nmindui as diagnostics
+from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
 from team.research.nmindui_20261209.earned_margin import Team3EarnedMarginPolicy
 from team.research.nmindui_20261209.closing_step import Team3ClosingStepPolicy
 
@@ -14,7 +15,7 @@ from team.research.nmindui_20261209.closing_step import Team3ClosingStepPolicy
 HELPER = "team.evaluate_nmindui_r27"
 POLICY_MAP = {
     policy.name: diagnostics._instrument(policy)
-    for policy in (Team3EarnedMarginPolicy, Team3ClosingStepPolicy)
+    for policy in (Team3FlowPreservingPressurePolicy, Team3EarnedMarginPolicy, Team3ClosingStepPolicy)
 }
 
 
