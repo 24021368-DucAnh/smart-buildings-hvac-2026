@@ -131,6 +131,8 @@ def _upload_guide(milestone, notebook_name, policy):
         evidence = "R14 là candidate mới; tiết kiệm dự báo hai bước không phải gain đo được."
     if policy == "r15":
         evidence = "R15 ghép R13/R14; không cộng gain riêng thành kết quả của bản ghép."
+    if policy == "r23fast":
+        evidence = "M45 tăng tốc R23; đọc R23_RUNTIME_GUIDE.md và source-bound runtime report để biết các gate chưa đạt. Chưa có điểm hoặc hidden runtime pass. R04 vẫn baseline, M44 đã loại."
     return f"""# Upload {milestone} lên Kaggle
 
 1. Import `{notebook_name}` vào Kaggle Code. Gắn dữ liệu cuộc thi chính thức

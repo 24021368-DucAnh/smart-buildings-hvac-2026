@@ -45,6 +45,7 @@ def _report(parent, driver, complete, selected, assembled):
 def configured_core():
     settings = dict(BASELINE=BASELINE, CANDIDATE=CANDIDATE, POLICIES=POLICIES,
         HELPER=HELPER, BOOTSTRAP=BOOTSTRAP, EXTRA_SOURCE=core.EXTRA_SOURCE+EXTRA_SOURCE,
+        MAX_TIMEOUT=3600,
         _report=partial(_report, core._report), __doc__=__doc__)
     previous = {key: getattr(core, key) for key in settings}
     try:

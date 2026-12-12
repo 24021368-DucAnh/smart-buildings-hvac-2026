@@ -1,6 +1,7 @@
-> **Cập nhật runtime mới nhất 12/12:** Prototype M44/source e8ded7f đã dừng sau cặp Fairbanks do action/RNG drift; không nộp. M45 tính lại issued first-stage bằng NumPy gốc và giữ reference SciPy gốc; 79 focused tests pass, replay 2016 bước 0 action/RNG mismatch, controller CPU khoảng2x nhanh hơn. Full năm ca của M45 chưa chạy ở commit này. R04 giữ baseline; các trạng thái “full e8ded7f đang chạy” bên dưới là lịch sử prototype. Xem R23_RUNTIME_GUIDE.md và hai receipt M44/M45 trong team/report.
-
 # Workspace nhóm — Smart Buildings HVAC 2026
+
+**Runtime M45 đã chốt local — KEEP_R04.** Full năm ca/10 arm: controller CPU nhanh2,14x và43.200 action/state checks trùng R23 gốc; mean loss giảm0,0864% nhưng chưa đạt các gate chất lượng (Phoenix strict comfort fail). M45 để nộp thăm dò, chưa có điểm/hidden runtime pass. Best R20score0.00949 giữ nguyên. [Trạng thái thật](CURRENT_STATUS.md) · [Báo cáo và bảng từng ca](report/R23_RUNTIME_RESULTS_20261212.md) · [File/hướng dẫn](R23_RUNTIME_GUIDE.md). Các cập nhật cũ bên dưới là lịch sử.
+
 
 **Mốc runtime 12/12:** R23/M43 đã timeout ở hidden evaluation. Bản R23Fast
 tùy chọn đang đối chứng full với R04, kèm kiểm action/RNG với R23 gốc;

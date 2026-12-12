@@ -2,7 +2,7 @@
 
 M43 đã timeout ở hidden evaluation. Prototype M44 đã bị loại do action/RNG drift, không nộp; xem R23_RUNTIME_M44_FAILED_PARITY_20261212.json. M45 sửa cách tái tạo first-stage plan. Không nộp lại nguyên M43. R04 vẫn là
 baseline; best score đã xác nhận của R20 là 0.00949. M45 là bản runtime mới,
-chưa có điểm Kaggle và chưa chứng minh đạt 0.00938.
+chưa có điểm Kaggle và chưa chứng minh đạt 0.00938. Full DEV-SMALL hiện đã audit đủ 10 arm: controller CPU nhanh 2,14x và trùng hành vi R23 gốc; mean loss giảm 0,0864% so với R04, nhưng Atlanta/Phoenix tăng total loss và Phoenix vượt comfort gate gốc. M45 là bản nộp thăm dò, không promote thay R04 hoặc tự thay bản R20 tốt nhất.
 
 ## Hai notebook có mục đích khác nhau
 
@@ -37,7 +37,7 @@ Import `kaggle-r23fast-cpu.ipynb`, CPU/None, Internet ON, `MODE = "full"`.
 Run All. Setup dùng `uv venv`, không yêu cầu apt hoặc ensurepip.
 
 Full là 10 arm: 5 ca × R04/R23Fast, 8640 bước/arm, một worker/thread,
-không retry, timeout 1800s/arm và ngân sách 14400s. Trong arm R23Fast,
+không retry, timeout 3600s/arm và ngân sách 14400s. Trong arm R23Fast,
 original R23 cũng đọc cùng observation để kiểm action/RNG và đo CPU riêng.
 Chi phí shadow **không có** trong notebook competition. Preflight 288 chỉ
 kiểm quy trình, không phải số liệu cải thiện.

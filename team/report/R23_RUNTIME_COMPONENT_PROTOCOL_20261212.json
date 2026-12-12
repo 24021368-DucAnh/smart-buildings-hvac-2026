@@ -1,0 +1,32 @@
+{
+  "status": "PREREGISTERED_BEFORE_REMAINING_CASES",
+  "source_sha": "fd5e8b47235150617ed9f73770972521d0a1ae06",
+  "purpose": "Reduce validation elapsed time after one-worker profiling; controls, source/input hashes, loss and comfort gates unchanged",
+  "protocol": "Full roster assembled from independently verified B02 arms using existing assemble_benchmark plus original strict _verified_arm checks",
+  "baseline": "team3_flow_pressure_r04",
+  "candidate": "team3_expected_regret_fast_r23",
+  "steps_per_arm": 8640,
+  "suite": "dev_small",
+  "scenarios": [
+    "building_train_1/fairbanks_1",
+    "building_train_2/denver_8",
+    "building_train_4/phoenix_8",
+    "building_train_5/atlanta_6",
+    "building_train_7/singapore_6"
+  ],
+  "max_concurrent_components": 2,
+  "workers_per_component": 1,
+  "threads_per_evaluator": 1,
+  "shadow_timeout_seconds_remaining_arms": 3600,
+  "component_max_wall_seconds": 5400,
+  "outer_max_wall_seconds": 10800,
+  "retries_per_component": 0,
+  "first_pair": "Complete Fairbanks from r23fast-full-20261212-02 then intentionally stop remaining serial driver; preserve raw status/receipts",
+  "partial_handoff": "A next baseline may be interrupted during handoff; exclude incomplete arm, retain failure receipt; no automatic retries",
+  "timing_caveat": "Two-component concurrency and reference-first ordering recorded; whole-arm timing is not Kaggle competition runtime",
+  "controller_or_gate_changes": false,
+  "entry_sha256": "361a5032b337eed63f4e4ded42b26a61d451e17b1b11507ca6a057ba2392cc9b",
+  "entry_source": "\"\"\"Resource configuration only: same frozen R04/R23Fast producer and controls.\"\"\"\nimport sys\nfrom team_tools.run_nmindui_r23_fast import configured_core\nfrom team_tools import run_nmindui_pressure as core\n\nwith configured_core():\n    # Shadow evaluates two controllers. This is a research-process cap, not\n    # a relaxation of Kaggle's hidden deadline or any loss/comfort criterion.\n    core.MAX_TIMEOUT = 3600\n    core.MAX_WALL = 5400\n    raise SystemExit(core.main(sys.argv[1:]))\n",
+  "AI_assistance": true,
+  "human_hours": null
+}

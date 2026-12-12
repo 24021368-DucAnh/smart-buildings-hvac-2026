@@ -1,0 +1,43 @@
+{
+  "status": "VERIFIED_SOFTWARE_ONLY",
+  "source_sha": "fd5e8b47235150617ed9f73770972521d0a1ae06",
+  "tests": [
+    "test_r23_runtime.py",
+    "test_r23_runtime_plant.py",
+    "test_r23_runtime_divergence.py",
+    "test_r23_runtime_action_reconstruction.py",
+    "test_r23_runtime_packaging.py",
+    "test_expected_regret.py",
+    "test_nmindui_pressure_trim.py"
+  ],
+  "passed": 79,
+  "warnings": 14,
+  "warning_scope": "inherited Matplotlib Pyparsing deprecations",
+  "root_test_wall_s": 15.75,
+  "fresh_clone_test_wall_s": 17.83,
+  "fresh_clone_passed": 79,
+  "fresh_clone_had_generated_artifacts": false,
+  "fresh_clone_had_local_venv": false,
+  "independent_review": "No Critical/Important implementation findings; full control/hidden timing validation remains necessary",
+  "notebook": "Team3_R23Fast_M45_20261212.ipynb",
+  "control_sha256": "b10f1a8f9dcb1218edf0f9bb2742d2979b87ebf5304444a65830b0f823a24067",
+  "notebook_sha256": "4c53c9ffc3ff331ba3b141dbcb537341bafdfc4871cf9bd4fdd15cb1bd5edc8b",
+  "policy_source_sha256": {
+    "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+    "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+    "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+    "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+    "team/research/nmindui_20261209/expected_regret.py": "784a772369c8df6858556aae68ace3dcd1dda669b75354a81bb8137183042ef1",
+    "team/research/nmindui_20261209/expected_regret_fast.py": "2c1358f410786e624846054f60e03d708449b49c2b8429e5ecb4c6956a83fb2c"
+  },
+  "original_numerical_modules_unchanged_against": "43d7a91e14ffb1232bf302ff90c7422a974183eb",
+  "hidden_runtime_verified": false,
+  "kaggle_submission_status": "NOT_SUBMITTED",
+  "human_hours": null,
+  "AI_assistance": true,
+  "post_config_checks": {
+    "passed": 79,
+    "wall_s": 15.76,
+    "scope": "same seven focused test modules after research timeout/helper/guide configuration; inference module bytes unchanged"
+  }
+}

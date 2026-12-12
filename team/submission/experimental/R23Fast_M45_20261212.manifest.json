@@ -1,0 +1,113 @@
+{
+  "milestone": "R23Fast_M45_20261212",
+  "note": "M45 restores original issued-plan/reference numerics; original R23 search budget retained; see source-bound runtime report; hidden evaluation pending",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R23Fast_M45_20261212.ipynb",
+  "selected_policy": "Team3FastExpectedRegretPolicy",
+  "control_sha256": "b10f1a8f9dcb1218edf0f9bb2742d2979b87ebf5304444a65830b0f823a24067",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "60681f40c981d391b8917b1b1b84b32fca8c44a54e16e1f01f21e43f8d9639e3",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/economic_horizon.py",
+      "original_sha256": "27c0063528dd3a9bd73725d04186b8bef52b5a335aa33fb5841771530fdbf7d4",
+      "canonical_original_sha256": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+      "embedded_sha256": "2b37369e30376b138488cdacdf615a5abc370660fcb363feb6d98357625198bb",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy",
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r22-horizon"
+    },
+    {
+      "path": "team/research/nmindui_20261209/expected_regret.py",
+      "original_sha256": "0fa99ab316fd222f7bb370c24a236409ae52cc133d39cc2294135fb92d0b0ddb",
+      "canonical_original_sha256": "784a772369c8df6858556aae68ace3dcd1dda669b75354a81bb8137183042ef1",
+      "embedded_sha256": "07666c0afe1fa37ebc08ee8a373c8a3d941e1db25254cbbce10578415214f63a",
+      "removed_imports": [
+        "from .economic_horizon import Team3EconomicHorizonPolicy",
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r23-regret"
+    },
+    {
+      "path": "team/research/nmindui_20261209/expected_regret_fast.py",
+      "original_sha256": "2c1358f410786e624846054f60e03d708449b49c2b8429e5ecb4c6956a83fb2c",
+      "canonical_original_sha256": "2c1358f410786e624846054f60e03d708449b49c2b8429e5ecb4c6956a83fb2c",
+      "embedded_sha256": "b4cb89d3fc83fbcff4e20043f4460bdbb270517acb40c5546eb85052f7d62799",
+      "removed_imports": [
+        "from .expected_regret import Team3ExpectedRegretPolicy"
+      ],
+      "cell_id": "r23-runtime"
+    }
+  ],
+  "source_git_head": "fd5e8b47235150617ed9f73770972521d0a1ae06",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "0c5dadd91a84684c7225a81c355ee4c0d4ec8c32c1a86a016c827fe81da1d676",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "60842cd2926eeefad904ac00435b6b48eac0c8cb3f0ee8479141dd490e054a3f"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r23": "Team 3 expected normalized-regret MPC with analytic Gaussian shortfall, AI-assisted",
+    "r23_runtime": "AI-assisted fused Numba explicit rollout; same R23 search/objective, numerical parity measured separately"
+  },
+  "dev_small_reference": {
+    "status": "SEE_SEPARATE_SOURCE_BOUND_RUNTIME_REPORT",
+    "comparison": "R04/R23Fast",
+    "report": "team/report/R23_RUNTIME_RESULTS_20261212.json"
+  },
+  "kaggle_score": null,
+  "runtime_status": "HIDDEN_RUNTIME_NOT_VERIFIED",
+  "runtime_builder_sha256": "0c5dadd91a84684c7225a81c355ee4c0d4ec8c32c1a86a016c827fe81da1d676",
+  "notebook_sha256": "4c53c9ffc3ff331ba3b141dbcb537341bafdfc4871cf9bd4fdd15cb1bd5edc8b",
+  "validation_status": "VERIFIED_FULL_SUITE_ASSEMBLY",
+  "validation_report": "team/report/R23_RUNTIME_RESULTS_20261212.json",
+  "recommendation": "KEEP_R04",
+  "release_type": "EXPLORATORY_NOT_PROMOTED",
+  "kaggle_status": "NOT_SUBMITTED",
+  "hidden_runtime_verified": false
+}

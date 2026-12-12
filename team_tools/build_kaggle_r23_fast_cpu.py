@@ -17,6 +17,8 @@ GUIDE = ROOT/'team/R23_RUNTIME_GUIDE.md'
 def make_notebook(manifest):
     helpers = base.HELPERS.replace('r04', 'r23fast').replace(
         'team_tools.run_nmindui_pressure', 'team_tools.run_nmindui_r23_fast')
+    # The original shadow adds research work; this cap does not affect inference.
+    helpers = helpers.replace('"1800"', '"3600"').replace('"timeout_seconds": 1800', '"timeout_seconds": 3600')
     # Preserve the baseline's strict original comfort result and parity result
     # in the portable summary as well as the raw source-bound driver report.
     before = '"source": manifest, "snapshot_sha": snapshot,'
@@ -88,7 +90,7 @@ def build(output):
         'protocol': {'suite': 'dev_small', 'scenarios': base.ROSTER, 'policies': POLICIES,
                      'full_steps_per_arm': 8640, 'preflight_steps_per_arm': 288,
                      'workers': 1, 'threads': 1, 'retries': 0,
-                     'timeout_seconds': 1800, 'max_wall_seconds': 14400},
+                     'timeout_seconds': 3600, 'max_wall_seconds': 14400},
     }
     base.write_json(output/NOTEBOOK_NAME, make_notebook(manifest))
     manifest['notebook_sha256'] = base.sha256(output/NOTEBOOK_NAME)

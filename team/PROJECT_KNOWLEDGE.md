@@ -1,3 +1,15 @@
+# Tri thức mới nhất — R23 runtime M45, 12/12/2026
+
+- R04 vẫn baseline. M45 tăng tốc hypothetical rollout nhưng tái tạo issued physical plan bằng NumPy gốc, reference dùng SciPy gốc; tránh đưa rounding từ scalar kernel vào learner trước float32 normalization. M44 là counterexample bị loại, không nộp.
+- Full common-source FD5 đã audit/assemble10 arm:0 mismatch43.200 bước, CPUcontroller2.1413x; mean loss giảm0.0863854%. Atlanta/Phoenix total-loss gate fail; Phoenix comfort delta2.39946e-6 >1e-6 strict. Giữ cả protocol bounded-tradeoff và strict, không retcon. **KEEP_R04**, M45 chỉ exploratory.
+- Assembly ghép các B02 arm độc lập, không rewrite serialFAILED/handoff; source/input/environment và producer pins kiểm trước/sau. Tối đa2 component,1thread/evaluator, resource caps được ghi trước khi chạy.
+- M45 inference source hash2c1358f4... giữ nguyên sau full. Timeout nghiên cứu3600s có original shadow, không là giới hạn cạnh tranh hoặc đổi controls. Competition notebook không có shadow.
+- Best R20score0.00949, M43timeout, M45chưa có điểm; goal0.00938 chưa đạt.79 focused checks và review độc lập là software evidence, không là hidden score/human approval.
+
+[Full evidence](report/R23_RUNTIME_RESULTS_20261212.json) · [Diễn giải và kiến trúc](report/R23_RUNTIME_RESULTS_20261212.md) · [Hướng dẫn](R23_RUNTIME_GUIDE.md). Source/AI attribution giữ rõ, human hours unknown.
+
+## Các ghi chép sau đây là lịch sử trước lần chốt M45
+
 > **Cập nhật runtime mới nhất 12/12:** Prototype M44/source e8ded7f đã dừng sau cặp Fairbanks do action/RNG drift; không nộp. M45 tính lại issued first-stage bằng NumPy gốc và giữ reference SciPy gốc; 79 focused tests pass, replay 2016 bước 0 action/RNG mismatch, controller CPU khoảng2x nhanh hơn. Full năm ca của M45 chưa chạy ở commit này. R04 giữ baseline; các trạng thái “full e8ded7f đang chạy” bên dưới là lịch sử prototype. Xem R23_RUNTIME_GUIDE.md và hai receipt M44/M45 trong team/report.
 
 > Cập nhật cuối11/12/2026: KEEP_R04. DIB/Fairbanks2016 thất bại gate, không có gain mới; M29 chỉ sourcebound/storedonecase. RawR15full không có và không còn được yêu cầu. [CURRENT_STATUS](CURRENT_STATUS.md) và [báo cáo mới](report/M29_DIRECTIONAL_RESEARCH_20261211.md) thay các trạng thái lịch sử “đang chạy” hoặc đề nghị R18-first bên dưới.
