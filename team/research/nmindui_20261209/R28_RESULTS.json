@@ -1,0 +1,427 @@
+{
+  "status": "VERIFIED_TWO_DEV_PAIRS",
+  "source_sha": "5d866e48904bb4f80c76f08aacd4f48df4ea4d83",
+  "rows": [
+    {
+      "scenario": "building_train_2/denver_8",
+      "baseline": {
+        "total_reward": -31.40054370118378,
+        "loss": 0.0036343221876370116,
+        "weighted_comfort_loss": 7.546877220109296e-05,
+        "weighted_cost_loss": 0.0011340967864626457,
+        "weighted_carbon_loss": 0.0024247566312924056,
+        "weighted_loss_totals": {
+          "comfort": 0.6520501918174432,
+          "cost": 9.798596235037259,
+          "carbon": 20.949897294366384
+        },
+        "raw_component_residual": 2.0037308701148504e-08,
+        "measured": {
+          "electricity_energy_cost": 211.57703400589526,
+          "natural_gas_energy_cost": 525.3235202887154,
+          "total_energy_cost": 736.9005542946106,
+          "total_carbon_emitted": 3506.354046249762
+        },
+        "experiment_id": "r28-denver-20261212-01-001",
+        "runtime_wall_s": 660.539,
+        "process_cpu_s": 648.125,
+        "diagnostics": {
+          "occupancy_departures_seen": 2539,
+          "occupancy_departures_credited": 432,
+          "occupancy_released_zone_steps": 1966,
+          "occupancy_ahu_on_steps": 28190,
+          "occupancy_ahu_off_steps": 49570,
+          "occupancy_shortfall_k": 8343.125595876021,
+          "occupancy_signature": 1.0735568287160078,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.624,
+          "on_plans": 28190,
+          "eligible_plans": 936,
+          "trimmed_plans": 936,
+          "modeled_fan_Wh_before": 952537.0161013204,
+          "modeled_fan_Wh_after": 941141.6902020031,
+          "max_flow_relative_error": 4.503565166300389e-16,
+          "margin_relax_steps": 2736,
+          "margin_relax_K_zone_steps": 5710.392400000004,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 1017,
+          "closing_steps": 19,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -30.865531397332234,
+        "loss": 0.003572399467283823,
+        "weighted_comfort_loss": 1.2100828565482717e-05,
+        "weighted_cost_loss": 0.0011344752136154867,
+        "weighted_carbon_loss": 0.0024258234247803625,
+        "weighted_loss_totals": {
+          "comfort": 0.10455115880577068,
+          "cost": 9.801865845637804,
+          "carbon": 20.959114390102332
+        },
+        "raw_component_residual": -2.7863258367233357e-09,
+        "measured": {
+          "electricity_energy_cost": 211.59124112688005,
+          "natural_gas_energy_cost": 525.587386906991,
+          "total_energy_cost": 737.1786280338711,
+          "total_carbon_emitted": 3507.921939736232
+        },
+        "experiment_id": "r28-denver-20261212-01-002",
+        "runtime_wall_s": 617.04,
+        "process_cpu_s": 609.6875,
+        "diagnostics": {
+          "occupancy_departures_seen": 2539,
+          "occupancy_departures_credited": 432,
+          "occupancy_released_zone_steps": 1903,
+          "occupancy_ahu_on_steps": 28190,
+          "occupancy_ahu_off_steps": 49570,
+          "occupancy_shortfall_k": 8307.53652535473,
+          "occupancy_signature": 1.0733947228660228,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.624,
+          "on_plans": 28190,
+          "eligible_plans": 936,
+          "trimmed_plans": 936,
+          "modeled_fan_Wh_before": 952602.6513964715,
+          "modeled_fan_Wh_after": 941202.5208510276,
+          "max_flow_relative_error": 4.503565166300389e-16,
+          "margin_relax_steps": 2736,
+          "margin_relax_K_zone_steps": 5711.568400000002,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 1022,
+          "closing_steps": 19,
+          "blocked_releases": 1,
+          "protected_zone_steps": 62,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 11400.130545443972
+      },
+      "delta_loss": -6.19227203531884e-05,
+      "delta_weighted_comfort_loss": -6.336794363561025e-05,
+      "delta_weighted_cost_loss": 3.7842715284097314e-07,
+      "delta_weighted_carbon_loss": 1.066793487956852e-06
+    },
+    {
+      "scenario": "building_train_4/phoenix_8",
+      "baseline": {
+        "total_reward": -10.207070922315324,
+        "loss": 0.0011813739493420515,
+        "weighted_comfort_loss": 4.126478698937872e-06,
+        "weighted_cost_loss": 0.0006742790524333908,
+        "weighted_carbon_loss": 0.00050296841966479,
+        "weighted_loss_totals": {
+          "comfort": 0.03565277595882321,
+          "cost": 5.825771013024497,
+          "carbon": 4.3456471459037855
+        },
+        "raw_component_residual": 1.2571781837777962e-08,
+        "measured": {
+          "electricity_energy_cost": 249.83501851838082,
+          "natural_gas_energy_cost": 58.88916615431663,
+          "total_energy_cost": 308.72418467269745,
+          "total_carbon_emitted": 486.56209426466376
+        },
+        "experiment_id": "r28-phoenix-20261212-01-001",
+        "runtime_wall_s": 499.799,
+        "process_cpu_s": 489.640625,
+        "diagnostics": {
+          "occupancy_departures_seen": 845,
+          "occupancy_departures_credited": 306,
+          "occupancy_released_zone_steps": 13629,
+          "occupancy_ahu_on_steps": 19420,
+          "occupancy_ahu_off_steps": 32420,
+          "occupancy_shortfall_k": 209.38063268503146,
+          "occupancy_signature": 0.9690285357159254,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "on_plans": 19420,
+          "eligible_plans": 190,
+          "trimmed_plans": 190,
+          "modeled_fan_Wh_before": 819284.4118487901,
+          "modeled_fan_Wh_after": 817412.798692186,
+          "max_flow_relative_error": 4.947264188416452e-16,
+          "margin_relax_steps": 2880,
+          "margin_relax_K_zone_steps": 3443.0044,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 211,
+          "closing_steps": 20,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -10.21533802164413,
+        "loss": 0.0011823307895421447,
+        "weighted_comfort_loss": 4.14279195550075e-06,
+        "weighted_cost_loss": 0.0006750542691002515,
+        "weighted_carbon_loss": 0.0005031337293544142,
+        "weighted_loss_totals": {
+          "comfort": 0.03579372249552648,
+          "cost": 5.832468885026174,
+          "carbon": 4.347075421622139
+        },
+        "raw_component_residual": 7.49971107438796e-09,
+        "measured": {
+          "electricity_energy_cost": 250.21232850197703,
+          "natural_gas_energy_cost": 58.88414544763509,
+          "total_energy_cost": 309.0964739496121,
+          "total_carbon_emitted": 486.7238118862733
+        },
+        "experiment_id": "r28-phoenix-20261212-01-002",
+        "runtime_wall_s": 482.349,
+        "process_cpu_s": 476.078125,
+        "diagnostics": {
+          "occupancy_departures_seen": 845,
+          "occupancy_departures_credited": 307,
+          "occupancy_released_zone_steps": 13490,
+          "occupancy_ahu_on_steps": 19420,
+          "occupancy_ahu_off_steps": 32420,
+          "occupancy_shortfall_k": 209.1707439402124,
+          "occupancy_signature": 0.9747703108757059,
+          "occupancy_capacity": 1,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 0.5,
+          "on_plans": 19420,
+          "eligible_plans": 190,
+          "trimmed_plans": 190,
+          "modeled_fan_Wh_before": 818736.4212692531,
+          "modeled_fan_Wh_after": 816880.4162077068,
+          "max_flow_relative_error": 4.947264188416452e-16,
+          "margin_relax_steps": 2880,
+          "margin_relax_K_zone_steps": 3448.1252000000013,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 212,
+          "closing_steps": 20,
+          "blocked_releases": 3,
+          "protected_zone_steps": 181,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 1856.0050615463406
+      },
+      "delta_loss": 9.568402000931838e-07,
+      "delta_weighted_comfort_loss": 1.631325656287793e-08,
+      "delta_weighted_cost_loss": 7.752166668607277e-07,
+      "delta_weighted_carbon_loss": 1.6530968962420126e-07
+    }
+  ],
+  "details": {
+    "building_train_2/denver_8": {
+      "evidence": {
+        "team3_closing_step_r27": {
+          "pins": {
+            "receipt_sha256": "28ea9eb98f1676e9cb66a6e898568a0f1aea3bf013765d6ad2c3f850ce876f7b",
+            "summary_sha256": "1fa6941440979609a7bcf9bca89e5b716ee296a51e92a7bc1d11e60265ac6879",
+            "diagnostics_sha256": "3e94e67506724b61180872e7bb07944055ed1d2d8698e92e2b4d6e2c09fea0eb",
+            "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+            "measured_components_sha256": "84b1c2171f4155d9f7da034d02a4d5422cb7053a294b19e32384d469504e6697"
+          },
+          "ahu_hash_at_analysis": "b52476d4e6ef4cbd5db33025e5d0fec1da1fe1feda76fd8d9a075534927a48a8",
+          "timeseries_hash_at_analysis": "e484b407fcadec866ec71a8c69b6390dd5a3028eb64e3aac6f6a0b0566d4d38a"
+        },
+        "team3_release_confidence_r28": {
+          "pins": {
+            "receipt_sha256": "69a3fa2d3d97289db6cf8a3b9a2d9080ce93d472a11eb76b67cb0039e93fd7a0",
+            "summary_sha256": "fd0abb6f2d3dd89dc062f2bf656c8e739b6492ad44350fa20ad713a7760d622f",
+            "diagnostics_sha256": "aae93ec8943ef3e639a84ab23c79a3ca6d887caa596d656e8fcaed8ab2dfb314",
+            "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+            "measured_components_sha256": "4df1c97a20b1eea4efe8c697e05ec8d7a4769e5ca277c693a9363c124c7236da"
+          },
+          "ahu_hash_at_analysis": "0edcf82d47e585b85308e5f659d89e6b457d3e56e4215d7e29c377af09f1b497",
+          "timeseries_hash_at_analysis": "89b59836719e6738c761e4e0b1e0f8670f89dd128de473d5c5ed79d68b42fdb7"
+        }
+      },
+      "phase": {
+        "delta": {
+          "morning": {
+            "loss": -0.001861531287431717,
+            "comfort": 0.0,
+            "cost": -0.0005434073507784021,
+            "carbon": -0.0013181477785124684,
+            "ahu_on": 0.0,
+            "electricity": -0.003957662731409073,
+            "gas": -0.03673848509788513
+          },
+          "day": {
+            "loss": -0.5333201275207102,
+            "comfort": -0.5474990330116725,
+            "cost": 0.0037671724800021344,
+            "carbon": 0.010411734867375344,
+            "ahu_on": 0.0,
+            "electricity": 0.01780077815055847,
+            "gas": 0.29713843762874603
+          },
+          "last_before_close": {
+            "loss": 0.00016935495659708977,
+            "comfort": 0.0,
+            "cost": 4.5845471322539244e-05,
+            "carbon": 0.00012350864708423476,
+            "ahu_on": 0.0,
+            "electricity": 0.00036400556564331055,
+            "gas": 0.003466665744781494
+          },
+          "close": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "ahu_on": 0.0,
+            "electricity": 0.0,
+            "gas": 0.0
+          },
+          "night": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "ahu_on": 0.0,
+            "electricity": 0.0,
+            "gas": 0.0
+          }
+        },
+        "closing_on_before": 0.0,
+        "closing_on_after": 0.0,
+        "fewer_closing_commands": false
+      },
+      "peak": {
+        "day": "2023-12-01",
+        "delta_at_peak": -0.5474967131207903,
+        "delta_all": -0.5474990330116724,
+        "baseline": {
+          "comfort": 0.5497366296596736,
+          "cold_ticks": 57,
+          "hot_ticks": 0,
+          "lowest_K": 290.8938910775936,
+          "highest_K": 297.0050991121979,
+          "coldest_field": "zone_66_temp"
+        },
+        "candidate": {
+          "comfort": 0.0022399165388833357,
+          "cold_ticks": 0,
+          "hot_ticks": 0,
+          "lowest_K": 293.9343741561401,
+          "highest_K": 297.0050991121979,
+          "coldest_field": "zone_0_temp"
+        }
+      },
+      "wall_s": 1280.656,
+      "report_sha256": "76595c4ba15d5ced0412e26e705facf1b2b503f19981cb867a58505b9716c28e"
+    },
+    "building_train_4/phoenix_8": {
+      "evidence": {
+        "team3_closing_step_r27": {
+          "pins": {
+            "receipt_sha256": "d9a67fb44b2e94ec48d2c7bd3162cccaf7b5032ddc40725457d7f2b3eb60d9eb",
+            "summary_sha256": "1b21803291cb0ea6c4348c480ef0186b919050373ff3ddb262c7df179790091c",
+            "diagnostics_sha256": "93228d692f2521cab1e8ecaaecdb56994e5d27925da06b14c86471b65ef8cde2",
+            "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+            "measured_components_sha256": "2dfa9de9d05050c08635eb667d20cf742596daeb35f2489f2ca29a0b6efc77ac"
+          },
+          "ahu_hash_at_analysis": "eb3d14ebaaafc88a8d52968429c286643b0841d6b33ccf1705623556e76f5b09",
+          "timeseries_hash_at_analysis": "8c49a1d4f357682a63b08c15a841c45bde292e90decaf769d730b741ce8444a2"
+        },
+        "team3_release_confidence_r28": {
+          "pins": {
+            "receipt_sha256": "a01efac0f7ec69b7531af0e3821489f17f954991387d6248496f81c5c9512465",
+            "summary_sha256": "36feb72968224dcb03cb83cb85e0cce580e1aa524e4220b521cf3feac744fc98",
+            "diagnostics_sha256": "4596435f93e0cdd6e45b33a8da27e94d8de71687165af1db1500bc052aea75df",
+            "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+            "measured_components_sha256": "4e4c2326561d3193bec357f0d104035f9839be997791ade7824419902b54f639"
+          },
+          "ahu_hash_at_analysis": "8eac07a724c2fdbf33d2dec641f0535a6c474b58b8f9de269218a5605388fa49",
+          "timeseries_hash_at_analysis": "b3e9dce6d2402aec8a6c14a456cb5507ec618085320ef4fa7d5a58dc7603fce5"
+        }
+      },
+      "phase": {
+        "delta": {
+          "morning": {
+            "loss": 0.0004447557730600238,
+            "comfort": 0.00026855467585846365,
+            "cost": 0.00020293337292964786,
+            "carbon": -2.673415001464008e-05,
+            "ahu_on": 0.0,
+            "electricity": 0.01204364188015461,
+            "gas": -0.001524162944406271
+          },
+          "day": {
+            "loss": 0.007822838728316128,
+            "comfort": -0.00012760813915519992,
+            "cost": 0.006495337607338669,
+            "carbon": 0.001455106167122855,
+            "ahu_on": 0.0,
+            "electricity": 0.36528849229216576,
+            "gas": -0.0034964794758707285
+          },
+          "last_before_close": {
+            "loss": -4.951725713908672e-07,
+            "comfort": 0.0,
+            "cost": -3.9897859096735266e-07,
+            "carbon": -9.629875421558742e-08,
+            "ahu_on": 0.0,
+            "electricity": -2.215057611465454e-05,
+            "gas": -6.426125764846802e-08
+          },
+          "close": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "ahu_on": 0.0,
+            "electricity": 0.0,
+            "gas": 0.0
+          },
+          "night": {
+            "loss": 0.0,
+            "comfort": 0.0,
+            "cost": 0.0,
+            "carbon": 0.0,
+            "ahu_on": 0.0,
+            "electricity": 0.0,
+            "gas": 0.0
+          }
+        },
+        "closing_on_before": 0.0,
+        "closing_on_after": 0.0,
+        "fewer_closing_commands": false
+      },
+      "peak": {
+        "day": "2023-12-18",
+        "delta_at_peak": 9.155308362096521e-07,
+        "delta_all": 9.155308362096521e-07,
+        "baseline": {
+          "comfort": 9.1552734375e-05,
+          "cold_ticks": 0,
+          "hot_ticks": 0,
+          "lowest_K": 292.8807263506832,
+          "highest_K": 297.974917132601,
+          "coldest_field": "zone_15_temp"
+        },
+        "candidate": {
+          "comfort": 9.246826521120965e-05,
+          "cold_ticks": 0,
+          "hot_ticks": 0,
+          "lowest_K": 292.880808226317,
+          "highest_K": 297.9749137274836,
+          "coldest_field": "zone_15_temp"
+        }
+      },
+      "wall_s": 985.219,
+      "report_sha256": "056b653692b64559ba632bf07bc7e151c32d1d7fbcbe0eb7696dfbd8a88cdd24"
+    }
+  },
+  "mean_r27": 0.0024078480684895315,
+  "mean_r28": 0.002377365128412984,
+  "relative_gain": 0.012659827036209046,
+  "gates": {
+    "mean_gain": true,
+    "loss": false,
+    "comfort": true,
+    "activation": true,
+    "no_guards": true
+  },
+  "decision": "STOP_R28"
+}
