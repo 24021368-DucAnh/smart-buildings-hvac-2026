@@ -250,7 +250,7 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R22_M42_20261212"
-    elif policy == "r23":
+    elif policy in ("r23", "r23fast"):
         selected_policy = "Team3ExpectedRegretPolicy"
         policy_sources = (*POLICY_SOURCES, (
             "r22-horizon", "economic_horizon.py", (
@@ -264,6 +264,13 @@ def build(output, *, milestone=None, note=None, policy="r04"):
             ),
         ))
         default_milestone = "R23_M43_20261212"
+        if policy == "r23fast":
+            selected_policy = "Team3FastExpectedRegretPolicy"
+            policy_sources = (*policy_sources, (
+                "r23-runtime", "expected_regret_fast.py",
+                "from .expected_regret import Team3ExpectedRegretPolicy",
+            ))
+            default_milestone = "R23Fast_M44_20261212"
     else:
         raise ValueError("policy must be r04, r05, r07, r08, r09, r10, r11, r12, r13, r14, r15, r22 or r23")
     if milestone is None:
@@ -607,7 +614,7 @@ sources, formulae and evaluation. New NumPy planner is AI-assisted; nmindui
 V2 remains Apache-2.0. Human hours unknown. No gain is claimed by packaging.
 Attach competition data, select CPU and disable Internet.
 """
-    if policy == "r23":
+    if policy in ("r23", "r23fast"):
         manifest["attribution"]["r23"] = "Team 3 expected normalized-regret MPC with analytic Gaussian shortfall, AI-assisted"
         manifest["dev_small_reference"] = {"status": "NOT_RUN", "comparison": "R04/R23"}
         explanation = f"""# Team 3 — {milestone}
@@ -631,6 +638,10 @@ R04 remains reference; no gain follows from packaging. Source/AI attribution
 is in R23_RESEARCH.md. SciPy is required alongside NumPy. Attach competition
 data, select CPU and disable Internet. Human hours unknown.
 """
+        if policy == "r23fast":
+            manifest["attribution"]["r23_runtime"] = "AI-assisted fused Numba explicit rollout; same R23 search/objective, numerical parity measured separately"
+            manifest["runtime_status"] = "LOCAL_VALIDATION_REQUIRED_NOT_HIDDEN_RUNTIME_VERIFIED"
+            explanation += "\nRuntime variant M44: original M43 is preserved. Numba kernels precompile before serving. No fastmath, reduced search budget or disk cache. Last-bit numerical differences require control/score validation; local timing cannot guarantee the hidden deadline. R04 remains baseline.\n"
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
@@ -662,7 +673,7 @@ data, select CPU and disable Internet. Human hours unknown.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23"), default="r04")
+    parser.add_argument("--policy", choices=("r04", "r05", "r07", "r08", "r09", "r10", "r11", "r12", "r13", "r14", "r15", "r22", "r23", "r23fast"), default="r04")
     parser.add_argument("--milestone")
     parser.add_argument("--note")
     parser.add_argument("--output", required=True, type=Path)

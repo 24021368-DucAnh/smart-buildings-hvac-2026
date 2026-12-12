@@ -668,3 +668,10 @@ assistance; no human-hours estimate. No new candidate after the stop request.
 Next action requires user review; the research note holds unimplemented
 partial-heat and deadline-startup hypotheses with their required checks.
 R22's383c331 two-case result is copied unchanged for shared context.
+
+
+## 2026-12-12 — R23 runtime implementation (validation in progress)
+
+User authorized local profiling and paired loss/comfort checks. M43 timed out in hidden evaluation; public gateway success is not a runtime pass. R04 and original R23 numerical modules remain unchanged. Added optional fast R23: analytic Gaussian ufunc plus fused explicit-mode rollout, no fastmath/parallelism or change to horizon/samples/RNG/guards. Import prewarms the kernel. Synthetic 32-dispatch measurements: 3/30/100 zones, 1.33x/2.98x/2.41x speedup; not end-to-end or hidden-hardware evidence.
+
+Software checks VERIFIED: 60 focused tests passed (14 inherited Matplotlib deprecation warnings). New research evaluator compares original R23 actions/RNG lockstep and records separate controller wall/CPU time; no shadow overhead in competition notebook. Full DEV validation NOT RUN at this commit. AI-assisted source/tests/tooling; human hours unknown. Next: freeze this source, run declared DEV comparison, preserve failures and package only with explicit evidence. No automatic submission/main merge.
