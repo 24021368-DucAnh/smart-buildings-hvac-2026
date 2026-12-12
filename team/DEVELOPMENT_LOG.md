@@ -719,3 +719,19 @@ Công cụ team_tools/audit_r26_pair.py kiểm lại chỉ số và chia theo gi
 là 359,011/345,516 cho R04 và 350,018/342,875 cho R26.
 Không thay mã suy luận hoặc hash notebook. AI hỗ trợ, chưa có số giờ người làm.
 Hướng tiếp theo là phân tích tải trong giờ có người trên R20 thay vì tiếp tục siết lịch.
+
+## 12/12/2026 — R27/M47 qua sàng lọc Fairbanks so với R20
+
+**Giữ R04 làm chuẩn.** [R27/M47](submission/experimental/Team3_R27_M47_20261212.ipynb)
+có thể nộp thăm dò. [Phân tích](research/nmindui_20261209/R27_RESEARCH.md)
+và [JSON](research/nmindui_20261209/R27_RESULTS.json) xác minh 2 × 8.640 bước.
+Loss giảm 0,39443%, phạt tiện nghi giảm 12,43% so với R20. Mới 1/5 ca,
+chưa có điểm R27. Mốc công khai R20 0,00949, mục tiêu 0,00938.
+Chưa thay controller mặc định. Các cập nhật cũ bên dưới là lịch sử.
+
+Nguồn 8c26745 thêm closing_step.py, evaluator, runner và builder R27.
+40 kiểm thử đạt ở workspace và clone sạch, cùng SHA notebook. Sau đó thêm
+team_tools/audit_r27_pair.py và chạy lại đối chiếu receipt, dữ liệu theo giờ,
+46 kiểm thử đạt tại workspace. Thời gian wall/CPU (giây) theo run.json
+R20 342,555/333,672 và R27 342,424/333,625. Không mở holdout, chưa review độc lập.
+Codex hỗ trợ. Chưa xác định giờ công. Cần đối chứng đa khí hậu và R04.

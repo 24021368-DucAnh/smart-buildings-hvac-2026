@@ -1,0 +1,92 @@
+{
+  "milestone": "R27_M47_20261212",
+  "note": "R27 submission snapshot",
+  "status": "PREPARED_NOT_KAGGLE_VERIFIED",
+  "notebook": "Team3_R27_M47_20261212.ipynb",
+  "selected_policy": "Team3ClosingStepPolicy",
+  "control_sha256": "3472c9fd00fe968284882d623defe4b034e9e2b2769aab320dd425371c6dd4ad",
+  "control_sha256_scope": "SHA-256 of the ordered code cell texts serialized as UTF-8 JSON with ensure_ascii=False, two-space indent and a final LF.",
+  "sources": [
+    {
+      "path": "team/research/nmindui_20261209/nmindui_original.py",
+      "original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "canonical_original_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "embedded_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+      "removed_imports": [],
+      "cell_id": "upstream"
+    },
+    {
+      "path": "team/research/nmindui_20261209/policy.py",
+      "original_sha256": "1c049ddc75590bc1cd9d6c342e3bca68fce8a7c71670bef3ef1f11bb2aecbe58",
+      "canonical_original_sha256": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+      "embedded_sha256": "e2ce2350265d238d866ddd92f0b1aaa2e7b2f2e34820c44da9a0c43843087fc9",
+      "removed_imports": [
+        "from .nmindui_original import HeatBalanceDispatchPolicy"
+      ],
+      "cell_id": "r01-wrapper"
+    },
+    {
+      "path": "team/research/nmindui_20261209/pressure_trim.py",
+      "original_sha256": "60681f40c981d391b8917b1b1b84b32fca8c44a54e16e1f01f21e43f8d9639e3",
+      "canonical_original_sha256": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+      "embedded_sha256": "888c43dd6b84b0749dcac4682285ad360b5897f132e3288dcdf02511f7f97cc2",
+      "removed_imports": [
+        "from .policy import Team3HeatBalancePolicy"
+      ],
+      "cell_id": "r04-trim"
+    },
+    {
+      "path": "team/research/nmindui_20261209/earned_margin.py",
+      "original_sha256": "47c9cfd2bbf1727e689e20e025fde951af678720004c7787f9616f613d00af5e",
+      "canonical_original_sha256": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+      "embedded_sha256": "4efa004feab57906cf3e10ae53f5a1ed95f64fef6682b4343f8687b6a0eaf029",
+      "removed_imports": [
+        "from .pressure_trim import Team3FlowPreservingPressurePolicy"
+      ],
+      "cell_id": "r20-margin"
+    },
+    {
+      "path": "team/research/nmindui_20261209/closing_step.py",
+      "original_sha256": "137e31337d0d9babc04b4391cde0714f4c8ce34d138ebacbd6640232a5dcffdf",
+      "canonical_original_sha256": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+      "embedded_sha256": "53140ac9636df20d99043fbd42f0bf52f69d9c7721b8bffe641b00bea57e2771",
+      "removed_imports": [
+        "from .earned_margin import Team3EarnedMarginPolicy"
+      ],
+      "cell_id": "r27-close"
+    }
+  ],
+  "source_git_head": "8c267456bc3afd1b6fcc2679f172702b5f14ce31",
+  "numerical_source_dirty": false,
+  "source_repository": "https://github.com/24021368-DucAnh/smart-buildings-hvac-2026",
+  "builder_sha256": "5a18a7a8c52e9d57080b091430a672c6eb7d75bcb61600a8454c901cefa3bbbe",
+  "r01_template": {
+    "path": "team/submission/Team3_ThermoShift_R01_20261209.ipynb",
+    "original_sha256": "57fbd5f20d29975da602df2d5e62257b9e2a69726721f8f380713fd2f9131f56",
+    "bootstrap_sha256": "095232984e6d4d1f50f069566450497f68d6267d903ba1b0b213258a892c46cd",
+    "original_adapter_sha256": "6dfcc90565c841f0e000225e26616e827c31f781185fa4530738640dce62abad",
+    "embedded_adapter_sha256": "03dc78e0a0280905cbe0bbab444a4aa04b887d9dc5fc5722245b34d89653d9d6"
+  },
+  "upstream": {
+    "author": "nmindui",
+    "url": "https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497",
+    "revision": "376604497",
+    "license": "Apache-2.0",
+    "source_sha256": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b"
+  },
+  "attribution": {
+    "r01": "Inherited nmindui observer, online identification and dispatch; Team 3 reset wrapper",
+    "r04_idea": "Pressure tightening from the Team 3 teammate proposal ac3e07c",
+    "r04_team": "All-zone airflow constraint, isolated implementation, and encoded-action checks",
+    "ai_assistance": "Codex assisted implementation, tests, notebook packaging and documentation",
+    "human_hours": "UNKNOWN",
+    "r20": "CtrlX adaptation: https://github.com/MorS1337/sb26-stop-heating (Apache-2.0)",
+    "r27": "Team 3 closing boundary, AI-assisted"
+  },
+  "dev_small_reference": {
+    "status": "NOT_RUN",
+    "comparison": "R20/R27"
+  },
+  "kaggle_score": null,
+  "notebook_sha256": "36470424d68e2c4c3a5e10b440c4762ca9bf00294b42ca8b4da441b619c01aec"
+}

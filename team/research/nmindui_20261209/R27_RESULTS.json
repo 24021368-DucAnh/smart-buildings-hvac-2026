@@ -1,0 +1,220 @@
+{
+  "status": "VERIFIED_FAIRBANKS_PAIR",
+  "decision": "KEEP_R04",
+  "source_sha": "8c267456bc3afd1b6fcc2679f172702b5f14ce31",
+  "experiment": "r27-fairbanks-20261212-01",
+  "steps": 8640,
+  "case": "building_train_1/fairbanks_1",
+  "screen_passed": true,
+  "gates": {
+    "no_guards": true,
+    "active": true,
+    "fewer_closing_commands": true,
+    "gain": true,
+    "comfort": true
+  },
+  "relative_loss_reduction": 0.003944257716387129,
+  "rows": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "baseline": {
+        "total_reward": -365.5987719920231,
+        "loss": 0.042314672684261936,
+        "weighted_comfort_loss": 0.0007206623527373818,
+        "weighted_cost_loss": 0.011938543530066925,
+        "weighted_carbon_loss": 0.02965546677959167,
+        "weighted_loss_totals": {
+          "comfort": 6.226522727650979,
+          "cost": 103.14901609977824,
+          "carbon": 256.22323297567203
+        },
+        "raw_component_residual": -1.8892183106800076e-07,
+        "measured": {
+          "electricity_energy_cost": 338.24648487288505,
+          "natural_gas_energy_cost": 3219.603062894661,
+          "total_energy_cost": 3557.849547767546,
+          "total_carbon_emitted": 19140.267853950616
+        },
+        "experiment_id": "r27-fairbanks-20261212-01-001",
+        "runtime_wall_s": 342.555,
+        "process_cpu_s": 333.671875,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 307,
+          "occupancy_released_zone_steps": 1779,
+          "occupancy_ahu_on_steps": 14764,
+          "occupancy_ahu_off_steps": 19796,
+          "occupancy_shortfall_k": 316494.4906185907,
+          "occupancy_signature": 1.3215609326349318,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14764,
+          "eligible_plans": 2931,
+          "trimmed_plans": 2931,
+          "modeled_fan_Wh_before": 1562022.485573635,
+          "modeled_fan_Wh_after": 1473800.1900990705,
+          "max_flow_relative_error": 5.571897086251724e-16,
+          "margin_relax_steps": 2736,
+          "margin_relax_K_zone_steps": 2527.8064000000054,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 1332,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": null
+      },
+      "candidate": {
+        "total_reward": -364.1567562144919,
+        "loss": 0.04214777271001064,
+        "weighted_comfort_loss": 0.0006310514691051633,
+        "weighted_cost_loss": 0.011908794920209739,
+        "weighted_carbon_loss": 0.029607926298421162,
+        "weighted_loss_totals": {
+          "comfort": 5.452284693068611,
+          "cost": 102.89198811061215,
+          "carbon": 255.81248321835884
+        },
+        "raw_component_residual": -1.9245231897002668e-07,
+        "measured": {
+          "electricity_energy_cost": 335.7419642107561,
+          "natural_gas_energy_cost": 3214.7396544661024,
+          "total_energy_cost": 3550.4816186768585,
+          "total_carbon_emitted": 19110.283387597185
+        },
+        "experiment_id": "r27-fairbanks-20261212-01-002",
+        "runtime_wall_s": 342.424,
+        "process_cpu_s": 333.625,
+        "diagnostics": {
+          "occupancy_departures_seen": 1172,
+          "occupancy_departures_credited": 255,
+          "occupancy_released_zone_steps": 940,
+          "occupancy_ahu_on_steps": 14688,
+          "occupancy_ahu_off_steps": 19872,
+          "occupancy_shortfall_k": 317928.36646280705,
+          "occupancy_signature": 1.3475706244799144,
+          "occupancy_capacity": 2,
+          "occupancy_day_disabled": 0.0,
+          "occupancy_lead_scale": 4.0,
+          "on_plans": 14688,
+          "eligible_plans": 2898,
+          "trimmed_plans": 2898,
+          "modeled_fan_Wh_before": 1551554.6980037035,
+          "modeled_fan_Wh_after": 1464267.373172234,
+          "max_flow_relative_error": 5.262499517295797e-16,
+          "margin_relax_steps": 2736,
+          "margin_relax_K_zone_steps": 2529.1748000000016,
+          "margin_relax_max_K": 0.04,
+          "margin_violating_zone_steps": 1369,
+          "closing_steps": 19,
+          "occupancy_guarded_steps": 0
+        },
+        "modeled_fan_Wh_saved": 87287.32483146945
+      },
+      "delta_loss": -0.00016689997425129582,
+      "delta_weighted_comfort_loss": -8.961088363221845e-05,
+      "delta_weighted_cost_loss": -2.97486098571869e-05,
+      "delta_weighted_carbon_loss": -4.754048117050838e-05
+    }
+  ],
+  "evidence": {
+    "team3_earned_margin_r20": {
+      "receipt_sha256": "58012d439d01cf9bb465669ae51f722e9f745e3c913927d21ab22b3bc98a3056",
+      "summary_sha256": "c198e424a2963e24520e67230ccc5e7e466c21f4b6a82a3111900f4c2407fa28",
+      "diagnostics_sha256": "3bb815bceb281de25da27f96d48983f623e60ee23db620fe5ce2d70322c96296",
+      "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+      "measured_components_sha256": "8be16bec98673d1dff8cf998f19ddbf29d9ce0bc90960c497c3011f8991f5cfb",
+      "ahu_log_sha256_at_analysis": "a4096503b0791ac72d0080ae0fe592d3fe692ea634d1924cadc8ebf69f2669ae",
+      "opening": {
+        "occupied_ticks": 228,
+        "ticks_any_zone_below_294K": 160,
+        "cold_zone_ticks": 2244,
+        "zones_ever_cold": 38,
+        "zones": 39,
+        "timeseries_sha256_at_analysis": "5368fcd0826e97a682c9a83e0e65bbfd7041a2d9dcaa03ebdfba73de85465620"
+      }
+    },
+    "team3_closing_step_r27": {
+      "receipt_sha256": "dd1a8a42cd254dec22b831a681d9e103139c84602cf27ef550b7a690a367054a",
+      "summary_sha256": "702cb3d3430df307150d90e381d281464c8fc2b369c03c111da7df4b31a8ea6e",
+      "diagnostics_sha256": "2d037df5509eb9d06db015128bc10ce0573a424ea983a44916e826b6f92a3ce2",
+      "manifest_snapshot_sha256": "dde1c832c07bece0ee01c6538180477cc6253edc49e5f700798ec11e4a6d7101",
+      "measured_components_sha256": "5a4755217626bfe7b6737d3439ee58e1d8213e445acdd2553a8498778d1c999c",
+      "ahu_log_sha256_at_analysis": "97752cde78915492de107999c7823d4807a58923f8a1b39df3bc8fda1a9dd7d6",
+      "opening": {
+        "occupied_ticks": 228,
+        "ticks_any_zone_below_294K": 137,
+        "cold_zone_ticks": 1581,
+        "zones_ever_cold": 39,
+        "zones": 39,
+        "timeseries_sha256_at_analysis": "3b43e4922470347743aa0c27b50e943ff77c2e3cfc76f7d27f49c97ef6611f79"
+      }
+    }
+  },
+  "report_sha256": "83df46fa3526d6b703bb9d10d8373c13aeb20899e703d8a2f25eacbe740e2368",
+  "phase_delta_totals": {
+    "morning": {
+      "loss": -1.3613405717769638,
+      "comfort": -0.7453702352922846,
+      "cost": -0.20774538260884867,
+      "carbon": -0.4082249630824606,
+      "ahu_on": 0.0,
+      "electricity": -2.097937034443021,
+      "gas": -4.977183178067207
+    },
+    "day": {
+      "loss": 0.9152527692494914,
+      "comfort": -0.028774720680439736,
+      "cost": 0.24557297388091825,
+      "carbon": 0.6984545361250696,
+      "ahu_on": 0.0,
+      "electricity": 0.18542213551700115,
+      "gas": 8.894064534455538
+    },
+    "last_before_close": {
+      "loss": 0.013579095713794231,
+      "comfort": -9.307860964327119e-05,
+      "cost": 0.003479182720184326,
+      "carbon": 0.01019299402832985,
+      "ahu_on": 0.0,
+      "electricity": 0.0006325487047433853,
+      "gas": 0.12873141467571259
+    },
+    "close": {
+      "loss": -1.0038909334034543,
+      "comfort": 0.0,
+      "cost": -0.29674308388493953,
+      "carbon": -0.7071478663128802,
+      "ahu_on": -76.0,
+      "electricity": -0.592638311907649,
+      "gas": -8.858327830501366
+    },
+    "night": {
+      "loss": -0.0056161373140639625,
+      "comfort": 0.0,
+      "cost": -0.0015916792734060447,
+      "carbon": -0.004024458071216944,
+      "ahu_on": 0.0,
+      "electricity": 0.0,
+      "gas": -0.05069336912129074
+    }
+  },
+  "closing_baseline": {
+    "loss": 1.0066305054351687,
+    "comfort": 0.0,
+    "cost": 0.2975200740620494,
+    "carbon": 0.7091104481602089,
+    "ahu_on": 76.0,
+    "electricity": 0.592638311907649,
+    "gas": 8.883074179291725
+  },
+  "closing_test": {
+    "loss": 0.002739572031714488,
+    "comfort": 0.0,
+    "cost": 0.0007769901771098376,
+    "carbon": 0.0019625818473286926,
+    "ahu_on": 0.0,
+    "electricity": 0.0,
+    "gas": 0.024746348790358752
+  },
+  "scope": "R20 vs R27. Local log times: close 19:00, last_before_close 18:55, night 19:05 to 02:55, morning 03:00 to 08:55, day 09:00 to 18:50. Descriptive only. AHU and zone logs hashed at analysis, not producer-bound. Single case, no leaderboard or full-suite claim."
+}

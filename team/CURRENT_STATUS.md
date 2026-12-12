@@ -1,3 +1,12 @@
+## 12/12/2026 — R27/M47 qua sàng lọc Fairbanks so với R20
+
+**Giữ R04 làm chuẩn.** [R27/M47](submission/experimental/Team3_R27_M47_20261212.ipynb)
+có thể nộp thăm dò. [Phân tích](research/nmindui_20261209/R27_RESEARCH.md)
+và [JSON](research/nmindui_20261209/R27_RESULTS.json) xác minh 2 × 8.640 bước.
+Loss giảm 0,39443%, phạt tiện nghi giảm 12,43% so với R20. Mới 1/5 ca,
+chưa có điểm R27. Mốc công khai R20 0,00949, mục tiêu 0,00938.
+Chưa thay controller mặc định. Các cập nhật cũ bên dưới là lịch sử.
+
 ## 12/12/2026 — R26/M46 bị loại ở Fairbanks
 
 **KEEP_R04. Không nộp M46.** [Số liệu đối chứng](research/nmindui_20261209/R26_RESULTS.json)
