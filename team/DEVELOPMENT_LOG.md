@@ -792,3 +792,7 @@ Nguồn cha 72293d4. directional_reserve.py, evaluator, runner, builder và tiê
 [Phân tích R31](research/nmindui_20261209/R31_RESEARCH.md) có đủ 10 lượt. Mean loss cao hơn R30 0,0348%. Giữ R04 làm chuẩn và R30/M50 là bản thăm dò ưu tiên hơn M51. Chưa ghi nhận điểm Kaggle mới.
 
 Nguồn bc514da. team_tools/audit_r31.py xác minh 10/10, wall 2384,781 s và CPU 8949,859 s. 53 tests đạt ở workspace và clone, 14 cảnh báo. Codex hỗ trợ. Giờ công chưa có. Tiếp theo tách hai tác động nới/siết.
+
+## 12/12/2026 — R32/M52 và R32T/M52T trước thử nghiệm
+
+Tách hai tác động R31 tại 95f99c6, reserve_ablation.py, evaluator, runner, builder và R32_RESEARCH.md. 57 tests đạt, 14 cảnh báo. DEV và Kaggle chưa chạy. Codex hỗ trợ.

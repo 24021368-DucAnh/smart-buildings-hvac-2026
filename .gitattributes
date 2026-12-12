@@ -20,3 +20,7 @@ team/research/nmindui_20261209/directional_reserve.py text eol=lf
 team/submission/experimental/*R31_M*.ipynb text eol=lf
 team/submission/experimental/R31_M*.manifest.json text eol=lf
 team/research/nmindui_20261209/R31_COMPARISON.json -text -diff
+team/research/nmindui_20261209/reserve_ablation.py text eol=lf
+team/submission/experimental/*R32*M52*.ipynb text eol=lf
+team/submission/experimental/R32*M52*.manifest.json text eol=lf
+team/research/nmindui_20261209/R32_COMPARISON.json -text -diff
