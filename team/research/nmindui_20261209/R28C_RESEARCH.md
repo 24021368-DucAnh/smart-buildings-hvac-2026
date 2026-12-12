@@ -24,3 +24,9 @@ mỗi ca tối đa 1e-6. Tách dòng 19h, khung 03–09h và phần còn lại �
 tác động ngoài giờ đóng cửa. Không mở holdout. Hai cặp chưa đủ thay mặc định.
 
     python -m team_tools.run_nmindui_r24 --cycle --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r28c-fairbanks-20261212-01 --max-wall-seconds 1200
+
+Trước khi đo, thêm ghi nội bộ vào evaluator riêng cho R28C. events.npz chứa số
+người đã quan sát, sai số nhiệt quy đổi ra W, các bộ đếm rời phòng, cờ nới
+nhiệt, nhóm AHU và diện tích. Dùng để kiểm tra giả thuyết định vị, không có
+nhãn người theo phòng và không dùng trong notebook. Kiểm tra đồng nhất với
+policy gốc khi bật ghi. Giữ file này ngoài Git.

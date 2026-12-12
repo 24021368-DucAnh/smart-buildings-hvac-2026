@@ -6,6 +6,8 @@ import atexit
 import os
 from pathlib import Path
 
+import numpy as np
+
 from team import evaluate_nmindui as diagnostics
 from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
 from team.research.nmindui_20261209.deadline_start import Team3DeadlineStartPolicy
@@ -17,8 +19,26 @@ HELPER = "team.evaluate_nmindui_r24"
 POLICY_MAP = {
     policy.name: diagnostics._instrument(policy)
     for policy in (Team3FlowPreservingPressurePolicy, Team3DeadlineStartPolicy,
-                   Team3EarnedMarginPolicy, Team3RecoveryPolicy, Team3ServiceCyclePolicy)
+                   Team3EarnedMarginPolicy, Team3RecoveryPolicy)
 }
+
+
+class _CycleTrace(diagnostics._instrument(Team3ServiceCyclePolicy)):
+    """Local event study. Only observed counts, estimator outputs and issued decisions."""
+
+    def reset(self):
+        super().reset()
+        self.events = []
+
+    def get_action(self, obs):
+        action = super().get_action(obs)
+        shock = (self.innovation / self.sensitivity if self.innovation is not None
+                 else np.full(self.nz, np.nan))
+        self.events.append((self.count_1, shock, self.departures.copy(), self.released.copy()))
+        return action
+
+
+POLICY_MAP[Team3ServiceCyclePolicy.name] = _CycleTrace
 
 
 def _write_diagnostics(path: Path) -> None:
@@ -42,6 +62,13 @@ def main() -> None:
     diagnostics.evaluate.POLICY_MAP = POLICY_MAP
     try:
         diagnostics.evaluate.main()
+        for instance in diagnostics._instances:
+            if isinstance(instance, _CycleTrace) and instance.events:
+                count, shock, departures, released = zip(*instance.events)
+                with path.with_name("events.npz").open("xb") as stream:
+                    np.savez_compressed(stream, count=np.asarray(count, float), shock=shock,
+                                        departures=departures, released=released,
+                                        ahu=instance.zone_ahu, area=instance.area)
     finally:
         diagnostics.evaluate.POLICY_MAP = official_policies
 

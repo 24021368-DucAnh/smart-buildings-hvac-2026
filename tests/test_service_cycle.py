@@ -59,3 +59,22 @@ def test_packaged_day_and_night(tmp_path):
     assert not p.applied[-1][0].any() and not p.applied[-1][2].any()
     assert p.experiment_diagnostics()["closing_steps"] == embedded.closing_steps == 1
     assert p.k == 2 and not p.stats.get("guarded_steps")
+
+
+def test_local_trace_preserves_actions_and_estimator():
+    from team.evaluate_nmindui_r24 import _CycleTrace, diagnostics
+
+    meta, am = sample(4.5, False)
+    observer, ref = _CycleTrace(meta), Cycle(meta)
+    try:
+        for i, obs in enumerate((am, sample(18+50/60, True)[1], sample(18+55/60, True)[1])):
+            equal_actions(observer.get_action(obs), ref.get_action(obs))
+            assert observer.k == ref.k == len(observer.events) == i+1
+            np.testing.assert_array_equal(observer.innovation, ref.innovation)
+            np.testing.assert_array_equal(observer.departures, ref.departures)
+        np.testing.assert_allclose(observer.events[-1][1], ref.innovation/ref.sensitivity)
+        assert not observer.stats.get("guarded_steps")
+        observer.reset()
+        assert not observer.events
+    finally:
+        diagnostics._instances.remove(observer)
