@@ -1,3 +1,11 @@
+## 12/12/2026 — R26/M46, giới hạn hoãn khởi động theo phản hồi
+
+[Thiết kế và tiêu chí](research/nmindui_20261209/R26_RESEARCH.md). Nhánh này
+từ R24 44c51de. R23Fast M45 ở nhánh codex/r23-runtime (ac854ae), khác R25 M45
+đã loại. M43 timeout. R20/M36 0,00949 vẫn là điểm tốt nhất đã biết, mục tiêu
+0,00938 chưa đạt. Giữ R04. Các trạng thái cũ bên dưới chỉ là lịch sử.
+
+
 # Workspace nhóm — Smart Buildings HVAC 2026
 
 **Cập nhật 12/12:** [R23](research/nmindui_20261209/R23_RESULTS.json) đã kiểm

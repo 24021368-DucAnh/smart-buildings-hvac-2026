@@ -685,3 +685,23 @@ Xem [kết quả](research/nmindui_20261209/R24_RESULTS.json) và
 [phân tích](research/nmindui_20261209/R24_RESEARCH.md). Đã so hash 5 nguồn
 và biên dịch 7 cell. Kaggle nhận V1 381563962, đang chấm. R20 đạt 0,00949,
 R23 timeout. Chưa thay bản chọn cuối. Codex hỗ trợ phân tích và đóng gói.
+
+## 12/12/2026 — R26/M46, giới hạn hoãn khởi động theo phản hồi
+
+[Thiết kế và tiêu chí](research/nmindui_20261209/R26_RESEARCH.md). Nhánh này
+từ R24 44c51de. R23Fast M45 ở nhánh codex/r23-runtime (ac854ae), khác R25 M45
+đã loại. M43 timeout. R20/M36 0,00949 vẫn là điểm tốt nhất đã biết, mục tiêu
+0,00938 chưa đạt. Giữ R04. Các trạng thái cũ bên dưới chỉ là lịch sử.
+
+Nguồn 22e1346, opening_feedback.py, runner/evaluator R26 và builder M46.
+42 tests đạt tại workspace và clone sạch, cùng notebook SHA-256
+253d7d3e40ec2dcba6fed4636936f6f47dc36080be0279cf43f5bf1b43789171.
+Control SHA-256 4234d7f0c94e125be3f7c4d327dc0e4d20f18a3127d61421529c0e7aedd9f1b1.
+Bỏ bản dựng trước commit có nguồn chưa sạch. Chưa có đối chứng hay điểm R26 tại mốc đóng gói.
+Codex hỗ trợ, thời gian người làm chưa biết. Chưa review độc lập.
+
+Lệnh sàng lọc dùng Python 3.12 của dự án tại nhánh này, prefix mới cho mỗi lần.
+
+```powershell
+& $py -B -m team_tools.run_nmindui_r26 --steps 8640 --scenario building_train_1/fairbanks_1 --experiment-prefix r26-fairbanks-20261212-01 --timeout-seconds 1800 --max-wall-seconds 3600
+```
