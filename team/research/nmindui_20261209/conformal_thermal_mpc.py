@@ -1,10 +1,11 @@
-"""R41: Online Huber-RLS + Contextual Hedge + Conformal Quantile MPC.
+"""R41: Online Huber-RLS + Contextual Hedge + Adaptive Quantile MPC.
 
 Team 3, AI-assisted. Inherits R30/R28C/R26C/R20/R04/nmindui V2 (Apache-2.0)
 without modifying any frozen upstream or M50 module. Replaces blind global
 closing with per-AHU thermodynamic-value coasting and extends optimal-start
 Scenario MPC to cooling/mixed-mode pre-conditioning using online learned
-state-action thermal residuals and pinball-loss conformal quantiles.
+state-action thermal residuals and directional quantiles updated by pinball loss. The legacy class name is
+retained. No exchangeability or finite-sample conformal guarantee is assumed.
 """
 
 import math
@@ -18,7 +19,7 @@ from .heated_release import Team3HeatedReleasePolicy
 def extract_zone_graph(zone_map, nz, zones):
     """Extract row-normalized neighbor weights and exterior exposure from zone_map."""
     if nz <= 1:
-        return np.zeros((nz, nz), dtype=float), np.ones(nz, dtype=float)
+        return np.eye(nz), np.ones(nz, dtype=float)
     uniform = np.full((nz, nz), 1.0 / (nz - 1), dtype=float)
     np.fill_diagonal(uniform, 0.0)
     fallback_ext = np.full(nz, 0.25, dtype=float)
@@ -126,6 +127,8 @@ class OnlineConformalThermalLearner:
         self.ext_exposure = np.asarray(ext_exposure, dtype=float)
         self.lam = float(lam)
         self.huber_delta = float(huber_delta)
+        if not 0. < self.lam <= 1. or not self.huber_delta > 0.:
+            raise ValueError("invalid forgetting factor or Huber scale")
         self.reset()
 
     def reset(self):
@@ -149,6 +152,7 @@ class OnlineConformalThermalLearner:
         self.trans_n = 0
         self.trans_abs_physics = 0.0
         self.trans_abs_mix = 0.0
+        self.interval_hits = 0
         self.cov_plus_hits = 0
         self.cov_minus_hits = 0
 
@@ -182,7 +186,8 @@ class OnlineConformalThermalLearner:
 
         if self.pending is not None:
             prev_p, prev_x, prev_ctx, prev_rls, prev_mix = self.pending
-            y = np.clip(reading - prev_p, -2.0, 2.0)
+            # Evaluate the full error, including rare jumps. Robustness belongs in fitting.
+            y = reading - prev_p
             zones = np.arange(self.nz)
 
             # 1. Prequential out-of-sample scoring BEFORE any parameter update
@@ -203,6 +208,7 @@ class OnlineConformalThermalLearner:
                     self.trans_abs_physics += float(err_p[trans].sum())
                     self.trans_abs_mix += float(err_m[trans].sum())
                 e_mix = y - prev_mix
+                self.interval_hits += int(np.sum((e_mix <= self.q_plus) & (-e_mix <= self.q_minus)))
                 self.cov_plus_hits += int(np.sum(e_mix <= self.q_plus))
                 self.cov_minus_hits += int(np.sum(-e_mix <= self.q_minus))
 
@@ -271,8 +277,8 @@ class OnlineConformalThermalLearner:
                 other_contrib = np.zeros(len(group), dtype=float)
             nbr_temp = temp @ w_gg.T + other_contrib
         else:
-            row_sum = np.maximum(w_gg.sum(axis=1), 1e-9)
-            nbr_temp = (temp @ w_gg.T) / row_sum
+            row_sum = w_gg.sum(axis=1)
+            nbr_temp = np.divide(temp @ w_gg.T, row_sum, out=temp.astype(float).copy(), where=row_sum>0)
         out_arr = np.broadcast_to(outside, temp.shape)
         x = self.build_features(temp, physics, out_arr, nbr_temp, g_norm, q_active)
         r_rls = np.clip(np.sum(x * self.theta[group], axis=-1), -self.RESIDUAL_CAP, self.RESIDUAL_CAP)
@@ -312,6 +318,7 @@ class OnlineConformalThermalLearner:
             "ml_transient_zone_steps": int(self.trans_n),
             "ml_transient_mae_physics_K": self.trans_abs_physics / tn if self.trans_n else 0.0,
             "ml_transient_mae_mix_K": self.trans_abs_mix / tn if self.trans_n else 0.0,
+            "ml_interval_coverage": self.interval_hits / n if self.n_scored else 0.0,
             "ml_cov_plus": self.cov_plus_hits / n if self.n_scored else 0.0,
             "ml_cov_minus": self.cov_minus_hits / n if self.n_scored else 0.0,
             "ml_mean_q_plus_K": float(np.mean(self.q_plus)),
@@ -321,7 +328,7 @@ class OnlineConformalThermalLearner:
 
 
 class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
-    """R41: Online Huber-RLS + Hedge + Conformal Quantile unified service-boundary MPC."""
+    """R41: Online Huber-RLS + Hedge + Adaptive Quantile unified service-boundary MPC."""
 
     name = "team3_conformal_mpc_r41"
     PRECOOL_MIN_WARMUP = 48
@@ -341,10 +348,13 @@ class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
         self.precool_mpc_enabled = bool(precool_mpc_enabled)
         self.coast_close_enabled = bool(coast_close_enabled)
         self.heating_ml_rollout = bool(heating_ml_rollout)
-        super().__init__(meta, action_spec, closing_enabled=False)
+        super().__init__(meta, action_spec)
+        # ServiceCycle sets this flag *after* calling the inherited reset.
+        self.closing_enabled = False
 
     def reset(self):
         super().reset()
+        self.closing_enabled = False
         weights, exposure = extract_zone_graph(self.meta.get("zone_map"), self.nz, self.zones)
         self.learner = OnlineConformalThermalLearner(self.nz, weights, exposure)
         self.steps_to_open = 0
@@ -359,8 +369,12 @@ class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
         self.coast_kept_ahus = 0
 
     def _update_learner(self, obs, estimate):
-        if self.seen is None or not np.isfinite(obs[self.temp_col]).all():
+        if not self.ml_enabled:
+            return
+        if (self.seen is None or not self.applied or not np.isfinite(obs[self.temp_col]).all()
+                or any(c is None or not np.isfinite(obs[c]) for c in self.outside_col)):
             self.learner.clear_pending()
+            self.learner.invalid_steps += int(bool(self.applied))
             return
         outside_ahu = np.array([
             self._kelvin(obs[c], "outside_air_temperature_sensor", 290.0) if c is not None else 290.0
@@ -373,17 +387,17 @@ class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
             listed = obs[self.flow_col[known]]
             max_flow[known] = np.where(np.isfinite(listed) & (listed > 0.01) & (listed < 100.0), listed, 2.0)
         g_max = self.AIR_WK * max_flow
-        if self.applied:
-            g_last, _, q_last, _, _ = self.applied[-1]
-            g_norm = g_last / np.maximum(g_max, 1.0)
-        else:
-            g_norm = np.zeros(self.nz, dtype=float)
-            q_last = np.zeros(self.nz, dtype=float)
+        g_last, _, q_last, _, _ = self.applied[-1]
+        g_norm = g_last / np.maximum(g_max, 1.0)
         self.learner.observe_and_stage(self.seen, estimate, outside_zone, g_norm, q_last)
 
     def _check_closing_boundary(self, obs, hour, now, engaged):
         previous, self.close_prev_minute = self.close_prev_minute, None
         self.at_closing_step = False
+        if (not np.isfinite(obs[self.temp_col]).all()
+                or self.water_col is None or not np.isfinite(obs[self.water_col])
+                or any(c is None or not np.isfinite(obs[c]) for c in self.outside_col)):
+            return
         if ("evening_start_hour" not in self.meta
                 or self.now_col is None or obs[self.now_col] != 1
                 or not now or not engaged or not np.isfinite(hour)):
@@ -629,10 +643,8 @@ class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
         # Overnight retention discounted over night gap using physics + learned exterior leak rate
         night_hours = (24.0 - self.day_end + self.day_start) % 24.0
         night_steps = max(12.0, night_hours * 12.0)
-        if self.ml_enabled:
-            leak_rate = self.learner.envelope_leak_rate(group, gain, tie, self.MASS_RATE)
-        else:
-            leak_rate = np.full(len(group), 0.008, dtype=float)
+        # Both arms share the same geometry. Only a trained learner adds learned pull.
+        leak_rate = self.learner.envelope_leak_rate(group, gain, tie, self.MASS_RATE)
         gamma_night = np.exp(-night_steps * leak_rate)
 
         # Stored useful thermal energy difference (W-steps): air + slab
@@ -675,7 +687,9 @@ class Team3ConformalThermalMPCPolicy(Team3HeatedReleasePolicy):
         trimmed = super()._dispatch(*args, engaged)
 
         # Per-AHU thermodynamic-value coast-to-close at verified closing step
-        if self.coast_close_enabled and self.at_closing_step and trimmed["run"]:
+        if (self.coast_close_enabled and self.at_closing_step and trimmed["run"]
+                and np.isfinite(temp).all() and np.isfinite(outside)
+                and np.isfinite(water)):
             self.coast_checks += 1
             if self._should_coast_close(*args, trimmed):
                 self.coast_closed_ahus += 1
