@@ -2,7 +2,7 @@
 
 ## Nếu thầy hỏi “các em học gì hay chỉ viết if?”
 
-Trong nhánh nghiên cứu này, nhóm học từ kết quả của những lệnh đã phát. Ví dụ, lúc 17:55, nhóm muốn dự báo trong một giờ tới, trung bình có bao nhiêu phần trăm vùng cần sưởi lại theo mô hình. Đến 18:55 mới có đủ 12 mẫu để chấm dự báo. Sai số ấy cập nhật tham số cho lần sau. Phần kiểm tra còn đúng 5 phút là luật. Ngưỡng 0,5 cũng do nhóm đặt. Mô hình học mối quan hệ giữa trạng thái hiện tại và nhu cầu sưởi tiếp theo.
+Trong nhánh nghiên cứu này, nhóm học từ kết quả của những lệnh đã phát. Ví dụ, lúc 17:55, nhóm muốn dự báo trong một giờ tới, trung bình có bao nhiêu phần trăm vùng được lệnh sưởi lại theo mô hình. Đến 18:55 mới có đủ 12 mẫu để chấm dự báo. Sai số ấy cập nhật tham số cho lần sau. Phần kiểm tra còn đúng 5 phút là luật. Ngưỡng 0,5 cũng do nhóm đặt. Mô hình học mối quan hệ giữa trạng thái hiện tại và nhu cầu sưởi tiếp theo.
 
 M46 là nền để so sánh. R38 nối dự báo với hành động. R39 và R40 được đánh giá bằng cách phát lại dữ liệu M46. Đừng gán kết quả của R40 cho notebook R38 hoặc M46.
 
@@ -75,6 +75,18 @@ Hai ca bổ sung trên train_8 phải đọc riêng. M46 đạt 0,01172753, R38 
 Mỗi phương án có 15.264 bước có người trong 5 ca và 6.226 bước có người trong hai ca bổ sung, không ghi nhận bước dự phòng do lỗi. R38 đạt ngưỡng từng ca khi so với M46. R38 và HOLD có chuỗi hành động trùng ở 6/7 ca. Duy nhất Denver_8 khác. Tránh dùng 0,2683% như ước lượng lợi ích riêng của Ridge.
 
 Đọc [bảng chi tiết](R38_COMPARISON.json) và [ghi nhận Kaggle](R38_KAGGLE.md). Chênh lệch giữa các bảng dự báo là do bảng R38_COMPARISON dùng quỹ đạo R38, còn bảng R40_FORECAST giữ quỹ đạo M46 cho mọi mô hình.
+
+### Ca tự tính khi vấn đáp
+
+Tại Denver_8 ngày 01/12/2023 trong mô phỏng, lúc 17:55 có 43/85 vùng sưởi. Giữ nguyên cho dự báo 0,505882. Ridge dự báo 0,476998. Trung bình một giờ sau đúng bằng 0,505882. Ở lần trước đó, dự báo Ridge là 0,476911 và HOLD là 0,505882. Vì cả hai dự báo của HOLD đều vượt 0,5, bộ điều khiển cho phép dừng lúc 18:55. Tại thời điểm ra lệnh, quan sát vẫn báo 16 người. Log sau khi áp lệnh ghi 0 người lúc 19:00. Không dùng số 0 tương lai để ra quyết định.
+
+| Thời điểm ghi sau bước | AHU bật R38 | AHU bật HOLD | Mất mát bước R38 | Mất mát bước HOLD |
+|---|---:|---:|---:|---:|
+| 01/12 lúc 18:55 | 9 | 9 | 0,014368 | 0,014368 |
+| 01/12 lúc 19:00 | 9 | 0 | 0,014881 | 0,000052 |
+| 04/12 lúc 05:20 | 9 | 0 | 0,063633 | 0,006671 |
+
+Hai thời điểm sau là hai hàng duy nhất khác **số AHU bật** trong 8.640 bước. Chỉ một lần cổng đóng ca chọn khác nhau. Sau đó quỹ đạo có thể tiếp tục khác, kể cả khi không còn xét đóng ca. Không cộng hai hàng rồi coi là lợi ích toàn tháng. Chênh lệch cả ca lấy từ đủ 8.640 phần thưởng. Đối chiếu [trích xuất](R38_DENVER.json) theo chỉ số bắt đầu từ 0.
 
 ## 7. Cách tái lập ở thư mục gốc nhánh nghiên cứu
 
