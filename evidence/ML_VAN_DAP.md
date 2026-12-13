@@ -123,3 +123,18 @@ Sau khi thấy hai phiếu khác trên quỹ đạo M46, nhóm chọn riêng bui
 R40 giảm mất mát 0,0590% so với M46 nhưng tăng 0,0629% so với HOLD. So với HOLD, mức phạt tiện nghi giảm 0,230 × 10⁻⁶. Hai phần chi phí và carbon tăng lần lượt 1,076 và 3,593 × 10⁻⁶, khiến tổng tăng 4,439 × 10⁻⁶. Dự báo đã thay đổi quyết định. Trên ca này, dùng mô hình phức tạp hơn không đem lại tổng mất mát thấp hơn cách giữ nguyên.
 
 Xem [giao thức](R40_CONTROL_PROTOCOL.md) và [kết quả](R40_BOUNDARY.json). Sau khi thu quỹ đạo M46, chạy lần lượt `python -m team_tools.heat_trial M46`, thay M46 bằng HOLD, R38, R40 rồi chạy `python -m team_tools.heat_trial audit` trong thư mục kết quả mới.
+
+## 9. R40 có giữ được lợi thế trên 23 cặp còn lại?
+
+Theo [giao thức](R40_EXTENSION.md), cố định mô hình rồi phát lại 23 quỹ đạo M46, mỗi quỹ đạo 8.640 bước. Có tổng cộng 72.422 bước có người. Đây là những cặp tòa nhà và thời tiết còn lại trong tập huấn luyện, có thể trùng tòa nhà hoặc khí hậu với bảy ca trước. Kết quả tách riêng theo [từng cặp](R40_EXTENSION_RESULTS.json).
+
+| Phạm vi | Số dự báo | MAE giữ nguyên | MAE R40 | RMSE giữ nguyên | RMSE R40 |
+|---|---:|---:|---:|---:|---:|
+| Toàn bộ | 67.919 | 0,008776 | 0,007416 | 0,027105 | 0,024174 |
+| Kết thúc đúng 18:55 | 483 | 0,003111 | 0,003216 | 0,008772 | 0,008866 |
+
+R40 theo ngữ cảnh giảm MAE 15,49% và RMSE 10,81% trên toàn bộ dự báo. Theo MAE, 12 ca tốt hơn, 10 ca bằng và một ca kém hơn (building_train_2/fairbanks_2). Theo RMSE, 13 ca tốt hơn và 10 ca bằng. Bản dùng chung trọng số có RMSE gộp thấp hơn R40 theo ngữ cảnh, đạt 0,024026.
+
+Riêng lúc 18:55, MAE tăng 3,38% và RMSE tăng 1,07%. Khi kiểm tra cả hai dự báo liên tiếp, chỉ 3/483 phiếu đổi so với giữ nguyên. Một phiếu tại building_train_1/atlanta_2 chuyển từ có sang không và hai phiếu tại building_train_7/fairbanks_7 chuyển từ không sang có. Phát lại giữ nguyên hành động M46, nên số phiếu khác trong phép này có thể khác số lệnh thực tế ở mục 8.
+
+**Bài học khi vấn đáp.** Hàm mục tiêu học dự báo chấm cả ngày. Bộ điều khiển chỉ dùng dự báo ở sát giờ đóng cửa và chỉ đổi quyết định khi vượt ngưỡng. Vì thế, cần báo sai số tại thời điểm ra quyết định và kiểm tra lại trong vòng kín, kể cả khi MAE gộp giảm.
