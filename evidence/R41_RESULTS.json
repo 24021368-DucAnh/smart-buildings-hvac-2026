@@ -1,0 +1,1047 @@
+{
+  "event_order": [
+    "deferrals",
+    "splits",
+    "precool",
+    "coast",
+    "ahu_on"
+  ],
+  "order": [
+    "loss",
+    "weighted_comfort_loss",
+    "weighted_cost_loss",
+    "weighted_carbon_loss"
+  ],
+  "steps_per_run": 8640,
+  "cases": [
+    {
+      "case": "building_train_1/fairbanks_1",
+      "occupied": 2964,
+      "arms": {
+        "M46": {
+          "events": {
+            "startup_deferred_ahu_steps": 607,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "dc2f99fc0d52e411bf23a912a60c4b6208735998237cbab0a27965f8ae8c7232",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "b9892f33b3dc563b8b7bf5c2e5d8fc7c122cda14109243f9fcc7a39879d87ec7",
+          "values": [
+            0.04211281826055711,
+            0.0007152112269912199,
+            0.011879200678498887,
+            0.029518406339697052
+          ],
+          "wall_s": 353.935870208079,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "5dabd33e9ce09c0a105bcacf425eb7b23008319dcf84ff52f3de193ddd27d3f0",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 339.72675158292986,
+          "guarded": 0
+        },
+        "PHYS": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 76
+          },
+          "result_sha256": "3f52bf3bd68f1799216d0748d678523af61b89b12ed104b637d5cfe19003f775",
+          "revision": "0aa6bad7af6dc8b5d286cace24e02c6af08dc1ab",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 358.1220930420095,
+          "guarded": 0,
+          "precool_checks": 0,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 76,
+          "coast_closed_ahus": 76,
+          "coast_kept_ahus": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 76
+          },
+          "result_sha256": "77746c9c3a8ef376c7bba87fe77618138c0c85388fc584dd9d3bdc97acbaf1ba",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 352.4884914170252,
+          "guarded": 0,
+          "precool_checks": 0,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 76,
+          "coast_closed_ahus": 76,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 333138,
+            "ml_mae_physics_K": 0.012636646889099431,
+            "ml_mae_rls_K": 0.010679181688750717,
+            "ml_mae_mix_K": 0.00997648239174968,
+            "ml_rmse_physics_K": 0.052275971423737584,
+            "ml_rmse_rls_K": 0.051559294405401336,
+            "ml_rmse_mix_K": 0.05150426610332582,
+            "ml_transient_zone_steps": 34674,
+            "ml_transient_mae_physics_K": 0.08061300038604137,
+            "ml_transient_mae_mix_K": 0.06429052986901608,
+            "ml_interval_coverage": 0.9509692679910428,
+            "ml_cov_plus": 0.9744460253708673,
+            "ml_cov_minus": 0.9765232426201754,
+            "ml_mean_q_plus_K": 0.023499999999999993,
+            "ml_mean_q_minus_K": 0.037807692307692285,
+            "ml_mean_damping_beta": -0.039441638227633496,
+            "ml_mae_hold_K": 0.056472198708160705,
+            "ml_rmse_hold_K": 0.16737635573622497
+          }
+        }
+      },
+      "R41_minus": {
+        "M46": {
+          "event_difference_count": 31,
+          "first_event_difference": [
+            "2023-01-03T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ]
+          ],
+          "delta": [
+            -0.00015032719828485253,
+            -8.181657284509283e-05,
+            -2.62950350420222e-05,
+            -4.2215569342935605e-05
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 31
+        },
+        "M50": {
+          "event_difference_count": 19,
+          "first_event_difference": [
+            "2023-01-03T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ]
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "within_limits": true,
+          "changed_actions": false,
+          "changed_ahu_counts": 0
+        },
+        "PHYS": {
+          "event_difference_count": 0,
+          "first_event_difference": null,
+          "delta": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "within_limits": true,
+          "changed_actions": false,
+          "changed_ahu_counts": 0
+        }
+      }
+    },
+    {
+      "case": "building_train_2/denver_8",
+      "occupied": 2964,
+      "arms": {
+        "M46": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 18,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "4c0e9fdd15bf00fb9f67f2194b85a1ab16cbea1fd84ebb33933f4794827b404c",
+          "revision": "c482f88b42fd4a56fb87db58a2b731ecc6be9ab4",
+          "actions": "f6b25b0782fddbc91d2358583d370e9f1de040f376fbd913b3bcf8a55aec8700",
+          "values": [
+            0.0035818018055158098,
+            1.2003982595826615e-05,
+            0.0011373489573358914,
+            0.002432448867020193
+          ],
+          "wall_s": 684.7766498340061,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 17,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "155ada98d435d6d4071dc5917803bf6e62afd355e9ff0046148ca8def35aab9b",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "ea69e0d3f0903756c4e1fced05be843f7c169174ffe9d99959cf36746372079c",
+          "values": [
+            0.0035708506379705796,
+            1.2055706708560266e-05,
+            0.001134010809797743,
+            0.0024247841172176845
+          ],
+          "wall_s": 656.1972207500366,
+          "guarded": 0
+        },
+        "PHYS": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 18,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 83
+          },
+          "result_sha256": "4bfc33187abe598fb87ef8f7fd125da9f4509f5e9e32323802944747086b8ff4",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "a2db543ce68762440bf5dd2248d9ede2640afa71c0d316b634d2178719c87a9e",
+          "values": [
+            0.003574099012050906,
+            1.18863471963879e-05,
+            0.0011350791032015406,
+            0.002427133556658966
+          ],
+          "wall_s": 653.9055729999673,
+          "guarded": 0,
+          "precool_checks": 2,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 167,
+          "coast_closed_ahus": 83,
+          "coast_kept_ahus": 84
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 18,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 83
+          },
+          "result_sha256": "02c593ab8c364f68729e8d2382230cc10b10ca8de6dad74f2292b5a91779ee34",
+          "revision": "c482f88b42fd4a56fb87db58a2b731ecc6be9ab4",
+          "actions": "a2db543ce68762440bf5dd2248d9ede2640afa71c0d316b634d2178719c87a9e",
+          "values": [
+            0.003574099012050906,
+            1.18863471963879e-05,
+            0.0011350791032015406,
+            0.002427133556658966
+          ],
+          "wall_s": 684.5775122090708,
+          "guarded": 0,
+          "precool_checks": 2,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 167,
+          "coast_closed_ahus": 83,
+          "coast_kept_ahus": 84,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 726070,
+            "ml_mae_physics_K": 0.008833356652735186,
+            "ml_mae_rls_K": 0.007310214250452992,
+            "ml_mae_mix_K": 0.007027630340723573,
+            "ml_rmse_physics_K": 0.027498193950980274,
+            "ml_rmse_rls_K": 0.02686454924095657,
+            "ml_rmse_mix_K": 0.026702290303599458,
+            "ml_transient_zone_steps": 26921,
+            "ml_transient_mae_physics_K": 0.06871011077134961,
+            "ml_transient_mae_mix_K": 0.06217750277669829,
+            "ml_interval_coverage": 0.9669990496784057,
+            "ml_cov_plus": 0.983537399975209,
+            "ml_cov_minus": 0.9834616497031967,
+            "ml_mean_q_plus_K": 0.03042352941176469,
+            "ml_mean_q_minus_K": 0.04014705882352941,
+            "ml_mean_damping_beta": -0.059113681186074914,
+            "ml_mae_hold_K": 0.029532757592406658,
+            "ml_rmse_hold_K": 0.10790521181317082
+          }
+        }
+      },
+      "R41_minus": {
+        "M46": {
+          "event_difference_count": 24,
+          "first_event_difference": [
+            "2023-11-06T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              3
+            ]
+          ],
+          "delta": [
+            -7.702793464903646e-06,
+            -1.1763539943871619e-07,
+            -2.2698541343507597e-06,
+            -5.31531036122683e-06
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 22
+        },
+        "M50": {
+          "event_difference_count": 24,
+          "first_event_difference": [
+            "2023-11-06T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              3
+            ]
+          ],
+          "delta": [
+            3.248374080326577e-06,
+            -1.6935951217236623e-07,
+            1.0682934037976877e-06,
+            2.3494394412815547e-06
+          ],
+          "within_limits": false,
+          "changed_actions": true,
+          "changed_ahu_counts": 22
+        },
+        "PHYS": {
+          "event_difference_count": 0,
+          "first_event_difference": null,
+          "delta": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "within_limits": true,
+          "changed_actions": false,
+          "changed_ahu_counts": 0
+        }
+      }
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "occupied": 3117,
+      "arms": {
+        "M46": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 2,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "bf1c33db8c48d0d6739c96d54a24b0576f63d3f4e23861368ac70cd02426b0c0",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "d5e27c543c5c4da37ef5a505d4cd6d937195691b21dc3b50383776a34b3e5400",
+          "values": [
+            0.0011791246854352688,
+            1.8976801046319578e-06,
+            0.0006738067440878864,
+            0.0005034202606731453
+          ],
+          "wall_s": 461.9740402919706,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 2,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "2af69954b1104965998e9d83fb228e4a1bd96fde3372bb9424837a05745fa5d8",
+          "revision": "0aa6bad7af6dc8b5d286cace24e02c6af08dc1ab",
+          "actions": "c7309834956387ed8fd01f467ff5f20ff5b27c333dc87be4f7446e48e959b36b",
+          "values": [
+            0.0011812851214872185,
+            4.120582115726042e-06,
+            0.0006742529384286577,
+            0.00050291159932621
+          ],
+          "wall_s": 471.66091741702985,
+          "guarded": 0
+        },
+        "PHYS": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 3,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 8
+          },
+          "result_sha256": "114db6de3ed58183ffcd588d3ff4085ec56487090d520b1a8496ff2b7d6ac2ad",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "1664625295e1380fe68b39984d919c31848715942bcaed542a743e69289c3d0a",
+          "values": [
+            0.0011833177659056034,
+            3.2295868755167273e-06,
+            0.0006754526766909058,
+            0.0005046355010704752
+          ],
+          "wall_s": 475.5799030000344,
+          "guarded": 0,
+          "precool_checks": 22,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 120,
+          "coast_closed_ahus": 8,
+          "coast_kept_ahus": 112
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 3,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 8
+          },
+          "result_sha256": "044c522980dd0080588c91ebe7878da34e44a52a12db5828731a78851f605952",
+          "revision": "c482f88b42fd4a56fb87db58a2b731ecc6be9ab4",
+          "actions": "c6f7033bb88bd2a3ee91fa30c1f54dcbbae0b09064bd9bc324abdeaf1e8b1169",
+          "values": [
+            0.0011833124871377212,
+            3.2358797710448544e-06,
+            0.0006755260764650841,
+            0.0005045505302169423
+          ],
+          "wall_s": 517.8541981669841,
+          "guarded": 0,
+          "precool_checks": 22,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 120,
+          "coast_closed_ahus": 8,
+          "coast_kept_ahus": 112,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 461268,
+            "ml_mae_physics_K": 0.004644277145845053,
+            "ml_mae_rls_K": 0.0034546185271242865,
+            "ml_mae_mix_K": 0.003387523570301602,
+            "ml_rmse_physics_K": 0.012114028314186598,
+            "ml_rmse_rls_K": 0.010788370660978722,
+            "ml_rmse_mix_K": 0.010755846198939965,
+            "ml_transient_zone_steps": 8376,
+            "ml_transient_mae_physics_K": 0.03471752033239425,
+            "ml_transient_mae_mix_K": 0.02872613254513847,
+            "ml_interval_coverage": 0.9858520426303147,
+            "ml_cov_plus": 0.9928653190769791,
+            "ml_cov_minus": 0.9929867235533356,
+            "ml_mean_q_plus_K": 0.027222222222222214,
+            "ml_mean_q_minus_K": 0.03005555555555555,
+            "ml_mean_damping_beta": -0.022010030916616036,
+            "ml_mae_hold_K": 0.013659823809150935,
+            "ml_rmse_hold_K": 0.04516461679444376
+          }
+        }
+      },
+      "R41_minus": {
+        "M46": {
+          "event_difference_count": 10,
+          "first_event_difference": [
+            "2023-11-20T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ]
+          ],
+          "delta": [
+            4.1878017024523685e-06,
+            1.3381996664128966e-06,
+            1.7193323771977744e-06,
+            1.1302695437970158e-06
+          ],
+          "within_limits": false,
+          "changed_actions": true,
+          "changed_ahu_counts": 9
+        },
+        "M50": {
+          "event_difference_count": 29,
+          "first_event_difference": [
+            "2023-11-20T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              0
+            ]
+          ],
+          "delta": [
+            2.0273656505026463e-06,
+            -8.847023446811879e-07,
+            1.2731380364264591e-06,
+            1.6389308907323232e-06
+          ],
+          "within_limits": false,
+          "changed_actions": true,
+          "changed_ahu_counts": 27
+        },
+        "PHYS": {
+          "event_difference_count": 2,
+          "first_event_difference": [
+            "2023-12-04T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              5
+            ]
+          ],
+          "delta": [
+            -5.27876788222921e-09,
+            6.292895528127165e-09,
+            7.339977417834473e-08,
+            -8.497085353289646e-08
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 2
+        }
+      }
+    },
+    {
+      "case": "building_train_5/atlanta_6",
+      "occupied": 3121,
+      "arms": {
+        "M46": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "51f372573b6f3fb0d7ae85f9d171af07d251cc1df2546413efea49d5367daacd",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "40bda73322334a35fddb0494fb8dd8555cdf96bf3ef77391057e0e883376e5e1",
+          "values": [
+            0.0040069138759619705,
+            3.1458728266010717e-06,
+            0.003245900797262062,
+            0.0007578672018026585
+          ],
+          "wall_s": 469.95915395906195,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "0d4af7c97dc045a5b2a4dd3db9912d0a7caaa6ee7f08e7f6c6f78bbc637a9785",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "017e7dd4c7c2a48aea3b51762975c90372c12492481b2ae7b54ecc78e8edb24c",
+          "values": [
+            0.004000802150641779,
+            1.6886912237312756e-06,
+            0.003242143938026135,
+            0.0007569695251115466
+          ],
+          "wall_s": 486.2259379159659,
+          "guarded": 0
+        },
+        "PHYS": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 508,
+            "coast_closed_ahus": 160
+          },
+          "result_sha256": "5abe8a0ae0fb8e77696f9db98c5cac640af69e97e232f124b7966f30317f6094",
+          "revision": "45a2f1c8e80ea332bc4d5bfdd50d13cb2fa6f0cd",
+          "actions": "a9a3de3ea3b4871d9e6dba86026c36ff19ff61d814f9c0fdd2ecc29b180b7941",
+          "values": [
+            0.004010980874677728,
+            1.4173691517427557e-05,
+            0.003240032569446488,
+            0.0007567746116182274
+          ],
+          "wall_s": 485.1552755419398,
+          "guarded": 0,
+          "precool_checks": 597,
+          "precool_deferred_ahu_steps": 508,
+          "coast_checks": 160,
+          "coast_closed_ahus": 160,
+          "coast_kept_ahus": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 38,
+            "coast_closed_ahus": 160
+          },
+          "result_sha256": "e036e60fccf24c88956e5e5ebc836025a807d0c25c6d4f76125c8c641df66037",
+          "revision": "0b6d2978b5c2a79769f57a933d742378dacd23ff",
+          "actions": "efd962948ce3a7693ed7ad428b1997cda0cb372630e56574b093628f11314a6a",
+          "values": [
+            0.004000319273698528,
+            1.7250253234303415e-06,
+            0.00324171762646972,
+            0.0007568766202008124
+          ],
+          "wall_s": 508.7006175839342,
+          "guarded": 0,
+          "precool_checks": 207,
+          "precool_deferred_ahu_steps": 38,
+          "coast_checks": 160,
+          "coast_closed_ahus": 160,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 674818,
+            "ml_mae_physics_K": 0.004684849263833514,
+            "ml_mae_rls_K": 0.0037582885543297013,
+            "ml_mae_mix_K": 0.0036220501027779788,
+            "ml_rmse_physics_K": 0.013398633660129914,
+            "ml_rmse_rls_K": 0.012208128189884078,
+            "ml_rmse_mix_K": 0.012151447570084404,
+            "ml_transient_zone_steps": 12435,
+            "ml_transient_mae_physics_K": 0.0568078932779549,
+            "ml_transient_mae_mix_K": 0.04925931681498297,
+            "ml_interval_coverage": 0.9741930416793861,
+            "ml_cov_plus": 0.9878856224937687,
+            "ml_cov_minus": 0.9863074191856175,
+            "ml_mean_q_plus_K": 0.029259493670886094,
+            "ml_mean_q_minus_K": 0.02242405063291139,
+            "ml_mean_damping_beta": -0.07339847055947608,
+            "ml_mae_hold_K": 0.0110031269926484,
+            "ml_rmse_hold_K": 0.05654456608106276
+          }
+        }
+      },
+      "R41_minus": {
+        "M46": {
+          "event_difference_count": 25,
+          "first_event_difference": [
+            "2023-08-21T05:35:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ]
+          ],
+          "delta": [
+            -6.594602263442634e-06,
+            -1.4208475031707301e-06,
+            -4.183170792341692e-06,
+            -9.90581601846086e-07
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 25
+        },
+        "M50": {
+          "event_difference_count": 25,
+          "first_event_difference": [
+            "2023-08-21T05:35:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ]
+          ],
+          "delta": [
+            -4.828769432510885e-07,
+            3.633409969906593e-08,
+            -4.263115564147671e-07,
+            -9.290491073416646e-08
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 5
+        },
+        "PHYS": {
+          "event_difference_count": 67,
+          "first_event_difference": [
+            "2023-08-21T05:50:00",
+            [
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1
+            ]
+          ],
+          "delta": [
+            -1.0661600979199916e-05,
+            -1.2448666193997215e-05,
+            1.6850570232320242e-06,
+            1.0200858258503469e-07
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 67
+        }
+      }
+    },
+    {
+      "case": "building_train_7/singapore_6",
+      "occupied": 3098,
+      "arms": {
+        "M46": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "f599bfbf24955bbcbab360cdd0a9e7794864fceb313b15f98b57a5b92a28e812",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "58d1303158c80355e3718e0cb88a51991ef64f195ae07cbb667205f29028eb38",
+          "values": [
+            0.005348323796967696,
+            5.2227534886344845e-06,
+            0.0043309908913387665,
+            0.0010121101571618984
+          ],
+          "wall_s": 234.21910374995787,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "ad28986d313975033c1777822ec0e214a825b96090110f04d8f92f006336825f",
+          "revision": "3fd6e5206160777c75deb07ce79ffc06b605f93e",
+          "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+          "values": [
+            0.00534015819605754,
+            5.198122013252673e-07,
+            0.004328215253126477,
+            0.0010114231307396832
+          ],
+          "wall_s": 227.57808341702912,
+          "guarded": 0
+        },
+        "PHYS": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 340,
+            "coast_closed_ahus": 80
+          },
+          "result_sha256": "0465aef472f9d526ec5061dbdaec2a42ffebff15afe4535e80bc584aa935f732",
+          "revision": "0aa6bad7af6dc8b5d286cace24e02c6af08dc1ab",
+          "actions": "07122bcb29c2ee15c5ecf57f20f28eb2175ca5eb689541a3ede17331efd99b48",
+          "values": [
+            0.005404861961161832,
+            6.749293874893226e-05,
+            0.00432613227954638,
+            0.0010112367423909933
+          ],
+          "wall_s": 243.1948437920073,
+          "guarded": 0,
+          "precool_checks": 360,
+          "precool_deferred_ahu_steps": 340,
+          "coast_checks": 80,
+          "coast_closed_ahus": 80,
+          "coast_kept_ahus": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 80
+          },
+          "result_sha256": "144aaf861745157856e898a663dfde32b9b8d88a78ab07ac2c3825635dd2f70f",
+          "revision": "c482f88b42fd4a56fb87db58a2b731ecc6be9ab4",
+          "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+          "values": [
+            0.00534015819605754,
+            5.198122013252673e-07,
+            0.004328215253126477,
+            0.0010114231307396832
+          ],
+          "wall_s": 258.46573366597295,
+          "guarded": 0,
+          "precool_checks": 88,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 80,
+          "coast_closed_ahus": 80,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 307512,
+            "ml_mae_physics_K": 0.006813298941545803,
+            "ml_mae_rls_K": 0.006282544305475346,
+            "ml_mae_mix_K": 0.006139259403421716,
+            "ml_rmse_physics_K": 0.02258063703545884,
+            "ml_rmse_rls_K": 0.02249032037308126,
+            "ml_rmse_mix_K": 0.022316251664661533,
+            "ml_transient_zone_steps": 7761,
+            "ml_transient_mae_physics_K": 0.08453705382397385,
+            "ml_transient_mae_mix_K": 0.0798185161268217,
+            "ml_interval_coverage": 0.9716206196831343,
+            "ml_cov_plus": 0.9874736595645048,
+            "ml_cov_minus": 0.9841469601186296,
+            "ml_mean_q_plus_K": 0.04574999999999999,
+            "ml_mean_q_minus_K": 0.023749999999999997,
+            "ml_mean_damping_beta": -0.04045866362818385,
+            "ml_mae_hold_K": 0.017852755865035954,
+            "ml_rmse_hold_K": 0.08717880977446996
+          }
+        }
+      },
+      "R41_minus": {
+        "M46": {
+          "event_difference_count": 21,
+          "first_event_difference": [
+            "2023-09-05T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ]
+          ],
+          "delta": [
+            -8.165600910155918e-06,
+            -4.702941287309217e-06,
+            -2.77563821228944e-06,
+            -6.870264222151937e-07
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 21
+        },
+        "M50": {
+          "event_difference_count": 20,
+          "first_event_difference": [
+            "2023-09-05T19:00:00",
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              4,
+              0
+            ]
+          ],
+          "delta": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "within_limits": true,
+          "changed_actions": false,
+          "changed_ahu_counts": 0
+        },
+        "PHYS": {
+          "event_difference_count": 86,
+          "first_event_difference": [
+            "2023-09-04T05:35:00",
+            [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4
+            ]
+          ],
+          "delta": [
+            -6.470376510429171e-05,
+            -6.6973126547607e-05,
+            2.082973580097222e-06,
+            1.863883486899042e-07
+          ],
+          "within_limits": true,
+          "changed_actions": true,
+          "changed_ahu_counts": 86
+        }
+      }
+    }
+  ],
+  "mean_loss": {
+    "M46": 0.01124579648488757,
+    "M50": 0.011211117433685875,
+    "PHYS": 0.011227150135213665,
+    "R41": 0.011212076006243389
+  },
+  "reduction_pct": {
+    "M46": 0.2998496254978056,
+    "M50": -0.008550196384837783,
+    "PHYS": 0.13426496295793067
+  },
+  "failed_cases": {
+    "M46": [
+      "building_train_4/phoenix_8"
+    ],
+    "M50": [
+      "building_train_2/denver_8",
+      "building_train_4/phoenix_8"
+    ],
+    "PHYS": []
+  },
+  "forecast": {
+    "n": 2502806,
+    "hold": {
+      "mae_K": 0.023762037113404442,
+      "rmse_K": 0.09632534905778306
+    },
+    "physics": {
+      "mae_K": 0.007200810115261085,
+      "rmse_K": 0.026855307760154105,
+      "transient_mae_K": 0.06985052453119729
+    },
+    "rls": {
+      "mae_K": 0.005964102690797449,
+      "rmse_K": 0.026210572312922755
+    },
+    "mix": {
+      "mae_K": 0.005721887241224129,
+      "rmse_K": 0.02612006916154523,
+      "transient_mae_K": 0.05961950136283135
+    },
+    "ml_cov_plus": 0.9857024475728442,
+    "ml_cov_minus": 0.9851450731698741,
+    "ml_interval_coverage": 0.9708475207427184,
+    "transient_n": 90167
+  }
+}

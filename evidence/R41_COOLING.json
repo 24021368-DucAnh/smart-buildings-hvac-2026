@@ -1,0 +1,216 @@
+{
+  "building_train_5/atlanta_6": {
+    "no_residual": {
+      "arm": "no_residual",
+      "case": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "occupied": 3121,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "4a07fe86fd3ae5b5660f9305a7df859c69f52fb08837698695958f3e1996f97e",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.004010121222112917,
+        1.3435014134437237e-05,
+        0.003239946360715654,
+        0.0007567398419807971
+      ],
+      "deferred": 477,
+      "closed": 160,
+      "R41_minus": [
+        -9.801948414388945e-06,
+        -1.1709988811006895e-05,
+        1.7712657540661265e-06,
+        1.3677822001531212e-07
+      ],
+      "logs": {
+        "summary.json": "35613905a48ce29c6ef9545ebe48c4939d1161d0a25a1dd16f0a88e17550532c",
+        "timeseries.csv": "9210e4bbbb63dde139784ab9fbf22fa0524300dc3039d5ad05ca75b6ea37b90c",
+        "reward_components.csv": "a788f3649104ca5b453188347919af9c8831b47fdbc61859ac55070bb729afb8",
+        "ahu_log.csv": "b0ab6014ed7598068ab9e8d68d67838ed30866ef5eea4401b95450406be97f7e"
+      }
+    },
+    "no_quantile": {
+      "arm": "no_quantile",
+      "case": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "occupied": 3121,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "60c0d2b1c0bca8e13f23d6f5768c98ae07d53d6384d345e9973f6ccc2a5e01cc",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.004000466572128139,
+        1.7256624157867426e-06,
+        0.0032418368733389182,
+        0.0007569040321164654
+      ],
+      "deferred": 40,
+      "closed": 160,
+      "R41_minus": [
+        -1.4729842961157258e-07,
+        -6.370923564011006e-10,
+        -1.1924686919807456e-07,
+        -2.741191565294558e-08
+      ],
+      "logs": {
+        "summary.json": "1aeb817ed462450cd8cf8ba7005a1083a1db84cd9ff04d807eef56d2c86ad855",
+        "timeseries.csv": "d46caf8ddab75c4e225424068936705e0eaf385f7e47793aa073ec007a0954f0",
+        "reward_components.csv": "ce566f0a5f87a4a687610d5b3a2e1df9285c7c754d6d7f7ff0984fd491a1b3ea",
+        "ahu_log.csv": "4b15e16c461821814f8b9477a7d46011e8810e9efd6c3cf2a8ee33064f6ccade"
+      }
+    },
+    "neither": {
+      "arm": "neither",
+      "case": "building_train_5/atlanta_6",
+      "steps": 8640,
+      "occupied": 3121,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "a9a3de3ea3b4871d9e6dba86026c36ff19ff61d814f9c0fdd2ecc29b180b7941",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.004010980874677728,
+        1.4173691517427557e-05,
+        0.003240032569446488,
+        0.0007567746116182274
+      ],
+      "deferred": 508,
+      "closed": 160,
+      "R41_minus": [
+        -1.0661600979199916e-05,
+        -1.2448666193997215e-05,
+        1.6850570232320242e-06,
+        1.0200858258503469e-07
+      ],
+      "logs": {
+        "summary.json": "eb56e0b3e60dc575b4ad71d0c1fe518aed2330776b8544bcd4cd2d93e9e46920",
+        "timeseries.csv": "a57b93913d683b440d76bcc9cfef9444c94790ef1c106a93ec56435407b49e67",
+        "reward_components.csv": "85cf9546d427edfdf2043565c068fbf90d2ea96bdca1f253eca50247fc9dfcc3",
+        "ahu_log.csv": "0f8f394b82fd7918afaa04f004f5e29931cdb45bda5325cbbd02a2804346288b"
+      }
+    }
+  },
+  "building_train_7/singapore_6": {
+    "no_residual": {
+      "arm": "no_residual",
+      "case": "building_train_7/singapore_6",
+      "steps": 8640,
+      "occupied": 3098,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "8ea3bb5fb9b662fab6918a923bbe73219846bb424045ac470288daa1e30a43f1",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.005404646326570299,
+        6.718009535581734e-05,
+        0.004326210163121354,
+        0.0010112560677548051
+      ],
+      "deferred": 339,
+      "closed": 80,
+      "R41_minus": [
+        -6.448813051275915e-05,
+        -6.666028315449207e-05,
+        2.005090005123382e-06,
+        1.6706298487808267e-07
+      ],
+      "logs": {
+        "summary.json": "892969c4a0c473215b41f4cb20d837ab55252a0cfb6a100b5e3137b33554bb36",
+        "timeseries.csv": "b7c3818ce3af354edd007e65daa2a511647520801dd68bb034a5c5c84f50785f",
+        "reward_components.csv": "0a4b1b56f791339ece0cb5fbac91a8efb4ef5fb89c39d7b8b23f3252eac1c738",
+        "ahu_log.csv": "2887ede6bce705245b87149d16648281ed6f5a6dfb55421c73bdabf04c0314ca"
+      }
+    },
+    "no_quantile": {
+      "arm": "no_quantile",
+      "case": "building_train_7/singapore_6",
+      "steps": 8640,
+      "occupied": 3098,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.00534015819605754,
+        5.198122013252673e-07,
+        0.004328215253126477,
+        0.0010114231307396832
+      ],
+      "deferred": 0,
+      "closed": 80,
+      "R41_minus": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "logs": {
+        "summary.json": "389517e3e6b882c14a2ee758f6650aa972b6e83a171318d464fb3e01db0b14af",
+        "timeseries.csv": "95eaaf9b735e1c9e7b4a28915de78156fe727df40ebbf2d4d91a1194fa8c05ed",
+        "reward_components.csv": "78ec84c8b6f104c6196fb23bac2a7be5a1124c30b37c5ed8130abfba9a83a47f",
+        "ahu_log.csv": "960baa743743b962f403e8245355f34ff72aa8ff723d4af2430f685a412ffa62"
+      }
+    },
+    "neither": {
+      "arm": "neither",
+      "case": "building_train_7/singapore_6",
+      "steps": 8640,
+      "occupied": 3098,
+      "guarded": 0,
+      "probe_sha256": "d344263fea17e07fc1fe82c7920bf512214808bdf94b88fd25a2c5fa28328201",
+      "actions": "07122bcb29c2ee15c5ecf57f20f28eb2175ca5eb689541a3ede17331efd99b48",
+      "order": [
+        "loss",
+        "weighted_comfort_loss",
+        "weighted_cost_loss",
+        "weighted_carbon_loss"
+      ],
+      "values": [
+        0.005404861961161832,
+        6.749293874893226e-05,
+        0.00432613227954638,
+        0.0010112367423909933
+      ],
+      "deferred": 340,
+      "closed": 80,
+      "R41_minus": [
+        -6.470376510429171e-05,
+        -6.6973126547607e-05,
+        2.082973580097222e-06,
+        1.863883486899042e-07
+      ],
+      "logs": {
+        "summary.json": "739a18347df947a2afe05156f459041b813cf8c25e30492b5404e6bf6f6e61d1",
+        "timeseries.csv": "22e14fd9130fd15ce89dc7c2657f4c3517d7e8c36b3c3c733652b867528d3f42",
+        "reward_components.csv": "2988e24edfa50b1f7d659ecc0551da92a7fbdbe8cf3498d7a4aca844c9e35147",
+        "ahu_log.csv": "6560eeac7415e84750cb1080369475717e033dabab0a842c8a9b687c0f736784"
+      }
+    }
+  }
+}
