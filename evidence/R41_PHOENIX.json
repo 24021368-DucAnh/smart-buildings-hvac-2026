@@ -1,0 +1,31 @@
+{
+  "case": "building_train_4/phoenix_8",
+  "probe_sha256": "2eef9427e10b4a7bfb30cdf46c7d36612595dfbaaa9e8b9c201a5146729b35ab",
+  "actions": "c6f7033bb88bd2a3ee91fa30c1f54dcbbae0b09064bd9bc324abdeaf1e8b1169",
+  "physics_actions": "1664625295e1380fe68b39984d919c31848715942bcaed542a743e69289c3d0a",
+  "checked": 120,
+  "bit_order": [
+    "Hedge residual",
+    "upper quantile",
+    "learned exterior leak"
+  ],
+  "changed": [
+    {
+      "step": 4475,
+      "ahu": 2,
+      "off": {
+        "000": false,
+        "001": false,
+        "010": false,
+        "011": false,
+        "100": true,
+        "101": true,
+        "110": true,
+        "111": true
+      },
+      "after_step": "2023-12-04T19:00:00",
+      "actual_on_R41": 5,
+      "actual_on_PHYS": 6
+    }
+  ]
+}
