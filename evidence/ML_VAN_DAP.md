@@ -4,7 +4,7 @@
 
 Trong nhánh nghiên cứu này, nhóm học từ kết quả của những lệnh đã phát. Ví dụ, lúc 17:55, nhóm muốn dự báo trong một giờ tới, trung bình có bao nhiêu phần trăm vùng được lệnh sưởi lại theo mô hình. Đến 18:55 mới có đủ 12 mẫu để chấm dự báo. Sai số ấy cập nhật tham số cho lần sau. Phần kiểm tra còn đúng 5 phút là luật. Ngưỡng 0,5 cũng do nhóm đặt. Mô hình học mối quan hệ giữa trạng thái hiện tại và nhu cầu sưởi tiếp theo.
 
-M46 là nền để so sánh. R38 nối dự báo với hành động. R39 và R40 được đánh giá bằng cách phát lại dữ liệu M46. Đừng gán kết quả của R40 cho notebook R38 hoặc M46.
+M46 là nền để so sánh. R38 nối dự báo với hành động. R39 và R40 được đánh giá bằng cách phát lại dữ liệu M46. Riêng R40 có thêm một ca chạy vòng kín để kiểm tra quyết định sát ngưỡng. Đừng gán kết quả của R40 cho notebook R38 hoặc M46.
 
 ## 1. Học từ đâu?
 
@@ -106,3 +106,20 @@ python -m team_tools.capture_heat --report artifacts/hourly/extra.json
 ~~~
 
 Lượt gốc tận dụng bảy log M46 từ nghiên cứu R34 ở 006641e, có kiểm tra mã băm đầu vào, mã nguồn và log. Các lệnh trên tạo lại M46 ở nhánh này. So sánh hành động và số liệu, vì thời gian chạy, mã commit và mã băm biên bản thay đổi giữa hai lượt. Đây là thí nghiệm của nhánh nghiên cứu, tách khỏi đợt 25 lượt của báo cáo.
+
+## 8. Khi dự báo vừa vượt ngưỡng
+
+Sau khi thấy hai phiếu khác trên quỹ đạo M46, nhóm chọn riêng building_train_7/fairbanks_7 và chạy lại bốn phiên bản từ đầu. Mỗi lượt có 8.640 bước, 3.098 bước có người, không có bước dự phòng. Đây là ca chọn sau khi xem dữ liệu, tách khỏi DEV-SMALL.
+
+| Phiên bản | Mất mát | Phạt tiện nghi × 10⁶ | Số lần dừng sớm |
+|---|---:|---:|---:|
+| M46 | 0,007068926 | 7,5364 | 0 |
+| HOLD | 0,007060319 | 7,7536 | 6 |
+| R38 | 0,007060319 | 7,7536 | 6 |
+| R40 | 0,007064758 | 7,5237 | 7 |
+
+Ở bước 7.355 theo bộ đếm controller, R40 cho 0,51496 trong khi HOLD cho đúng 0,5. Điều kiện là lớn hơn 0,5. Khi chạy vòng kín, số AHU bật chỉ khác giữa R40 và HOLD tại một thời điểm ghi log, 19:00 ngày 05/10/2023. R38 và HOLD có cùng mã băm hành động.
+
+R40 giảm mất mát 0,0590% so với M46 nhưng tăng 0,0629% so với HOLD. So với HOLD, mức phạt tiện nghi giảm 0,230 × 10⁻⁶. Hai phần chi phí và carbon tăng lần lượt 1,076 và 3,593 × 10⁻⁶, khiến tổng tăng 4,439 × 10⁻⁶. Dự báo đã thay đổi quyết định. Trên ca này, dùng mô hình phức tạp hơn không đem lại tổng mất mát thấp hơn cách giữ nguyên.
+
+Xem [giao thức](R40_CONTROL_PROTOCOL.md) và [kết quả](R40_BOUNDARY.json). Sau khi thu quỹ đạo M46, chạy lần lượt `python -m team_tools.heat_trial M46`, thay M46 bằng HOLD, R38, R40 rồi chạy `python -m team_tools.heat_trial audit` trong thư mục kết quả mới.
