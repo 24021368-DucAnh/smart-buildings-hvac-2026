@@ -8,7 +8,7 @@ from .thermal_mpc import ThermalMPCPolicy
 class TrustDecisionPolicy(ThermalMPCPolicy):
     """Gate R41 cooling delays and closing keeps against M50 using delayed forecast errors."""
 
-    name = "team3_trust_r42"
+    name = "trust_r42"
 
     def __init__(self, meta, action_spec=None, *, decision_enabled=True):
         self.decision_enabled = decision_enabled

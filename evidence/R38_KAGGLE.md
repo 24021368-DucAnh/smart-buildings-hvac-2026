@@ -1,6 +1,6 @@
 # Biên nhận Kaggle Public · R38
 
-Ngày 14/12/2026, nhóm chọn **R38 Hourly Heat Ridge** làm phương án trình bày cho INT3405E. Điểm Public được ghi nhận từ bảng Kaggle Submissions sau khi chấm hoàn tất (trạng thái `Succeeded`).
+Ngày 14/12/2026, nhóm chọn **R38 Hourly Heat Ridge** làm phương án trình bày cho INT3405E2. Điểm Public được ghi nhận từ bảng Kaggle Submissions sau khi chấm hoàn tất (trạng thái `Succeeded`).
 
 | Phiên bản | `scriptVersionId` | Kaggle Public |
 |---|---|---:|
@@ -15,9 +15,10 @@ Ngày 14/12/2026, nhóm chọn **R38 Hourly Heat Ridge** làm phương án trìn
 ## Đối chiếu giữa bản đã chấm và bản refactor
 
 - **Bản đã chấm `0,00948` (`scriptVersionId=382435368`, 12 ô mã):** SHA-256 tệp `e2bee26a45baa67bedd4b948c43d2d2e02f217ae5f5f5bd198f82d11d2a269f0` (lưu tại commit `ada2f21` / `ff978e8`).
-- **Bản nộp học phần hiện tại ([notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb), 5 ô mã — Bản 400):** bỏ các nhánh không thực thi (`R02`, CEM tắt của `R22`, `_delay` của `R24`, tham số `reserve = 0` trong `_stage`) cùng các bộ đếm `experiment_diagnostics()` chỉ dùng cho kiểm thử cục bộ; bổ sung tiêu đề Markdown tiếng Việt và ghi rõ nguồn kế thừa, CPU only, Internet tắt, lớp `HourlyHeatPolicy`.
-  - SHA-256 tệp: `9c9ac80c90b73b0ecbcfbfcbad4b51d561e679c87e4d8dbb61de159fefc80128`
-  - SHA-256 các ô mã theo thứ tự: `5485c72248f157d9f4e80475833424f59f02186b578bbb8f7b7223b92d2d3e36`
-  - **Phạm vi đối chiếu hiện tại:** đã kiểm chứng giữ nguyên 100% mã nguồn nền `nmindui_original.py` (`43c20dde...`) và trùng khớp chuỗi lệnh với `team/hvac/HourlyHeatPolicy` qua bộ kiểm thử `tests/test_notebook.py` (cùng đối chiếu 43.200 bước trên năm kịch bản DEV-SMALL được báo cáo tại Phụ lục A của báo cáo học phần). Bản nộp 5 ô chưa chạy trực tiếp lại trên tập ẩn Kaggle.
+- **Bản nộp học phần hiện tại ([notebook/R38_HourlyHeat.ipynb](../notebook/R38_HourlyHeat.ipynb), 5 ô mã — Bản 400):** bỏ các nhánh không thực thi (`R02`, CEM tắt của `R22`, `_delay` của `R24`, tham số `reserve = 0` trong `_stage`) cùng các bộ đếm `experiment_diagnostics()` chỉ dùng cho kiểm thử cục bộ; bổ sung tiêu đề Markdown tiếng Việt và ghi rõ nguồn kế thừa, CPU only, Internet tắt, lớp `HourlyHeatPolicy`.
+  - SHA-256 tệp: `a684850002ca287a42658c30ce55d07aa48c435358df605b960f13de7b174878`
+  - SHA-256 các ô mã theo thứ tự: `21a6498e7de3e8b299900718f5d30278168ba4b018d7a29bd87909e7a07f7abf`
+  - **So với bản 5 ô ở `11d3a7b`**, tên tệp, nội dung giới thiệu, chú thích và định danh chính sách đã được chuẩn hóa. Quy tắc phát lệnh và mã nền nmindui được giữ nguyên.
+  - **Phạm vi kiểm chứng** · `tests/test_notebook.py` so sánh notebook với mã nguồn trên hai chuỗi quan sát giả lập, mỗi chuỗi 120 bước. Phép kiểm riêng giữa bản 12 ô và bản 5 ô cũng cho lệnh giống nhau ở 240 bước này. Chưa có đối chiếu hai notebook trên toàn bộ 43.200 bước DEV-SMALL. Bản 5 ô chưa được chấm riêng trên tập ẩn.
 
 \* Ảnh lưu trữ bảng Kaggle Submissions cho R30/M50 không hiển thị `scriptVersionId`.

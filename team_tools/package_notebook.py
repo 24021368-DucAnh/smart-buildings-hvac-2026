@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_PATH = ROOT / "notebook" / "Team3_R38_HourlyHeat.ipynb"
+NOTEBOOK_PATH = ROOT / "notebook" / "R38_HourlyHeat.ipynb"
 UPSTREAM_PATH = "team/hvac/nmindui_original.py"
 
 EXPECTED_CODE_IDS = (

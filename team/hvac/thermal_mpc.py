@@ -316,7 +316,7 @@ class OnlineThermalLearner:
 class ThermalMPCPolicy(HeatedReleasePolicy):
     """R41: online residual learning + pinball quantiles for cooling MPC and per-AHU close."""
 
-    name = "team3_conformal_mpc_r41"
+    name = "conformal_mpc_r41"
     PRECOOL_MIN_WARMUP = 48
 
     def __init__(
@@ -613,7 +613,7 @@ class ThermalMPCPolicy(HeatedReleasePolicy):
 class ThermalPhysicsPolicy(ThermalMPCPolicy):
     """Physics ablation of R41 (identical MPC and coasting equations, ml_enabled=False)."""
 
-    name = "team3_conformal_mpc_r41_noml"
+    name = "conformal_mpc_r41_noml"
 
     def __init__(self, meta, action_spec=None, **kwargs):
         kwargs["ml_enabled"] = False

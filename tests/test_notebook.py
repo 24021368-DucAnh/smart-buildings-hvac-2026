@@ -1,6 +1,7 @@
 """Verify the standalone Kaggle R38 notebook structure and exact action equivalence with team/hvac."""
 
 import json
+import re
 import sys
 from types import SimpleNamespace
 
@@ -26,6 +27,8 @@ def test_only_r38_notebook_is_shipped_and_matches_sources():
     }
 
     nb = json.loads(NOTEBOOK_PATH.read_bytes())
+    assert NOTEBOOK_PATH.name == "R38_HourlyHeat.ipynb"
+    assert not re.search(r"(?i)(?:team|group|nhóm|nhom)[ _-]*\d", json.dumps(nb, ensure_ascii=False))
     assert not nb["metadata"]["kaggle"]["isInternetEnabled"]
     assert not nb["metadata"]["kaggle"]["isGpuEnabled"]
 
