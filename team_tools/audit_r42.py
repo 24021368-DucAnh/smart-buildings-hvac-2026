@@ -43,17 +43,26 @@ def expected_inputs(i):
     return {path: digest(ROOT / path) for path in sorted(paths)}
 
 
+def portable_pins(pins):
+    """Compare the original SHA-256 values across Windows and POSIX runs."""
+    normalized = {name.replace('\\', "/"): value for name, value in pins.items()}
+    check(len(normalized) == len(pins), "duplicate path after normalization")
+    return normalized
+
+
 def paired_case(root, i):
     arms, streams = {}, {}
     inputs = expected_inputs(i)
     for arm in ARMS:
         folder = root / f'{arm}-{i}'
         record = read(folder / 'result.json')
+        for key in ("source", "logs"):
+            record[key] = portable_pins(record[key])
         logs = {arm + '/' + name for name in (
             'summary.json', 'reward_components.csv', 'timeseries.csv', 'ahu_log.csv')}
         check(set(record['logs']) == logs | {'events.csv'}, 'log set')
         check(record['source'] == inputs, 'wrong inputs')
-        item, rows, _, events = verify(root, i, arm)
+        item, rows, _, events = verify(root, i, arm, record=record)
         check(all(row[-1] == v['ahu_on'] for row, (_, v) in
                   zip(events, rows.values(), strict=True)), 'AHU events')
         check(isclose(item['values'][0], -read(folder/arm/'summary.json')['total_reward']/8640,
