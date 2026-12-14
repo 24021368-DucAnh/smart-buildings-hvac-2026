@@ -5,9 +5,9 @@ Dự án xây dựng bộ điều khiển hệ thống sưởi, thông gió và 
 
 Mỗi 5 phút, bộ điều khiển nhận dữ liệu cảm biến, ước lượng trạng thái nhiệt của từng vùng và chọn lệnh vận hành thiết bị. Trên nền bộ điều khiển nguồn mở `nmindui V2`, nhóm bổ sung ba cơ chế chính: hạ áp quạt bảo toàn lưu lượng, lập lịch khởi động buổi sáng và dự báo nhu cầu sưởi trực tuyến để xét dừng sớm ở bước cuối ca.
 
-Nhóm chọn **R38** làm phương án trình bày vì đạt **Kaggle Public 0,00948** (`scriptVersionId=382435368`), thấp nhất trong các lượt đã ghi nhận. Trên 5 kịch bản DEV-SMALL, R38 giảm loss trung bình **0,2683%** so với M46. Tuy nhiên, mốc đối chứng đơn giản hơn là **HOLD** đạt loss nhỉnh hơn R38 trên cùng tập dữ liệu (`0,01121533` so với `0,01121562`) và chưa được chấm riêng trên Kaggle Public. Kết quả hiện tại cho thấy lợi ích của cơ chế đóng ca có điều kiện; đóng góp riêng của Ridge trên tập ẩn cần thêm phép đo độc lập.
+Nhóm chọn **R38** làm phương án trình bày vì đạt **Kaggle Public 0,00948** (`scriptVersionId=382435368`), thấp nhất trong các lượt đã ghi nhận. Trên 5 kịch bản DEV-SMALL, R38 giảm loss trung bình **0,2683%** so với M46; toàn bộ mức giảm đến từ Fairbanks. Phương án đối chứng **HOLD** đạt loss thấp hơn R38 một chút (`0,01121533` so với `0,01121562`). Nhóm chưa đánh giá riêng HOLD trên Kaggle Public nên chưa thể kết luận Ridge cải thiện kết quả trên tập ẩn.
 
-**Lưu ý về phiên bản notebook:** lượt đạt điểm Public `0,00948` dùng bản đóng gói trước refactor (SHA-256 `e2bee26a...`, lưu trong lịch sử Git tại `ada2f21` / `ff978e8`). Tệp [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) hiện tại là bản refactor còn 5 ô mã (SHA-256 `5472f8d9...`), đã đối chiếu khớp từng byte chuỗi lệnh trên mô phỏng cục bộ (xem [evidence/R38_KAGGLE.md](evidence/R38_KAGGLE.md)). Cần nộp lại bản này lên Kaggle nếu muốn mã băm trên bảng điểm trùng với mã nguồn hiện tại.
+**Lưu ý về phiên bản notebook:** lượt đạt điểm Public `0,00948` dùng bản đóng gói trước refactor (SHA-256 `e2bee26a...`, lưu trong lịch sử Git tại `ada2f21` / `ff978e8`). Tệp [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) hiện tại là bản refactor còn 5 ô mã (SHA-256 `5472f8d9...`), đã đối chiếu khớp từng byte chuỗi lệnh trên mô phỏng cục bộ (xem [evidence/R38_KAGGLE.md](evidence/R38_KAGGLE.md)).
 
 ## Tổng hợp kết quả
 

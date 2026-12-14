@@ -21,9 +21,16 @@ def read_evidence(name: str) -> dict:
     return json.loads((EVIDENCE_DIR / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def _require_nonneg_int(value, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"invalid sample count for {label}: {value!r}")
+    return value
+
+
 def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
     """Aggregate 1-step R41 temperature forecast metrics weighted by zone-step count."""
-    total = sum(d["ml_scored_zone_steps"] for d in diagnostics)
+    scored = [_require_nonneg_int(d["ml_scored_zone_steps"], "ml_scored_zone_steps") for d in diagnostics]
+    total = sum(scored)
     if total <= 0:
         raise ValueError("missing predictions")
 
@@ -31,7 +38,7 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
         values = [d[key] for d in diagnostics]
         if not all(math.isfinite(v) for v in values):
             raise ValueError(f"non-finite forecast metric: {key}")
-        return math.fsum(d["ml_scored_zone_steps"] * (v ** power) for d, v in zip(diagnostics, values, strict=True)) / total
+        return math.fsum(n * (v ** power) for n, v in zip(scored, values, strict=True)) / total
 
     metrics: dict = {"n": total}
     for model in ("hold", "physics", "rls", "mix"):
@@ -42,7 +49,11 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
     for key in ("ml_cov_plus", "ml_cov_minus", "ml_interval_coverage"):
         metrics[key] = weighted(key)
 
-    trans_n = sum(d["ml_transient_zone_steps"] for d in diagnostics)
+    transient = [
+        _require_nonneg_int(d["ml_transient_zone_steps"], "ml_transient_zone_steps")
+        for d in diagnostics
+    ]
+    trans_n = sum(transient)
     metrics["transient_n"] = trans_n
     if trans_n:
         for model in ("physics", "mix"):
@@ -51,8 +62,7 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
             if not all(math.isfinite(v) for v in values):
                 raise ValueError(f"non-finite forecast metric: {key}")
             metrics[model]["transient_mae_K"] = (
-                math.fsum(d["ml_transient_zone_steps"] * v for d, v in zip(diagnostics, values, strict=True))
-                / trans_n
+                math.fsum(n * v for n, v in zip(transient, values, strict=True)) / trans_n
             )
     return metrics
 
