@@ -1,0 +1,840 @@
+{
+  "order": [
+    "loss",
+    "weighted_comfort_loss",
+    "weighted_cost_loss",
+    "weighted_carbon_loss"
+  ],
+  "steps_per_run": 8640,
+  "cases": [
+    {
+      "case": "building_train_1/fairbanks_1",
+      "occupied": 2964,
+      "arms": {
+        "R04": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "8892bd24a7565bf666b39211b6eca2984985ac32d77cd621443e245adbd6cdcb",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "b54a845f4081658ba9318022ef9a17fa56d744aa28a2591684211d3efc80aa5c",
+          "values": [
+            0.04234605172315174,
+            0.0007150289686225935,
+            0.011949689997325347,
+            0.029681332761567182
+          ],
+          "wall_s": 360.8835426250007,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "209c9bc53a50380f01a34d78fac97d07f5216ada77392e8982fe8cff785fd5b9",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 370.08895658305846,
+          "guarded": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 76
+          },
+          "result_sha256": "daf898fc2f5d3c55ad09fb73880e0421dd59f7fc82c56b64d87217a58f2d9bc9",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 373.5893813329749,
+          "guarded": 0,
+          "precool_checks": 0,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 76,
+          "coast_closed_ahus": 76,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 333138,
+            "ml_mae_physics_K": 0.012636646889099431,
+            "ml_mae_rls_K": 0.010679181688750717,
+            "ml_mae_mix_K": 0.00997648239174968,
+            "ml_rmse_physics_K": 0.052275971423737584,
+            "ml_rmse_rls_K": 0.051559294405401336,
+            "ml_rmse_mix_K": 0.05150426610332582,
+            "ml_transient_zone_steps": 34674,
+            "ml_transient_mae_physics_K": 0.08061300038604137,
+            "ml_transient_mae_mix_K": 0.06429052986901608,
+            "ml_interval_coverage": 0.9509692679910428,
+            "ml_cov_plus": 0.9744460253708673,
+            "ml_cov_minus": 0.9765232426201754,
+            "ml_mean_q_plus_K": 0.023499999999999993,
+            "ml_mean_q_minus_K": 0.037807692307692285,
+            "ml_mean_damping_beta": -0.039441638227633496,
+            "ml_mae_hold_K": 0.056472198708160705,
+            "ml_rmse_hold_K": 0.16737635573622497
+          }
+        },
+        "R42": {
+          "events": {
+            "startup_deferred_ahu_steps": 597,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 76
+          },
+          "result_sha256": "03d1d26cd3b484ca0e5c6e1a24595e7ffda1cec8219ebd39f009af7d23d694e2",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "5f0c0f56573287110a9d1121a09e18cc9baf2b622283e819ae639b5a7e37c574",
+          "values": [
+            0.041962491062272254,
+            0.000633394654146127,
+            0.011852905643456865,
+            0.029476190770354117
+          ],
+          "wall_s": 374.5703935000347,
+          "guarded": 0,
+          "decision": {
+            "trust_labels": 8638,
+            "decision_close_checks": 0,
+            "decision_close_selected": 0,
+            "decision_cool_checks": 0,
+            "decision_cool_selected": 0,
+            "decision_scored": 0
+          }
+        }
+      },
+      "R42_minus": {
+        "R04": [
+          -0.0003835606608794881,
+          -8.163431447646649e-05,
+          -9.678435386848219e-05,
+          -0.00020514199121306545
+        ],
+        "M50": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R41": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source": {
+        "configs/benchmark_manifest.yaml": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "smart_buildings/evaluate.py": "947c968ce3a891da8334b7504ac0e7b45bd14fe13400f0136df49825d5247792",
+        "smart_buildings/training_scenarios/building_train_1/fairbanks_1/config.gin": "18872a7300fc599b1df82f265fa4e1fc644977c7870da1b06d4e63ce19f7f318",
+        "smart_buildings/training_scenarios/building_train_1/fairbanks_1/config.yaml": "6a3b7abb09cf6c1cfc31635d64c51fd9a9dd997d62b3efb77f5c2a51f1a9432e",
+        "smart_buildings/training_scenarios/building_train_1/fairbanks_1/floor_plan.npy": "ca7b71a758dc30e61f8034260106b0bb18965302427693249bde2bba376d01b3",
+        "smart_buildings/training_scenarios/building_train_1/fairbanks_1/zone_map.npy": "985efc96044283a32c80af32580d4c3f0669eb279a4c8250bfc30b57cd6ec7e3",
+        "team/research/nmindui_20261209/closing_step.py": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+        "team/research/nmindui_20261209/conformal_thermal_mpc.py": "29233a38cf5b1f4ee40474c0d4cccc45618b0d83412dba2837408157e4471c0a",
+        "team/research/nmindui_20261209/deadline_start.py": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+        "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+        "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+        "team/research/nmindui_20261209/heated_release.py": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+        "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+        "team/research/nmindui_20261209/recovery_mpc.py": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+        "team/research/nmindui_20261209/release_confidence.py": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+        "team/research/nmindui_20261209/service_cycle.py": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+        "team/research/nmindui_20261209/trust_decision.py": "91a3d91741cd8cbd12830d75cf664068e921e691be8736c51a54b2da1f9fbc90",
+        "team_tools/batch_thermal41.py": "4690f7a43e459b28d37d6576e07ec4fa85690cd6fc627957786bcb290627a5e3",
+        "team_tools/measure_thermal41.py": "b2cbf3d394c39442e2cc713291b3f5e80f69a793d45f87174fc0c340f30e6492",
+        "uv.lock": "63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c"
+      }
+    },
+    {
+      "case": "building_train_2/denver_8",
+      "occupied": 2964,
+      "arms": {
+        "R04": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "b0803247a6ed7780cec436acfaceb7cc93787c0fd7717b4b15a11bfd0c61bbbd",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "d7195b9204ecc42a0cb94360e2694d29d14103cd0318e078121093b13885a599",
+          "values": [
+            0.0036570168193781716,
+            7.295775038281406e-05,
+            0.0011431788781066678,
+            0.0024408801876415966
+          ],
+          "wall_s": 750.6114017909858,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 17,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "c8e30edcdd12aa5257f9f383e01ec6784c62d8e83e0c0c9a272f235508c835c4",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "ea69e0d3f0903756c4e1fced05be843f7c169174ffe9d99959cf36746372079c",
+          "values": [
+            0.0035708506379705796,
+            1.2055706708560266e-05,
+            0.001134010809797743,
+            0.0024247841172176845
+          ],
+          "wall_s": 752.1867003330262,
+          "guarded": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 18,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 83
+          },
+          "result_sha256": "a786566fcabe3e662ca2140357508601a26e0e6ec749b235b80bbdb747c5fe56",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "a2db543ce68762440bf5dd2248d9ede2640afa71c0d316b634d2178719c87a9e",
+          "values": [
+            0.003574099012050906,
+            1.18863471963879e-05,
+            0.0011350791032015406,
+            0.002427133556658966
+          ],
+          "wall_s": 754.677004499943,
+          "guarded": 0,
+          "precool_checks": 2,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 167,
+          "coast_closed_ahus": 83,
+          "coast_kept_ahus": 84,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 726070,
+            "ml_mae_physics_K": 0.008833356652735186,
+            "ml_mae_rls_K": 0.007310214250452992,
+            "ml_mae_mix_K": 0.007027630340723573,
+            "ml_rmse_physics_K": 0.027498193950980274,
+            "ml_rmse_rls_K": 0.02686454924095657,
+            "ml_rmse_mix_K": 0.026702290303599458,
+            "ml_transient_zone_steps": 26921,
+            "ml_transient_mae_physics_K": 0.06871011077134961,
+            "ml_transient_mae_mix_K": 0.06217750277669829,
+            "ml_interval_coverage": 0.9669990496784057,
+            "ml_cov_plus": 0.983537399975209,
+            "ml_cov_minus": 0.9834616497031967,
+            "ml_mean_q_plus_K": 0.03042352941176469,
+            "ml_mean_q_minus_K": 0.04014705882352941,
+            "ml_mean_damping_beta": -0.059113681186074914,
+            "ml_mae_hold_K": 0.029532757592406658,
+            "ml_rmse_hold_K": 0.10790521181317082
+          }
+        },
+        "R42": {
+          "events": {
+            "startup_deferred_ahu_steps": 15,
+            "split_calls": 18,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 95
+          },
+          "result_sha256": "a85a26b3f7f7c676c93c12ae19b3861e79c387b563d5be1eb0ea07dbfbfd0672",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "3e8937e5a61528ba944cb6dc2cbd890abfb954e8360d806549a25569dcbb0e5f",
+          "values": [
+            0.003573885197589014,
+            1.1994079387522346e-05,
+            0.0011349727509676727,
+            0.0024269183603027396
+          ],
+          "wall_s": 756.8671573330648,
+          "guarded": 0,
+          "decision": {
+            "trust_labels": 8638,
+            "decision_close_checks": 84,
+            "decision_close_selected": 72,
+            "decision_cool_checks": 0,
+            "decision_cool_selected": 0,
+            "decision_scored": 84
+          }
+        }
+      },
+      "R42_minus": {
+        "R04": [
+          -8.313162178915767e-05,
+          -6.096367099529171e-05,
+          -8.206127138995047e-06,
+          -1.396182733885698e-05
+        ],
+        "M50": [
+          3.034559618434341e-06,
+          -6.162732103791984e-08,
+          9.619411699298124e-07,
+          2.134243085055113e-06
+        ],
+        "R41": [
+          -2.1381446189223594e-07,
+          1.077321911344464e-07,
+          -1.0635223386787525e-07,
+          -2.1519635622644154e-07
+        ]
+      },
+      "source": {
+        "configs/benchmark_manifest.yaml": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "smart_buildings/evaluate.py": "947c968ce3a891da8334b7504ac0e7b45bd14fe13400f0136df49825d5247792",
+        "smart_buildings/training_scenarios/building_train_2/denver_8/config.gin": "c459507ecbe9ad5d348ec208e6c959bd95a3033a53a3c973407a891b855adce9",
+        "smart_buildings/training_scenarios/building_train_2/denver_8/config.yaml": "aa4aaf0205ba38d87da7e863b1ed02ed743723fc28178de3e1962059db458bfb",
+        "smart_buildings/training_scenarios/building_train_2/denver_8/floor_plan.npy": "c5ad1d2e5add3675587481a45533de0b46ef51cf50f0230b483baea377786d3e",
+        "smart_buildings/training_scenarios/building_train_2/denver_8/zone_map.npy": "888a5cb6077bc048e1460565b33b25b7cc959aec30899930271845833b37f1c8",
+        "team/research/nmindui_20261209/closing_step.py": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+        "team/research/nmindui_20261209/conformal_thermal_mpc.py": "29233a38cf5b1f4ee40474c0d4cccc45618b0d83412dba2837408157e4471c0a",
+        "team/research/nmindui_20261209/deadline_start.py": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+        "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+        "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+        "team/research/nmindui_20261209/heated_release.py": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+        "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+        "team/research/nmindui_20261209/recovery_mpc.py": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+        "team/research/nmindui_20261209/release_confidence.py": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+        "team/research/nmindui_20261209/service_cycle.py": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+        "team/research/nmindui_20261209/trust_decision.py": "91a3d91741cd8cbd12830d75cf664068e921e691be8736c51a54b2da1f9fbc90",
+        "team_tools/batch_thermal41.py": "4690f7a43e459b28d37d6576e07ec4fa85690cd6fc627957786bcb290627a5e3",
+        "team_tools/measure_thermal41.py": "b2cbf3d394c39442e2cc713291b3f5e80f69a793d45f87174fc0c340f30e6492",
+        "uv.lock": "63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c"
+      }
+    },
+    {
+      "case": "building_train_4/phoenix_8",
+      "occupied": 3117,
+      "arms": {
+        "R04": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "2218417a161a0295c0453fd426166bb087fadb5f7158b50e988aad1cf680b09e",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "13967c484f2b03d282d547e4fcd0e76c56927f3908ac90e7480d179f4a70cc19",
+          "values": [
+            0.0011926619459696095,
+            1.565086031373792e-06,
+            0.0006825834428321253,
+            0.0005085134183041697
+          ],
+          "wall_s": 486.56268395797815,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 2,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "00b3d0f3a3bda0fec765c4768e05f4555194f6e2c8a55602528e66e5eb3022d7",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "c7309834956387ed8fd01f467ff5f20ff5b27c333dc87be4f7446e48e959b36b",
+          "values": [
+            0.0011812851214872185,
+            4.120582115726042e-06,
+            0.0006742529384286577,
+            0.00050291159932621
+          ],
+          "wall_s": 487.89196537504904,
+          "guarded": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 3,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 8
+          },
+          "result_sha256": "01556b2fde11c9edc30902adfd5550bf778d3da9f22db868b09386c3c7c4c879",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "c6f7033bb88bd2a3ee91fa30c1f54dcbbae0b09064bd9bc324abdeaf1e8b1169",
+          "values": [
+            0.0011833124871377212,
+            3.2358797710448544e-06,
+            0.0006755260764650841,
+            0.0005045505302169423
+          ],
+          "wall_s": 489.6012978750514,
+          "guarded": 0,
+          "precool_checks": 22,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 120,
+          "coast_closed_ahus": 8,
+          "coast_kept_ahus": 112,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 461268,
+            "ml_mae_physics_K": 0.004644277145845053,
+            "ml_mae_rls_K": 0.0034546185271242865,
+            "ml_mae_mix_K": 0.003387523570301602,
+            "ml_rmse_physics_K": 0.012114028314186598,
+            "ml_rmse_rls_K": 0.010788370660978722,
+            "ml_rmse_mix_K": 0.010755846198939965,
+            "ml_transient_zone_steps": 8376,
+            "ml_transient_mae_physics_K": 0.03471752033239425,
+            "ml_transient_mae_mix_K": 0.02872613254513847,
+            "ml_interval_coverage": 0.9858520426303147,
+            "ml_cov_plus": 0.9928653190769791,
+            "ml_cov_minus": 0.9929867235533356,
+            "ml_mean_q_plus_K": 0.027222222222222214,
+            "ml_mean_q_minus_K": 0.03005555555555555,
+            "ml_mean_damping_beta": -0.022010030916616036,
+            "ml_mae_hold_K": 0.013659823809150935,
+            "ml_rmse_hold_K": 0.04516461679444376
+          }
+        },
+        "R42": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 3,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 9
+          },
+          "result_sha256": "002f8e447b8b1fda302dc832fc3a80416e10aff38460ade0b54327f27852ef1c",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "227dd7b833d6a2d74f2835be621dec7288920afb8f2199df77149d55768acb61",
+          "values": [
+            0.0011832795318532084,
+            3.2358797710448544e-06,
+            0.0006755064612432896,
+            0.0005045371903024379
+          ],
+          "wall_s": 491.85651216702536,
+          "guarded": 0,
+          "decision": {
+            "trust_labels": 8638,
+            "decision_close_checks": 112,
+            "decision_close_selected": 111,
+            "decision_cool_checks": 0,
+            "decision_cool_selected": 0,
+            "decision_scored": 112
+          }
+        }
+      },
+      "R42_minus": {
+        "R04": [
+          -9.382414116401163e-06,
+          1.6707937396710625e-06,
+          -7.07698158883567e-06,
+          -3.976228001731797e-06
+        ],
+        "M50": [
+          1.994410365989841e-06,
+          -8.847023446811879e-07,
+          1.2535228146319695e-06,
+          1.6255909762279142e-06
+        ],
+        "R41": [
+          -3.295528451280512e-08,
+          0.0,
+          -1.961522179448963e-08,
+          -1.3339914504409064e-08
+        ]
+      },
+      "source": {
+        "configs/benchmark_manifest.yaml": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "smart_buildings/evaluate.py": "947c968ce3a891da8334b7504ac0e7b45bd14fe13400f0136df49825d5247792",
+        "smart_buildings/training_scenarios/building_train_4/phoenix_8/config.gin": "494c124b48a0261a5a468adae014c5ad20222a88527cff13fc4e257a79de07a3",
+        "smart_buildings/training_scenarios/building_train_4/phoenix_8/config.yaml": "b239f03030aeca7e93d7baef50546ce89c5aa30d32f196b7d83dc2f25ae725f2",
+        "smart_buildings/training_scenarios/building_train_4/phoenix_8/floor_plan.npy": "be2f99a922c984593abdf502661c40216f6468f5fc6db81870a72b2355bc3b4d",
+        "smart_buildings/training_scenarios/building_train_4/phoenix_8/zone_map.npy": "04eab637a71db1241e199af4d567fcc544e753811e8118ba97eec3c1df6ed45c",
+        "team/research/nmindui_20261209/closing_step.py": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+        "team/research/nmindui_20261209/conformal_thermal_mpc.py": "29233a38cf5b1f4ee40474c0d4cccc45618b0d83412dba2837408157e4471c0a",
+        "team/research/nmindui_20261209/deadline_start.py": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+        "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+        "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+        "team/research/nmindui_20261209/heated_release.py": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+        "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+        "team/research/nmindui_20261209/recovery_mpc.py": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+        "team/research/nmindui_20261209/release_confidence.py": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+        "team/research/nmindui_20261209/service_cycle.py": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+        "team/research/nmindui_20261209/trust_decision.py": "91a3d91741cd8cbd12830d75cf664068e921e691be8736c51a54b2da1f9fbc90",
+        "team_tools/batch_thermal41.py": "4690f7a43e459b28d37d6576e07ec4fa85690cd6fc627957786bcb290627a5e3",
+        "team_tools/measure_thermal41.py": "b2cbf3d394c39442e2cc713291b3f5e80f69a793d45f87174fc0c340f30e6492",
+        "uv.lock": "63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c"
+      }
+    },
+    {
+      "case": "building_train_5/atlanta_6",
+      "occupied": 3121,
+      "arms": {
+        "R04": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "f255b63886efd9a206f249e560663340055855c75b56bd5ba5ed9a7ec6693385",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "5f5266648f60e9b19e5763dc3cacd8bbb50c4d8b57b7662970e2347039885370",
+          "values": [
+            0.004022550141772864,
+            2.4763109128124305e-06,
+            0.0032581351526082534,
+            0.0007619386837172813
+          ],
+          "wall_s": 511.5572075829841,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "7bb76e1f508aca942f7d02d2c440452927d5c738bc1af322257190fa394b1a38",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "017e7dd4c7c2a48aea3b51762975c90372c12492481b2ae7b54ecc78e8edb24c",
+          "values": [
+            0.004000802150641779,
+            1.6886912237312756e-06,
+            0.003242143938026135,
+            0.0007569695251115466
+          ],
+          "wall_s": 512.7907780419337,
+          "guarded": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 38,
+            "coast_closed_ahus": 160
+          },
+          "result_sha256": "3a9738f63732d6994f3991370b7f153f4e326af1d9b8f3271a66465be6e3b6bf",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "efd962948ce3a7693ed7ad428b1997cda0cb372630e56574b093628f11314a6a",
+          "values": [
+            0.004000319273698528,
+            1.7250253234303415e-06,
+            0.00324171762646972,
+            0.0007568766202008124
+          ],
+          "wall_s": 514.3667058750289,
+          "guarded": 0,
+          "precool_checks": 207,
+          "precool_deferred_ahu_steps": 38,
+          "coast_checks": 160,
+          "coast_closed_ahus": 160,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 674818,
+            "ml_mae_physics_K": 0.004684849263833514,
+            "ml_mae_rls_K": 0.0037582885543297013,
+            "ml_mae_mix_K": 0.0036220501027779788,
+            "ml_rmse_physics_K": 0.013398633660129914,
+            "ml_rmse_rls_K": 0.012208128189884078,
+            "ml_rmse_mix_K": 0.012151447570084404,
+            "ml_transient_zone_steps": 12435,
+            "ml_transient_mae_physics_K": 0.0568078932779549,
+            "ml_transient_mae_mix_K": 0.04925931681498297,
+            "ml_interval_coverage": 0.9741930416793861,
+            "ml_cov_plus": 0.9878856224937687,
+            "ml_cov_minus": 0.9863074191856175,
+            "ml_mean_q_plus_K": 0.029259493670886094,
+            "ml_mean_q_minus_K": 0.02242405063291139,
+            "ml_mean_damping_beta": -0.07339847055947608,
+            "ml_mae_hold_K": 0.0110031269926484,
+            "ml_rmse_hold_K": 0.05654456608106276
+          }
+        },
+        "R42": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 160
+          },
+          "result_sha256": "9c444d32fd4ee1b9d4fcff23b3f2fbcc169f1c026e90d2721cb57231359295f9",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "017e7dd4c7c2a48aea3b51762975c90372c12492481b2ae7b54ecc78e8edb24c",
+          "values": [
+            0.004000802150641779,
+            1.6886912237312756e-06,
+            0.003242143938026135,
+            0.0007569695251115466
+          ],
+          "wall_s": 514.9353344169213,
+          "guarded": 0,
+          "decision": {
+            "trust_labels": 8638,
+            "decision_close_checks": 0,
+            "decision_close_selected": 0,
+            "decision_cool_checks": 8,
+            "decision_cool_selected": 0,
+            "decision_scored": 8
+          }
+        }
+      },
+      "R42_minus": {
+        "R04": [
+          -2.1747991131085102e-05,
+          -7.876196890811549e-07,
+          -1.599121458211849e-05,
+          -4.969158605734733e-06
+        ],
+        "M50": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R41": [
+          4.828769432510885e-07,
+          -3.633409969906593e-08,
+          4.263115564147671e-07,
+          9.290491073416646e-08
+        ]
+      },
+      "source": {
+        "configs/benchmark_manifest.yaml": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "smart_buildings/evaluate.py": "947c968ce3a891da8334b7504ac0e7b45bd14fe13400f0136df49825d5247792",
+        "smart_buildings/training_scenarios/building_train_5/atlanta_6/config.gin": "c6c3b6ecda0765c8fa13ef9478ed6ec542e0ea724b321d7f21d973fbfcfa1eac",
+        "smart_buildings/training_scenarios/building_train_5/atlanta_6/config.yaml": "f4f0dfe1b5f583d1be01481b9e5d6b56df9681308d2bd837f65f31fed2d2caef",
+        "smart_buildings/training_scenarios/building_train_5/atlanta_6/floor_plan.npy": "297ade0c0b0b2a80b553a9c5d1d35bf227736e3372ee913b554a0159e2377b4c",
+        "smart_buildings/training_scenarios/building_train_5/atlanta_6/zone_map.npy": "e2657fa2996f974bd47b9a43af370efbc3aea07c281f6b64334ca6bde0d38a54",
+        "team/research/nmindui_20261209/closing_step.py": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+        "team/research/nmindui_20261209/conformal_thermal_mpc.py": "29233a38cf5b1f4ee40474c0d4cccc45618b0d83412dba2837408157e4471c0a",
+        "team/research/nmindui_20261209/deadline_start.py": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+        "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+        "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+        "team/research/nmindui_20261209/heated_release.py": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+        "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+        "team/research/nmindui_20261209/recovery_mpc.py": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+        "team/research/nmindui_20261209/release_confidence.py": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+        "team/research/nmindui_20261209/service_cycle.py": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+        "team/research/nmindui_20261209/trust_decision.py": "91a3d91741cd8cbd12830d75cf664068e921e691be8736c51a54b2da1f9fbc90",
+        "team_tools/batch_thermal41.py": "4690f7a43e459b28d37d6576e07ec4fa85690cd6fc627957786bcb290627a5e3",
+        "team_tools/measure_thermal41.py": "b2cbf3d394c39442e2cc713291b3f5e80f69a793d45f87174fc0c340f30e6492",
+        "uv.lock": "63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c"
+      }
+    },
+    {
+      "case": "building_train_7/singapore_6",
+      "occupied": 3098,
+      "arms": {
+        "R04": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "e11153aa654fdc48e8e528f67fa8bcc6f7acf758c020bdb06e844f1e17373ab9",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "76c3d765f4ca04a3ec3417f513e45b1be1374011a97ef3134da8027c2b6e604e",
+          "values": [
+            0.005367123455487499,
+            5.567487337145849e-06,
+            0.004345895740311309,
+            0.0010156602230954699
+          ],
+          "wall_s": 236.87311212497298,
+          "guarded": 0
+        },
+        "M50": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 0
+          },
+          "result_sha256": "b87854ae03013fb5b837a5936613b10b8f2c553106ed5e29d6e551e500c020c0",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+          "values": [
+            0.00534015819605754,
+            5.198122013252673e-07,
+            0.004328215253126477,
+            0.0010114231307396832
+          ],
+          "wall_s": 238.5647092909785,
+          "guarded": 0
+        },
+        "R41": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 80
+          },
+          "result_sha256": "a16f76c0477ea9f4c72bd5f170a58dde2c3065a6923f90d53e29fae5899bf611",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+          "values": [
+            0.00534015819605754,
+            5.198122013252673e-07,
+            0.004328215253126477,
+            0.0010114231307396832
+          ],
+          "wall_s": 240.6876577080693,
+          "guarded": 0,
+          "precool_checks": 88,
+          "precool_deferred_ahu_steps": 0,
+          "coast_checks": 80,
+          "coast_closed_ahus": 80,
+          "coast_kept_ahus": 0,
+          "forecast": {
+            "ml_transitions": 8638,
+            "ml_invalid_steps": 0,
+            "ml_scored_zone_steps": 307512,
+            "ml_mae_physics_K": 0.006813298941545803,
+            "ml_mae_rls_K": 0.006282544305475346,
+            "ml_mae_mix_K": 0.006139259403421716,
+            "ml_rmse_physics_K": 0.02258063703545884,
+            "ml_rmse_rls_K": 0.02249032037308126,
+            "ml_rmse_mix_K": 0.022316251664661533,
+            "ml_transient_zone_steps": 7761,
+            "ml_transient_mae_physics_K": 0.08453705382397385,
+            "ml_transient_mae_mix_K": 0.0798185161268217,
+            "ml_interval_coverage": 0.9716206196831343,
+            "ml_cov_plus": 0.9874736595645048,
+            "ml_cov_minus": 0.9841469601186296,
+            "ml_mean_q_plus_K": 0.04574999999999999,
+            "ml_mean_q_minus_K": 0.023749999999999997,
+            "ml_mean_damping_beta": -0.04045866362818385,
+            "ml_mae_hold_K": 0.017852755865035954,
+            "ml_rmse_hold_K": 0.08717880977446996
+          }
+        },
+        "R42": {
+          "events": {
+            "startup_deferred_ahu_steps": 0,
+            "split_calls": 0,
+            "precool_deferred_ahu_steps": 0,
+            "coast_closed_ahus": 80
+          },
+          "result_sha256": "c5f87a32e3e204c01d38b4979ec7c4c75cd1c2a214f7ba0c38778dcb301f41e0",
+          "revision": "f483e13c60eaf7d36b5c08fb55ffce08017ccff4",
+          "actions": "12066a52dd70ba8887fc1edfcf9495c3d759c6efda11702b142047540533ba0f",
+          "values": [
+            0.00534015819605754,
+            5.198122013252673e-07,
+            0.004328215253126477,
+            0.0010114231307396832
+          ],
+          "wall_s": 243.27817437506747,
+          "guarded": 0,
+          "decision": {
+            "trust_labels": 8638,
+            "decision_close_checks": 0,
+            "decision_close_selected": 0,
+            "decision_cool_checks": 0,
+            "decision_cool_selected": 0,
+            "decision_scored": 0
+          }
+        }
+      },
+      "R42_minus": {
+        "R04": [
+          -2.696525942995874e-05,
+          -5.047675135820581e-06,
+          -1.7680487184831492e-05,
+          -4.237092355786681e-06
+        ],
+        "M50": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "R41": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "source": {
+        "configs/benchmark_manifest.yaml": "4e4adccaf12bbcc0a1eef1366db9538e13cd913734e0088b26811a89499ffea3",
+        "smart_buildings/evaluate.py": "947c968ce3a891da8334b7504ac0e7b45bd14fe13400f0136df49825d5247792",
+        "smart_buildings/training_scenarios/building_train_7/singapore_6/config.gin": "5c1e8b08bb3da92194c1dda038898ccbd5c2a203b3d4206c7cb81dcbd7a2fd99",
+        "smart_buildings/training_scenarios/building_train_7/singapore_6/config.yaml": "e4327d0d29a3ac6fcda9414c2b5527286e1d9f106b8dfc64bc07a65dc4457347",
+        "smart_buildings/training_scenarios/building_train_7/singapore_6/floor_plan.npy": "9c7fe4e658b4d441397531da7a27dfdcf2b7d134be3328700bf0535315f90e7f",
+        "smart_buildings/training_scenarios/building_train_7/singapore_6/zone_map.npy": "adceed60263993cfabe4eb98b71c2647d1ec9ad3e7b759e9be0494c31b45266b",
+        "team/research/nmindui_20261209/closing_step.py": "6baf39a16648d6786bd419857def6e375b1ae7514eeb4cfbd3a8aa3e1213e65b",
+        "team/research/nmindui_20261209/conformal_thermal_mpc.py": "29233a38cf5b1f4ee40474c0d4cccc45618b0d83412dba2837408157e4471c0a",
+        "team/research/nmindui_20261209/deadline_start.py": "0a3cb2a319629e6aab79a189d270199b26ced0899434db7c761dcbaabd36bc21",
+        "team/research/nmindui_20261209/earned_margin.py": "b353cb1661b8756809466f9c960d12f998d45c4e1ad68b0c61b6db01e745ae1e",
+        "team/research/nmindui_20261209/economic_horizon.py": "70dd6d39606ffd0ba3053c53635d18fab9104f133c2a8c9a7136ec4a1b2ce59e",
+        "team/research/nmindui_20261209/heated_release.py": "d6d27bc6a4c2f7afff73035f3a4d3bb1c23264656335075c2b6019d249b467c7",
+        "team/research/nmindui_20261209/nmindui_original.py": "43c20dde6ed3a8d9c8afa4736e16a4dbc4e7ec39b43496e60ff9ef0189b33f0b",
+        "team/research/nmindui_20261209/policy.py": "bf4a505f828982292e484149775f42d76cc5999376e0e52333412cdbfa44cbb7",
+        "team/research/nmindui_20261209/pressure_trim.py": "47ac3d88fd2d2ffdae6c6c99bbbfe26b39e3b1af66a592473aace5400a1f6c5e",
+        "team/research/nmindui_20261209/recovery_mpc.py": "7ef1275ea5b75f7366450ea38809cf5b6324f2f514820713438b205845d503a2",
+        "team/research/nmindui_20261209/release_confidence.py": "643b4f07ac1a903635c57eed486359841ca108edfb3204b6d93816b547aea349",
+        "team/research/nmindui_20261209/service_cycle.py": "bc4e6b4fb1fdbbe9da7bb252aaef4b5a77837090321776f5b56422f0bb89c4ac",
+        "team/research/nmindui_20261209/trust_decision.py": "91a3d91741cd8cbd12830d75cf664068e921e691be8736c51a54b2da1f9fbc90",
+        "team_tools/batch_thermal41.py": "4690f7a43e459b28d37d6576e07ec4fa85690cd6fc627957786bcb290627a5e3",
+        "team_tools/measure_thermal41.py": "b2cbf3d394c39442e2cc713291b3f5e80f69a793d45f87174fc0c340f30e6492",
+        "uv.lock": "63b4717f3c962ed0afed1b1c9903982f3c99640f450060cf8b5b054c0332791c"
+      }
+    }
+  ],
+  "mean_loss": {
+    "R04": 0.011317080817151976,
+    "M50": 0.011211117433685875,
+    "R41": 0.011212076006243389,
+    "R42": 0.011212123227682759
+  },
+  "failed_cases": {
+    "R04": [
+      "building_train_4/phoenix_8"
+    ],
+    "M50": [
+      "building_train_2/denver_8",
+      "building_train_4/phoenix_8"
+    ],
+    "R41": [
+      "building_train_5/atlanta_6"
+    ]
+  },
+  "gate_passed": false,
+  "reduction_pct": {
+    "R04": 0.927426349294469,
+    "M50": -0.008971398282398013,
+    "R41": -0.00042116588705454205
+  }
+}
