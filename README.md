@@ -7,7 +7,7 @@ Mỗi 5 phút, bộ điều khiển nhận dữ liệu cảm biến, ước lư�
 
 Nhóm chọn **R38** làm phương án trình bày vì đạt **Kaggle Public 0,00948** (`scriptVersionId=382435368`), thấp nhất trong các lượt đã ghi nhận. Trên 5 kịch bản DEV-SMALL, R38 giảm loss trung bình **0,2683%** so với M46; toàn bộ mức giảm đến từ Fairbanks. Phương án đối chứng **HOLD** đạt loss thấp hơn R38 một chút (`0,01121533` so với `0,01121562`). Nhóm chưa đánh giá riêng HOLD trên Kaggle Public nên chưa thể kết luận Ridge cải thiện kết quả trên tập ẩn.
 
-**Lưu ý về phiên bản notebook:** lượt đạt điểm Public `0,00948` dùng bản đóng gói trước refactor (SHA-256 `e2bee26a...`, lưu trong lịch sử Git tại `ada2f21` / `ff978e8`). Tệp [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) hiện tại là bản refactor còn 5 ô mã (SHA-256 `5472f8d9...`), đã đối chiếu khớp từng byte chuỗi lệnh trên mô phỏng cục bộ (xem [evidence/R38_KAGGLE.md](evidence/R38_KAGGLE.md)).
+**Lưu ý về phiên bản notebook:** lượt đạt điểm Public `0,00948` dùng bản đóng gói trước refactor (SHA-256 `e2bee26a...`, lưu trong lịch sử Git tại `ada2f21` / `ff978e8`). Tệp [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) hiện tại là bản nộp chốt còn 5 ô mã (Bản 400 — bỏ các bộ đếm `experiment_diagnostics()` không dùng khi chạy Kaggle và thêm tiêu đề tiếng Việt; SHA-256 `9c9ac80c...`), giữ nguyên toàn bộ logic điều khiển tương đương với `team/hvac/` (xem [evidence/R38_KAGGLE.md](evidence/R38_KAGGLE.md)).
 
 ## Tổng hợp kết quả
 

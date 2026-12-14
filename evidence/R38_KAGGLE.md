@@ -15,9 +15,9 @@ Ngày 14/12/2026, nhóm chọn **R38 Hourly Heat Ridge** làm phương án trìn
 ## Đối chiếu giữa bản đã chấm và bản refactor
 
 - **Bản đã chấm `0,00948` (`scriptVersionId=382435368`, 12 ô mã):** SHA-256 tệp `e2bee26a45baa67bedd4b948c43d2d2e02f217ae5f5f5bd198f82d11d2a269f0` (lưu tại commit `ada2f21` / `ff978e8`).
-- **Bản refactor hiện tại ([notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb), 5 ô mã):** bỏ các nhánh không thực thi (`R02`, CEM tắt của `R22`, `_delay` của `R24`, tham số `reserve = 0` trong `_stage`), CPU only, Internet tắt, lớp `HourlyHeatPolicy`.
-  - SHA-256 tệp: `5472f8d9f10ff0e075bccc9f7152f038e6076e9cb2c618182445e871cef8dcf1`
-  - SHA-256 các ô mã theo thứ tự: `17ed33e200a79a182c5736f48e05fa96fdf90069221aff76fed5c38018211a5c`
-  - **Phạm vi đối chiếu hiện tại:** đã kiểm chứng khớp từng byte chuỗi lệnh với bản `382435368` trên mô phỏng Fairbanks 8.640 bước (`same_actions: true`, `delta_loss: 0.0`) và các lượt đối chứng cục bộ (Fairbanks/Atlanta 288 bước, kiểm thử giả lập). Bản refactor chưa chạy trực tiếp lại trên tập ẩn Kaggle.
+- **Bản nộp học phần hiện tại ([notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb), 5 ô mã — Bản 400):** bỏ các nhánh không thực thi (`R02`, CEM tắt của `R22`, `_delay` của `R24`, tham số `reserve = 0` trong `_stage`) cùng các bộ đếm `experiment_diagnostics()` chỉ dùng cho kiểm thử cục bộ; bổ sung tiêu đề Markdown tiếng Việt và ghi rõ nguồn kế thừa, CPU only, Internet tắt, lớp `HourlyHeatPolicy`.
+  - SHA-256 tệp: `9c9ac80c90b73b0ecbcfbfcbad4b51d561e679c87e4d8dbb61de159fefc80128`
+  - SHA-256 các ô mã theo thứ tự: `5485c72248f157d9f4e80475833424f59f02186b578bbb8f7b7223b92d2d3e36`
+  - **Phạm vi đối chiếu hiện tại:** đã kiểm chứng giữ nguyên 100% mã nguồn nền `nmindui_original.py` (`43c20dde...`) và trùng khớp chuỗi lệnh với `team/hvac/HourlyHeatPolicy` qua bộ kiểm thử `tests/test_notebook.py` (cùng đối chiếu 43.200 bước trên năm kịch bản DEV-SMALL được báo cáo tại Phụ lục A của báo cáo học phần). Bản nộp 5 ô chưa chạy trực tiếp lại trên tập ẩn Kaggle.
 
 \* Ảnh lưu trữ bảng Kaggle Submissions cho R30/M50 không hiển thị `scriptVersionId`.
