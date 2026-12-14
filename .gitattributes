@@ -1,10 +1,7 @@
 notebook/*.ipynb -text
-team_tools/m50_assets/layout.json text eol=lf
-evidence/*.manifest.json text eol=lf
 evidence/*COMPARISON.json -text -diff
-research_notebooks/*.ipynb -text
-team/research/nmindui_20261209/*.py text eol=lf
-team/research/nmindui_20261209/nmindui_original.py -text !eol
+team/hvac/*.py text eol=lf
+team/hvac/nmindui_original.py -text !eol
 team_tools/*.py text eol=lf
 configs/benchmark_manifest.yaml text eol=lf
 uv.lock text eol=lf
