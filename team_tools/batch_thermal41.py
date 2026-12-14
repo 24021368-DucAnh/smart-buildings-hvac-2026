@@ -9,7 +9,7 @@ tag, steps, workers, *jobs=sys.argv[1:]
 assert tag.isidentifier() and 1<=int(workers)<=4
 def launch(job):
     arm,idx=job.split('-')
-    assert arm in ('M46','R41','M50','PHYS') and idx in '01234' and len(idx)==1
+    assert arm in ('M46','R41','M50','PHYS','R04','R42') and idx in '01234' and len(idx)==1
     with (root/f'{tag}-{job}.log').open('x') as log:
         result=subprocess.run([sys.executable,'-B','-u',str(script),tag,arm,idx,steps],
                               stdout=log,stderr=subprocess.STDOUT,timeout=3600)

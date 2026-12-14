@@ -23,16 +23,25 @@ def digest(path):
 def run(tag, arm, index, steps):
     from team.research.nmindui_20261209.conformal_thermal_mpc import (
         Team3ConformalThermalMPCPolicy, Team3ConformalThermalPhysicsPolicy, Team3HeatedReleasePolicy)
-    policies={'R41':Team3ConformalThermalMPCPolicy, 'PHYS':Team3ConformalThermalPhysicsPolicy,
+    from team.research.nmindui_20261209.trust_decision import Team3TrustPolicy
+    from team.research.nmindui_20261209.pressure_trim import Team3FlowPreservingPressurePolicy
+    policies={'R04':Team3FlowPreservingPressurePolicy, 'R42':Team3TrustPolicy,
+              'R41':Team3ConformalThermalMPCPolicy, 'PHYS':Team3ConformalThermalPhysicsPolicy,
               'M50':Team3HeatedReleasePolicy, 'M46':Team3RecoveryPolicy}
     assert tag.isidentifier() and arm in policies and 0<=index<len(ROSTER) and steps in (288,8640)
+    if not __debug__:
+        raise RuntimeError('measurement requires assertions enabled')
     base=policies[arm]
     folder=HERE/'runs'/tag/(arm+'-'+str(index))
     folder.mkdir(parents=True,exist_ok=False)
     source=ROOT/'smart_buildings/training_scenarios'/ROSTER[index]
     def pins():
         paths=[source/f for f in ('config.gin','config.yaml','floor_plan.npy','zone_map.npy')]
-        paths+=list((ROOT/'team/research/nmindui_20261209').glob('*.py'))
+        paths += [ROOT/spec['path'] for spec in json.loads(
+            (ROOT/'evidence/M50.manifest.json').read_bytes())['sources']]
+        paths += [ROOT/'team/research/nmindui_20261209'/f for f in
+                  ('conformal_thermal_mpc.py','trust_decision.py')]
+        paths += [ROOT/'uv.lock', ROOT/'team_tools/batch_thermal41.py']
         paths+=[ROOT/'smart_buildings/evaluate.py',ROOT/'configs/benchmark_manifest.yaml',Path(__file__)]
 
         return {str(p.relative_to(ROOT)):digest(p) for p in sorted(paths)}
@@ -44,8 +53,12 @@ def run(tag, arm, index, steps):
     persistence=[]
 
     class Watched(base):
+        def event_counts(self):
+            return tuple(getattr(self, key, 0) for key in (
+                'deferred', 'split_calls', 'precool_deferred', 'coast_closed_ahus'))
+
         def get_action(self,obs):
-            old=(self.deferred,self.split_calls,getattr(self,'precool_deferred',0),getattr(self,'coast_closed_ahus',0))
+            old = self.event_counts()
             previous=self.seen
             a=super().get_action(obs)
             assert not self.stats.get('guarded_steps',0)
@@ -53,10 +66,10 @@ def run(tag, arm, index, steps):
                 arr=a[key]
                 assert np.isfinite(arr).all()
                 actions.update(arr.tobytes())
-            if arm=='R41' and self.learner.transitions>self.learner.SCORE_WARMUP:
+            if arm in ('R41','R42') and self.learner.transitions>self.learner.SCORE_WARMUP:
                 diff=self.seen-previous
                 persistence.append((diff.size,np.abs(diff).sum(), np.square(diff).sum()))
-            np_flags=(self.deferred,self.split_calls,getattr(self,'precool_deferred',0),getattr(self,'coast_closed_ahus',0))
+            np_flags = self.event_counts()
             events.append((*[b-a for a,b in zip(old,np_flags)],int(a['discrete_action'][:self.na].sum())))
             if self.k%720==0:
                 print('STEPS',self.k,arm,index,flush=True)
@@ -78,7 +91,7 @@ def run(tag, arm, index, steps):
     np.savetxt(folder/'events.csv',events,fmt='%d',delimiter=',',header='deferrals,splits,precool,coast,ahu_on')
     counters=policy.experiment_diagnostics()
     counters.setdefault('occupancy_guarded_steps',0)
-    if arm=='R41':
+    if arm in ('R41','R42'):
         n,sa,ss=np.sum(persistence,axis=0)
         assert counters['ml_invalid_steps']==0 and n==counters['ml_scored_zone_steps']>0
         counters.update(ml_mae_hold_K=sa/n,ml_rmse_hold_K=np.sqrt(ss/n))
