@@ -16,3 +16,15 @@ Nhật ký chi tiết và các nhánh đã loại còn trong [lịch sử trư�
 ## 12/12/2026 • Nhánh học phần
 
 Tách từ 72293d4. Chuyển notebook và bảng kết quả sang thư mục chuyên biệt. Thay bộ đóng gói nhiều phiên bản bằng team_tools/m50.py, gom các hàm đọc log vào measurements.py. So khớp lại notebook bằng SHA-256. Không thay mã 11 module, không đo benchmark mới, không suy ra thay đổi điểm. Codex hỗ trợ chuẩn hóa và kiểm thử. Thời gian công cá nhân chưa thống kê.
+
+## Nghiên cứu sau M50
+
+| Mốc | Câu hỏi | Mã và số liệu |
+|---|---|---|
+| R26C/M46 | Tệp Recovery MPC nào tương ứng lượt Kaggle 381657489? | [Biên nhận 4c6c565](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/4c6c565/team/submission/MILESTONE_LOG.md) và [notebook gốc](../notebook/Team3_R26_M46_20261212.ipynb) |
+| R38–R40 | Dự báo tỷ lệ vùng sưởi trong giờ kế có đổi lệnh đóng ca? | [Thử nghiệm riêng c6af343](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c6af343/evidence) |
+| R41 | Học phần dư nhiệt theo vùng có giúp lập lịch? | [Phép tách thành phần ở c204160](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160/team_tools), [kết quả](../evidence/R41_RESULTS.json) |
+| R42 | Dùng độ tin cậy khi chọn lệnh có cải thiện so với M50? | [Mã e987e67](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/commit/e987e67), [giao thức f483e13](../evidence/R42_PROTOCOL.md) |
+
+Mã R03 và R05 cùng bộ công cụ tại thời điểm đo được lưu trong [lịch sử](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/006641e/team/research/nmindui_20261209).
+Các mã băm trong biên bản cũ áp dụng cho phiên bản ghi ở từng biên bản.

@@ -1,4 +1,6 @@
-# Luồng xử lý M50
+# Kiến trúc bộ điều khiển
+
+## Luồng xử lý M50
 
 ```mermaid
 flowchart TD
@@ -42,3 +44,20 @@ Hai ô còn lại là bootstrap và official-server. [Layout](../team_tools/m50_
 ## Các thử nghiệm độc lập
 
 [Điều khiển vùng ban đầu](policy/zone_controller.py) và [hồi quy Ridge](../team_tools/forecast.py) thuộc giai đoạn khảo sát. M50 không gọi hai module này. R05 cũng là một nhánh thử nghiệm tách biệt. Không suy ra một thuật toán được kích hoạt chỉ vì tệp hoặc lớp cha xuất hiện trong kho mã.
+
+## Khác biệt giữa bốn notebook
+
+| Notebook | Lớp được máy chủ gọi | Số mô-đun nguồn | Số ô mã kể cả khởi tạo và máy chủ |
+|---|---|---:|---:|
+| [M46](../notebook/Team3_R26_M46_20261212.ipynb) | Team3RecoveryPolicy | 7 | 9 |
+| [M50](../notebook/Team3_R30_M50_20261212.ipynb) | Team3HeatedReleasePolicy | 11 | 13 |
+| [R41](../research_notebooks/Team3_R41_ThermalMPC.ipynb) | Team3ConformalThermalMPCPolicy | 12 | 14 |
+| [R42](../research_notebooks/Team3_R42_TrustDecision.ipynb) | Team3TrustPolicy | 13 | 15 |
+
+Trong R42, các ô r41-thermal và r42-trust lần lượt bổ sung bộ học và bộ chọn lệnh. Máy chủ Kaggle khởi tạo SubmissionPolicy. Mỗi lần gọi get_action, bộ điều khiển gốc cập nhật quan sát trễ, ước lượng nhiệt độ và xác định dải mục tiêu. Tại hai thời điểm có thể đổi quyết định, R42 xét hai phương án trên cùng trạng thái hiện tại. Lệnh đã chọn được mã hóa cho AHU, VAV và bơm. Lịch sử chỉ nhận lệnh thực sự đã phát.
+
+1. [Học và ước lượng bất định](research/nmindui_20261209/conformal_thermal_mpc.py). Hàm observe_and_stage chấm dự báo trước khi học từ nhãn mới. Mỗi vùng có sáu đặc trưng và hai ngữ cảnh. Mô hình cập nhật riêng biên sai số nóng và lạnh. Ước lượng một bước trên dữ liệu đã quan sát có thể sai khi dùng cho một hành động khác.
+2. [Quyết định](research/nmindui_20261209/trust_decision.py). ForecastTrust quan sát hai dự báo đã phát cho cùng một số đo. Hàm _cool_schedule xét hoãn làm mát trước giờ mở cửa. Hàm _should_coast_close xét giữ AHU chạy ở cuối ca. Hàm _accept tính công suất và độ lệch tại hai đầu khoảng nhiệt. Hàm prefer_proposal kiểm tra từng vùng trước khi cộng chi phí. Trạng thái mất cảm biến ngoài trời ở cuối ca dùng lịch M50.
+3. [Kiểm tra](../tests/test_trust_decision.py). Tắt decision_enabled phải khôi phục lệnh R41 từng byte. Đây là công tắc cho tầng quyết định. M50 là phương án mặc định khi chưa đủ dữ liệu để xét đề xuất, hoặc đề xuất không đạt yêu cầu. Cả hai dùng lịch phục hồi sưởi R26C.
+
+[Điều kiện so sánh R42](../evidence/R42_PROTOCOL.md) · [Danh mục số liệu](../evidence/README.md)

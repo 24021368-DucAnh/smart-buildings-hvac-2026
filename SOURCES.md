@@ -11,3 +11,9 @@
 [Manifest gốc M50](evidence/M50.manifest.json) giữ đường dẫn, mã băm và thông tin tại thời điểm đóng gói. Đường dẫn template R01 trong manifest thuộc [snapshot nguồn](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/827b099) chứ không phải phụ thuộc phải mở trong nhánh này. Tệp layout được tách từ M50 để bảo toàn phần giao tiếp và thông báo bản quyền.
 
 [Phân công và hỗ trợ AI](CONTRIBUTIONS.md) · [Cuộc thi và dữ liệu](https://www.kaggle.com/competitions/neurips-2026-smart-buildings).
+
+## Phiên bản dùng trong nghiên cứu
+
+- [R26C/M46](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/4c6c565/team/submission/experimental/RecoveryMPC) dùng lớp Team3RecoveryPolicy. Thư mục notebook giữ đúng tệp Recovery MPC của nhóm, có bảy mô-đun Python. M50 bổ sung bốn mô-đun xử lý cuối ca.
+- [R41](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160) kế thừa M50. Nhóm dùng hồi quy đệ quy có trọng số Huber để học phần dư, trọng số mũ theo ngữ cảnh để tổ hợp dự báo và mất mát pinball để cập nhật phân vị. Tên lớp có chữ Conformal nhưng phép cập nhật này không bảo đảm độ phủ hữu hạn mẫu.
+- [R42](team/research/nmindui_20261209/trust_decision.py) giữ mô hình R41. Phần bổ sung so sánh hai lệnh trên cùng trạng thái, dùng sai số trễ để đặt trọng số và kiểm tra độ lệch nhiệt xấu nhất theo vùng. Công suất quy đổi và mức phạt 30.000 W/K lấy từ mã nền. Các phương pháp thống kê có sẵn trong tài liệu học máy. Đóng góp của dự án là cách phối hợp chúng với lịch điều khiển và kiểm tra trong mô phỏng.
