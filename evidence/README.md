@@ -65,7 +65,7 @@ Trong [đợt R41](R41_RESULTS.json), dự báo tổ hợp giảm MAE 20,54% và
 ### Bộ chọn lệnh đã làm gì?
 
 - Tại Denver, R42 giữ AHU chạy ở 72/84 lần cân nhắc cuối ca. Tại Phoenix, con số này là 111/112. So với M50, phạt tiện nghi giảm ở cả hai ca nhưng mức tăng phạt chi phí và carbon lớn hơn.
-- Tại Atlanta, R42 từ chối cả tám đề xuất hoãn làm mát và cho chuỗi hành động trùng M50. Trên quỹ đạo riêng, R41 hoãn 38 lượt AHU. Sau khi bắt đầu làm mát, bộ lập lịch không còn đề xuất hoãn cho cùng AHU trong lần khởi động đó. Vì vậy, 38 và 8 thuộc hai chuỗi quyết định khác nhau.
+- Tại Atlanta, R42 từ chối cả tám đề xuất hoãn làm mát và cho chuỗi hành động trùng M50. Nguyên nhân ở tầng mã là `_accept` trong `trust_decision.py` kiểm tra phủ quyết theo mục tiêu ramp 1 bước tại `t = 0` thay vì tiện nghi tại giờ mở cửa như rollout nhiều bước của R41. Trên quỹ đạo riêng, R41 hoãn 38 lượt AHU. Sau khi bắt đầu làm mát, bộ lập lịch không còn đề xuất hoãn cho cùng AHU trong lần khởi động đó. Vì vậy, 38 và 8 thuộc hai chuỗi quyết định khác nhau.
 - Tại Fairbanks và Singapore, không có hai lệnh khác nhau cần phân xử. Mã băm hành động của R42, R41 và M50 trùng nhau theo từng ca.
 
 Điểm dự báo một bước giúp đặt trọng số tin cậy, trong khi mục tiêu điều khiển tích lũy trong 30 ngày. Kết quả cho thấy lợi ích của mô hình dự báo R41 chưa chuyển thành lợi ích bổ sung của bộ chọn lệnh. So sánh R42 với R41 đo tác động chung của trọng số, kiểm tra rủi ro và phương án dự phòng. Chưa tách riêng hiệu ứng của trọng số.

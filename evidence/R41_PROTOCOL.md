@@ -1,8 +1,6 @@
 # R41 | Học sai số nhiệt từng vùng và kiểm tra quyết định AHU
 
-14/12/2026. Mốc nháp 4a4939d ở local không khởi tạo được. Bản 97610a2
-tắt đúng R27 trước khi R41 quyết định riêng cho từng AHU. Không sửa mã
-nền M50. Codex hỗ trợ rà soát, sửa, viết phép thử, chạy, phân tích và đóng gói.
+14/12/2026. Bản thử nghiệm `97610a2` (khắc phục lỗi khởi tạo ở bản nháp `4a4939d` và tắt bước đóng R27 toàn cục trước khi R41 quyết định riêng cho từng AHU), không sửa mã nền M50. Trợ lý AI (Codex) hỗ trợ rà soát, sửa, viết phép thử, chạy, phân tích và đóng gói.
 
 ## Câu hỏi và phép đối chiếu
 

@@ -4,7 +4,7 @@
 
 ## Điều gì khiến hệ thống dừng lúc 18:55?
 
-Khi ca kết thúc lúc 19:00, bộ điều khiển xét hai dự báo phát lúc 17:50 và 17:55. Mỗi dự báo mô tả một giờ kể từ lúc phát. Hai giá trị đều phải lớn hơn 0,5. R27 còn kiểm tra nhịp 5 phút, lịch phục vụ và cờ chuyển chế độ. Nếu đủ điều kiện, bộ điều khiển ngừng cấp khí ở bước cuối. Các lệnh van và bơm vẫn đi qua bộ mã hóa chung.
+Khi ca kết thúc lúc 19:00, bộ điều khiển xét hai dự báo phát lúc 17:50 và 17:55. Mỗi dự báo mô tả một giờ kể từ lúc phát. Hai giá trị đều phải lớn hơn 0,5: `heat_forecast.py` bật `closing_enabled` theo từng bước có dự báo vượt ngưỡng, còn `closing_step.py` chỉ ghi `previous_minute` ở 18:50 và yêu cầu nhịp đúng 5 phút tới 18:55 (đã khóa bằng kiểm thử biên ở [test_heat_forecast.py](../tests/test_heat_forecast.py)). R27 đồng thời kiểm tra lịch phục vụ và cờ chuyển chế độ. Nếu đủ điều kiện, bộ điều khiển ngừng cấp khí ở bước cuối. Các lệnh van và bơm vẫn đi qua bộ mã hóa chung.
 
 ~~~mermaid
 flowchart TD
@@ -65,4 +65,8 @@ Chỉ đếm ô mã, bỏ qua tiêu đề và giấy phép. Đọc ô 11 để t
 
 [PI](policy/zone_controller.py) và [Ridge ngoại tuyến](../team_tools/forecast.py) thuộc giai đoạn khảo sát. [M46](../research_notebooks/Team3_R26_M46_20261212.ipynb) là mốc so sánh trực tiếp của R38. [M50](../research_notebooks/Team3_R30_M50_20261212.ipynb) bổ sung bảo vệ vùng theo lịch sử sưởi. Từ M50, [R41](research/nmindui_20261209/conformal_thermal_mpc.py) học phần dư nhiệt và phân vị sai số, [R42](research/nmindui_20261209/trust_decision.py) dùng độ tin cậy để chọn lệnh. Hai cơ chế này nằm ngoài R38.
 
-**Giới hạn đã biết.** Khi mất số đo nhiệt độ, R38 xóa hàng đợi dự báo nhưng R20 có thể tiếp tục nới biên bằng nhiệt độ thay thế từ lớp nền. R42 đếm nhãn hợp lệ mà chưa kiểm tra mọi khoảng nhảy của đồng hồ. Nhóm giữ nguyên mã các phiên bản đã đo để đối chiếu với notebook.
+**Giới hạn đã biết (giữ nguyên mã 14 mô-đun để bảo toàn SHA-256 với 5 notebook và biên bản đã công bố).**
+
+- **R38:** Khi mất số đo nhiệt độ, `heat_forecast.py` xóa hàng đợi dự báo nhưng `earned_margin.py` (R20) vẫn có thể nới biên bằng nhiệt độ thay thế `self.seen` từ lớp nền; chỉ số `tick = round(hour * 12)` giả định ca làm việc trong ngày không vắt qua nửa đêm.
+- **R41 và R42:** `_update_learner` và `ForecastTrust.observe` không kiểm tra khoảng nhảy đồng hồ giữa hai bước (an toàn trên bộ mô phỏng 5 phút cố định với `ml_transitions == trust_labels == 8.638`, nhưng cần thêm kiểm tra nhịp nếu áp dụng cho luồng cảm biến thực có mất gói).
+- **R42:** Hàm `_accept` so sánh rủi ro trên mục tiêu ramp 1 bước (`t = 0`) thay vì tiện nghi tại giờ mở cửa như rollout nhiều bước của R41 — đây là nguyên nhân trực tiếp khiến R42 từ chối cả 8 đề xuất hoãn làm mát tại Atlanta. Ngoài ra, bộ đếm `closing_steps` kế thừa từ R27 đếm số mốc cuối ca theo lịch thay vì số AHU thực sự tắt (số AHU tắt thực tế nằm ở `coast_closed_ahus`).
