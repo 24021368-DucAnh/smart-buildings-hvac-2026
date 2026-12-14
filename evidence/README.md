@@ -2,6 +2,49 @@
 
 L là âm tổng phần thưởng chia cho 8.640 bước. C, E và B lần lượt là phạt tiện nghi, chi phí năng lượng và carbon đã chuẩn hóa, có trọng số. L = C + E + B. Mỗi ca có trọng số bằng nhau. Δ dương nghĩa là ứng viên có mức phạt cao hơn mốc so sánh. Các bảng bên dưới thuộc những đợt chạy riêng.
 
+## R38 · Bản nộp học phần
+
+[Giao thức ban đầu](R38_PROTOCOL.md) · [Số liệu 21 lượt](R38_COMPARISON.json) · [Ca Denver](R38_DENVER.json) · [Điểm Public](R38_KAGGLE.md)
+
+M46 dùng lịch phục hồi buổi sáng. R38 thêm quyết định đóng ca có điều kiện. HOLD giữ cùng điều kiện nhưng thay dự báo Ridge bằng tỷ lệ vùng sưởi tại lúc phát dự báo. Các số dưới đây là mất mát trung bình mỗi bước, càng thấp càng tốt.
+
+| DEV-SMALL | M46 | R38 | HOLD | Số lần dừng sớm R38 / HOLD |
+|---|---:|---:|---:|---:|
+| Fairbanks | 0,04211282 | 0,04196196 | 0,04196196 | 19 / 19 |
+| Denver | 0,00358180 | 0,00358180 | 0,00358031 | 0 / 1 |
+| Phoenix | 0,00117912 | 0,00117912 | 0,00117912 | 0 / 0 |
+| Atlanta | 0,00400691 | 0,00400691 | 0,00400691 | 0 / 0 |
+| Singapore | 0,00534832 | 0,00534832 | 0,00534832 | 0 / 0 |
+| **Trung bình** | **0,01124580** | **0,01121562** | **0,01121533** | |
+
+Mỗi chính sách có 15.264 bước có người. Khi so toàn bộ chuỗi lệnh, R38 và HOLD chỉ khác nhau tại Denver. R38 giảm 0,2683% so với M46, đạt cả hai ngưỡng từng ca (ΔL ≤ 10⁻⁷ và ΔC ≤ 10⁻⁶). HOLD giảm 0,2709%. Cả ba đều không dùng lệnh dự phòng do lỗi. Kết quả này đến từ các ca đã dùng trong quá trình nghiên cứu.
+
+**Chất lượng dự báo.** Trên cùng 14.765 mẫu của quỹ đạo R38, MAE của Ridge là 0,013889, của HOLD là 0,007625. Đại lượng dự báo là tỷ lệ vùng có lệnh sưởi. Phép đo này tách biệt với MAE nhiệt độ của R41. Với 105 dự báo được chấm lúc 18:55, Ridge sai phía ngưỡng 0,5 một lần, HOLD không sai lần nào.
+
+**Hai ca bổ sung.** Trên `building_train_8`, Fairbanks và Denver có tổng cộng 6.226 bước có người mỗi chính sách. M46 đạt 0,01172753. R38 và HOLD cùng đạt 0,01169688, giảm 0,2614%. Hai ca này được tính riêng.
+
+<a id="chay-lai"></a>
+
+### Chạy lại một ca
+
+Mỗi lệnh chạy một chính sách trong một tiến trình riêng. Mặc định chỉ thử 288 bước. Để so với số liệu đã công bố, chạy đủ 8.640 bước, chẳng hạn tại Denver.
+
+~~~bash
+uv run --frozen --extra dev python -m team_tools.run_r38 --case building_train_2/denver_8 --policy R38 --steps 8640
+~~~
+
+Thay `R38` bằng `M46` hoặc `HOLD` để đối chiếu. Dùng `--help` để xem bảy ca. Với lượt đủ bước, `delta_loss` là mất mát mới trừ giá trị đã công bố, `same_actions` cho biết mã băm của chuỗi lệnh có trùng hay không. Lệnh này không ghi đè bảng gốc.
+
+[Kiểm thử số liệu](../tests/test_r38_results.py) tính lại các mức giảm và đối chiếu điều kiện từng ca từ JSON. [Công cụ đo và kiểm tra gốc](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c6af343/team_tools) dùng log đầy đủ. Đợt gốc dùng lại bảy lượt M46 từ R34 sau khi kiểm tra đầu vào, thời gian, thời tiết và số người. Trường `revision` của các lượt M46 là `null`. Chỉ các tệp tổng hợp được đưa vào kho.
+
+## R41 · Học phần dư nhiệt
+
+Trong [đợt R41](R41_RESULTS.json), dự báo tổ hợp giảm MAE 20,54% và RMSE 2,74% so với cân bằng nhiệt trên cùng 2.502.806 mẫu vùng–bước. Mất mát vòng kín giảm 0,1343% so với PHYS, bản tắt cụm học mới trong cùng kiến trúc. Singapore đóng góp 85,85% tổng mức giảm. Ở Fairbanks và Denver, mã băm hành động R41 và PHYS trùng nhau.
+
+[Kiểm tra ở Phoenix](R41_PHOENIX.json) và [sáu lượt tách thành phần làm mát](R41_COOLING.json) là phân tích sau khi xem kết quả. [Giao thức](R41_PROTOCOL.md) · [Mã và log tổng hợp gốc](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160) · [Phiên bản Kaggle 382450228](https://www.kaggle.com/code/dxngcm/team3-r41-online-thermal-mpc?scriptVersionId=382450228).
+
+Để kiểm tra log gốc R41, dùng mã tại [c204160](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160) và chạy `python -m team_tools.audit_thermal41 --runs <thư_mục_log_R41>` trong môi trường đã cài. Công cụ kiểm tra cả những tệp đã được lưu trữ sau R41. Dùng mã hiện tại cho log cũ sẽ gây lỗi mã băm.
+
 ## R42 · Chọn lệnh theo độ tin cậy
 
 [Giao thức](R42_PROTOCOL.md) · [Biên bản 20 lượt](R42_RESULTS.json) · [Mã kiểm tra](../team_tools/audit_r42.py)
@@ -32,20 +75,14 @@ L là âm tổng phần thưởng chia cho 8.640 bước. C, E và B lần lư�
 Dùng một bản sao Git sạch, môi trường Python 3.12 đã cài theo README và thư mục kết quả mới. Bốn tiến trình chạy song song, mỗi tiến trình mô phỏng một ca. Công cụ từ chối ghi đè log đã có.
 
 ```bash
-python -B team_tools/batch_thermal41.py r42 8640 4 \
+uv run --frozen --extra dev python -B team_tools/batch_thermal41.py r42 8640 4 \
   R42-1 R41-1 M50-1 R04-1 R42-2 R41-2 M50-2 R04-2 \
   R42-3 R41-3 M50-3 R04-3 R42-0 R41-0 M50-0 R04-0 \
   R42-4 R41-4 M50-4 R04-4
-python -m team_tools.audit_r42
+uv run --frozen --extra dev python -m team_tools.audit_r42
 ```
 
 Mỗi lượt có thư mục riêng dưới `artifacts/thermal41/runs/r42/`. Khi chạy lại, đối chiếu giá trị và lệnh điều khiển. Mã commit, thời gian và mã băm của biên bản chứa các trường này có thể thay đổi. Kho lưu kết quả tổng hợp, không kèm log thô.
-
-## R41 · Học phần dư nhiệt
-
-Trong [đợt R41](R41_RESULTS.json), dự báo tổ hợp giảm MAE 20,54% và RMSE 2,74% so với cân bằng nhiệt trên cùng 2.502.806 mẫu vùng–bước. Mất mát vòng kín giảm 0,1343% so với PHYS, bản tắt cụm học mới trong cùng kiến trúc. Singapore đóng góp 85,85% tổng mức giảm. Ở Fairbanks và Denver, mã băm hành động R41 và PHYS trùng nhau.
-
-[Kiểm tra ở Phoenix](R41_PHOENIX.json) và [sáu lượt tách thành phần làm mát](R41_COOLING.json) là phân tích sau khi xem kết quả. [Giao thức](R41_PROTOCOL.md) · [Mã và log tổng hợp gốc](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160) · [Phiên bản Kaggle 382450228](https://www.kaggle.com/code/dxngcm/team3-r41-online-thermal-mpc?scriptVersionId=382450228).
 
 ## R30/M50 · So sánh lịch sử tại 827b099
 

@@ -14,6 +14,7 @@
 
 ## Phiên bản dùng trong nghiên cứu
 
-- [R26C/M46](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/4c6c565/team/submission/experimental/RecoveryMPC) dùng lớp Team3RecoveryPolicy. Thư mục notebook giữ đúng tệp Recovery MPC của nhóm, có bảy mô-đun Python. M50 bổ sung bốn mô-đun xử lý cuối ca.
+- [R26C/M46](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/4c6c565/team/submission/experimental/RecoveryMPC) dùng lớp Team3RecoveryPolicy. Bản [Recovery MPC](research_notebooks/Team3_R26_M46_20261212.ipynb) có bảy mô-đun Python. M50 bổ sung bốn mô-đun xử lý cuối ca.
+- [R38](team/research/nmindui_20261209/heat_forecast.py) ghép R26C và R27 qua R28C. Nhóm dùng Ridge đệ quy để dự báo tỷ lệ vùng sưởi và đặt điều kiện đóng ca. [Tài liệu R22](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/72293d4/team/research/nmindui_20261209/R22_RESEARCH.md) giải thích các hàm năng lượng kế thừa. M50 cung cấp khung đóng gói, còn các ô bảo vệ vùng của R28 và R30 đã được loại khỏi R38.
 - [R41](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160) kế thừa M50. Nhóm dùng hồi quy đệ quy có trọng số Huber để học phần dư, trọng số mũ theo ngữ cảnh để tổ hợp dự báo và mất mát pinball để cập nhật phân vị. Tên lớp có chữ Conformal nhưng phép cập nhật này không bảo đảm độ phủ hữu hạn mẫu.
 - [R42](team/research/nmindui_20261209/trust_decision.py) giữ mô hình R41. Phần bổ sung so sánh hai lệnh trên cùng trạng thái, dùng sai số trễ để đặt trọng số và kiểm tra độ lệch nhiệt xấu nhất theo vùng. Công suất quy đổi và mức phạt 30.000 W/K lấy từ mã nền. Các phương pháp thống kê có sẵn trong tài liệu học máy. Đóng góp của dự án là cách phối hợp chúng với lịch điều khiển và kiểm tra trong mô phỏng.
