@@ -246,12 +246,9 @@ class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
             math.log(self.DESIGN_PRESSURE / self.PRESSURE_FLOOR) * controls[:, 0]
         )
         s, r = 285.0 + 20.0 * controls[:, 1], self.RECIRCULATION_CAP * controls[:, 2]
-        eligible = (low >= self.comfort[0]) & (high <= self.comfort[1])
-        reserve = controls[:, 3, None] * (high - low) * eligible
-        lo, hi = low + reserve, high - reserve
         gain, tie = self.gain[group], self.coupling[group]
         pull = load + tie * mass
-        nl, nh = (lo - temp) / gain + tie * lo - pull, (hi - temp) / gain + tie * hi - pull
+        nl, nh = (low - temp) / gain + tie * low - pull, (high - temp) / gain + tie * high - pull
         back = (previous_flow * temp).sum(axis=1) / np.maximum(previous_flow.sum(axis=1), 1e-9)
         mixed = r * back + (1.0 - r) * outside
         supply = np.minimum(s, mixed)[:, None]
@@ -260,26 +257,26 @@ class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
         hot = min(self.DISCHARGE_LIMIT, water)
         water_cap = self.COIL_WK * math.sqrt(20.0) * np.maximum(water - supply, 0.0)
         useful = np.maximum(least, water_cap / np.maximum(hot - supply, 0.5))
-        heating = least * (supply - lo) < nl
+        heating = least * (supply - low) < nl
         g_heat = np.clip(
-            np.maximum(least, nl / np.maximum(hot - lo, 0.5)), least, np.minimum(full, useful)
+            np.maximum(least, nl / np.maximum(hot - low, 0.5)), least, np.minimum(full, useful)
         )
         g_heat = np.where(
-            supply > lo + 0.5, np.clip(nl / np.maximum(supply - lo, 0.5), least, full), g_heat
+            supply > low + 0.5, np.clip(nl / np.maximum(supply - low, 0.5), least, full), g_heat
         )
         coil = np.clip(
-            nl + g_heat * (lo - supply), 0.0, np.minimum(g_heat * np.maximum(hot - supply, 0.0), water_cap)
+            nl + g_heat * (low - supply), 0.0, np.minimum(g_heat * np.maximum(hot - supply, 0.0), water_cap)
         )
-        cooling = least * (supply - hi) > nh
+        cooling = least * (supply - high) > nh
         g_cool = np.where(
-            supply < hi - 0.3,
-            np.clip(-nh / np.maximum(hi - supply, 0.3), least, full),
+            supply < high - 0.3,
+            np.clip(-nh / np.maximum(high - supply, 0.3), least, full),
             np.where(supply < temp, full, least),
         )
         conductance = np.where(heating, g_heat, np.where(cooling, g_cool, least))
         coil = np.where(heating, coil, 0.0)
         coil = np.where((np.any(coil > 1.0, axis=1) | other[2])[:, None], coil, 0.0)
-        run = controls[:, 4] >= 0.5
+        run = controls[:, 3] >= 0.5
         return {
             "run": run.astype(int),
             "pressure": np.where(run, p, 0.0),
@@ -337,8 +334,8 @@ class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
         state = np.broadcast_to(temp, delays.shape)
         slab = np.broadcast_to(mass, delays.shape).copy()
         flow = np.broadcast_to(self.last_flow[group], delays.shape)
-        controls = np.ones((len(delays), 5))
-        controls[:, 3] = 0.0
+        # Columns: [pressure_norm, supply_setpoint_norm, recirc_norm, run]
+        controls = np.ones((len(delays), 4))
         energy = np.zeros(len(delays))
         feasible = np.ones(len(delays), dtype=bool)
         forecast_water = min(water, self.HOT_WATER_ACTIVE)
@@ -354,12 +351,12 @@ class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
                 plan = {key: np.asarray([a[key] for a in first] * 2) for key in base if key != "miss"}
                 pump = np.any(plan["coil"] > 1.0, axis=1) | other[2]
                 plan["coil"][~pump] = 0.0
-                controls[:, 4] = plan["run"]
+                controls[:, 3] = plan["run"]
             else:
                 ramp = np.minimum(goal, state + (goal - state) / max(1, n - t))
                 waiting = delays > t
                 low_t = np.where(waiting, np.minimum(ramp, self.comfort[0] - self.SETBACK_COLD), ramp)
-                controls[:, 4] = ~waiting.all(axis=1)
+                controls[:, 3] = ~waiting.all(axis=1)
                 need = (low_t - state) / gain + tie * (low_t - slab) - demand
                 fraction = need / (self.AIR_WK * max_flow * np.maximum(self.DISCHARGE_LIMIT - low_t, 0.5))
                 ratio = np.clip(fraction.max(axis=1), 0.0, 1.0) ** 2
@@ -374,7 +371,7 @@ class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
             energy += self._energy(plan, back, outside, water, other)
             state = self._predict(group, state, slab, demand, plan)
             slab += self.MASS_RATE * (state - slab)
-            flow = np.where(controls[:, 4, None] > 0, plan["conductance"] / self.AIR_WK, flow)
+            flow = np.where(controls[:, 3, None] > 0, plan["conductance"] / self.AIR_WK, flow)
             if t >= n - 1:
                 gap = self._gap(state, goal, ceiling).reshape(2, -1, len(group))
                 feasible &= np.all(gap <= gap[:, :1] + 1e-8, axis=2).ravel()

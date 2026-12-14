@@ -12,12 +12,12 @@ Tài khoản commit phản ánh lịch sử đẩy mã theo luồng công việc
 | B · `24021368-DucAnh` | Khung dữ liệu và đánh giá đối chứng, Ridge ngoại tuyến tách tòa nhà, theo dõi hành động AHU/bơm và kiểm toán đối chứng | `429e234`, `827b099`, `006641e` |
 | C · `manhdung1126` | Vận hành cấp nhiệt, lập lịch phục hồi buổi sáng (Scenario MPC), phối hợp chu kỳ mở–đóng ca và các mô-đun học trực tuyến | `3597b26`, `ff978e8`, `team/hvac/` |
 
-**Phần phối hợp chung:** nhóm cùng phát triển hạ áp bảo toàn lưu lượng (R04), hoàn thiện phương án nộp R38 ([heat_forecast.py](team/hvac/heat_forecast.py)) đối chiếu với M46 và HOLD, đồng thời triển khai và đánh giá khách quan nhánh nghiên cứu 3 tầng R41/R42 ([thermal_mpc.py](team/hvac/thermal_mpc.py), [trust_decision.py](team/hvac/trust_decision.py)).
+**Phần phối hợp chung:** nhóm cùng phát triển hạ áp bảo toàn lưu lượng (R04), hoàn thiện phương án R38 ([heat_forecast.py](team/hvac/heat_forecast.py)) đối chiếu với M46 và HOLD, đồng thời triển khai và đánh giá nhánh mở rộng R41/R42 ([thermal_mpc.py](team/hvac/thermal_mpc.py), [trust_decision.py](team/hvac/trust_decision.py)).
 
 ## 2. Mã nguồn mở kế thừa
 
-Simulator (`smart_buildings/`), bộ điều khiển gốc `nmindui V2` (`nmindui_original.py`) và ý tưởng `earned_margin` của `CtrlX` đều thuộc giấy phép Apache-2.0 và được ghi nhận đầy đủ tại [SOURCES.md](SOURCES.md), [LICENSE](LICENSE), [NOTICE](NOTICE).
+Simulator (`smart_buildings/`), bộ điều khiển gốc `nmindui V2` (`nmindui_original.py`) và ý tưởng `earned_margin` của `CtrlX` đều thuộc giấy phép Apache-2.0 và được ghi nhận tại [SOURCES.md](SOURCES.md), [LICENSE](LICENSE), [NOTICE](NOTICE).
 
 ## 3. Phạm vi hỗ trợ của công cụ AI
 
-Nhóm sử dụng trợ lý lập trình AI (Codex và Antigravity) trong quá trình đọc mã nền, đề xuất giả thuyết, thiết kế đối chứng, viết/refactor mã điều khiển và kiểm thử, chạy mô phỏng cục bộ, đóng gói notebook và biên tập tài liệu (gồm cả R38, R41 và R42). Thành viên nhóm trực tiếp lựa chọn hướng đi, kiểm tra kết quả, nộp chấm trên Kaggle và chịu trách nhiệm cuối cùng về toàn bộ mã nguồn, báo cáo và phần vấn đáp.
+Nhóm sử dụng trợ lý lập trình AI (Codex và Antigravity) trong quá trình đọc mã nền, đề xuất giả thuyết, thiết kế đối chứng, viết/refactor mã điều khiển và kiểm thử, chạy mô phỏng cục bộ, đóng gói notebook và biên tập tài liệu (gồm R38, R41 và R42). Thành viên nhóm trực tiếp lựa chọn phương án, kiểm tra kết quả, nộp chấm trên Kaggle và chịu trách nhiệm cuối cùng về toàn bộ mã nguồn, báo cáo và phần vấn đáp.
