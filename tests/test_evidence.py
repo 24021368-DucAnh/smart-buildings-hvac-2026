@@ -42,6 +42,14 @@ def test_r38_paired_comparison(suite, cases, occupied):
     assert study["r38_passed"] and study["reduction_pct"]["R38"] >= 0.1
     assert all(r["arms"]["R38"]["within_limits"] for r in rows)
 
+    for summary_key, row_key in (("pooled", "forecast"), ("last_hour", "last_hour")):
+        counts = [r[row_key]["n"] for r in rows]
+        assert sum(counts) == study[summary_key]["n"]
+        for i in (0, 1):
+            for metric, power in (("mae", 1), ("rmse", 2)):
+                total = sum((r[row_key][metric][i] ** power) * r[row_key]["n"] for r in rows)
+                assert (total / sum(counts)) ** (1 / power) == pytest.approx(study[summary_key][metric][i])
+
 
 def test_r38_denver_is_sole_disagreement_with_hold():
     rows = read_evidence("R38_COMPARISON")["dev_small"]["cases"]
@@ -88,7 +96,7 @@ def test_r42_results_and_gate_rejection():
     for key, value in summarize_r42_gate(cases).items():
         assert report[key] == value
 
-    # Gate rejects ties and missing cases.
+    # Gate rejects ties, NaN components, and missing cases.
     synthetic = [
         {
             "case": c,
@@ -100,5 +108,18 @@ def test_r42_results_and_gate_rejection():
         for c in DEV_SMALL
     ]
     assert not summarize_r42_gate(synthetic)["gate_passed"]
+    with pytest.raises(ValueError, match="non-finite"):
+        broken = [dict(c, arms={k: dict(v, values=list(v["values"])) for k, v in c["arms"].items()}) for c in synthetic]
+        broken[0]["arms"]["R42"]["values"][1] = float("nan")
+        summarize_r42_gate(broken)
     with pytest.raises(ValueError):
         summarize_r42_gate(synthetic[:-1])
+
+
+def test_replay_reference_lookup_flags_missing_combinations():
+    from team_tools.replay import _reference_row
+
+    assert _reference_row("R38", DEV_SMALL[0]) is not None
+    assert _reference_row("R42", DEV_SMALL[0]) is not None
+    assert _reference_row("R41", EXTRA_TRAIN8[0]) is None
+    assert _reference_row("R42", EXTRA_TRAIN8[0]) is None

@@ -105,12 +105,16 @@ def run(arm: str, case: str, steps: int) -> dict:
         "steps": steps,
         "loss": loss,
         "actions": action_hash.hexdigest(),
-        "closes": getattr(policy, "closing_steps", 0),
+        "closing_steps": getattr(policy, "closing_steps", 0),
+        "coast_closed_ahus": getattr(policy, "coast_closed_ahus", 0),
     }
     if steps == FULL_STEPS:
         ref = _reference_row(arm, case)
-        if ref is not None:
+        if ref is None:
+            summary["reference_available"] = False
+        else:
             ref_loss, ref_actions = ref
+            summary["reference_available"] = True
             summary["delta_loss"] = loss - ref_loss
             summary["same_actions"] = summary["actions"] == ref_actions
     return summary

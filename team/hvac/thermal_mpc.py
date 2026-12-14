@@ -477,7 +477,8 @@ class ThermalMPCPolicy(HeatedReleasePolicy):
         state = np.broadcast_to(temp, shape)
         slab = np.broadcast_to(mass, shape).copy()
         flow = np.broadcast_to(self.last_flow[group], shape)
-        controls = np.zeros((len(delays), 5))
+        # Columns: [pressure_norm, supply_setpoint_norm, recirc_norm, run]
+        controls = np.zeros((len(delays), 4))
         controls[:, 2] = 0.0 if outside < float(np.min(ceiling)) - 0.5 else 1.0
         energy = np.zeros(len(delays))
         feasible = np.ones(len(delays), dtype=bool)
@@ -490,10 +491,10 @@ class ThermalMPCPolicy(HeatedReleasePolicy):
                 plan = {key: np.asarray([a[key] for a in first] * 2) for key in base if key != "miss"}
                 pump = np.any(plan["coil"] > 1.0, axis=1) | other[2]
                 plan["coil"][~pump] = 0.0
-                controls[:, 4] = plan["run"]
+                controls[:, 3] = plan["run"]
             else:
                 waiting = delays > t
-                controls[:, 4] = ~waiting
+                controls[:, 3] = ~waiting
                 steps_left = max(1, opening - t)
                 ramp_hi = np.maximum(ceiling, state - np.maximum(state - ceiling, 0.0) / steps_left)
                 hi_t = np.where(waiting[:, None], self.comfort[1] + self.SETBACK_WARM, ramp_hi)
@@ -512,7 +513,7 @@ class ThermalMPCPolicy(HeatedReleasePolicy):
             energy += self._energy(plan, back, outside, water, other)
             state = self._predict_ml(group, state, slab, demand, plan, outside, max_flow, use_ml)
             slab += self.MASS_RATE * (state - slab)
-            flow = np.where(controls[:, 4, None] > 0, plan["conductance"] / self.AIR_WK, flow)
+            flow = np.where(controls[:, 3, None] > 0, plan["conductance"] / self.AIR_WK, flow)
             if t >= opening - 1:
                 gap = self._gap(state, goal, ceiling).reshape(2, -1, len(group))
                 feasible &= np.all(gap <= gap[:, :1] + 1e-8, axis=2).ravel()

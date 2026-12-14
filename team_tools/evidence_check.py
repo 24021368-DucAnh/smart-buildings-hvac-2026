@@ -28,7 +28,10 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
         raise ValueError("missing predictions")
 
     def weighted(key: str, power: int = 1) -> float:
-        return math.fsum(d["ml_scored_zone_steps"] * (d[key] ** power) for d in diagnostics) / total
+        values = [d[key] for d in diagnostics]
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError(f"non-finite forecast metric: {key}")
+        return math.fsum(d["ml_scored_zone_steps"] * (v ** power) for d, v in zip(diagnostics, values, strict=True)) / total
 
     metrics: dict = {"n": total}
     for model in ("hold", "physics", "rls", "mix"):
@@ -43,11 +46,12 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
     metrics["transient_n"] = trans_n
     if trans_n:
         for model in ("physics", "mix"):
+            key = f"ml_transient_mae_{model}_K"
+            values = [d[key] for d in diagnostics]
+            if not all(math.isfinite(v) for v in values):
+                raise ValueError(f"non-finite forecast metric: {key}")
             metrics[model]["transient_mae_K"] = (
-                math.fsum(
-                    d["ml_transient_zone_steps"] * d[f"ml_transient_mae_{model}_K"]
-                    for d in diagnostics
-                )
+                math.fsum(d["ml_transient_zone_steps"] * v for d, v in zip(diagnostics, values, strict=True))
                 / trans_n
             )
     return metrics
@@ -64,6 +68,8 @@ def summarize_r42_gate(cases: list[dict]) -> dict:
             loss, comfort, cost, carbon = arm["values"]
             if arm["guarded"] != 0:
                 raise ValueError("fallback observed")
+            if not all(math.isfinite(v) for v in (loss, comfort, cost, carbon)):
+                raise ValueError("non-finite loss component")
             if loss <= 0 or abs(loss - comfort - cost - carbon) >= 1e-8:
                 raise ValueError("invalid loss decomposition")
 

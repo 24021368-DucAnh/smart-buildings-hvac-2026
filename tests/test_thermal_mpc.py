@@ -26,6 +26,35 @@ def test_heated_release_disabled_matches_service_cycle():
         ref.reset()
 
 
+@pytest.mark.parametrize(
+    "heat,expected",
+    [
+        ([2000.0] * 4, True),
+        ([1.0] * 4, False),
+        ([2000.0, 0.0, 2000.0, 2000.0], False),
+        ([2000.0] * 3, False),
+        ([np.nan] * 4, False),
+    ],
+)
+def test_heated_release_protects_only_after_four_warm_steps(heat, expected, monkeypatch):
+    meta, obs = closing_obs(10)
+    policy = HeatedReleasePolicy(meta)
+    policy.recent_scores = [np.full(3, 0.6)] * 4
+    policy.applied = [(None, None, np.array([v, 0.0, v])) for v in heat]
+    monkeypatch.setattr(AdaptiveDispatchPolicy, "_sense", lambda self, o: self.released.fill(True))
+    monkeypatch.setattr(policy, "_departure_scores", lambda: np.array([0.8, 0.8, 1.3]))
+    policy._sense(obs)
+    assert list(policy.unconfirmed) == [expected, False, False]
+    assert policy.blocked_releases == int(expected)
+    # Existing protection is never revoked if heating later stops.
+    policy.applied = []
+    policy._sense(obs)
+    assert list(policy.unconfirmed) == [expected, False, False]
+    assert policy.released.all()
+    policy.reset()
+    assert not policy.unconfirmed.any() and policy.blocked_releases == 0
+
+
 @pytest.mark.parametrize("cls", [ThermalMPCPolicy, ThermalPhysicsPolicy])
 def test_per_ahu_close_resets_cleanly(cls):
     meta, before = closing_obs(10)

@@ -3,7 +3,6 @@ evidence/*COMPARISON.json -text -diff
 team/hvac/*.py text eol=lf
 team/hvac/nmindui_original.py -text !eol
 team_tools/*.py text eol=lf
-configs/benchmark_manifest.yaml text eol=lf
 uv.lock text eol=lf
 smart_buildings/evaluate.py text eol=lf
 smart_buildings/training_scenarios/**/config.gin text eol=lf
