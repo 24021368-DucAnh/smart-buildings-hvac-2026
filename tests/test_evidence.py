@@ -46,6 +46,7 @@ def test_r38_paired_comparison(suite, cases, occupied):
         counts = [r[row_key]["n"] for r in rows]
         assert sum(counts) == study[summary_key]["n"]
         for i in (0, 1):
+            assert sum(r[row_key]["threshold_errors"][i] for r in rows) == study[summary_key]["threshold_errors"][i]
             for metric, power in (("mae", 1), ("rmse", 2)):
                 total = sum((r[row_key][metric][i] ** power) * r[row_key]["n"] for r in rows)
                 assert (total / sum(counts)) ** (1 / power) == pytest.approx(study[summary_key][metric][i])
@@ -68,6 +69,13 @@ def test_r41_results_forecast_pooling_and_cooling_ablations():
     for arm, loss in report["mean_loss"].items():
         assert mean(c["arms"][arm]["values"][0] for c in cases) == loss
     assert pool_r41_forecasts([c["arms"]["R41"]["forecast"] for c in cases]) == report["forecast"]
+    for bad_count in (float("nan"), -1, True, 1.5):
+        broken = [dict(cases[0]["arms"]["R41"]["forecast"], ml_scored_zone_steps=bad_count)]
+        with pytest.raises(ValueError, match="sample count"):
+            pool_r41_forecasts(broken)
+        broken_trans = [dict(cases[0]["arms"]["R41"]["forecast"], ml_transient_zone_steps=bad_count)]
+        with pytest.raises(ValueError, match="sample count"):
+            pool_r41_forecasts(broken_trans)
 
     phoenix = read_evidence("R41_PHOENIX")
     by_case = {c["case"]: c["arms"] for c in cases}
