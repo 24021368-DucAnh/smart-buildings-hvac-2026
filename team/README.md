@@ -50,7 +50,7 @@ $$
 
 ## 3. Ánh xạ 5 ô mã của notebook nộp
 
-[notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb) được tạo bằng `python -m team_tools.package_notebook`:
+[notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb) (bản nộp chốt 5 ô mã, rút gọn các bộ đếm `experiment_diagnostics()` so với `team/hvac/` và giữ nguyên logic điều khiển) được kiểm tra tính toàn vẹn bằng `python -m team_tools.package_notebook`:
 
 | Ô mã | ID | Mã nguồn | Nhiệm vụ |
 |---:|---|---|---|
