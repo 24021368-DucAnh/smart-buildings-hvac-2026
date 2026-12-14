@@ -76,6 +76,12 @@ def test_r41_results_forecast_pooling_and_cooling_ablations():
         broken_trans = [dict(cases[0]["arms"]["R41"]["forecast"], ml_transient_zone_steps=bad_count)]
         with pytest.raises(ValueError, match="sample count"):
             pool_r41_forecasts(broken_trans)
+    exceed = [dict(
+        cases[0]["arms"]["R41"]["forecast"],
+        ml_transient_zone_steps=cases[0]["arms"]["R41"]["forecast"]["ml_scored_zone_steps"] + 1,
+    )]
+    with pytest.raises(ValueError, match="transient count"):
+        pool_r41_forecasts(exceed)
 
     phoenix = read_evidence("R41_PHOENIX")
     by_case = {c["case"]: c["arms"] for c in cases}

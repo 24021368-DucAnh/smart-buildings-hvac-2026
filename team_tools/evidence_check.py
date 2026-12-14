@@ -53,6 +53,8 @@ def pool_r41_forecasts(diagnostics: list[dict]) -> dict:
         _require_nonneg_int(d["ml_transient_zone_steps"], "ml_transient_zone_steps")
         for d in diagnostics
     ]
+    if any(t > s for t, s in zip(transient, scored, strict=True)):
+        raise ValueError("transient count exceeds scored count")
     trans_n = sum(transient)
     metrics["transient_n"] = trans_n
     if trans_n:
