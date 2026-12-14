@@ -17,3 +17,7 @@ R04 xuất phát từ ý tưởng giảm áp của thành viên nhóm. Bản tí
 Codex được sử dụng để đọc mã, phân tích tài liệu và log, đề xuất giả thuyết, thiết kế đối chứng, tạo và sửa mã điều khiển, viết kiểm thử, chạy một số thí nghiệm cục bộ, tổng hợp bằng chứng, đóng gói notebook và chuẩn hóa tài liệu. Các phiên bản có ghi nhận hỗ trợ AI được giữ nguyên chú thích. Một số lượt chạy Kaggle và kiểm thử được thành viên thực hiện, gửi kết quả để phân tích. Kho mã không xác lập tỷ lệ mã tự viết của từng người, giờ công hay việc từng thành viên đã duyệt toàn bộ thay đổi.
 
 Codex cũng hỗ trợ lập khung và soạn ví dụ học cách trình bày báo cáo. Ví dụ đó được lưu riêng ngoài nhánh giao mã. Báo cáo chính thức và lời khai của từng thành viên cần do chính nhóm thực hiện theo yêu cầu môn học. Xem [nguồn và giấy phép](SOURCES.md).
+
+## Phần nghiên cứu R41 và R42
+
+Nhánh này lưu mô hình nhiệt học trực tuyến, bộ chọn lệnh, kiểm thử, công cụ đóng gói và các phép so sánh. Codex hỗ trợ cả việc xây dựng thuật toán, sinh mã, chạy mô phỏng và viết tài liệu. Phân công A/B/C ở trên mô tả các phần có dấu vết trong dự án gốc. Kết quả R41 và R42 được báo cáo ở cấp nhóm. Các tệp kiểm thử cho phép đối chiếu hành vi của mã, không xác lập tác giả cá nhân.
