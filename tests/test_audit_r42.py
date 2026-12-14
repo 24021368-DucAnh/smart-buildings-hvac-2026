@@ -59,3 +59,11 @@ def test_published_trial_matches_source_and_gate():
             assert c['R42_minus'][ref] == [x-y for x, y in zip(a, b, strict=True)]
     for key, value in summarize(cases).items():
         assert report[key] == value
+
+
+def test_portable_pin_names_reject_collisions():
+    from team_tools.audit_r42 import portable_pins
+
+    assert portable_pins({r"R42\summary.json": "abc"}) == {"R42/summary.json": "abc"}
+    with pytest.raises(ValueError):
+        portable_pins({r"R42\summary.json": "abc", "R42/summary.json": "abc"})

@@ -14,10 +14,10 @@ ARMS = ('M46','M50','PHYS','R41')
 KEYS = ('loss','weighted_comfort_loss','weighted_cost_loss','weighted_carbon_loss')
 
 
-def verify(root, i, arm):
+def verify(root, i, arm, *, record=None):
     folder = root/f'{arm}-{i}'
     file = folder/'result.json'
-    r = read(file)
+    r = read(file) if record is None else record
     check(r['arm']==arm and r['case']==ROSTER[i] and r['steps']==8640, 'case')
     for base, group in ((ROOT,'source'),(folder,'logs')):
         for k,v in r[group].items():
