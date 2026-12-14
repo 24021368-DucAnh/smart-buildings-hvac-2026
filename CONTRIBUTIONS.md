@@ -10,14 +10,10 @@ Nhóm gồm Cù Mạnh Dũng, Đỗ Trung Hiếu và Ngọ Bùi Đức Anh. Bả
 
 ## Phần phối hợp
 
-R04 xuất phát từ ý tưởng giảm áp của thành viên nhóm. Bản tích hợp xét đồng thời độ mở của mọi vùng trên cùng AHU. R30 dùng lịch khởi động và đóng ca của R28C, đánh giá độ chắc chắn của lần rời phòng và kiểm tra lịch sử công suất sưởi trước khi giữ biên. So sánh R30 với R28C đo hiệu ứng của cả cụm thay đổi đó. Không quy kết chênh lệch cho một cá nhân.
+R04 hạ áp dựa trên van mở lớn nhất trong các vùng do cùng một AHU phục vụ. [R38](team/research/nmindui_20261209/heat_forecast.py) giữ lịch phục hồi của R26C, học tỷ lệ vùng sưởi từ các lệnh đã phát và dùng dự báo để xét kết thúc ca. Nhóm so với M46 và HOLD trên cùng tập kịch bản. Phần mở rộng R41 và R42 nghiên cứu dự báo nhiệt độ và chọn lệnh theo độ tin cậy. Các kết quả thực nghiệm được báo cáo ở cấp nhóm.
 
-## Phạm vi AI
+## Phạm vi hỗ trợ AI
 
-Codex được sử dụng để đọc mã, phân tích tài liệu và log, đề xuất giả thuyết, thiết kế đối chứng, tạo và sửa mã điều khiển, viết kiểm thử, chạy một số thí nghiệm cục bộ, tổng hợp bằng chứng, đóng gói notebook và chuẩn hóa tài liệu. Các phiên bản có ghi nhận hỗ trợ AI được giữ nguyên chú thích. Một số lượt chạy Kaggle và kiểm thử được thành viên thực hiện, gửi kết quả để phân tích. Kho mã không xác lập tỷ lệ mã tự viết của từng người, giờ công hay việc từng thành viên đã duyệt toàn bộ thay đổi.
+Nhóm dùng Codex để đọc mã và tài liệu, đề xuất giả thuyết, thiết kế đối chứng, tạo và sửa mã điều khiển, viết kiểm thử, chạy mô phỏng, tổng hợp số liệu, vẽ biểu đồ, đóng gói notebook và biên tập tài liệu. Phạm vi này bao gồm R38, R41 và R42. Thành viên nhóm cũng thực hiện một số lượt kiểm thử và gửi chấm trên Kaggle. Lịch sử Git không xác lập giờ công hay tỷ lệ mã tự viết của từng người.
 
-Codex cũng hỗ trợ lập khung và soạn ví dụ học cách trình bày báo cáo. Ví dụ đó được lưu riêng ngoài nhánh giao mã. Báo cáo chính thức và lời khai của từng thành viên cần do chính nhóm thực hiện theo yêu cầu môn học. Xem [nguồn và giấy phép](SOURCES.md).
-
-## Phần nghiên cứu R41 và R42
-
-Nhánh này lưu mô hình nhiệt học trực tuyến, bộ chọn lệnh, kiểm thử, công cụ đóng gói và các phép so sánh. Codex hỗ trợ cả việc xây dựng thuật toán, sinh mã, chạy mô phỏng và viết tài liệu. Phân công A/B/C ở trên mô tả các phần có dấu vết trong dự án gốc. Kết quả R41 và R42 được báo cáo ở cấp nhóm. Các tệp kiểm thử cho phép đối chiếu hành vi của mã, không xác lập tác giả cá nhân.
+Codex hỗ trợ soạn khung và ví dụ trình bày báo cáo. Nhóm chịu trách nhiệm rà soát báo cáo và xác nhận đóng góp của từng thành viên. Xem [nguồn và giấy phép](SOURCES.md).
