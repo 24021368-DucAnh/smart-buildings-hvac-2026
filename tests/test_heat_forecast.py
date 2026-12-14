@@ -67,3 +67,21 @@ def test_get_action_heating_day(method,expected):
         assert not action['discrete_action'].any()
     p.reset()
     assert p.predictor.labels==0 and not p.votes and not p.closing_enabled
+
+
+@pytest.mark.parametrize('method', ['ridge', 'hold'])
+def test_single_step_vote_at_1855_does_not_close_shift(method):
+    meta, _ = sample(10)
+    p = Team3HeatForecastPolicy(meta, method=method)
+    for minute in range(600, 0, -5):
+        obs = sample(minute)[1]
+        # Warm through 17:45 (minute=75) keeps 17:50 forecast <= 0.5 (evaluated at 18:50);
+        # cold again from 17:50 (minute=70) pushes 17:55 forecast > 0.5 (evaluated at 18:55).
+        obs[:3] = 298. if 75 <= minute <= 120 else 289.
+        action = p.get_action(obs)
+    assert not p.stats.get('guarded_steps')
+    idx = 1 + int(method == 'hold')
+    assert p.predictor.scores[-2][idx] <= .5 < p.predictor.scores[-1][idx]
+    assert len(p.votes) == 1 and p.votes[0][-1] is True
+    assert p.closing_steps == 0
+    assert action['discrete_action'].any()

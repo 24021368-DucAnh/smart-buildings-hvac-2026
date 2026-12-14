@@ -14,14 +14,23 @@ ARMS = ('M46','M50','PHYS','R41')
 KEYS = ('loss','weighted_comfort_loss','weighted_cost_loss','weighted_carbon_loss')
 
 
+def portable_pins(pins):
+    """Compare the original SHA-256 values across Windows and POSIX runs."""
+    normalized = {name.replace('\\', '/'): value for name, value in pins.items()}
+    check(len(normalized) == len(pins), 'duplicate path after normalization')
+    return normalized
+
+
 def verify(root, i, arm, *, record=None):
     folder = root/f'{arm}-{i}'
     file = folder/'result.json'
     r = read(file) if record is None else record
     check(r['arm']==arm and r['case']==ROSTER[i] and r['steps']==8640, 'case')
-    for base, group in ((ROOT,'source'),(folder,'logs')):
-        for k,v in r[group].items():
-            check(digest(base/k)==v, k)
+    source = portable_pins(r['source'])
+    logs = portable_pins(r['logs'])
+    for base, pins in ((ROOT, source), (folder, logs)):
+        for k, v in pins.items():
+            check(digest(base / k) == v, k)
     m = r['metrics']
     d = m['diagnostics']
     check(d['occupancy_guarded_steps']==0 and m['loss']>0, 'fallback or invalid loss')
@@ -42,7 +51,7 @@ def verify(root, i, arm, *, record=None):
         rec.update({k:v for k,v in d.items() if k.startswith(('precool_','coast_'))})
     if arm=='R41':
         rec['forecast'] = {k:v for k,v in d.items() if k.startswith('ml_')}
-    return rec, rows, r['source'], events
+    return rec, rows, source, events
 
 
 def case(root, i):

@@ -3,7 +3,7 @@ import json
 from math import isclose
 from statistics import mean
 
-from team_tools.audit_thermal41 import KEYS, ROOT, ROSTER, verify
+from team_tools.audit_thermal41 import KEYS, ROOT, ROSTER, portable_pins, verify
 from team_tools.measurements import check, compare, digest, read
 
 ARMS = ('R04', 'M50', 'R41', 'R42')
@@ -41,13 +41,6 @@ def expected_inputs(i):
     paths.update(('smart_buildings/evaluate.py', 'configs/benchmark_manifest.yaml',
                   'team_tools/measure_thermal41.py', 'team_tools/batch_thermal41.py', 'uv.lock'))
     return {path: digest(ROOT / path) for path in sorted(paths)}
-
-
-def portable_pins(pins):
-    """Compare the original SHA-256 values across Windows and POSIX runs."""
-    normalized = {name.replace('\\', "/"): value for name, value in pins.items()}
-    check(len(normalized) == len(pins), "duplicate path after normalization")
-    return normalized
 
 
 def paired_case(root, i):
