@@ -1,11 +1,11 @@
-Team 3 — nmindui V2 attribution notice.
+Group 14 — nmindui V2 attribution notice.
 
 Inherited controller: nmindui, SmartBuildingbynmindui V2,
 https://www.kaggle.com/code/nmindui/smartbuildingbynmindui?scriptVersionId=376604497
 License on upstream Kaggle page: Apache License 2.0.
 Upstream source is retained unchanged in team/hvac/nmindui_original.py.
 
-Team 3 extensions reside in dispatch.py, heat_forecast.py, heated_release.py,
+Group 14 extensions reside in dispatch.py, heat_forecast.py, heated_release.py,
 thermal_mpc.py, and trust_decision.py. Competition simulator and evaluator
 belong to their respective upstream authors.
 

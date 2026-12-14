@@ -46,7 +46,7 @@ def trim_pressure(
 class AdaptiveDispatchPolicy(HeatBalanceDispatchPolicy):
     """Unified base controller: pressure trim, earned margin, recovery MPC, closing guard."""
 
-    name = "team3_adaptive_dispatch"
+    name = "adaptive_dispatch"
     RELAX_MAX = 0.04
     RELAX_UP = 0.0004
     RELAX_DOWN = 0.01

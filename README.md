@@ -1,5 +1,5 @@
 # Điều khiển HVAC thích ứng cho tòa nhà thông minh
-Nhóm 3 · INT3405E
+Nhóm 14 · INT3405E2
 
 Dự án xây dựng bộ điều khiển hệ thống sưởi, thông gió và điều hòa (HVAC) nhằm giảm chi phí năng lượng và phát thải carbon trong khi duy trì nhiệt độ tiện nghi cho người sử dụng.
 
@@ -7,7 +7,9 @@ Mỗi 5 phút, bộ điều khiển nhận dữ liệu cảm biến, ước lư�
 
 Nhóm chọn **R38** làm phương án trình bày vì đạt **Kaggle Public 0,00948** (`scriptVersionId=382435368`), thấp nhất trong các lượt đã ghi nhận. Trên 5 kịch bản DEV-SMALL, R38 giảm loss trung bình **0,2683%** so với M46; toàn bộ mức giảm đến từ Fairbanks. Phương án đối chứng **HOLD** đạt loss thấp hơn R38 một chút (`0,01121533` so với `0,01121562`). Nhóm chưa đánh giá riêng HOLD trên Kaggle Public nên chưa thể kết luận Ridge cải thiện kết quả trên tập ẩn.
 
-**Lưu ý về phiên bản notebook:** lượt đạt điểm Public `0,00948` dùng bản đóng gói trước refactor (SHA-256 `e2bee26a...`, lưu trong lịch sử Git tại `ada2f21` / `ff978e8`). Tệp [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) hiện tại là bản nộp chốt còn 5 ô mã (Bản 400 — bỏ các bộ đếm `experiment_diagnostics()` không dùng khi chạy Kaggle và thêm tiêu đề tiếng Việt; SHA-256 `9c9ac80c...`), giữ nguyên toàn bộ logic điều khiển tương đương với `team/hvac/` (xem [evidence/R38_KAGGLE.md](evidence/R38_KAGGLE.md)).
+**Bản nộp học phần** · [R38_HourlyHeat.ipynb](notebook/R38_HourlyHeat.ipynb) gồm 5 ô mã, chạy trên Kaggle CPU với Internet tắt. Bản này dùng tên chính sách trung lập và chưa được chấm riêng trên tập ẩn.
+
+**Bản được chấm** · Điểm 0,00948 thuộc notebook 12 ô mã tại `ada2f21`. Xem [biên nhận và giới hạn kiểm chứng](evidence/R38_KAGGLE.md) để phân biệt hai phiên bản.
 
 ## Tổng hợp kết quả
 
@@ -42,11 +44,11 @@ uv run --frozen --extra dev python -m pytest -q
 
 - **Chạy lại một ca mô phỏng** (mặc định 288 bước; thêm `--steps 8640` để chạy đủ 30 ngày):
   `uv run --frozen --extra dev python -m team_tools.replay --policy R38 --case building_train_1/fairbanks_1`
-- **Chạy trên Kaggle:** tải [notebook/Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb), gắn bộ dữ liệu [NeurIPS 2026 Smart Buildings](https://www.kaggle.com/competitions/neurips-2026-smart-buildings), chọn **CPU** và tắt **Internet**.
+- **Chạy trên Kaggle:** tải [notebook/R38_HourlyHeat.ipynb](notebook/R38_HourlyHeat.ipynb), gắn bộ dữ liệu [NeurIPS 2026 Smart Buildings](https://www.kaggle.com/competitions/neurips-2026-smart-buildings), chọn **CPU** và tắt **Internet**.
 
 ## Cấu trúc thư mục
 
-- `notebook/`: tệp nộp [Team3_R38_HourlyHeat.ipynb](notebook/Team3_R38_HourlyHeat.ipynb) (5 ô mã, khớp mã nguồn `team/hvac/`).
+- `notebook/`: tệp nộp [R38_HourlyHeat.ipynb](notebook/R38_HourlyHeat.ipynb) (5 ô mã, khớp mã nguồn `team/hvac/`).
 - `team/hvac/`: bộ điều khiển (`nmindui_original.py`, `dispatch.py`, `heat_forecast.py`, `heated_release.py`, `thermal_mpc.py`, `trust_decision.py`).
 - `team_tools/`: đóng gói notebook (`package_notebook.py`), chạy lại một ca (`replay.py`), kiểm tra số liệu (`evidence_check.py`).
 - `evidence/`: kết quả JSON và biên nhận đối chứng cho R38, R41 và R42.

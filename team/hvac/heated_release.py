@@ -8,7 +8,7 @@ from .dispatch import AdaptiveDispatchPolicy
 class HeatedReleasePolicy(AdaptiveDispatchPolicy):
     """Block newly inferred zone vacancy when local innovation is ambiguous and reheat is active."""
 
-    name = "team3_heated_release_r30"
+    name = "heated_release_r30"
 
     def __init__(self, meta, action_spec=None, *, confidence_enabled=True, **kwargs):
         self.confidence_enabled = bool(confidence_enabled)

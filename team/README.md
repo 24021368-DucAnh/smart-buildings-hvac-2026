@@ -1,6 +1,6 @@
 # Kiến trúc mã nguồn `team/hvac/`
 
-[Notebook nộp học phần](../notebook/Team3_R38_HourlyHeat.ipynb) · [Số liệu thực nghiệm](../evidence/README.md)
+[Notebook nộp học phần](../notebook/R38_HourlyHeat.ipynb) · [Số liệu thực nghiệm](../evidence/README.md)
 
 ## 1. Cây kế thừa
 
@@ -50,7 +50,7 @@ $$
 
 ## 3. Ánh xạ 5 ô mã của notebook nộp
 
-[notebook/Team3_R38_HourlyHeat.ipynb](../notebook/Team3_R38_HourlyHeat.ipynb) (bản nộp chốt 5 ô mã, rút gọn các bộ đếm `experiment_diagnostics()` so với `team/hvac/` và giữ nguyên logic điều khiển) được kiểm tra tính toàn vẹn bằng `python -m team_tools.package_notebook`:
+[notebook/R38_HourlyHeat.ipynb](../notebook/R38_HourlyHeat.ipynb) (bản nộp chốt 5 ô mã, rút gọn các bộ đếm `experiment_diagnostics()` so với `team/hvac/` và giữ nguyên logic điều khiển) được kiểm tra tính toàn vẹn bằng `python -m team_tools.package_notebook`:
 
 | Ô mã | ID | Mã nguồn | Nhiệm vụ |
 |---:|---|---|---|
@@ -70,4 +70,4 @@ $$
 
 - **R38:** khi thiếu cảm biến nhiệt độ, `heat_forecast.py` xóa hàng đợi dự báo còn `earned_margin` vẫn dùng nhiệt độ dự phòng `self.seen` từ lớp nền; chỉ số `tick = round(hour * 12)` giả định ca làm việc ban ngày không vắt qua 00:00.
 - **R41 và R42:** `_update_learner` và `ForecastTrust.observe` giả định nhịp cố định 5 phút của bộ mô phỏng (`ml_transitions == trust_labels == 8.638`); nếu triển khai trên cảm biến thực cần thêm kiểm tra khoảng nhảy thời gian.
-- **R42:** `_accept` đánh giá rủi ro trên mục tiêu ramp 1 bước tại `t = 0` thay vì tiện nghi tại giờ mở cửa như rollout nhiều bước của R41 — đây là nguyên nhân khiến R42 từ chối cả 8 đề xuất hoãn làm mát ở Atlanta. Ngoài ra `closing_steps` đếm số mốc đóng theo lịch, còn số AHU thực sự tắt nằm ở `coast_closed_ahus`.
+- **R42:** `_accept` đánh giá rủi ro trên mục tiêu ramp 1 bước tại `t = 0` thay vì tiện nghi tại giờ mở cửa như rollout nhiều bước của R41 — đây là một giả thuyết cần kiểm tra để giải thích 8 lần từ chối hoãn làm mát ở Atlanta. Ngoài ra `closing_steps` đếm số mốc đóng theo lịch, còn số AHU thực sự tắt nằm ở `coast_closed_ahus`.

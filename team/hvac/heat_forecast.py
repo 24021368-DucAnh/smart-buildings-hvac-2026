@@ -60,7 +60,7 @@ class HeatForecaster:
 class HourlyHeatPolicy(AdaptiveDispatchPolicy):
     """Enable the closing-step guard only after two consecutive forecasts exceed 0.5."""
 
-    name = "team3_hourly_heat_r38"
+    name = "hourly_heat_r38"
 
     def __init__(self, meta, action_spec=None, *, method="ridge"):
         if method not in ("ridge", "hold", "off"):

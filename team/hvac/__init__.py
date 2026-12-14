@@ -1,4 +1,4 @@
-"""Team 3 HVAC controllers built on the Apache-2.0 nmindui heat-balance base."""
+"""Group 14 HVAC controllers built on the Apache-2.0 nmindui heat-balance base."""
 from .dispatch import AdaptiveDispatchPolicy, trim_pressure
 from .heat_forecast import HeatForecaster, HourlyHeatPolicy
 from .heated_release import HeatedReleasePolicy
