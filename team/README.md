@@ -23,7 +23,7 @@ Sơ đồ giải thích chức năng. Trong mã, nhánh kiểm tra bảo vệ ch
 
 ## Đọc từ điểm vào
 
-Trong [notebook](../notebook/Team3_R30_M50_20261212.ipynb), ô `official-server` dùng `SubmissionPolicy` kế thừa `Team3HeatedReleasePolicy`. Các tệp sau nằm trong [thư mục controller](research/nmindui_20261209/).
+Trong [notebook](../research_notebooks/Team3_R30_M50_20261212.ipynb), ô `official-server` dùng `SubmissionPolicy` kế thừa `Team3HeatedReleasePolicy`. Các tệp sau nằm trong [thư mục controller](research/nmindui_20261209/).
 
 | Ô | Tệp | Vai trò |
 |---|---|---|
@@ -49,8 +49,8 @@ Hai ô còn lại là bootstrap và official-server. [Layout](../team_tools/m50_
 
 | Notebook | Lớp được máy chủ gọi | Số mô-đun nguồn | Số ô mã kể cả khởi tạo và máy chủ |
 |---|---|---:|---:|
-| [M46](../notebook/Team3_R26_M46_20261212.ipynb) | Team3RecoveryPolicy | 7 | 9 |
-| [M50](../notebook/Team3_R30_M50_20261212.ipynb) | Team3HeatedReleasePolicy | 11 | 13 |
+| [M46](../research_notebooks/Team3_R26_M46_20261212.ipynb) | Team3RecoveryPolicy | 7 | 9 |
+| [M50](../research_notebooks/Team3_R30_M50_20261212.ipynb) | Team3HeatedReleasePolicy | 11 | 13 |
 | [R41](../research_notebooks/Team3_R41_ThermalMPC.ipynb) | Team3ConformalThermalMPCPolicy | 12 | 14 |
 | [R42](../research_notebooks/Team3_R42_TrustDecision.ipynb) | Team3TrustPolicy | 13 | 15 |
 

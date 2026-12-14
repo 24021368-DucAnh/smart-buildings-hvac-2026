@@ -1,4 +1,4 @@
-"""Reconstruct the submitted M50 package without executing its Kaggle server."""
+"""Reconstruct the archived M50 package without executing its Kaggle server."""
 import argparse
 import ast
 import hashlib
@@ -22,12 +22,9 @@ def require(ok, label):
         raise ValueError(label)
 
 
-def rebuild(root=ROOT):
-    manifest = json.loads((root/"evidence/M50.manifest.json").read_bytes())
-    layout = json.loads((root/"team_tools/m50_assets/layout.json").read_bytes())
-    cells = [c for c in layout["cells"] if c["cell_type"] == "code"]
+def fill_sources(root, cells, manifest):
+    """Rebuild controller cells from the source list of a verified notebook."""
     sources = manifest["sources"]
-    require(len(cells) == 13 and len(sources) == 11, "unexpected M50 cell count")
     for cell, spec in zip(cells[1:-1], sources, strict=True):
         require(cell["id"] == spec["cell_id"], "unexpected cell order")
         path = spec["path"]
@@ -43,7 +40,16 @@ def rebuild(root=ROOT):
     for cell, text in zip(cells, code, strict=True):
         ast.parse(text, filename=cell["id"])
     require(digest(serialize(code)) == manifest["control_sha256"], "control SHA-256")
-    require("class SubmissionPolicy(Team3HeatedReleasePolicy," in code[-1], "wrong adapter")
+
+
+def rebuild(root=ROOT):
+    manifest = json.loads((root/"evidence/M50.manifest.json").read_bytes())
+    layout = json.loads((root/"team_tools/m50_assets/layout.json").read_bytes())
+    cells = [c for c in layout["cells"] if c["cell_type"] == "code"]
+    sources = manifest["sources"]
+    require(len(cells) == 13 and len(sources) == 11, "unexpected M50 cell count")
+    fill_sources(root, cells, manifest)
+    require("class SubmissionPolicy(Team3HeatedReleasePolicy," in "".join(cells[-1]["source"]), "wrong adapter")
     payload = serialize(layout)
     require(digest(payload) == manifest["notebook_sha256"] == NOTEBOOK_SHA, "M50 file SHA-256")
     require({**layout["metadata"]["team3"], "notebook_sha256": NOTEBOOK_SHA} == manifest,
@@ -54,7 +60,7 @@ def rebuild(root=ROOT):
 def build(output=None):
     manifest, payload = rebuild()
     name = manifest["notebook"]
-    require((ROOT/"notebook"/name).read_bytes() == payload, "submitted notebook differs")
+    require((ROOT/"research_notebooks"/name).read_bytes() == payload, "archived notebook differs")
     if output is not None:
         output.mkdir(parents=True, exist_ok=False)
         (output/name).write_bytes(payload)

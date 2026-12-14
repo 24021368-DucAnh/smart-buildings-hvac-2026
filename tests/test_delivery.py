@@ -12,9 +12,14 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def test_only_r38_is_submitted():
+    assert [p.name for p in (ROOT / 'notebook').glob('*.ipynb')] == ['Team3_R38_HourlyHeat.ipynb']
+
+
 @pytest.mark.parametrize('folder,pattern,expected,policy', [
-    ('notebook', '*M46*', 'da1eeb0fc4cef271b87a8e90ae8e00660e7c049b1d66a9bd4023ed829f8fe4fe', 'Team3RecoveryPolicy'),
-    ('notebook', '*M50*', '52d12356384fa17dbea8fc1a0a2707cf4927f2438f7cc0240268f8ac3a7a59fd', 'Team3HeatedReleasePolicy'),
+    ('notebook', '*R38*', 'e2bee26a45baa67bedd4b948c43d2d2e02f217ae5f5f5bd198f82d11d2a269f0', 'Team3HeatForecastPolicy'),
+    ('research_notebooks', '*M46*', 'da1eeb0fc4cef271b87a8e90ae8e00660e7c049b1d66a9bd4023ed829f8fe4fe', 'Team3RecoveryPolicy'),
+    ('research_notebooks', '*M50*', '52d12356384fa17dbea8fc1a0a2707cf4927f2438f7cc0240268f8ac3a7a59fd', 'Team3HeatedReleasePolicy'),
     ('research_notebooks', '*R41*', 'f1c19a1f90ddd7d4d006c2a4bb6dc0063a18148312f9fcf7063588a6f9d9ad92', 'Team3ConformalThermalMPCPolicy'),
     ('research_notebooks', '*R42*', '8a4da293e78bc12595eefbf436628e7f72d0fb0816f7afbb9fca7036455e0cee', 'Team3TrustPolicy'),
 ])

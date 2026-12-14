@@ -21,7 +21,7 @@ Tách từ 72293d4. Chuyển notebook và bảng kết quả sang thư mục chu
 
 | Mốc | Câu hỏi | Mã và số liệu |
 |---|---|---|
-| R26C/M46 | Tệp Recovery MPC nào tương ứng lượt Kaggle 381657489? | [Biên nhận 4c6c565](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/4c6c565/team/submission/MILESTONE_LOG.md) và [notebook gốc](../notebook/Team3_R26_M46_20261212.ipynb) |
+| R26C/M46 | Tệp Recovery MPC nào tương ứng lượt Kaggle 381657489? | [Biên nhận 4c6c565](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/blob/4c6c565/team/submission/MILESTONE_LOG.md) và [notebook gốc](../research_notebooks/Team3_R26_M46_20261212.ipynb) |
 | R38–R40 | Dự báo tỷ lệ vùng sưởi trong giờ kế có đổi lệnh đóng ca? | [Thử nghiệm riêng c6af343](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c6af343/evidence) |
 | R41 | Học phần dư nhiệt theo vùng có giúp lập lịch? | [Phép tách thành phần ở c204160](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/tree/c204160/team_tools), [kết quả](../evidence/R41_RESULTS.json) |
 | R42 | Dùng độ tin cậy khi chọn lệnh có cải thiện so với M50? | [Mã e987e67](https://github.com/24021368-DucAnh/smart-buildings-hvac-2026/commit/e987e67), [giao thức f483e13](../evidence/R42_PROTOCOL.md) |

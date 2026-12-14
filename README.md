@@ -1,8 +1,8 @@
 # Điều khiển HVAC thích ứng · Nhóm 3 · INT3405E
 
-**Notebook học phần** · [R26C/M46 Recovery MPC](notebook/Team3_R26_M46_20261212.ipynb) · [Lượt Kaggle 381657489](https://www.kaggle.com/code/dxngcm/team3-r26c-recovery-mpc-m46?scriptVersionId=381657489)
+**Notebook học phần** · [R26C/M46 Recovery MPC](research_notebooks/Team3_R26_M46_20261212.ipynb) · [Lượt Kaggle 381657489](https://www.kaggle.com/code/dxngcm/team3-r26c-recovery-mpc-m46?scriptVersionId=381657489)
 
-M46 và M36 cùng đạt mức Public 0,00949 theo ghi nhận của nhóm. Nhóm chọn M46 vì bộ điều khiển này bổ sung lập lịch phục hồi buổi sáng, đồng thời giữ mức điểm trên. [M50](notebook/Team3_R30_M50_20261212.ipynb) là mốc tích hợp để đánh giá các thay đổi sau đó. Lựa chọn chấm cuối của cuộc thi được quản lý riêng trên Kaggle.
+M46 và M36 cùng đạt mức Public 0,00949 theo ghi nhận của nhóm. Nhóm chọn M46 vì bộ điều khiển này bổ sung lập lịch phục hồi buổi sáng, đồng thời giữ mức điểm trên. [M50](research_notebooks/Team3_R30_M50_20261212.ipynb) là mốc tích hợp để đánh giá các thay đổi sau đó. Lựa chọn chấm cuối của cuộc thi được quản lý riêng trên Kaggle.
 
 ## Từ dự báo đến quyết định
 
@@ -22,7 +22,7 @@ R42 trượt giới hạn mất mát so với M50 tại Denver. Nhóm dừng sau
 uv sync --frozen --python 3.12 --extra dev
 uv run --frozen --extra dev python -m pytest -q
 uv run --frozen --extra dev python -m team_tools.m50
-uv run --frozen --extra dev python -m team_tools.package_thermal41
+uv run --frozen --extra dev python -m team_tools.notebooks
 ```
 
 Kiểm thử đối chiếu SHA-256 của bốn notebook, từng tệp nguồn và thứ tự ô mã. Hai công cụ đóng gói dựng lại M50, R41 và R42. Để chạy trên Kaggle, nhập đúng notebook vào [cuộc thi](https://www.kaggle.com/competitions/neurips-2026-smart-buildings), chọn CPU, tắt Internet và gắn dữ liệu cuộc thi.
